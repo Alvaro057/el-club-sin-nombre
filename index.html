@@ -1195,6 +1195,32 @@ body:has(#trov.on) #evov .evo.quick:not(.rev){visibility:hidden}
 #bigann h2{font-family:var(--disp);font-size:26px;line-height:1.15;margin:0 0 8px}#bigann p{font-size:16px;line-height:1.45;color:var(--cream);margin:0 0 16px}
 .v-cas #bigann .ba-c,.v-book #bigann .ba-c{width:min(70vw,900px);padding:4vh 3vw}.v-cas #bigann h2,.v-book #bigann h2{font-size:5vh}.v-cas #bigann p,.v-book #bigann p{font-size:2.6vh}.v-cas #bigann .btn,.v-book #bigann .btn{display:none}
 @keyframes baIn{from{transform:scale(.96)}to{transform:none}}
+/* pantallas de giro: opacas y con su propio ambiente */
+#trov:not(.mini){background:#060505;overflow:hidden}
+#trov:not(.mini)::before,#trov:not(.mini)::after{content:'';position:absolute;inset:0;pointer-events:none}
+#trov:not(.mini) .trn{position:relative;z-index:1;max-width:76vw}
+.trk{font-family:var(--disp);font-size:2.6vh;letter-spacing:.5vh;text-transform:uppercase;color:var(--gold2);opacity:.85;margin-bottom:2.5vh}
+#trov.th-ojo::before{background:radial-gradient(ellipse 60% 55% at 50% 45%,rgba(120,18,32,.55),transparent 70%)}
+#trov.th-cas{background:radial-gradient(ellipse 75% 70% at 50% 50%,#1b3f86,#081430 70%,#04070f)}#trov.th-cas::before{background:repeating-linear-gradient(45deg,transparent 0 6vh,rgba(255,255,255,.025) 6vh 6.4vh)}
+#trov.th-cas::after{inset:4vh;border:.4vh solid rgba(212,175,106,.55);border-radius:3vh;box-shadow:inset 0 0 8vh rgba(0,0,0,.5),0 0 5vh rgba(60,120,255,.35)}#trov.th-cas .trni{color:var(--gold2);filter:drop-shadow(0 0 4vh rgba(90,150,255,.8))}
+#trov.th-mk{background:radial-gradient(ellipse 45% 55% at 50% 40%,rgba(255,170,60,.22),transparent 70%),#080504}#trov.th-mk .trni{filter:drop-shadow(0 0 5vh rgba(255,170,60,.9))}#trov.th-mk::after{background:radial-gradient(ellipse at 50% 120%,rgba(0,0,0,.9),transparent 60%)}
+#trov.th-ag{background:linear-gradient(180deg,#0b1428,#04070f)}#trov.th-ag::before{background:repeating-linear-gradient(0deg,rgba(120,160,255,.05) 0 1px,transparent 1px 4px)}
+#trov.th-ag::after{content:'CLASIFICADO';inset:auto;right:6vw;top:10vh;font-family:var(--disp);font-size:7vh;letter-spacing:1vh;color:rgba(214,60,80,.55);border:.6vh solid rgba(214,60,80,.55);padding:.5vh 2vw;transform:rotate(-12deg)}
+#trov.th-ag .trni{color:#9db7ff;filter:drop-shadow(0 0 4vh rgba(110,150,255,.9))}#trov.th-ag .trk{color:#9db7ff}
+#trov.th-ven{background:radial-gradient(ellipse 80% 60% at 50% 110%,rgba(220,50,20,.55),transparent 70%),radial-gradient(ellipse at 50% 40%,#2a0608,#070203 75%)}
+#trov.th-ven::before{background:radial-gradient(circle at 20% 80%,rgba(255,120,40,.25) 0 .3vh,transparent .5vh),radial-gradient(circle at 70% 85%,rgba(255,140,60,.3) 0 .3vh,transparent .5vh),radial-gradient(circle at 45% 90%,rgba(255,90,30,.3) 0 .25vh,transparent .45vh),radial-gradient(circle at 85% 70%,rgba(255,120,40,.2) 0 .3vh,transparent .5vh);animation:embers 6s linear infinite}
+#trov.th-ven .trni{color:#ff7a4a;filter:drop-shadow(0 0 4vh rgba(255,80,40,.9))}#trov.th-ven .trk{color:#ff9a6a}
+@keyframes embers{from{transform:translateY(0)}to{transform:translateY(-30vh);opacity:.2}}
+#trov.th-clue{background:radial-gradient(ellipse 55% 50% at 50% 45%,rgba(212,175,106,.16),transparent 70%),#070605}#trov.th-clue .trn p{font-size:4.6vh;color:#fff3d6}
+#trov.th-offer,#trov.th-inv,#trov.th-roles{background:radial-gradient(ellipse 60% 55% at 50% 45%,rgba(212,175,106,.14),transparent 70%),#070605}
+#trov.th-bolsa{background:linear-gradient(180deg,#160707,#060303)}#trov.th-bolsa::before{background:repeating-linear-gradient(90deg,rgba(255,60,60,.06) 0 1px,transparent 1px 8vh)}
+#trov.th-rank{background:radial-gradient(ellipse 60% 55% at 50% 45%,rgba(212,175,106,.2),transparent 70%),#070605}
+@media (prefers-reduced-motion:reduce){#trov.th-ven::before{animation:none}}
+#ojosub{position:fixed;left:50%;bottom:5vh;transform:translate(-50%,2vh);z-index:70;width:min(76vw,1300px);text-align:center;opacity:0;transition:opacity .5s,transform .5s;pointer-events:none}
+#ojosub.on{opacity:1;transform:translate(-50%,0)}#ojosub p{display:inline-block;margin:0;font-family:var(--serif);font-style:italic;font-size:3vh;line-height:1.35;color:#f3e7c8;background:rgba(5,4,3,.88);padding:1.1vh 2.4vw;border-radius:1.4vh;box-shadow:0 0 0 1px rgba(201,164,92,.35),0 1.5vh 4vh #000a}
+body:has(#trov.on:not(.mini)) #ojosub{opacity:0}
+.crank:has(.cr:nth-of-type(10)) .cr{padding:.35vh 0;font-size:1.8vh}.crank:has(.cr:nth-of-type(10)) .cr .av.sm{width:3.4vh;height:3.4vh;font-size:1.6vh}
+.crank:has(.cr:nth-of-type(13)) .cr{padding:.15vh 0;font-size:1.6vh}.crank:has(.cr:nth-of-type(13)) .cr .av.sm{width:2.8vh;height:2.8vh}
 </style></head><body><div id="app"></div><div id="toast"></div>
 <script>
 // =====================================================================
@@ -4558,7 +4584,7 @@ function tvAdmision(P){ const C = P.club || {members: [], form: [], formN: 0}; c
       <button class="btn gold huge" data-host="start" ${P.players.length < 3 ? 'disabled' : ''}>${P.players.length < 3 ? 'Esperando miembros (mínimo 3)…' : 'Abrir la noche'}</button>
       <p class="hint">Cada invitado entra con su móvil, elige quién es y recibe su expediente. Todos empiezan como «El Desconocido».</p></div></div>`; }
 
-function pubRanking(P, n = 12){ const C = P.club; if (!C) return ''; const ms = C.members.slice().sort((a, b) => b.rank - a.rank || (b.xp || 0) - (a.xp || 0));
+function pubRanking(P, n = 16){ const C = P.club; if (!C) return ''; const ms = C.members.slice().sort((a, b) => b.rank - a.rank || (b.xp || 0) - (a.xp || 0));
   return `<div class="crank"><div class="ct-h"><span>Jerarquía del club</span><small>por rango</small></div>${ms.slice(0, n).map((m, i) => { const p = pOf(P, m.pid); return `<div class="cr ${m.fallen ? 'fallen' : ''}"><i>${i + 1}</i>${avH(p, 'sm')}<b>${esc(p.name)}</b>${rankH(m.rank, 'sm')}</div>`; }).join('')}</div>`; }
 function feedH(P){ const F = (P.club && P.club.feed) || []; return `<div class="cfeed"><div class="ct-h"><span>Lo que se comenta en el club</span></div>${F.length ? F.map(f => `<div class="cf"><i>${f.ic}</i><span>${esc(f.t)}</span></div>`).join('') : '<p class="note">Todavía nadie ha movido ficha.</p>'}</div>`; }
 function infBox(P){ const I = P.club && P.club.inf; if (!I) return ''; return `<div class="infbox"><div class="ct-h"><span>🕵️ Operación especial · ronda ${I.round}</span></div><p>Hay un infiltrado entre vosotros. Lo que se sabe:</p><ul>${I.clues.map(c => `<li>${esc(c)}</li>`).join('')}</ul></div>`; }
@@ -5522,8 +5548,9 @@ function infBoxIntr(P){ const I = P.intr; if (!I || (!I.ag && !I.ven)) return ''
 { const _ib = infBox; infBox = function(P){ return infBoxIntr(P) || _ib(P); }; }
 // el Ojo aparece cuando habla
 function ojoShow(text){ if (typeof document === 'undefined' || !document.body || !document.body.classList.contains('v-tv')) return; const P = window.__E && __E.pubV; if (P && ((P.club && P.club.v && P.club.v.k === 'intro') || ['play', 'count', 'rules', 'intro', 'wheel'].includes(P.phase))) return; const ann = !!$('#trov.on');
-  let el = $('#ojo'); if (!el){ el = document.createElement('div'); el.id = 'ojo'; document.body.appendChild(el); } el.innerHTML = `${OJO_SVG}${ann ? '' : `<p>${esc(text)}</p>`}`; el.classList.add('on'); clearTimeout(el._t);
-  el._t = setTimeout(() => el.classList.remove('on'), Math.max(3500, (typeof estSpeak === 'function' ? estSpeak(text) / .86 : text.length * 70) + 1200)); }
+  let el = $('#ojo'); if (!el){ el = document.createElement('div'); el.id = 'ojo'; document.body.appendChild(el); } el.innerHTML = OJO_SVG; el.classList.add('on'); clearTimeout(el._t); const ms = Math.max(3500, (typeof estSpeak === 'function' ? estSpeak(text) / .86 : text.length * 70) + 1200);
+  let sb = $('#ojosub'); if (!sb){ sb = document.createElement('div'); sb.id = 'ojosub'; document.body.appendChild(sb); } clearTimeout(sb._t); const voiced = typeof vzActive === 'function' && vzActive() && typeof voiceOn !== 'undefined' && voiceOn; if (ann || voiced){ sb.classList.remove('on'); } else { sb.innerHTML = `<p>${esc(text)}</p>`; sb.classList.add('on'); sb._t = setTimeout(() => sb.classList.remove('on'), ms); }
+  el._t = setTimeout(() => el.classList.remove('on'), ms); }
 { const _say2 = say; say = function(text, onend, opts){ try { ojoShow(String(text || '')); } catch {} return _say2(text, onend, opts); }; }
 { const _it4 = interTick; interTick = function(P){ _it4(P); if (P && P.wh && P.wh.id !== TVS.whId){ TVS.whId = P.wh.id; if (Date.now() - (P.wh.at || 0) < 20000){ try { MUSIC.duck && MUSIC.duck(true, true); setTimeout(() => MUSIC.duck(false), 6000); } catch {} say(P.wh.t, null, {rate: .82, pitch: .6}); } } }; }
 
@@ -5882,15 +5909,17 @@ const narBusy = now => { if (!NAR.cur || NAR.cur.done || now >= NAR.cur.until) r
 let narSpeak = null;
 function narNext(){ clearTimeout(NAR.tm); NAR.tm = null; const now = Date.now(); if (!NAR.q.length) return;
   if (narBusy(now)){ NAR.tm = setTimeout(narNext, Math.max(150, Math.min(4000, NAR.cur.until - now + 50))); return; }
-  NAR.q = NAR.q.filter(x => { if (!(x.o && x.o.hold) && now - x.at > 15000){ try { x.cb && x.cb(); } catch {} return false; } return true; });
+  NAR.q = NAR.q.filter(x => { if (!(x.o && x.o.hold) && (now - x.at > 12000 || x.at < (TVS.annBkAt || 0) - 300)){ try { x.cb && x.cb(); } catch {} return false; } return true; });
   const i = NAR.q.findIndex(x => x.o && x.o.hold); const next = i >= 0 ? NAR.q.splice(i, 1)[0] : NAR.q.shift(); if (next) narSpeak(next.t, next.cb, next.o); }
 // el narrador habla de uno en uno: cada frase espera a que acabe la anterior (en mitad de un minijuego, manda la última)
 { const _sayN = say;
-  narSpeak = function(text, onend, opts){ const now = Date.now(); const est = (typeof estSpeak === 'function' ? estSpeak(text) : text.length * 70) / ((opts && opts.rate) || .9); const cur = NAR.cur = {done: false, at: now, until: now + est * 1.6 + 3000};
+  narSpeak = function(text, onend, opts){ const now = Date.now(); const est = (typeof estSpeak === 'function' ? estSpeak(text) : text.length * 70) / ((opts && opts.rate) || .9); const cur = NAR.cur = {done: false, at: now, until: now + est * 1.6 + 3000, hold: !!(opts && opts.hold)};
     let done = false; clearTimeout(NAR.tm); NAR.tm = NAR.q.length ? setTimeout(narNext, cur.until - now + 100) : null;
     return _sayN(text, () => { if (done) return; done = true; cur.done = true; NAR.lastEnd = Date.now(); try { onend && onend(); } catch {} if (NAR.cur === cur && NAR.q.length){ clearTimeout(NAR.tm); NAR.tm = setTimeout(narNext, 450); } }, opts); };
   say = function(text, onend, opts){ if (!text) return _sayN(text, onend, opts); const now = Date.now();
     if (narGame() && !(opts && opts.hold)) return narSpeak(text, onend, opts);
+    // un bloque nuevo manda: corta lo que quedaba sonando del bloque anterior (salvo un anuncio)
+    if (!(opts && opts.hold) && NAR.cur && !NAR.cur.done && !NAR.cur.hold && NAR.cur.at < (TVS.annBkAt || 0) - 300 && now - (TVS.annBkAt || 0) < 3000){ NAR.q = NAR.q.filter(x => x.o && x.o.hold); return narSpeak(text, onend, opts); }
     if (narBusy(now) || NAR.q.length){ NAR.q.push({t: text, cb: onend, o: opts, at: now}); if (!NAR.tm) NAR.tm = setTimeout(narNext, Math.max(150, NAR.cur && !NAR.cur.done ? NAR.cur.until - now + 50 : 150)); return; }
     return narSpeak(text, onend, opts); }; }
 // «El Ojo habla» dura lo que tarda en contarse lo del Agente
@@ -5951,6 +5980,12 @@ function bigAnnTick(){ if (typeof document === 'undefined' || !document.body) re
 { const _prA = phRender; phRender = function(){ const r = _prA.apply(this, arguments); try { bigAnnTick(); } catch (e) { console.warn(e); } return r; }; }
 { const _csA = casScreenRender; casScreenRender = function(){ const r = _csA.apply(this, arguments); try { bigAnnTick(); } catch {} return r; }; }
 { const _bsA = bookScreenRender; bookScreenRender = function(){ const r = _bsA.apply(this, arguments); try { bigAnnTick(); } catch {} return r; }; }
+// ---------- cada giro tiene su propia pantalla, a pantalla completa ----------
+const ANN_TH = [[/casino/i, 'cas', 'Se abre la Trastienda'], [/mercado negro/i, 'mk', 'El mercado negro'], [/pista/i, 'clue', 'Nueva pista'], [/agente/i, 'ag', 'Alerta de seguridad'], [/vengador|antiguo miembro|venganza/i, 'ven', 'Ajuste de cuentas'],
+  [/oferta/i, 'offer', 'Comunicado privado'], [/bolsa/i, 'bolsa', 'Pánico en la Corporación'], [/invitaci/i, 'inv', 'Comunicado del Ojo'], [/roles|papeles/i, 'roles', 'Comunicado del Ojo'], [/intrusos de la noche/i, 'ven', 'La verdad']];
+{ const _catT = clubAnnTick; clubAnnTick = function(E, P){ const r = _catT(E, P); try { const el = $('#trov'); const A = TVS.annShow; if (el && A && el._th !== A.id && !el.classList.contains('mini')){ el._th = A.id;
+      const h = (el.querySelector('h2') || {}).textContent || ''; const k = el.querySelector('.trn.k-rank') ? ['rank', ''] : ((ANN_TH.find(([re]) => re.test(h)) || [0, 'ojo', 'Comunicado del Ojo']).slice(1));
+      el.className = el.className.replace(/\bth-\w+/g, '').trim() + ' th-' + k[0]; const trn = el.querySelector('.trn'); if (trn && k[1] && !trn.querySelector('.trk')) trn.insertAdjacentHTML('afterbegin', `<div class="trk">${esc(k[1])}</div>`); } } catch {} return r; }; }
 
 // =====================================================================
 // PLAN B · MODO SIN MÓVILES
