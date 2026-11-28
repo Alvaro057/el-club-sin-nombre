@@ -1221,6 +1221,22 @@ body:has(#trov.on) #evov .evo.quick:not(.rev){visibility:hidden}
 body:has(#trov.on:not(.mini)) #ojosub{opacity:0}
 .crank:has(.cr:nth-of-type(10)) .cr{padding:.35vh 0;font-size:1.8vh}.crank:has(.cr:nth-of-type(10)) .cr .av.sm{width:3.4vh;height:3.4vh;font-size:1.6vh}
 .crank:has(.cr:nth-of-type(13)) .cr{padding:.15vh 0;font-size:1.6vh}.crank:has(.cr:nth-of-type(13)) .cr .av.sm{width:2.8vh;height:2.8vh}
+/* sala de espera ambientada */
+.lobby.adm2{position:relative;isolation:isolate}
+.lobby.adm2::before{content:'';position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse 55% 60% at 72% 40%,rgba(120,16,30,.38),transparent 70%),radial-gradient(ellipse 40% 50% at 18% 30%,rgba(212,175,106,.10),transparent 70%);animation:admBreath 9s ease-in-out infinite}
+@keyframes admBreath{0%,100%{opacity:.75}50%{opacity:1}}
+.adm-fx{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}.adm-fx i{position:absolute;bottom:-2vh;width:.5vh;height:.5vh;border-radius:50%;background:rgba(230,205,146,.55);box-shadow:0 0 1vh rgba(230,205,146,.6);animation:admDust 18s linear infinite;opacity:0}
+.adm-fx i:nth-child(1){left:12%;animation-delay:0s}.adm-fx i:nth-child(2){left:28%;animation-delay:3s;animation-duration:22s}.adm-fx i:nth-child(3){left:44%;animation-delay:7s}.adm-fx i:nth-child(4){left:58%;animation-delay:1.5s;animation-duration:25s}.adm-fx i:nth-child(5){left:70%;animation-delay:10s}.adm-fx i:nth-child(6){left:82%;animation-delay:5s;animation-duration:20s}.adm-fx i:nth-child(7){left:92%;animation-delay:12s}.adm-fx i:nth-child(8){left:36%;animation-delay:14s;animation-duration:24s}
+@keyframes admDust{0%{transform:translateY(0) translateX(0);opacity:0}10%{opacity:.8}90%{opacity:.5}100%{transform:translateY(-105vh) translateX(4vw);opacity:0}}
+.adm2 .seal,.adm2 .logo-seal{animation:admCandle 4s ease-in-out infinite}
+@keyframes admCandle{0%,100%{filter:drop-shadow(0 0 1.2vh rgba(230,180,90,.35))}45%{filter:drop-shadow(0 0 2.4vh rgba(230,180,90,.6))}55%{filter:drop-shadow(0 0 1.6vh rgba(230,180,90,.4))}}
+.adm2 .tonight{display:grid;grid-template-columns:auto 1fr;gap:2vw;align-items:center;margin:3vh 0 2.4vh;padding:2.6vh 2.2vw;border:1px solid rgba(212,175,106,.35);border-radius:1.6vh;background:linear-gradient(135deg,rgba(60,8,16,.55),rgba(10,8,7,.7));box-shadow:inset 0 0 6vh rgba(0,0,0,.5)}
+.adm2 .tn-eye{width:12vh;opacity:.9;filter:drop-shadow(0 0 2.5vh rgba(201,164,92,.5));animation:admBreath 6s ease-in-out infinite}.adm2 .tn-eye svg{width:100%;height:auto}
+.adm2 .tn-k{font-family:var(--disp);color:var(--gold2);font-size:2.2vh;letter-spacing:.6vh;text-transform:uppercase;margin-bottom:1vh}
+.adm2 .tonight p{margin:0;font-family:'Cormorant Garamond',var(--serif);font-style:italic;font-size:3vh;line-height:1.35;color:#efe2c6}.adm2 .tonight .tn-s{margin-top:1vh;font-size:2.4vh;color:#e0586b}
+.adm2 .tool.tgl{margin-top:1.4vh;width:auto;opacity:.55}.adm2 .tool.tgl:hover{opacity:1}
+.adm2 .lob-tools{display:none}.adm2 .lob-tools.open{display:grid}
+@media (prefers-reduced-motion:reduce){.lobby.adm2::before,.adm-fx i,.adm2 .tn-eye,.adm2 .seal{animation:none}}
 </style></head><body><div id="app"></div><div id="toast"></div>
 <script>
 // =====================================================================
@@ -4360,7 +4376,7 @@ function tvFinal(P){ const rk = P.rank || []; const ps = rk.map(pid => pOf(P, pi
     <div class="again"><button class="btn gold" data-host="lobby">Volver a la sala del club</button></div></div>`; }
 function tvScreen(P, v){
   switch (P.phase){
-    case 'lobby': return P.gm === 'noche' ? tvAdmision(P) : tvLobby(P);
+    case 'lobby': if (P.gm !== 'noche' && window.__E && __E.S && __E.S.phase === 'lobby'){ __E.S.gm = 'noche'; setTimeout(() => __E.change(), 0); } return tvAdmision(Object.assign({}, P, {gm: 'noche'}));
     case 'club': return tvClub(P, v);
     case 'wheel': return tvWheel(P);
     case 'intro': return tvIntro(P);
@@ -4449,7 +4465,7 @@ function phLobby(P, me){
   const taken = new Set(P.players.filter(p => p.pid !== me.pid).map(p => p.av)); const need = P.gm === 'lobos' ? 5 : 2;
   return `<div class="pc center"><div class="bigav">${avH(me, 'xxl')}</div><h2>Bienvenido al club</h2><p class="muted">Mira la tele: ya ocupas tu sitio en la mesa.</p>
     <details class="chav"><summary>Cambiar el color del sello</summary><div class="avgrid">${AVATARS.map(([k, e, c]) => `<button class="avb ${me.av === k ? 'on' : ''}" data-setav="${k}" ${taken.has(k) ? 'disabled' : ''} style="--c:${c}" title="${e}">${monoL(me.name)}</button>`).join('')}</div></details>
-    ${me.host ? `<div class="hostbox"><h3>Eres el anfitrión</h3><div class="pmodes">${MODE_CARDS.map(m => `<button class="pmode ${P.gm === m.gm ? 'on' : ''}" data-hop="gm" data-gm="${m.gm}"><span>${m.ic}</span><b>${m.t}</b></button>`).join('')}</div>
+    ${me.host ? `<div class="hostbox"><h3>Eres el anfitrión</h3>
       ${P.gm === 'lobos' ? '' : `<div class="lens sm">${Object.entries(LENGTHS).map(([k, [n, c]]) => `<button class="lenb ${P.len === k ? 'on' : ''}" data-hop="len" data-len="${k}"><b>${n}</b><span>${c} pruebas</span></button>`).join('')}</div>`}
       <button class="btn gold wide huge" data-hop="start" ${P.players.length < need ? 'disabled' : ''}>${P.players.length < need ? `Faltan jugadores (mínimo ${need})` : `Empezar con ${P.players.length}`}</button>
       ${P.mode === 'local' ? '<button class="lnk" data-hop="bots" data-n="3">Añadir 3 jugadores de prueba</button>' : ''}</div>` : `<p class="muted">El anfitrión elegirá a qué se juega: <b>${esc((MODE_CARDS.find(m => m.gm === P.gm) || {}).t || '')}</b></p>`}</div>`;
@@ -4574,15 +4590,15 @@ const cdH = (P, t1) => `<span class="cd" data-cd="${t1}">${mmssC(t1 - P.vnow)}</
 
 // ---------------- TELE ----------------
 function tvAdmision(P){ const C = P.club || {members: [], form: [], formN: 0}; const mem = Object.fromEntries((C.members || []).map(m => [m.pid, m])); const many = P.players.length > 6;
-  return `<div class="lobby adm">
+  return `<div class="lobby adm adm2">
     <div class="lob-l">${logoH('big')}<div class="rkick wait-k">La sala de espera</div><p class="tagline">Las puertas se abrirán pronto. Las altas esferas no se regalan: se conquistan.</p>
       <div class="join"><div class="qr" id="qr"></div><div class="jt"><span class="kick-l">Invitación privada</span><span>Escanea o entra en</span><b class="url">${esc(JOINURL.split('#')[0].replace(/^https?:\/\//, ''))}</b><span>y escribe el código</span><div class="code">${esc(P.room)}</div></div></div>
-      <div class="lob-tools"><button class="tool ${P.players.some(p => p.host) ? 'on' : 'hot'}" data-host="hostlink">👑 ${P.players.some(p => p.host) ? 'Anfitrión: ' + esc(P.players.find(p => p.host).name) : 'Enlace del anfitrión'}</button><button class="tool hot" data-host="quiz">📋 Cuestionario${C.formN ? ` · ${C.formN} respuestas` : ''}</button><button class="tool" data-host="ajustes">⚙️ Ajustes de la noche</button><button class="tool ${typeof vzCfg === 'function' && vzCfg().on ? 'on' : ''}" data-host="voz">🎤 La voz del club</button><button class="tool hot" data-host="print">🖨️ Carteles y tarjetas</button><button class="tool" data-host="album">🎬 El álbum</button><button class="tool" data-host="wipe">🧹 Vaciar la sala</button><button class="tool" data-host="editor">✏️ Personalizar pruebas</button>${P.mode === 'local' ? `<a class="tool" href="${esc(JOINURL)}" target="_blank">📱 Móvil de ensayo</a>` : ''}${P.room !== FIESTA_ROOM || P.mode === 'local' ? '<button class="tool hot" data-host="testgames">🎲 Probar un minijuego</button>' : ''}<button class="tool" data-host="bots" data-n="1">+1 de prueba</button><button class="tool" data-host="bots" data-n="5">+5</button></div>
+      <button class="tool tgl" data-tvtools="1">⚙️ Herramientas del anfitrión</button><div class="lob-tools ${TVS.toolsOpen ? 'open' : ''}"><button class="tool ${P.players.some(p => p.host) ? 'on' : 'hot'}" data-host="hostlink">👑 ${P.players.some(p => p.host) ? 'Anfitrión: ' + esc(P.players.find(p => p.host).name) : 'Enlace del anfitrión'}</button><button class="tool hot" data-host="quiz">📋 Cuestionario${C.formN ? ` · ${C.formN} respuestas` : ''}</button><button class="tool" data-host="ajustes">⚙️ Ajustes de la noche</button><button class="tool ${typeof vzCfg === 'function' && vzCfg().on ? 'on' : ''}" data-host="voz">🎤 La voz del club</button><button class="tool hot" data-host="print">🖨️ Carteles y tarjetas</button><button class="tool" data-host="album">🎬 El álbum</button><button class="tool" data-host="wipe">🧹 Vaciar la sala</button><button class="tool" data-host="editor">✏️ Personalizar pruebas</button>${P.mode === 'local' ? `<a class="tool" href="${esc(JOINURL)}" target="_blank">📱 Móvil de ensayo</a>` : ''}${P.room !== FIESTA_ROOM || P.mode === 'local' ? '<button class="tool hot" data-host="testgames">🎲 Probar un minijuego</button>' : ''}<button class="tool" data-host="bots" data-n="1">+1 de prueba</button><button class="tool" data-host="bots" data-n="5">+5</button></div>
     </div>
     <div class="lob-r"><div class="rkick">Miembros admitidos</div><div class="seats adm-seats ${many ? 'many' : ''}">${P.players.map(p => { const m = mem[p.pid]; return `<div class="seat ${p.on ? '' : 'off'}">${avH(p, 'xl')}<b>${esc(p.name)}</b>${m ? `<i class="crown">${m.q ? '✓ listo' : '✎ cuestionario'}</i>` : ''}${p.on ? '' : '<i class="offl">desconectado</i>'}<button class="kick" data-host="kick" data-pid="${p.pid}" title="Sacar de la sala">×</button></div>`; }).join('')}${P.players.length < 4 ? Array.from({length: 4 - P.players.length}, () => '<div class="seat empty"><span class="av xl"></span><b>…</b></div>').join('') : ''}</div>
-      <div class="modes">${MODE_CARDS.map(m => `<div class="modec ${P.gm === m.gm ? 'on' : ''}" data-host="gm" data-gm="${m.gm}" role="button" tabindex="0"><span class="mic">${m.ic}</span><b>${m.t}</b><small>${m.s}</small></div>`).join('')}</div>
+      <div class="tonight"><div class="tn-eye">${typeof OJO_SVG !== 'undefined' ? OJO_SVG : ''}</div><div><div class="tn-k">Esta noche</div><p>Una corporación sin nombre. Cinco rangos. Un solo asiento en el Círculo Interno.</p><p class="tn-s">Alguien en esta sala no es quien dice ser.</p></div></div>
       <button class="btn gold huge" data-host="start" ${P.players.length < 3 ? 'disabled' : ''}>${P.players.length < 3 ? 'Esperando miembros (mínimo 3)…' : 'Abrir la noche'}</button>
-      <p class="hint">Cada invitado entra con su móvil, elige quién es y recibe su expediente. Todos empiezan como «El Desconocido».</p></div></div>`; }
+      <p class="hint">Entrad con el móvil, elegid quién sois y haceos la foto. Todos empezáis como «El Desconocido».</p></div><div class="adm-fx"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>`; }
 
 function pubRanking(P, n = 16){ const C = P.club; if (!C) return ''; const ms = C.members.slice().sort((a, b) => b.rank - a.rank || (b.xp || 0) - (a.xp || 0));
   return `<div class="crank"><div class="ct-h"><span>Jerarquía del club</span><small>por rango</small></div>${ms.slice(0, n).map((m, i) => { const p = pOf(P, m.pid); return `<div class="cr ${m.fallen ? 'fallen' : ''}"><i>${i + 1}</i>${avH(p, 'sm')}<b>${esc(p.name)}</b>${rankH(m.rank, 'sm')}</div>`; }).join('')}</div>`; }
@@ -5986,6 +6002,8 @@ const ANN_TH = [[/casino/i, 'cas', 'Se abre la Trastienda'], [/mercado negro/i, 
 { const _catT = clubAnnTick; clubAnnTick = function(E, P){ const r = _catT(E, P); try { const el = $('#trov'); const A = TVS.annShow; if (el && A && el._th !== A.id && !el.classList.contains('mini')){ el._th = A.id;
       const h = (el.querySelector('h2') || {}).textContent || ''; const k = el.querySelector('.trn.k-rank') ? ['rank', ''] : ((ANN_TH.find(([re]) => re.test(h)) || [0, 'ojo', 'Comunicado del Ojo']).slice(1));
       el.className = el.className.replace(/\bth-\w+/g, '').trim() + ' th-' + k[0]; const trn = el.querySelector('.trn'); if (trn && k[1] && !trn.querySelector('.trk')) trn.insertAdjacentHTML('afterbegin', `<div class="trk">${esc(k[1])}</div>`); } } catch {} return r; }; }
+// sala de espera: herramientas del anfitrión plegadas
+if (typeof document !== 'undefined' && document.addEventListener) document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('[data-tvtools]'); if (!t) return; TVS.toolsOpen = !TVS.toolsOpen; const L = document.querySelector('.lob-tools'); if (L) L.classList.toggle('open', TVS.toolsOpen); });
 
 // =====================================================================
 // PLAN B · MODO SIN MÓVILES
