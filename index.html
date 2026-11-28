@@ -5863,20 +5863,25 @@ function narFree(){ NAR.hold = 0; NAR.cur = null; clearTimeout(NAR.tm); const no
   const last = rest.length && now - rest[rest.length - 1].at < 12000 ? rest[rest.length - 1] : null;
   rest.forEach(x => { if (x !== last) try { x.cb && x.cb(); } catch {} });
   const next = holds.shift() || last; NAR.q = holds.concat(last && next !== last ? [last] : []); if (next) say(next.t, next.cb, next.o); }
-const narBusy = now => { if (!NAR.cur || NAR.cur.done || now >= NAR.cur.until) return false; try { if (VZP.a && !VZP.a.paused && !VZP.a.ended) return true; } catch {} try { if (window.speechSynthesis && speechSynthesis.speaking) return true; } catch {} return now - NAR.cur.at < 1500; };
+const narBusy = now => { if (!NAR.cur || NAR.cur.done || now >= NAR.cur.until) return false; try { if (VZP.a && VZP.a.paused && !VZP.a.ended && !(window.speechSynthesis && speechSynthesis.speaking) && now - NAR.cur.at > 2500) return false; } catch {} return true; };
 { const _sayN = say; say = function(text, onend, opts){ if (!text) return _sayN(text, onend, opts);
     const hold = !!(opts && opts.hold); const now = Date.now();
     if ((NAR.hold && now < NAR.hold) || (hold && narBusy(now))){ NAR.q.push({t: text, cb: onend, o: opts, at: now}); if (!NAR.hold || now >= NAR.hold){ NAR.hold = Math.max(now + 4000, NAR.cur ? NAR.cur.until : 0); clearTimeout(NAR.tm); NAR.tm = setTimeout(narFree, NAR.hold - now); } return; }
     const est = (typeof estSpeak === 'function' ? estSpeak(text) : text.length * 70) / ((opts && opts.rate) || .9); const cur = NAR.cur = {done: false, at: now, until: now + est * 1.6 + 3000};
     if (hold){ NAR.hold = now + est * 2 + 6000; clearTimeout(NAR.tm); NAR.tm = setTimeout(narFree, est * 2 + 6000); }
-    let done = false; return _sayN(text, () => { if (done) return; done = true; cur.done = true; try { onend && onend(); } catch {} if (NAR.hold && NAR.cur === cur){ clearTimeout(NAR.tm); NAR.tm = setTimeout(narFree, 500); } }, opts); }; }
+    let done = false; return _sayN(text, () => { if (done) return; done = true; cur.done = true; NAR.lastEnd = Date.now(); try { onend && onend(); } catch {} if (NAR.hold && NAR.cur === cur){ clearTimeout(NAR.tm); NAR.tm = setTimeout(narFree, 500); } }, opts); }; }
 // «El Ojo habla» dura lo que tarda en contarse lo del Agente
 { const _nbM = nextBlock; nextBlock = function(S){ const r = _nbM(S); try { const C = S.club; if (C && C.v && C.v.k === 'pres' && IN(S).ag.on){ C.v.t1 = C.v.t0 + 24000; S.ends = C.v.t1; } } catch {} return r; }; }
 // los avisos esperan: no tapan el Tribunal, la purga, el señalado ni la ceremonia, ni se montan con la redada o el reto
 const ANN_WAIT = ['trib', 'senal', 'purga', 'cere'];
 { const _cat = clubAnnTick; clubAnnTick = function(E, P){ const ev = $('#evov.on'); const k = P && P.club && P.club.v ? P.club.v.k : '';
     if (TVS.annShow){ if (ev){ TVS.annShow.until = Math.max(TVS.annShow.until, Date.now() + 1500); const el = $('#trov'); if (el) el.classList.remove('on'); return; } return _cat(E, P); }
-    if (ev || (P && P.phase === 'club' && ANN_WAIT.includes(k))) return; return _cat(E, P); }; }
+    if (ev || (P && P.phase === 'club' && ANN_WAIT.includes(k))) return;
+    // primero habla el bloque; el aviso llega después, como un giro
+    const now = Date.now(), V = P && P.club && P.club.v, bk = V ? V.k + ':' + V.t0 : ''; if (bk !== TVS.annBk){ TVS.annBk = bk; TVS.annBkAt = now; }
+    const pend = !!(P && P.club && P.club.ann); if (!pend){ TVS.annWait = 0; return _cat(E, P); } TVS.annWait ||= now;
+    const quiet = !narBusy(now) && !(NAR.hold && now < NAR.hold) && now - (NAR.lastEnd || 0) > 1200 && now - TVS.annBkAt > 2500;
+    if (!quiet && now - TVS.annWait < 25000) return; TVS.annWait = 0; return _cat(E, P); }; }
 // móvil: las fichas no se ven de un vistazo; se tocan para verlas 4 segundos
 { const _nhF = nocheHead; nocheHead = function(me, P){ const h = _nhF(me, P);
     return h.replace(/<span class="fch( pop)?"><b>([^<]*)<\/b><small>fichas<\/small><\/span>/, (m, pop, n) => (PH.fsh || 0) > Date.now()
