@@ -1188,6 +1188,7 @@ body:has(#juice.on) #toast{opacity:0!important}
 .sm-l{font-size:15px;margin:6px 0}.sm-f{font-size:13px;color:var(--mute);margin:14px 0 10px}
 .sumc>.av{margin:0 auto}
 body:has(#trov.on) #evov .evo.quick:not(.rev){visibility:hidden}
+.iam.dip{border:1px solid var(--gold);background:rgba(212,175,90,.08);margin-top:12px}
 </style></head><body><div id="app"></div><div id="toast"></div>
 <script>
 // =====================================================================
@@ -3888,7 +3889,7 @@ function clubAct(S, pid, a){ const C = S.club; if (!C) return false; const m = c
       if (me.fichas < n){ flash(S, pid, 'No tienes tantas fichas', false); return true; } if ((m.lim.send || 0) >= 6){ flash(S, pid, 'Has llegado al máximo de envíos de esta noche', false); return true; }
       m.lim.send = (m.lim.send || 0) + 1; me.fichas -= n; meet(S, pid, t); const id = C.nid++; C.trades[id] = {a: pid, b: t, n, st: 'wait'}; pushInbox(S, t, {k: 'trade', t: `${me.name} te envía ${n} fichas`, d: 'Acéptalas si es lo que habíais acordado.', tid: id}); flash(S, pid, `Enviadas ${n} fichas a ${S.players[t].name}. Tiene que aceptarlas.`); return true; }
     case 'buy': { const it = MARKET.find(x => x.k === a.k); if (!it) return false; const can = it.can(S, pid); if (can !== true){ flash(S, pid, can, false); return true; } if (me.fichas < it.cost){ flash(S, pid, 'No tienes fichas suficientes', false); return true; } me.fichas -= it.cost; it.buy(S, pid); return true; }
-    case 'reroll': { const x = misOf(a.mid); if (!x) return false; const free = (x.tg && !isOn(S, x.tg)) || x.free; if (!free){ if (me.fichas < 2){ flash(S, pid, 'Cambiar de misión cuesta 2 fichas', false); return true; } me.fichas -= 2; }
+    case 'reroll': { const x = misOf(a.mid); if (!x) return false; const free = (x.tg && !isOn(S, x.tg)) || x.free; if (!free){ flash(S, pid, 'Las misiones no se pueden cambiar: hay que cumplirlas', false); return true; }
       if (m.side === x){ newSide(S, pid); return true; } const N = m.path[m.node]; N.mis = mkMission(S, pid, N.gate ? N.ty : pick(['contact', 'ask', 'findwho', 'contact_any', 'influence']), N.gate) || mkMission(S, pid, 'contact_any', N.gate); return true; }
     case 'card': { if (me.host){ flash(S, pid, 'Tú escondiste las tarjetas: el anfitrión no puede canjearlas. ¡Déjalas para los demás!', false); return true; } const code = String(a.c || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); const K = CARDS.find(c => c.code.replace('-', '') === code); if (!K){ flash(S, pid, 'Ese código no corresponde a ninguna tarjeta del club', false); return true; }
       C.found ||= {}; if (C.found[K.code]){ flash(S, pid, C.found[K.code] === pid ? 'Ya canjeaste esta tarjeta' : 'Alguien se te adelantó: esta tarjeta ya se usó', false); return true; }
@@ -3941,7 +3942,7 @@ const OFFERS = [
 ];
 function offerApply(S, pid, O){ OFFERS[O.i].apply(S, pid); flash(S, pid, 'Trato hecho con el Ojo'); feed(S, 'Alguien ha aceptado una oferta irrechazable…', '🖋️'); }
 function eventOffer(S){ unlock(S, 'tras'); const ps = shuffle(memberIds(S).filter(p => isOn(S, p))).slice(0, Math.max(1, Math.ceil(memberIds(S).length / 5)));
-  ps.forEach(pid => { const id = S.club.nid++; const i = rnd(OFFERS.length); S.club.offers[id] = {pid, i, st: 'wait'}; pushInbox(S, pid, {k: 'offer', t: '🖋️ Una oferta irrechazable', d: 'El Ojo te ofrece, solo a ti: ' + OFFERS[i].t + '. Para aceptar, ve a la Trastienda, arranca una tira del libro de firmas y escribe su código. Tienes 10 minutos.', oid: id, until: NOW() + 10 * 60000}); });
+  ps.forEach(pid => { const id = S.club.nid++; const sup = typeof roleOf === 'function' && roleOf(S, pid) && roleOf(S, pid).k === 'super'; const i = sup ? rnd(2) : rnd(OFFERS.length); S.club.offers[id] = {pid, i, st: 'wait'}; pushInbox(S, pid, {k: 'offer', t: '🖋️ Una oferta irrechazable', d: 'El Ojo te ofrece, solo a ti: ' + OFFERS[i].t + '. Para aceptar, ve a la Trastienda, arranca una tira del libro de firmas y escribe su código. Tienes 10 minutos.', oid: id, until: NOW() + 10 * 60000}); });
   annc(S, {k: 'msg', ic: '🖋️', h: 'Ofertas irrechazables', p: 'Algunos miembros acaban de recibir una propuesta privada del Ojo. Nadie sabe quiénes.', say: 'Algunos miembros acaban de recibir una oferta del Ojo. Una oferta… irrechazable.'}); }
 // la invitación exclusiva: tres miembros, una contraseña en tres trozos
 function eventInvite(S){ const ps = shuffle(memberIds(S).filter(p => isOn(S, p))).slice(0, 3); if (ps.length < 2) return; const word = pick(['CLANDESTINO', 'TERCIOPELO', 'CONTRABANDO', 'MEDIANOCHE', 'ANTIFAZ']);
@@ -4826,7 +4827,7 @@ function misCard(P, me, x, side){ if (!x) return ''; const c = me.club; const id
     case 'auto': ui = '<p class="muted">Se comprueba solo.</p>'; break;
     case 'casino': ui = `${x.n > 1 ? `<p>Llevas <b>${x.got} de ${x.n}</b></p>` : ''}<p class="muted">${P.cas ? '🎰 El casino está abierto ahora: escribe su código arriba.' : P.casUnl ? 'El casino está cerrado: vuelve a abrir en las próximas Operaciones o en el Intermedio.' : 'El casino todavía no ha abierto. Ya llegará…'}</p>`; break;
   }
-  const reroll = x.tg && !x.tgOn ? cxB({a: 'reroll', mid: id}, `${esc(x.tgName)} no está conectado: cambiar de misión (gratis)`, 'lnk') : !['auto', 'final', 'wait'].includes(x.need) ? cxB({a: 'reroll', mid: id}, x.free ? 'Cambiar de misión (gratis)' : 'Cambiar de misión (2 fichas)', 'lnk') : '';
+  const reroll = x.tg && !x.tgOn ? cxB({a: 'reroll', mid: id}, `${esc(x.tgName)} no está conectado: cambiar de misión (gratis)`, 'lnk') : x.free && !['auto', 'final', 'wait'].includes(x.need) ? cxB({a: 'reroll', mid: id}, 'No hay nadie así: cambiar de misión', 'lnk') : '';
   return `<div class="mis ${side ? 'side' : ''} ${x.gate ? 'gate' : ''}"><div class="mis-h"><span class="mis-ic">${x.ic}</span><div><small>${side ? 'Misión secundaria · ' : x.gate ? 'Prueba de ascenso · ' : 'Misión principal · '}${esc(x.cat)}</small><b>${esc(x.t)}</b></div>${x.xp ? `<em>+${x.xp} XP</em>` : ''}</div><p>${esc(x.d)}</p>${ui}${reroll}</div>`; }
 // avisos: vibración y mensaje breve cuando el club responde
 function clubPhoneTick(P, me){ const c = me && me.club; if (!c) return;
@@ -5266,10 +5267,10 @@ function quickDone(S, pid){ const Q = S.club.quick; if (!Q || Q.st !== 'on' || Q
 // ---------- roles secretos y rival ----------
 const ROLES = [
   {k: 'cotilla', n: 'La Cotilla', ic: '👁️', v: 'El libro de firmas te chiva: te llegan con nombre las 4 primeras firmas que se hagan desde ahora.', o: 'Firma 3 veces en el libro de la Trastienda.', ok: (S, m) => (m.signs || 0) >= 3},
-  {k: 'tahur', n: 'El Tahúr', ic: '🃏', v: 'En el casino, la primera mano que pierdas en cada apertura no te cuesta nada. Y te avisan de quién gana mucho allí.', o: 'Llega a tener 30 fichas.', ok: (S, m, pid) => S.players[pid].fichas >= 30},
+  {k: 'tahur', n: 'El Tahúr', ic: '🃏', v: 'En el casino, la primera mano que pierdas en cada apertura no te cuesta nada. Y te avisan de quién gana mucho allí.', o: 'Llega a tener 25 fichas.', ok: (S, m, pid) => S.players[pid].fichas >= 25},
   {k: 'detective', n: 'El Detective', ic: '🔍', v: 'Recibes una pista gratis cuando aparece cada intruso, y otra sobre quién provocó cada redada.', o: 'Vota bien a un intruso en un Tribunal.', ok: (S, m) => (m.st.tribOk || 0) >= 1},
-  {k: 'diplo', n: 'El Diplomático', ic: '🕊️', v: 'Tu voto en el Tribunal cuenta doble.', o: 'Sella dos alianzas.', ok: (S, m, pid) => Object.values(S.club.alli || {}).filter(A => A.st === 'on' && (A.a === pid || A.b === pid)).length >= 2},
-  {k: 'rrpp', n: 'El Relaciones Públicas', ic: '🥂', v: 'Cada vez que escribes el código de alguien con quien aún no habías coincidido, +30 XP extra. Y te avisan de quién pide códigos a los de rango alto (así se delata el Agente).', o: 'Consigue el código de 10 personas distintas (cada código que escribes de alguien nuevo cuenta como conocerle).', ok: (S, m) => Object.keys(m.st.met).length >= Math.min(10, memberIds(S).length - 1)},
+  {k: 'diplo', n: 'El Diplomático', ic: '🕊️', v: 'Tu voto en el Tribunal cuenta doble. Y puedes proponer una alianza extra a quien quieras desde «Mi secreto».', o: 'Sella dos alianzas.', ok: (S, m, pid) => Object.values(S.club.alli || {}).filter(A => A.st === 'on' && (A.a === pid || A.b === pid)).length >= 2},
+  {k: 'rrpp', n: 'El Relaciones Públicas', ic: '🥂', v: 'Cada persona nueva con la que coincides (tú escribes su código o ella el tuyo), +30 XP extra. Y te avisan de quién pide códigos a los de rango alto (así se delata el Agente).', o: 'Coincide con 10 personas distintas: cuenta cada código que escribes de alguien nuevo y cada vez que alguien nuevo escribe el tuyo.', ok: (S, m) => Object.keys(m.st.met).length >= Math.min(10, memberIds(S).length - 1)},
   {k: 'super', n: 'El Superviviente', ic: '🛡️', v: 'Ni la purga ni las redadas pueden tocarte.', o: 'Llega a La Élite.', ok: (S, m) => m.rank >= 4},
   {k: 'papa', n: 'El Paparazzi', ic: '📸', v: 'Tienes misiones de foto exclusivas que dan pistas sobre los intrusos, y tus fotos dan el doble de XP.', o: 'Sube 4 fotos al álbum.', ok: (S, m) => (m.st.fotos || 0) >= 4},
 ];
@@ -5310,7 +5311,7 @@ function rolesTick(S){ let ch = false; memberIds(S).forEach(p => { const m = cm(
 { const _is2 = infStart; infStart = function(S){ const before = S.club.inf.pid; _is2(S); const I = S.club.inf; if (!I.pid || I.pid === before) return;
     memberIds(S).forEach(p => { const R = roleOf(S, p); if (!R || R.k !== 'detective' || p === I.pid) return; const c = nextClue(S, p); if (c == null) return; (cm(S, p).clues ||= []).push(c); pushInbox(S, p, {k: 'note', t: '🔍 Pista del Detective', d: 'El infiltrado ' + c + '.'}); }); }; }
 { const _rv = resolveVote; resolveVote = function(S, V){ if (V.k === 'trib') Object.keys(V.votes).forEach(p => { const R = roleOf(S, p); if (R && R.k === 'diplo') cm(S, p).dblVote = true; }); return _rv(S, V); }; }
-{ const _mt = meet; meet = function(S, a, b){ const first = _mt(S, a, b); if (first) [a, b].forEach(p => { const R = roleOf(S, p); const q = p === a ? b : a; if (R && R.k === 'rrpp' && (p === a || !cm(S, p).st.met[q] || true)) giveXP(S, p, 30, 'Relaciones públicas'); }); return first; }; }
+{ const _mt = meet; meet = function(S, a, b){ const A = cm(S, a), B = cm(S, b); const was = {[a]: !!(A && A.st.met[b]), [b]: !!(B && B.st.met[a])}; const first = _mt(S, a, b); [a, b].forEach(p => { const R = roleOf(S, p); const q = p === a ? b : a; if (R && R.k === 'rrpp' && !was[p] && cm(S, p).st.met[q]) giveXP(S, p, 30, 'Relaciones públicas'); }); return first; }; }
 { const _md2 = misDone; misDone = function(S, pid, mis, extra = ''){ if (mis && mis.st !== 'done' && mis.need === 'photo' && mis.xpOverride == null){ const R = roleOf(S, pid); if (R && R.k === 'papa'){ mis.xpOverride = mis.xp * 2; extra = (extra ? extra + ' · ' : '') + '📸 Paparazzi: XP doble'; } } return _md2(S, pid, mis, extra); }; }
 // la ceremonia: rivales y revelación de roles
 { const _cs = cereStart; cereStart = function(S, B){ try { memberIds(S).forEach(p => { const m = cm(S, p); if (!m.rival || m.rivalDone || !cm(S, m.rival)) return; m.rivalDone = true; if (clubScore(S, p) > clubScore(S, m.rival)){ giveXP(S, p, 200, 'Has superado a tu rival'); flash(S, p, `⚔️ Has superado a tu rival, ${S.players[m.rival].name}: +200 XP`); } });
@@ -5341,7 +5342,7 @@ function buy2(S, pid, a){ const C = S.club; if (!C || !C.on) return false; const
     if (C.raid) P.raid = {st: C.raid.st, t0: C.raid.t0, t1: C.raid.t1, n: C.raid.arr.length, arr: C.raid.arr.slice(0, 12).map(nm), res: C.raid.res ? {first: C.raid.res.first.map(nm), miss: C.raid.res.miss.map(nm)} : null, bought: !!C.raid.by};
     if (C.quick) P.quick = {st: C.quick.st, t: QUICK[C.quick.i], t0: C.quick.t0, t1: C.quick.t1, done: C.quick.done.slice(0, 3).map(nm), n: C.quick.done.length}; } return P; }; }
 { const _mv5 = meView; meView = function(S, pid){ const M = _mv5(S, pid); const C = S.club; const m = C && C.m && cm(S, pid); if (!M || M.gone || !m) return M;
-    const R = roleOf(S, pid); if (R) M.role = {n: R.n, ic: R.ic, v: R.v, o: R.o, done: m.role.done};
+    const R = roleOf(S, pid); if (R) M.role = {k: R.k, n: R.n, ic: R.ic, v: R.v, o: R.o, done: m.role.done, dipUsed: !!m.role.dipUsed};
     if (m.rival && S.players[m.rival]) M.rival = {name: S.players[m.rival].name, ahead: clubScore(S, pid) >= clubScore(S, m.rival)};
     if (C.raid) M.raidIn = C.raid.arr.includes(pid) || C.raid.by === pid || presPid(S) === pid; if (C.quick) M.quickIn = C.quick.done.includes(pid); return M; }; }
 // tele: superposición de la redada y del reto
@@ -5400,7 +5401,7 @@ function decoys(S, ex){ const pool = shuffle(memberIds(S).filter(p => !ex.includ
   free.concat(busy).slice(0, Math.min(4, Math.max(3, Math.floor(pool.length / 3)))).forEach(p => { const m = cm(S, p); m.side = mkMission(S, p, 'room'); m.sideAt = NOW(); flash(S, p, '📜 Nueva misión secundaria: visita la Trastienda'); }); }
 
 // ---------- el Agente ----------
-function agAssign(S){ const T = IN(S); if (T.ag.pid || memberIds(S).length < 4) return; const p = intrPick(S); if (!p) return; T.ag.pid = p; const m = cm(S, p); m.role = {k: 'intruso', done: true}; m.inbox = m.inbox.filter(i => !/Tu rol secreto/.test(i.t || ''));
+function agAssign(S){ const T = IN(S); if (T.ag.pid || memberIds(S).length < 4) return; const p = intrPick(S); if (!p) return; T.ag.pid = p; const m = cm(S, p); if (m.role && m.role.k === 'super') m.shield = false; m.role = {k: 'intruso', done: true}; m.inbox = m.inbox.filter(i => !/Tu rol secreto/.test(i.t || ''));
   pushInbox(S, p, {k: 'note', t: '🕶️ Eres el Agente', d: 'Trabajas para las fuerzas especiales. Te has infiltrado en la Corporación para reunir pruebas contra ella. Nadie sabe que existes… todavía. Tu camino es tu tapadera: síguelo como si nada. Tus 4 pruebas están en el botón «🔒 Mi secreto», arriba de tu camino. Si las completas sin que te desenmascaren, en la ceremonia detendrás al aspirante con más poder y le dejarás fuera de la final.'}); }
 function agReveal(S){ const T = IN(S); agAssign(S); const A = T.ag; if (!A.pid || A.on) return false; A.on = true; A.pub = 1; const c = intrClues(S, 'ag')[0] || 'está en esta sala.';
   annc(S, {k: 'msg', ic: '🕶️', h: 'Hay un agente infiltrado', p: `Las fuerzas especiales han colado a uno de los suyos en la Corporación. Ha venido a destruirnos. ${c}`, say: `Escuchadme bien. Hay un agente infiltrado entre vosotros. Trabaja para las fuerzas especiales… y ha venido a destruirnos. Primera pista. ${c}`, ms: 17000});
@@ -5411,7 +5412,7 @@ function agCheck(S){ const A = IN(S).ag; if (!A.pid || A.done || A.caught) retur
     pushInbox(S, A.pid, {k: 'note', t: '🕶️ Operación completada', d: 'Tienes todas las pruebas. Si llegas a la ceremonia sin que te desenmascaren, las fuerzas especiales entrarán y detendrán al aspirante con más poder.'}); } }
 
 // ---------- el Vengador ----------
-function venStart(S){ const T = IN(S); if (T.ven.pid || memberIds(S).length < 6) return false; const p = intrPick(S, [T.ag.pid]); if (!p) return false; const V = T.ven; V.pid = p; V.on = true; V.pub = 1; const m = cm(S, p); m.role = {k: 'intruso', done: true}; m.inbox = m.inbox.filter(i => !/Tu rol secreto/.test(i.t || ''));
+function venStart(S){ const T = IN(S); if (T.ven.pid || memberIds(S).length < 6) return false; const p = intrPick(S, [T.ag.pid]); if (!p) return false; const V = T.ven; V.pid = p; V.on = true; V.pub = 1; const m = cm(S, p); if (m.role && m.role.k === 'super') m.shield = false; m.role = {k: 'intruso', done: true}; m.inbox = m.inbox.filter(i => !/Tu rol secreto/.test(i.t || ''));
   pushInbox(S, p, {k: 'note', t: '🔥 ¿Recuerdas lo que te hicieron?', d: 'Hace años la Corporación te lo quitó todo. Hoy has vuelto. Ahora eres el Vengador y tu papel anterior queda anulado. Tus herramientas, gratis, están en el botón «🔒 Mi secreto», arriba de tu camino: llamar a la policía, robar fichas y mandar mensajes anónimos (una vez por bloque cada una), y elegir al próximo señalado. Objetivo: 3 golpes con éxito sin que te desenmascaren. Si lo consigues, en la ceremonia los tres aspirantes más poderosos perderán 300 XP cada uno.'});
   const c = intrClues(S, 'ven')[0] || 'está en esta sala.';
   annc(S, {k: 'msg', ic: '🔥', h: 'Alguien ha vuelto', p: `Un antiguo miembro de la Corporación ha regresado. Se lo quitamos todo… y quiere venganza. ${c}`, say: `Un antiguo miembro ha vuelto. La Corporación se lo quitó todo… y ahora quiere venganza. Está entre vosotros. Primera pista. ${c}`, ms: 17000});
@@ -5920,6 +5921,18 @@ function sumH(P, me){ const s = me.sum; if (!s) return null; const R = RANKS[s.r
     ${intr}${s.role ? `<div class="sm-l">${s.role.ic} Tu papel: <b>${esc(s.role.n)}</b>${s.role.done ? ' · reto cumplido' : ''}</div>` : ''}${s.rival ? `<div class="sm-l">⚔️ Tu rival: <b>${esc(s.rival.n)}</b> · ${s.rival.won ? 'le ganaste' : 'te ganó'}</div>` : ''}
     <div class="sm-l muted">${s.ag ? `El Agente era ${esc(s.ag)}. ` : ''}${s.ven ? `El Vengador era ${esc(s.ven)}.` : ''}</div><p class="sm-f">Haz una captura: es tu recuerdo de la noche.</p>${me.host ? '<button class="btn gold wide" data-hop="lobby">Volver a la sala</button>' : ''}</div>`; }
 { const _nbS = nocheBody; nocheBody = function(P, me, v){ if (P.phase === 'final' && me.club && me.sum && !me.club.vote){ const h = sumH(P, me); if (h) return h; } return _nbS(P, me, v); }; }
+// ---------- el Diplomático: una alianza extra, a quien quiera ----------
+{ const _caD = clubAct; clubAct = function(S, pid, a){ if (a.a !== 'dipalli') return _caD(S, pid, a);
+    const m = cm(S, pid), R = roleOf(S, pid); if (!R || R.k !== 'diplo') return false; if (m.role.dipUsed){ flash(S, pid, 'Ya has usado tu alianza extra', false); return true; }
+    const t = a.to; if (!t || t === pid || !cm(S, t)){ flash(S, pid, 'Elige a alguien', false); return true; }
+    const al = Object.values(S.club.alli || {}); if (al.some(A => ((A.a === pid && A.b === t) || (A.a === t && A.b === pid)) && A.st !== 'no')){ flash(S, pid, `Ya tienes una alianza (o una propuesta) con ${S.players[t].name}`, false); return true; }
+    m.role.dipUsed = true; const id = S.club.nid++; (S.club.alli ||= {})[id] = {a: pid, b: t, st: 'wait', bonus: 0};
+    pushInbox(S, t, {k: 'alli', t: 'Propuesta de alianza', d: `${S.players[pid].name} te propone una alianza: cuando uno de los dos suba al podio, el otro también gana experiencia.`, aid: id});
+    flash(S, pid, `🕊️ Propuesta enviada a ${S.players[t].name}. Tiene que aceptarla.`); return true; }; }
+{ const _idD = idCardH; idCardH = function(me){ let h = _idD(me); const R = me.role; if (!R || R.k !== 'diplo') return h; const P = PH.pub;
+    const ms = ((P && P.club && P.club.members) || []).filter(x => x.pid !== me.pid).map(x => `<option value="${x.pid}">${esc(pOf(P, x.pid).name)}</option>`).join('');
+    return h + (R.dipUsed ? '<p class="muted">🕊️ Ya has usado tu alianza extra.</p>' : `<div class="iam dip"><b>🕊️ Tu alianza extra</b><div class="vt"><select class="field" id="dip_to">${ms}</select><button class="btn gold" data-dip="1">Proponer alianza</button></div></div>`); }; }
+if (typeof document !== 'undefined' && document.addEventListener) document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('[data-dip]'); if (!t) return; const s = $('#dip_to'); if (!s || !s.value) return; phSend({t: 'club', a: 'dipalli', to: s.value}); });
 
 // =====================================================================
 // PLAN B · MODO SIN MÓVILES
