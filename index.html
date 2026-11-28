@@ -1189,6 +1189,12 @@ body:has(#juice.on) #toast{opacity:0!important}
 .sumc>.av{margin:0 auto}
 body:has(#trov.on) #evov .evo.quick:not(.rev){visibility:hidden}
 .iam.dip{border:1px solid var(--gold);background:rgba(212,175,90,.08);margin-top:12px}
+#bigann{position:fixed;inset:0;z-index:95;display:none;place-items:center;padding:18px;background:rgba(5,4,3,.72);backdrop-filter:blur(3px)}#bigann.on{display:grid;animation:baIn .35s ease-out}
+#bigann .ba-c{width:min(92vw,560px);text-align:center;padding:22px 20px 18px;border:1px solid var(--gold);border-radius:18px;background:radial-gradient(120% 90% at 50% 0%,rgba(150,20,40,.45),transparent 65%),#0d0b0a;box-shadow:0 20px 60px #000c,0 0 40px rgba(212,175,90,.18)}
+#bigann .ba-k{font-family:var(--disp);color:var(--gold2);font-size:14px;margin-bottom:8px}#bigann .ba-i{font-size:44px;line-height:1;margin:4px 0 8px;color:var(--gold2)}#bigann .ba-i svg{width:48px;height:48px}
+#bigann h2{font-family:var(--disp);font-size:26px;line-height:1.15;margin:0 0 8px}#bigann p{font-size:16px;line-height:1.45;color:var(--cream);margin:0 0 16px}
+.v-cas #bigann .ba-c,.v-book #bigann .ba-c{width:min(70vw,900px);padding:4vh 3vw}.v-cas #bigann h2,.v-book #bigann h2{font-size:5vh}.v-cas #bigann p,.v-book #bigann p{font-size:2.6vh}.v-cas #bigann .btn,.v-book #bigann .btn{display:none}
+@keyframes baIn{from{transform:scale(.96)}to{transform:none}}
 </style></head><body><div id="app"></div><div id="toast"></div>
 <script>
 // =====================================================================
@@ -5933,6 +5939,18 @@ function sumH(P, me){ const s = me.sum; if (!s) return null; const R = RANKS[s.r
     const ms = ((P && P.club && P.club.members) || []).filter(x => x.pid !== me.pid).map(x => `<option value="${x.pid}">${esc(pOf(P, x.pid).name)}</option>`).join('');
     return h + (R.dipUsed ? '<p class="muted">🕊️ Ya has usado tu alianza extra.</p>' : `<div class="iam dip"><b>🕊️ Tu alianza extra</b><div class="vt"><select class="field" id="dip_to">${ms}</select><button class="btn gold" data-dip="1">Proponer alianza</button></div></div>`); }; }
 if (typeof document !== 'undefined' && document.addEventListener) document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('[data-dip]'); if (!t) return; const s = $('#dip_to'); if (!s || !s.value) return; phSend({t: 'club', a: 'dipalli', to: s.value}); });
+// ---------- los giros importantes también llegan al móvil y a las pantallas de la Trastienda ----------
+{ const _catB = clubAnnTick; clubAnnTick = function(E, P){ const r = _catB(E, P); try { const A = TVS.annShow; if (A && A.id !== TVS.annSync){ TVS.annSync = A.id; const S = E.S; const a = (S.club.ann || []).find(x => x.id === A.id);
+      if (a && (a.k !== 'rank' || a.r >= 5)){ S.club.annNow = a.k === 'rank' ? {id: a.id, ic: '👁️', h: `${S.players[a.pid] ? S.players[a.pid].name : 'Alguien'} entra en el Círculo Interno`, p: ''} : {id: a.id, ic: a.ic, h: a.h, p: a.p}; E.change(); } } } catch {} return r; }; }
+{ const _pvA = pubView; pubView = function(S){ const P = _pvA(S); if (S.club && S.club.annNow) P.annNow = S.club.annNow; return P; }; }
+function bigAnnTick(){ if (typeof document === 'undefined' || !document.body) return; const B = document.body.classList; if (!(B.contains('v-ph') || B.contains('v-cas') || B.contains('v-book'))) return;
+  if (!PH.pub) return; if (['play', 'count', 'rules'].includes(PH.pub.phase)){ const o = document.getElementById('bigann'); if (o) o.classList.remove('on'); } const A = PH.pub.annNow; if (PH.annSeen === undefined){ PH.annSeen = A ? A.id : null; return; } if (!A) return; if (A.id === PH.annSeen) return; PH.annSeen = A.id;
+  let el = document.getElementById('bigann'); if (!el){ el = document.createElement('div'); el.id = 'bigann'; document.body.appendChild(el); el.addEventListener('click', () => el.classList.remove('on')); }
+  el.innerHTML = `<div class="ba-c"><div class="ba-k">👁️ El Ojo anuncia</div><div class="ba-i">${A.ic || '📜'}</div><h2>${esc(A.h || '')}</h2>${A.p ? `<p>${esc(A.p)}</p>` : ''}<button class="btn gold wide">Entendido</button></div>`;
+  el.classList.add('on'); try { navigator.vibrate && navigator.vibrate([180, 90, 180]); } catch {} try { SFX.stinger(); } catch {} clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('on'), B.contains('v-ph') ? 12000 : 10000); }
+{ const _prA = phRender; phRender = function(){ const r = _prA.apply(this, arguments); try { bigAnnTick(); } catch (e) { console.warn(e); } return r; }; }
+{ const _csA = casScreenRender; casScreenRender = function(){ const r = _csA.apply(this, arguments); try { bigAnnTick(); } catch {} return r; }; }
+{ const _bsA = bookScreenRender; bookScreenRender = function(){ const r = _bsA.apply(this, arguments); try { bigAnnTick(); } catch {} return r; }; }
 
 // =====================================================================
 // PLAN B · MODO SIN MÓVILES
