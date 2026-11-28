@@ -4688,7 +4688,7 @@ function clubTVSay(P){ const C = P.club; if (P.phase !== 'club' || !C || !C.v) r
     'cere:awards': V.aw ? `${V.aw.t}. ${nm(V.aw.pid)}.` : '', 'cere:pvote': 'Queda un último secreto. Toda la noche, el Presidente ha movido los hilos desde dentro. ¿Quién es? Votad.', 'cere:prev': V.pres ? `El Presidente se revela. Durante toda la noche, el Presidente en la sombra era… ${nm(V.pres)}. ${V.pcaught ? 'El club le ha descubierto.' : 'Y ha engañado a todo el club.'}` : '',
     'cere:fin': `Los aspirantes al Círculo Interno son: ${(V.fin || []).map(p => nm(p) + '.').join(' ')}`, 'cere:vote': 'Que vote el club.', 'cere:crown': V.win ? (V.hasPres ? `Damas y caballeros. El Presidente abre la última puerta. ${nm(V.win)} entra en el Círculo Interno.` : `Está decidido. ${nm(V.win)} entra en el Círculo Interno. Bienvenido al poder.`) : ''};
   const t = L[V.k + ':' + (V.st || '')] || L[V.k]; if (!t) return;
-  if (V.k === 'call') SFX.bell(2); if (V.k === 'purga' || (V.k === 'trib' && V.st === 'rev')) SFX.boom(); if (V.st === 'crown'){ SFX.drum(12); setTimeout(() => SFX.gold(), 1100); setTimeout(() => SFX.applause(4), 1500); } if (V.k === 'cere' && V.st === 'awards'){ SFX.drum(6); setTimeout(() => SFX.fanfare(), 600); } if (V.st === 'pvote') SFX.heart(4); if (V.st === 'prev'){ SFX.drum(14); setTimeout(() => SFX.stinger(), 1300); }
+  if (V.k === 'call') SFX.bell(3); if (V.k === 'purga' || (V.k === 'trib' && V.st === 'rev')) SFX.boom(); if (V.st === 'crown'){ SFX.drum(12); setTimeout(() => SFX.gold(), 1100); setTimeout(() => SFX.applause(4), 1500); } if (V.k === 'cere' && V.st === 'awards'){ SFX.drum(6); setTimeout(() => SFX.fanfare(), 600); } if (V.st === 'pvote') SFX.heart(4); if (V.st === 'prev'){ SFX.drum(14); setTimeout(() => SFX.stinger(), 1300); }
   setTimeout(() => say(t, null, EPIC), V.st === 'crown' ? 1600 : V.st === 'prev' ? 1200 : 500); }
 // el intermedio
 const INTER_LINES = ['La Corporación se toma un respiro.', 'Que no falte nada en las copas.', 'Momento para la cena… y para las conspiraciones.', 'Las paredes del club oyen. Hablad bajo.', 'En cuanto el anfitrión lo diga, seguimos.'];
@@ -6004,6 +6004,19 @@ const ANN_TH = [[/casino/i, 'cas', 'Se abre la Trastienda'], [/mercado negro/i, 
       el.className = el.className.replace(/\bth-\w+/g, '').trim() + ' th-' + k[0]; const trn = el.querySelector('.trn'); if (trn && k[1] && !trn.querySelector('.trk')) trn.insertAdjacentHTML('afterbegin', `<div class="trk">${esc(k[1])}</div>`); } } catch {} return r; }; }
 // sala de espera: herramientas del anfitrión plegadas
 if (typeof document !== 'undefined' && document.addEventListener) document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('[data-tvtools]'); if (!t) return; TVS.toolsOpen = !TVS.toolsOpen; const L = document.querySelector('.lob-tools'); if (L) L.classList.toggle('open', TVS.toolsOpen); });
+// ---------- la campana: grande, con golpe metálico, para que se oiga en toda la casa ----------
+if (typeof SFX !== 'undefined') SFX.bell = function(n = 3){ if (typeof soundOn !== 'undefined' && !soundOn) return; try { const c = ac(), dst = out();
+    const comp = c.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 3; comp.connect(dst); const bus = c.createGain(); bus.gain.value = 1.25; bus.connect(comp);
+    try { MUSIC.duck(true); setTimeout(() => { if (!(typeof NAR !== 'undefined' && NAR.cur && !NAR.cur.done)) MUSIC.duck(false); }, 1600 * n + 2200); } catch {}
+    const base = 330; const parts = [[.5, .30, 5], [1, .34, 4], [1.19, .16, 2.6], [1.5, .14, 2.2], [2, .18, 2], [2.52, .08, 1.4], [3, .07, 1.1], [4.07, .05, .8]];
+    for (let k = 0; k < n; k++){ const t0 = c.currentTime + .02 + k * 1.05;
+      parts.forEach(([m, v, d]) => { const o = c.createOscillator(), g = c.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(base * m * 1.004, t0); o.frequency.exponentialRampToValueAtTime(base * m, t0 + .3);
+        g.gain.setValueAtTime(.0001, t0); g.gain.exponentialRampToValueAtTime(v, t0 + .004); g.gain.exponentialRampToValueAtTime(.0001, t0 + d); o.connect(g).connect(bus); o.start(t0); o.stop(t0 + d + .05); });
+      const len = Math.floor(c.sampleRate * .05), b = c.createBuffer(1, len, c.sampleRate), ch = b.getChannelData(0); for (let i = 0; i < len; i++) ch[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3);
+      const s = c.createBufferSource(); s.buffer = b; const f = c.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 3200; f.Q.value = 1.2; const g = c.createGain(); g.gain.value = .5; s.connect(f).connect(g).connect(bus); s.start(t0); }
+  } catch {} };
+// convocatoria: los móviles también llaman (vibración y campana corta)
+{ let lastCall = ''; const _prC = phRender; phRender = function(){ const r = _prC.apply(this, arguments); try { const P = PH.pub; const V = P && P.club && P.club.v; const k = V && V.k === 'call' ? 'c' + V.t0 : ''; if (k && k !== lastCall){ if (lastCall !== '' || Date.now() - (PH.t0 || 0) > 4000){ try { navigator.vibrate && navigator.vibrate([300, 120, 300, 120, 500]); } catch {} try { SFX.bell(2); } catch {} } lastCall = k; } else if (!k && lastCall === ''){ lastCall = '-'; } } catch {} return r; }; }
 
 // =====================================================================
 // PLAN B · MODO SIN MÓVILES
