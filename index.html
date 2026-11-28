@@ -3116,6 +3116,17 @@ const EMOJI2 = [
   ['🧠😊😢😡😱', 'Del revés', 3], ['🧑‍🚀🌽🕳️⏳', 'Interstellar', 3], ['🌪️👠🦁🤖🧙', 'El mago de Oz', 3], ['🔪🚿🏨', 'Psicosis', 3], ['🏹👧🔥🕊️', 'Los juegos del hambre', 3],
   ['🌌⚔️👨‍👦💡', 'La guerra de las galaxias', 3], ['🎤👑🌈🎸', 'Bohemian Rhapsody', 3], ['🧔🏝️🏐', 'Náufrago', 3], ['💤🌀🏙️🔄', 'Origen', 3],
   ['👨‍🔬🧪💀💊📺', 'Breaking Bad', 3], ['🦇👨‍💼🏙️🃏', 'El caballero oscuro', 3], ['🐒🚀🌍', 'El planeta de los simios', 3],
+  ['🐉🔥👑❄️', 'Juego de tronos', 2], ['🧛‍♂️🦇🏰', 'Drácula', 1], ['🐝🎬', 'Bee Movie', 2], ['🚂🧙‍♂️🏰', 'Harry Potter', 1], ['🐟🐠🐢🌊', 'Buscando a Dory', 2],
+  ['🦸‍♂️🛡️🇺🇸', 'Capitán América', 1], ['🔨⚡👱‍♂️', 'Thor', 1], ['🦾🔴🟡🤵', 'Iron Man', 1], ['💚😡💪', 'Hulk', 1], ['🐜👨', 'Ant-Man', 2], ['🐈‍⬛🐾👢', 'El gato con botas', 1],
+  ['🟢👹🏰🫏', 'Shrek', 1], ['🐘👂🎪', 'Dumbo', 1], ['🐻🍯🎈', 'Winnie the Pooh', 1], ['🧚‍♀️👦🏴‍☠️⏰', 'Peter Pan', 2], ['🍎👸🪞', 'Blancanieves', 1], ['👠🎃🕛', 'La Cenicienta', 1],
+  ['🐒🌴👦🐍', 'El libro de la selva', 2], ['🦌👑🔥', 'Bambi', 2], ['🐕🐕🍝', 'La dama y el vagabundo', 2], ['🐶🐶⚫⚪', '101 dálmatas', 1], ['🏹🐉🏯', 'Mulán', 2], ['🧞‍♂️🪔🐒', 'Aladdín', 1],
+  ['🌊🛶🌺', 'Vaiana', 2], ['🎸💀🌼', 'Coco', 2], ['🚗⚡🏁', 'Cars', 1], ['👾🎮🍭', '¡Rompe Ralph!', 3], ['🦹‍♂️🍌👀', 'Gru, mi villano favorito', 1], ['🐧🕺', 'Happy Feet', 2], ['🐿️🌰🧊', 'Ice Age', 2],
+  ['🦍🏝️👸', 'King Kong', 2], ['🕵️‍♂️🔍🎻🏙️', 'Sherlock', 2], ['🧟‍♂️🧟‍♀️🌍', 'Guerra Mundial Z', 3], ['🦁🦓🦒🗽', 'Madagascar', 2], ['🏴‍☠️🦜🗺️💰', 'La isla del tesoro', 3],
+  ['👔💼🍸🚬', 'Mad Men', 3], ['🏫👩‍🏫🧪🏃', 'Stranger Things', 3], ['🔴🎭💰🏦', 'La casa de papel', 2], ['🦑🎲💸', 'El juego del calamar', 2], ['👑🇬🇧🐕', 'The Crown', 3],
+  ['🧔‍♂️🍄👸🐢', 'Super Mario Bros', 1], ['🥊🐯🏃‍♂️🏛️', 'Rocky', 2], ['🎩🐇🃏', 'El truco final', 3], ['🛳️👴🏻🎈', 'Up', 2], ['🧊🔥🐉', 'Cómo entrenar a tu dragón', 2],
+  ['🩰🦢🖤', 'Cisne negro', 3], ['🕺🪩💃🎶', 'Fiebre del sábado noche', 3], ['🚕🤬🎖️', 'Taxi Driver', 3], ['🐠🦈🚫🍽️', 'Buscando a Nemo', 2], ['🔍🏴‍☠️💀', 'Los Goonies', 3],
+  ['🛸👨‍🚀👩‍🚀📡', 'Contact', 3], ['📼👻📺', 'The Ring', 3], ['🤡🎈🌧️', 'It', 2], ['🪓🏨❄️🚪', 'El resplandor', 3], ['👊🧼🏚️', 'El club de la lucha', 3],
+  ['⚽🇪🇸🏆⭐', 'Campeones', 3], ['👨‍👩‍👧‍👦🏖️🚐', 'Pequeña Miss Sunshine', 3], ['🦹‍♀️🐆👗', 'Cruella', 2], ['🧹🏰🦉✉️', 'Harry Potter', 1], ['🏰❄️👭', 'Frozen', 1],
 ];
 // Termina el refrán, de fácil a difícil
 const REFRANES2 = [
@@ -3183,9 +3194,9 @@ GAMES.mentiroso.result = function(S, g){ return {raw: sumRaw(S, g, (x, i) => x.v
 quizGame('refran', metaOf(GAMES.refran), {qms: 10000, rounds: S => { const n = 5 + rnd(3); const by = d => REFRANES2.filter(r => r[2] === d);
   const pickD = [1, 1, 2, 2, 3, 3, 3].slice(0, n); const used = new Set(); return pickD.map(d => { const [r] = fresh(S, 'refran' + d, by(d), 1, x => x[0]); used.add(r[0]); return Object.assign({q: r[0]}, mkOpts(r[1], by(d).map(x => x[1]))); }); }});
 GAMES.refran.desc = 'Medio refrán en la tele. ¿Cómo acaba? Empiezan fáciles y acaban de abuelo sabio.';
-// Cine en emojis: más películas, de fácil a difícil, con 2 a 6 emojis
+// Cine en emojis: muchas películas y series, dificultad mezclada al azar, sin avisar
 quizGame('emoji', metaOf(GAMES.emoji), {qms: 13000, rounds: S => { const n = 5 + rnd(2); const by = d => EMOJI2.filter(e => e[2] === d);
-  return [1, 1, 2, 2, 3, 3].slice(0, n).map(d => { const [e] = fresh(S, 'emoji' + d, by(d), 1, x => x[1]); return Object.assign({q: d === 3 ? '¿Qué película o serie es? (difícil)' : '¿Qué película es?', qh: `<div class="emo">${e[0]}</div>`}, mkOpts(e[1], EMOJI2.map(x => x[1]))); }); }});
+  const ds = shuffle([1, 2, 2, 3, 1 + rnd(3), 1 + rnd(3), 1 + rnd(3)].slice(0, n)); const seen = new Set(); return ds.map(d => { let [e] = fresh(S, 'emoji' + d, by(d).filter(x => !seen.has(x[1])), 1, x => x[0]); if (!e) e = pick(EMOJI2.filter(x => !seen.has(x[1]))); seen.add(e[1]); return Object.assign({q: '¿Qué película o serie es?', qh: `<div class="emo">${e[0]}</div>`}, mkOpts(e[1], [...new Set(EMOJI2.map(x => x[1]))])); }); }});
 // Colores Tramposos: cuenta sobre todo la rapidez
 GAMES.colores.result = function(S, g){ return {raw: sumRaw(S, g, (x, i) => x.i === g.rounds[i].c ? speedPts(x.ms, g.qms, 40, 160) : 0)}; };
 GAMES.colores.desc = 'La palabra dice un color y está pintada de otro. Acierta el color de la tinta… y sé el más rápido.';
@@ -5257,7 +5268,7 @@ const ROLES = [
   {k: 'tahur', n: 'El Tahúr', ic: '🃏', v: 'En el casino, la primera mano que pierdas en cada apertura no te cuesta nada. Y te avisan de quién gana mucho allí.', o: 'Llega a tener 30 fichas.', ok: (S, m, pid) => S.players[pid].fichas >= 30},
   {k: 'detective', n: 'El Detective', ic: '🔍', v: 'Recibes una pista gratis cuando aparece cada intruso, y otra sobre quién provocó cada redada.', o: 'Vota bien a un intruso en un Tribunal.', ok: (S, m) => (m.st.tribOk || 0) >= 1},
   {k: 'diplo', n: 'El Diplomático', ic: '🕊️', v: 'Tu voto en el Tribunal cuenta doble.', o: 'Sella dos alianzas.', ok: (S, m, pid) => Object.values(S.club.alli || {}).filter(A => A.st === 'on' && (A.a === pid || A.b === pid)).length >= 2},
-  {k: 'rrpp', n: 'El Relaciones Públicas', ic: '🥂', v: 'Ganas 30 XP extra por cada persona nueva que conozcas. Y te avisan de quién pide códigos a los de rango alto.', o: 'Conoce a 10 miembros del club.', ok: (S, m) => Object.keys(m.st.met).length >= Math.min(10, memberIds(S).length - 1)},
+  {k: 'rrpp', n: 'El Relaciones Públicas', ic: '🥂', v: 'Cada vez que escribes el código de alguien con quien aún no habías coincidido, +30 XP extra. Y te avisan de quién pide códigos a los de rango alto (así se delata el Agente).', o: 'Consigue el código de 10 personas distintas (cada código que escribes de alguien nuevo cuenta como conocerle).', ok: (S, m) => Object.keys(m.st.met).length >= Math.min(10, memberIds(S).length - 1)},
   {k: 'super', n: 'El Superviviente', ic: '🛡️', v: 'Ni la purga ni las redadas pueden tocarte.', o: 'Llega a La Élite.', ok: (S, m) => m.rank >= 4},
   {k: 'papa', n: 'El Paparazzi', ic: '📸', v: 'Tienes misiones de foto exclusivas que dan pistas sobre los intrusos, y tus fotos dan el doble de XP.', o: 'Sube 4 fotos al álbum.', ok: (S, m) => (m.st.fotos || 0) >= 4},
 ];
