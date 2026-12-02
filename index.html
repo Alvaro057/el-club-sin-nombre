@@ -4420,7 +4420,7 @@ function onTVPhase(P){
   if (ph === 'intro'){ SFX.whoosh(); setTimeout(() => P.finalGame || lob ? SFX.stinger() : SFX.reveal(), 300); if (lob) return; say((P.finalGame ? 'Prueba final. ' : 'Siguiente prueba: ') + P.game.name.replace(/[¿?:]/g, '') + '.'); }
   if (ph === 'res'){ SFX.drum(); setTimeout(() => SFX.fanfare(), 750); setTimeout(() => SFX.applause(1.6), 1100); }
   if (ph === 'rank') SFX.coin();
-  if (ph === 'final'){ SFX.drum(12); setTimeout(() => SFX.gold(), 1100); setTimeout(() => SFX.applause(3), 1600); const w = P.rank && pOf(P, P.rank[0]); if (w && !lob) setTimeout(() => say('Damas y caballeros… ¡' + w.name + ' gana El Club Sin Nombre!', null, {rate: .88, pitch: .7}), 1400); }
+  if (ph === 'final'){ SFX.drum(12); setTimeout(() => SFX.gold(), 1100); setTimeout(() => SFX.applause(3), 1600); const w = P.rank && pOf(P, P.rank[0]); if (w && !lob && !P.club) setTimeout(() => say('Damas y caballeros… ¡' + w.name + ' gana El Club Sin Nombre!', null, {rate: .88, pitch: .7}), 1400); }
 }
 function renderTV(E){
   const root = $('#stage'); if (!root || !E.pubV) return;
