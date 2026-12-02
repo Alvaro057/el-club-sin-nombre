@@ -1237,6 +1237,26 @@ body:has(#trov.on:not(.mini)) #ojosub{opacity:0}
 .adm2 .tool.tgl{margin-top:1.4vh;width:auto;opacity:.55}.adm2 .tool.tgl:hover{opacity:1}
 .adm2 .lob-tools{display:none}.adm2 .lob-tools.open{display:grid}
 @media (prefers-reduced-motion:reduce){.lobby.adm2::before,.adm-fx i,.adm2 .tn-eye,.adm2 .seal{animation:none}}
+.etabs2 .mktab{position:relative}.etabs2 .mktab.nw{color:var(--gold2);animation:mkPulse 1.6s ease-in-out infinite}
+.etabs2 .newb{position:absolute;top:-9px;right:2px;font-style:normal;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;background:#e0586b;color:#fff;border-radius:999px;padding:2px 6px}
+@keyframes mkPulse{0%,100%{box-shadow:0 0 0 0 rgba(212,175,106,0)}50%{box-shadow:0 0 0 4px rgba(212,175,106,.35)}}
+.mkcoach{position:fixed;inset:0;z-index:80;background:rgba(4,3,3,.72);display:flex;flex-direction:column;justify-content:flex-end;padding:16px 16px 96px}
+.mkc-in{background:#0e0b09;border:1px solid var(--gold);border-radius:16px;padding:18px;box-shadow:0 10px 40px #000c,0 0 30px rgba(255,170,60,.15)}.mkc-k{font-family:var(--disp);font-size:20px;color:var(--gold2);margin-bottom:8px}
+.mkc-in p{font-size:16px;line-height:1.45;margin:6px 0}.mkc-in ul{margin:8px 0 10px;padding-left:4px;list-style:none;font-size:15px;line-height:1.7}.mkc-in .lnk{display:block;margin:10px auto 0}
+.mkc-arrow{align-self:center;width:0;height:0;margin-top:8px;border-left:14px solid transparent;border-right:14px solid transparent;border-top:16px solid var(--gold);animation:mkArr 1s ease-in-out infinite}
+@keyframes mkArr{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+.mkintro{border:1px solid rgba(212,175,106,.4);border-radius:14px;padding:14px;margin:0 0 12px;background:rgba(255,170,60,.06)}.mkintro p{font-size:15px;margin:6px 0}.mkintro .lnk{margin-top:4px}
+.nowbar{grid-column:1/-1;display:flex;align-items:center;gap:8px;margin-top:10px;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid var(--line);font-size:13px;min-width:0}
+.nowbar b{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nowbar small{color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}.nowbar em{font-style:normal;color:var(--gold2);white-space:nowrap;font-variant-numeric:tabular-nums}
+.nb-dot{width:8px;height:8px;border-radius:50%;background:#5fc48c;box-shadow:0 0 0 0 rgba(95,196,140,.6);animation:nbDot 2s infinite;flex:none}@keyframes nbDot{0%{box-shadow:0 0 0 0 rgba(95,196,140,.6)}70%{box-shadow:0 0 0 7px rgba(95,196,140,0)}100%{box-shadow:0 0 0 0 rgba(95,196,140,0)}}
+.nowbar.k-call,.nowbar.k-trib,.nowbar.k-senal{border-color:var(--gold);background:rgba(212,175,106,.1)}.nowbar.k-call .nb-dot,.nowbar.k-trib .nb-dot,.nowbar.k-senal .nb-dot{background:#e0586b}
+#nbn{position:fixed;left:10px;right:10px;top:max(10px,env(safe-area-inset-top));z-index:96;display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:12px 14px;border-radius:16px;background:rgba(22,19,17,.97);border:1px solid rgba(212,175,106,.45);box-shadow:0 14px 40px #000d;transform:translateY(-130%);transition:transform .35s cubic-bezier(.2,.9,.3,1.2);cursor:pointer}
+#nbn.on{transform:none}#nbn .nb-i{width:38px;height:38px;border-radius:10px;background:rgba(212,175,106,.14);display:grid;place-items:center;font-size:20px;color:var(--gold2)}#nbn .nb-i svg{width:22px;height:22px}
+#nbn .nb-x{min-width:0}#nbn b{display:block;font-size:15px;line-height:1.25}#nbn span{display:block;font-size:13.5px;line-height:1.35;color:#d9ccb3;margin-top:2px}#nbn small{align-self:start;color:var(--mute);font-size:11px}
+body.v-ph:has(#nbn.on) #toast{top:120px}
+.ibx-h{font-family:var(--disp);color:var(--gold2);font-size:14px;margin:4px 0 8px}.ibx-h:not(:first-child){margin-top:18px;padding-top:12px;border-top:1px solid var(--line)}.ibx-feed .cf{display:flex;gap:10px;align-items:flex-start;padding:7px 0;font-size:14.5px;border-bottom:1px solid rgba(255,255,255,.04)}.ibx-feed .cf i{font-style:normal;width:20px;flex:none}
+#nbn.quick{padding:10px 14px;grid-template-columns:auto 1fr}#nbn.quick small{display:none}#nbn.quick .nb-i{width:30px;height:30px;font-size:16px}body:has(#juice.on) #nbn{opacity:0}
+.mk .btn,.mk button.btn{min-width:96px;white-space:nowrap}
 </style></head><body><div id="app"></div><div id="toast"></div>
 <script>
 // =====================================================================
@@ -3795,7 +3815,7 @@ function mkMission(S, pid, ty, gate){ const m = cm(S, pid); const I = MIS_INFO[t
     case 'fgrupo': return Object.assign(base, {need: 'photo', poster: 2, t: 'La foto de la Élite', d: 'Reúne al menos a 5 personas para una foto de grupo. El club le pondrá su cartel: «Los elegidos del club».'});
     case 'arma2': { const t = pickT(othersOnline(S, pid)); if (!t) return mkMission(S, pid, 'contact_any', gate); const w = pick(ARMAS2); return Object.assign(base, {ty: 'arma', tg: t, arma: w, need: 'claim', t: 'Operación de alto nivel', d: `Consigue que ${nm(t)} ${w[0]}, sin que sospeche. Cuando lo consigas, pulsa «¡Hecho!»: tendrá que confirmarlo.`}); }
     case 'mix': return Object.assign(base, {need: 'code2', codes: [], n: 3, t: 'Rompe el hielo', d: 'Habla con tres personas con las que todavía no hayas hablado esta noche. Preséntate, pregúntales algo y registra sus códigos de encuentro.'});
-    case 'duelwin': return Object.assign(base, {need: 'duel', t: 'Gana un duelo', d: 'Reta a alguien a un duelo cara a cara y gánalo. Se hace desde la pestaña «Fichas» → «Retar a un duelo».'});
+    case 'duelwin': return Object.assign(base, {need: 'duel', t: 'Gana un duelo', d: 'Reta a alguien a un duelo cara a cara y gánalo. Se hace desde la pestaña «🕯️ Mercado» → «Retar a un duelo».'});
     case 'contact_any': return Object.assign(base, {need: 'code', t: 'Una cara nueva', d: 'Habla con alguien con quien todavía no hayas hablado esta noche y registra su código de encuentro.'});
     case 'ask': { const ks = QS.filter(Q => !Q.text).map(Q => Q.k); const opts = []; ks.forEach(k => answered(k).forEach(p => { if (isOn(S, p)) opts.push([p, k]); })); if (!opts.length) return mkMission(S, pid, 'contact', gate);
       const [t, k] = pick(opts); return Object.assign(base, {tg: t, qk: k, need: 'opts', o: QK[k].o.map(o => o[0]), t: `Investiga a ${nm(t)}`, d: `Averigua hablando con ${nm(t)}: «${QK[k].q}». Tienes dos intentos.`}); }
@@ -3808,7 +3828,7 @@ function mkMission(S, pid, ty, gate){ const m = cm(S, pid); const I = MIS_INFO[t
     case 'fragment': { const t = pickT(unmetOnline(S, pid)) || pickT(othersOnline(S, pid)); if (!t) return mkMission(S, pid, 'contact_any', gate); const f = pick(FRAGS);
       pushInbox(S, t, {k: 'frag', t: 'Guardas un fragmento', d: `Alguien vendrá a pedirte tu mitad de una contraseña. Es «…${f[1]}». Dásela solo a quien te diga su mitad.`, frag: f[1], from: pid});
       return Object.assign(base, {tg: t, word: f.join(''), half: f[0], need: 'text', t: 'La contraseña partida', d: `Tienes media contraseña: «${f[0]}…». La otra mitad la guarda ${nm(t)}. Encuéntrale y escribe la contraseña completa.`}); }
-    case 'duel': return Object.assign(base, {need: 'duel', t: 'Duelo personal', d: 'Reta a alguien a un duelo cara a cara (pulso chino, piedra-papel-tijera, aguantar la mirada…) y apostad fichas. Ve a «Fichas» → «Retar a un duelo».'});
+    case 'duel': return Object.assign(base, {need: 'duel', t: 'Duelo personal', d: 'Reta a alguien a un duelo cara a cara (pulso chino, piedra-papel-tijera, aguantar la mirada…) y apostad fichas. Ve a «🕯️ Mercado» → «Retar a un duelo».'});
     case 'trade': return Object.assign(base, {need: 'trade', t: 'Cierra un trato', d: 'Negocia con alguien y envíale o recibe de él fichas a cambio de lo que acordéis (una pista, un favor, un voto…). Ve a «Fichas».'});
     case 'alliance': return Object.assign(base, {need: 'code', t: 'Sella una alianza', d: 'Convence a alguien para aliarse contigo. Registra su código: le llegará la propuesta. Mientras dure, cuando uno de los dos suba al podio, el otro también gana experiencia.'});
     case 'influence': return Object.assign(base, {need: 'who', cand: null, t: 'Voto de confianza', d: 'Concede tu voto de confianza a quien más respetes esta noche. Le darás 80 XP. No puede ser para ti.'});
@@ -3841,7 +3861,7 @@ function feed(S, t, ic = '•'){ S.club.feed.unshift({t, ic, at: NOW()}); S.club
 function annc(S, a){ a.id = S.club.nid++; S.club.ann.push(a); }
 // las secciones del expediente se abren poco a poco durante la noche
 function unlock(S, k){ const C = S.club; C.unl ||= {}; if (C.unl[k]) return; C.unl[k] = true;
-  if (k === 'fichas'){ annc(S, {k: 'unl', ic: '🕯️', h: 'Se abre el mercado negro', p: 'Desde ahora podéis gastar fichas: pistas, protección, duelos y tratos. Mirad la pestaña «Fichas».', say: 'Se abre el mercado negro. Desde ahora, las fichas compran ventajas.'}); memberIds(S).forEach(p => flash(S, p, 'Se abre el mercado negro: nueva pestaña «Fichas»')); }
+  if (k === 'fichas'){ annc(S, {k: 'unl', ic: '🕯️', h: 'Se abre el mercado negro', p: 'Desde ahora podéis gastar fichas: pistas, protección, duelos y tratos. Mirad la pestaña «🕯️ Mercado» del móvil.', say: 'Se abre el mercado negro. Desde ahora, las fichas compran ventajas.'}); memberIds(S).forEach(p => flash(S, p, '🕯️ Se abre el mercado negro: nueva pestaña «Mercado» abajo')); }
   if (k === 'tras'){ annc(S, {k: 'unl', ic: '🚪', h: 'La Trastienda abre sus puertas', p: 'Dentro hay un libro de firmas. Allí se firman los tratos del Ojo.', say: 'La Trastienda abre sus puertas.'}); memberIds(S).forEach(p => flash(S, p, 'La Trastienda está abierta: mírala en la pestaña «Club»')); } }
 const ACH = {
   first: ['Primer contacto', 'Tu primer encuentro registrado'], social: ['Animal social', 'Seis encuentros distintos'], detective: ['Detective', 'Tres investigaciones resueltas'], podio: ['Habitual del podio', 'Tres podios'],
@@ -4043,8 +4063,8 @@ const EPIC_RATE = .86;
 const NIGHT = () => [
   {k: 'intro', n: 'La escena de introducción'}, {k: 'brief', n: 'Vuestro expediente'},
   {k: 'conv', n: 'Primera convocatoria'}, {k: 'ops', n: 'Operaciones clandestinas', ev: 'offer'}, {k: 'conv', n: 'Segunda convocatoria'}, {k: 'pres', n: 'El Ojo habla'},
-  {k: 'ops', n: 'Operaciones', ev: 'invite'}, {k: 'conv', n: 'La caída de la bolsa', casino: true}, {k: 'trib'}, {k: 'inter'},
-  {k: 'conv', n: 'Tercera convocatoria', ven: true}, {k: 'senal'}, {k: 'ops', n: 'Operaciones', ev: 'offer'}, {k: 'trib'}, {k: 'purga'}, {k: 'conv', n: 'Última convocatoria', last: true}, {k: 'cere'},
+  {k: 'ops', n: 'Operaciones', ev: 'invite'}, {k: 'conv', n: 'La caída de la bolsa', casino: true}, {k: 'trib'}, {k: 'pres', n: 'Acontecimiento', ven: true, clue: true}, {k: 'inter'},
+  {k: 'conv', n: 'Tercera convocatoria'}, {k: 'senal'}, {k: 'ops', n: 'Operaciones', ev: 'offer'}, {k: 'trib'}, {k: 'purga'}, {k: 'conv', n: 'Última convocatoria', last: true}, {k: 'cere'},
 ];
 const BLOCK_NAMES = {intro: 'La escena de introducción', brief: 'Vuestro expediente', conv: 'Convocatoria', ops: 'Operaciones', pres: 'El Ojo habla', trib: 'El Tribunal', inter: 'Intermedio', senal: 'El miembro señalado', purga: 'La purga', cere: 'Ceremonia final'};
 const blockName = B => B ? (B.n || BLOCK_NAMES[B.k]) : '';
@@ -5480,8 +5500,8 @@ function venAct(S, pid, a){ const T = IN(S), V = T.ven; if (V.pid !== pid || !V.
 
 // ---------- enganches ----------
 { const _ns2 = nocheStart; nocheStart = function(S){ _ns2(S); try { IN(S); agAssign(S); } catch (e) { console.warn(e); } }; }
-{ const _ep = eventPresident; eventPresident = function(S){ if (!agReveal(S)) _ep(S); }; }
-{ const _nbk2 = nextBlock; nextBlock = function(S){ _nbk2(S); const C = S.club; if (!C || !C.dir) return; const B = C.dir.blocks[C.dir.bi]; if (!B) return; if (B.ven) venStart(S); if (B.k === 'inter') intrPublic(S); if (B.k === 'cere' || B.k === 'purga') C.whAt = 0; }; }
+{ const _ep = eventPresident; eventPresident = function(S){ const D = S.club.dir, B = D && D.blocks[D.bi]; if (B && (B.ven || B.clue)) return; if (!agReveal(S)) _ep(S); }; }
+{ const _nbk2 = nextBlock; nextBlock = function(S){ _nbk2(S); const C = S.club; if (!C || !C.dir) return; const B = C.dir.blocks[C.dir.bi]; if (!B) return; const n0 = C.ann.length; if (B.clue) intrPublic(S); if (B.ven) venStart(S); if ((B.ven || B.clue) && C.v && C.v.k === 'pres'){ C.v.t1 = C.v.t0 + (C.ann.length > n0 ? 30000 : 4000); S.ends = C.v.t1; } if (B.k === 'cere' || B.k === 'purga') C.whAt = 0; }; }
 function intrPublic(S){ const T = IN(S); let out = false; ['ag', 'ven'].forEach(k => { const X = T[k]; if (!X.on || X.caught) return; const L = intrClues(S, k); if (X.pub >= L.length) return; const c = L[X.pub]; X.pub++; out = true;
     annc(S, {k: 'msg', ic: k === 'ag' ? '🕶️' : '🔥', h: `Nueva pista sobre ${IKEY[k]}`, p: c, say: `El Ojo ha visto algo. ${c}`, ms: 10000}); }); return out; }
 { const _ipc = infPublicClue; infPublicClue = function(S){ if (!intrPublic(S)) _ipc(S); }; }
@@ -5939,7 +5959,7 @@ function narNext(){ clearTimeout(NAR.tm); NAR.tm = null; const now = Date.now();
     if (narBusy(now) || NAR.q.length){ NAR.q.push({t: text, cb: onend, o: opts, at: now}); if (!NAR.tm) NAR.tm = setTimeout(narNext, Math.max(150, NAR.cur && !NAR.cur.done ? NAR.cur.until - now + 50 : 150)); return; }
     return narSpeak(text, onend, opts); }; }
 // «El Ojo habla» dura lo que tarda en contarse lo del Agente
-{ const _nbM = nextBlock; nextBlock = function(S){ const r = _nbM(S); try { const C = S.club; if (C && C.v && C.v.k === 'pres' && IN(S).ag.on){ C.v.t1 = C.v.t0 + 24000; S.ends = C.v.t1; } } catch {} return r; }; }
+{ const _nbM = nextBlock; nextBlock = function(S){ const r = _nbM(S); try { const C = S.club; if (C && C.v && C.v.k === 'pres' && IN(S).ag.on && !(C.v.B && (C.v.B.ven || C.v.B.clue))){ C.v.t1 = C.v.t0 + 24000; S.ends = C.v.t1; } } catch {} return r; }; }
 // los avisos esperan: no tapan el Tribunal, la purga, el señalado ni la ceremonia, ni se montan con la redada o el reto
 const ANN_WAIT = ['trib', 'senal', 'purga', 'cere'];
 { const _cat = clubAnnTick; clubAnnTick = function(E, P){ const ev = $('#evov.on .evo.raid') || $('#evov.on .evo.rev');
@@ -5950,7 +5970,7 @@ const ANN_WAIT = ['trib', 'senal', 'purga', 'cere'];
     // primero habla el bloque; el aviso llega después, como un giro
     const now = Date.now(), V = P && P.club && P.club.v, bk = V ? V.k + ':' + V.t0 : ''; if (bk !== TVS.annBk){ TVS.annBk = bk; TVS.annBkAt = now; }
     const pend = !!(P && P.club && P.club.ann); if (!pend){ TVS.annWait = 0; return _cat(E, P); } TVS.annWait ||= now;
-    const quiet = !narBusy(now) && !NAR.q.length && now - (NAR.lastEnd || 0) > 1200 && now - TVS.annBkAt > 2500;
+    const quiet = !narBusy(now) && !NAR.q.length && now - (NAR.lastEnd || 0) > 1200 && (now - TVS.annBkAt > 2500 || (V && V.k === 'inter'));
     if (!quiet && now - TVS.annWait < 25000) return; TVS.annWait = 0; return _cat(E, P); }; }
 // móvil: las fichas no se ven de un vistazo; se tocan para verlas 4 segundos
 { const _nhF = nocheHead; nocheHead = function(me, P){ const h = _nhF(me, P);
@@ -5997,7 +6017,7 @@ function bigAnnTick(){ if (typeof document === 'undefined' || !document.body) re
 { const _csA = casScreenRender; casScreenRender = function(){ const r = _csA.apply(this, arguments); try { bigAnnTick(); } catch {} return r; }; }
 { const _bsA = bookScreenRender; bookScreenRender = function(){ const r = _bsA.apply(this, arguments); try { bigAnnTick(); } catch {} return r; }; }
 // ---------- cada giro tiene su propia pantalla, a pantalla completa ----------
-const ANN_TH = [[/casino/i, 'cas', 'Se abre la Trastienda'], [/mercado negro/i, 'mk', 'El mercado negro'], [/pista/i, 'clue', 'Nueva pista'], [/agente/i, 'ag', 'Alerta de seguridad'], [/vengador|antiguo miembro|venganza/i, 'ven', 'Ajuste de cuentas'],
+const ANN_TH = [[/casino/i, 'cas', 'Se abre la Trastienda'], [/mercado negro/i, 'mk', 'El mercado negro'], [/pista/i, 'clue', 'Nueva pista'], [/agente/i, 'ag', 'Alerta de seguridad'], [/vengador|antiguo miembro|venganza|ha vuelto/i, 'ven', 'Ajuste de cuentas'],
   [/oferta/i, 'offer', 'Comunicado privado'], [/bolsa/i, 'bolsa', 'Pánico en la Corporación'], [/invitaci/i, 'inv', 'Comunicado del Ojo'], [/roles|papeles/i, 'roles', 'Comunicado del Ojo'], [/intrusos de la noche/i, 'ven', 'La verdad']];
 { const _catT = clubAnnTick; clubAnnTick = function(E, P){ const r = _catT(E, P); try { const el = $('#trov'); const A = TVS.annShow; if (el && A && el._th !== A.id && !el.classList.contains('mini')){ el._th = A.id;
       const h = (el.querySelector('h2') || {}).textContent || ''; const k = el.querySelector('.trn.k-rank') ? ['rank', ''] : ((ANN_TH.find(([re]) => re.test(h)) || [0, 'ojo', 'Comunicado del Ojo']).slice(1));
@@ -6017,6 +6037,50 @@ if (typeof SFX !== 'undefined') SFX.bell = function(n = 3){ if (typeof soundOn !
   } catch {} };
 // convocatoria: los móviles también llaman (vibración y campana corta)
 { let lastCall = ''; const _prC = phRender; phRender = function(){ const r = _prC.apply(this, arguments); try { const P = PH.pub; const V = P && P.club && P.club.v; const k = V && V.k === 'call' ? 'c' + V.t0 : ''; if (k && k !== lastCall){ if (lastCall !== '' || Date.now() - (PH.t0 || 0) > 4000){ try { navigator.vibrate && navigator.vibrate([300, 120, 300, 120, 500]); } catch {} try { SFX.bell(2); } catch {} } lastCall = k; } else if (!k && lastCall === ''){ lastCall = '-'; } } catch {} return r; }; }
+// ---------- el mercado negro: que se encuentre y se entienda ----------
+const MK_SEEN = () => { try { return localStorage.getItem('ccsn-mk') === '1'; } catch { return !!PH.mkSeen; } };
+const MK_SAW = () => { PH.mkSeen = true; try { localStorage.setItem('ccsn-mk', '1'); } catch {} };
+{ const _exM = expH; expH = function(P, me){ let h = _exM(P, me); const c = me.club || {}; const fOn = !!(c.unl && c.unl.fichas); const seen = MK_SEEN();
+    h = h.replace('data-tab="fichas">Fichas', `data-tab="fichas" class="mktab ${seen ? '' : 'nw'}">🕯️ Mercado${seen ? '' : '<i class="newb">nuevo</i>'}`).replace(/<button class="(on)?" data-tab="fichas" class="mktab ([^"]*)">/, (m, on, cl) => `<button class="${on || ''} mktab ${cl}" data-tab="fichas">`);
+    if (fOn && !seen && !PH.mkCoachOff && (PH.tab || 'path') !== 'fichas' && !h.includes('class="pc tut"') && !document.querySelector('#bigann.on')) h += `<div class="mkcoach"><div class="mkc-in"><div class="mkc-k">🕯️ Se abre el mercado negro</div><p>Tienes una pestaña nueva abajo: <b>«🕯️ Mercado»</b>. Ahí gastas tus fichas en ventajas que nadie más ve:</p>
+      <ul><li>🔍 Pistas sobre los intrusos</li><li>🛡️ Protección ante la purga</li><li>🕵️ Espiar a alguien, mensajes anónimos, encargar retos… o llamar a la policía</li><li>⚔️ Duelos y tratos con fichas</li></ul>
+      <p class="muted">Las fichas se ganan en los minijuegos, el casino y algunas misiones.</p><button class="btn gold wide" data-mkgo="1">Ver el mercado</button><button class="lnk" data-mkoff="1">Luego</button></div><div class="mkc-arrow"></div></div>`;
+    return h; }; }
+{ const _fhM = fichasH; fichasH = function(P, me){ const h = _fhM(P, me); if (MK_SEEN() && PH.mkIntroOff) return h;
+    return `<div class="mkintro"><b>🕯️ Cómo funciona el mercado</b><p>Aquí gastas tus fichas. Lo que compras es secreto: solo lo sabes tú.</p><p class="muted">Ganas fichas en los minijuegos, en el casino de la Trastienda y en algunas misiones. Toca «ver fichas» arriba para ver cuántas tienes.</p><button class="lnk" data-mkintro="1">Entendido</button></div>` + h; }; }
+if (typeof document !== 'undefined' && document.addEventListener) document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('[data-mkgo],[data-mkoff],[data-mkintro],[data-tab="fichas"]'); if (!t) return;
+  if (t.dataset.mkgo){ MK_SAW(); PH.tab = 'fichas'; } else if (t.dataset.mkoff){ PH.mkCoachOff = true; } else if (t.dataset.mkintro){ PH.mkIntroOff = true; } else MK_SAW();
+  if (!t.dataset.tab) try { phRender(); } catch {} });
+// ---------- móvil como una app: barra de «ahora», notificaciones y centro de avisos ----------
+const NOW_TXT = {intro: ['🎬', 'La historia empieza', 'Mira la tele'], brief: ['📖', 'Lee tu expediente', ''], call: ['🔔', 'Convocatoria', '¡A la tele!'], ops: ['🕶️', 'Operaciones', 'Haz tus misiones'], pres: ['👁️', 'El Ojo habla', 'Mira la tele'],
+  inter: ['🍷', 'Intermedio', 'Come, bebe y sigue tus misiones'], trib: ['⚖️', 'El Tribunal', 'Vota en el móvil'], senal: ['⚖️', 'El miembro señalado', 'Vota en el móvil'], purga: ['💀', 'La purga', 'Mira la tele'], cere: ['👑', 'La ceremonia', 'Mira la tele']};
+function nowBarH(P){ const V = P && P.club && P.club.v; if (!V || !NOW_TXT[V.k] || P.phase === 'final') return ''; const [ic, t, s] = NOW_TXT[V.k]; const name = V.n && V.k !== 'call' ? V.n : t;
+  const left = V.t1 && ['ops', 'inter', 'brief'].includes(V.k) ? `<em data-left="${V.t1}"></em>` : ''; return `<div class="nowbar k-${V.k}"><span class="nb-dot"></span><b>${ic} ${esc(name)}</b><small>${esc(s)}</small>${left}</div>`; }
+{ const _nhN = nocheHead; nocheHead = function(me, P){ const h = _nhN(me, P); try { if (P && P.phase !== 'lobby' && !(P.phase === 'play')) return h.replace(/<\/header>$/, '</header>' + nowBarH(P)); } catch {} return h; }; }
+if (typeof setInterval !== 'undefined' && typeof document !== 'undefined' && document.querySelector && document.querySelector('body')) setInterval(() => { try { if (!document.body || !document.body.classList.contains('v-ph') || !PH.pub) return; const v = PH.pub.vnow + (Date.now() - (PH._vAt || Date.now()));
+  document.querySelectorAll('[data-left]').forEach(el => { const ms = +el.dataset.left - v; el.textContent = ms <= 0 ? '' : ms > 90000 ? `quedan ${Math.round(ms / 60000)} min` : `quedan ${Math.ceil(ms / 1000)} s`; }); } catch {} }, 1000);
+// notificaciones: cada aviso nuevo (compras, pistas, propuestas, ofertas…) aparece arriba como en una app
+const NB = {seen: null, q: [], on: false};
+function nbShow(){ if (NB.on || !NB.q.length) return; let it = NB.q.shift(); NB.on = true; let el = document.getElementById('nbn'); if (!el){ el = document.createElement('div'); el.id = 'nbn'; document.body.appendChild(el);
+    el.addEventListener('click', () => { el.classList.remove('on'); try { document.querySelector('[data-sheet=inbox]') && document.querySelector('[data-sheet=inbox]').click(); } catch {} }); }
+  const secret = /rol|rival|secret|agente|vengador|pista|esp[ií]a|an[oó]nim|recuerdas|clasific|sobre|intrus|identidad/i.test((it.t || '') + ' ' + (it.k || '')); if (secret) it = {t: '🔒 Tienes un aviso privado', d: 'Toca aquí para verlo cuando nadie mire.'};
+  const m = String(it.t || '').match(/^(\p{Extended_Pictographic}️?)\s*(.*)$/u); const ic = m ? m[1] : '🔔'; const tt = m ? m[2] : it.t;
+  el.innerHTML = `<div class="nb-i">${ic}</div><div class="nb-x"><b>${esc(tt || 'Aviso')}</b>${it.d ? `<span>${esc(String(it.d).slice(0, 120))}${String(it.d).length > 120 ? '…' : ''}</span>` : ''}</div><small>ahora</small>`;
+  el.classList.toggle('quick', !!it.quick); el.classList.add('on'); if (!it.quick){ try { navigator.vibrate && navigator.vibrate([40, 60, 40]); } catch {} try { tone(880, .12, 'sine', .08); tone(1320, .18, 'sine', .06, .09); } catch {} }
+  clearTimeout(el._t); el._t = setTimeout(() => { el.classList.remove('on'); setTimeout(() => { NB.on = false; nbShow(); }, 300); }, it.quick ? (NB.q.length ? 2200 : 3200) : 5200); }
+{ const _prN = phRender; phRender = function(){ const r = _prN.apply(this, arguments); try { const P = PH.pub; if (P && P.vnow !== PH._vSeen){ PH._vSeen = P.vnow; PH._vAt = Date.now(); }
+      const me = PH.me; const L = (me && me.club && me.club.inbox) || []; if (!me || !me.club) return r; if (NB.seen === null){ NB.seen = new Set(L.map(i => i.id)); return r; }
+      L.slice().reverse().forEach(i => { if (NB.seen.has(i.id)) return; NB.seen.add(i.id); if (P && ['play', 'count'].includes(P.phase)) return; NB.q.push(i); }); nbShow(); } catch (e) { console.warn(e); } return r; }; }
+// centro de avisos: tus avisos + lo último que ha pasado en el club
+{ const _sbI = sheetBody; sheetBody = function(P, me, k){ const b = _sbI(P, me, k); if (k !== 'inbox') return b;
+    const F = ((P.club && P.club.feed) || []).slice(0, 8); return `<div class="ibx-h">Para ti</div>${b}${F.length ? `<div class="ibx-h">Última hora en el club</div><div class="ibx-feed">${F.map(f => `<div class="cf"><i>${f.ic}</i><span>${esc(f.t)}</span></div>`).join('')}</div>` : ''}`; }; }
+// mercado: la primera vez se abre desplegado
+if (typeof document !== 'undefined' && document.addEventListener) document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('[data-tab="fichas"],[data-mkgo]'); if (!t || PH.mkOpened) return; PH.mkOpened = true; PH.more = 'market'; setTimeout(() => { try { phRender(); } catch {} }, 0); });
+
+// en el móvil, los mensajes rápidos (compras, códigos, errores) también salen como notificación arriba
+if (typeof toast === 'function'){ const _toastN = toast; toast = function(t){ try { if (document.body && document.body.classList.contains('v-ph') && t){ if (NB.q.some(x => x.t === t)) return; NB.q.push({t: String(t), quick: true}); if (NB.q.length > 4) NB.q.splice(0, NB.q.length - 4); nbShow(); return; } } catch {} return _toastN.apply(this, arguments); }; }
+// el intermedio empieza con su acontecimiento: primero la pista y el Vengador, después «Intermedio. Comed. Bebed.»
+{ const _itI = interTick; interTick = function(P){ try { if (P && P.inter && !TVS.interOn && ((P.club && P.club.ann) || TVS.annShow)){ const el = $('#interov'); if (el) el.classList.remove('on'); return; } } catch {} return _itI(P); }; }
 
 // =====================================================================
 // PLAN B · MODO SIN MÓVILES
