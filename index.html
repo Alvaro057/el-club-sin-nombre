@@ -6248,10 +6248,10 @@ RANKS.splice(0, RANKS.length,
   {n: 'El Círculo Interno', ic: '👁️', gate: ''},
   {n: 'El Elegido', ic: '👑', gate: ''});
 PLACE_XP.splice(0, PLACE_XP.length, 150, 100, 75, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25);
-Object.assign(NIGHT_PLAN, {'Primera parada': ['emoji', 'caballos'], 'Segunda parada': ['quien', 'respuesta'], 'Tercera parada': ['dosverdades', 'apuesta']});
+Object.assign(NIGHT_PLAN, {'Primera parada': ['emoji', 'caballos', 'mayoria'], 'Segunda parada': ['quien', 'respuesta', 'colores'], 'Tercera parada': ['dosverdades', 'apuesta', 'mimica'], 'Cuarta parada': ['precio', 'dibujo', 'simon']});
 const RACE_NIGHT = () => [{k: 'intro', n: 'La escena de introducción'}, {k: 'brief', n: 'Las reglas de la noche'},
-  {k: 'ops', n: 'La escalada', mins: 27}, {k: 'conv', n: 'Primera parada'}, {k: 'ops', n: 'La escalada', mins: 27}, {k: 'conv', n: 'Segunda parada'},
-  {k: 'ops', n: 'La escalada', mins: 27}, {k: 'conv', n: 'Tercera parada'}, {k: 'ops', n: 'La escalada', mins: 30, last: true}, {k: 'cere', n: 'La silla'}];
+  {k: 'ops', n: 'La escalada', mins: 15}, {k: 'conv', n: 'Primera parada'}, {k: 'ops', n: 'La escalada', mins: 15}, {k: 'conv', n: 'Segunda parada'},
+  {k: 'ops', n: 'La escalada', mins: 15}, {k: 'conv', n: 'Tercera parada'}, {k: 'ops', n: 'La escalada', mins: 15}, {k: 'conv', n: 'Cuarta parada'}, {k: 'ops', n: 'La escalada', mins: 12, last: true}, {k: 'cere', n: 'La silla'}];
 
 // ---------- contenido de las aptitudes ----------
 const PREGUNTAS = ['Si pudieras borrar un invento de la humanidad, ¿cuál sería?', '¿Qué cosa completamente inútil se te da sorprendentemente bien?', 'Si fueras un villano, ¿cuál sería tu malvado plan?', 'Si tuvieras que vivir dentro de una película, ¿cuál escogerías y por qué?',
@@ -6601,6 +6601,8 @@ function tvBlindH(P, V){ const nm = p => pOf(P, p); const fins = V.fin || [];
 // restos de la versión anterior: sin fichas en la cabecera y la barra de estado habla de aptitudes
 NOW_TXT.ops = ['🧗', 'La escalada', 'Completa tus aptitudes'];
 { const _nhX = nocheHead; nocheHead = function(me, P){ return _nhX(me, P).replace(/<(button|span) class="fch[^"]*"[^>]*>[\s\S]*?<\/\1>/, ''); }; }
+// sin redadas en la escalada (eran de la versión anterior)
+{ const _roR = raidOk; raidOk = function(S){ return S.club && S.club.race ? false : _roR(S); }; }
 
 // ================= RELIQUIAS Y MATERIAL PARA IMPRIMIR =================
 const SITE_URL = () => location.origin + location.pathname;
