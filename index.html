@@ -6285,7 +6285,7 @@ function raceMk(S, pid, ty, gate){ const m = cm(S, pid); const nm = p => S.playe
   switch (ty){
     case 'brindis': { const t = tgPick(); if (!t) return null; return Object.assign(tgOf(t), {need: 'rclaim', task: 'brindar contigo', t: 'Brindis de bienvenida', d: `Busca a ${nm(t)} y brindad juntos por la noche. Cuando lo hayáis hecho, pulsa «Brindamos»: ${nm(t)} tendrá que confirmarlo.`, okTxt: 'Brindamos'}); }
     case 'pregunta': { const t = tgPick(); if (!t) return null; C.qUsed ||= []; const q = pick(PREGUNTAS.filter(x => !C.qUsed.includes(x))) || pick(PREGUNTAS); C.qUsed.push(q);
-      return Object.assign(tgOf(t), {need: 'askq', q, t: `Pregúntale a ${nm(t)}`, d: `Busca a ${nm(t)} y hazle esta pregunta. Le llegará al móvil para que te la conteste. Puedes cambiar la pregunta antes de enviarla.`}); }
+      return Object.assign(tgOf(t), {need: 'askq', q, t: `Pregúntale a ${nm(t)}`, d: `Pídele un encuentro a ${nm(t)}. Cuando lo acepte, hazle la pregunta en persona y te responderá en voz alta. Al terminar, los dos lo confirmáis en el móvil. Puedes cambiar la pregunta antes de pedir el encuentro.`}); }
     case 'adivina': { const x = mkMission(S, pid, 'ask', false); if (!x || x.ty !== 'ask'){ const y = mkMission(S, pid, 'findwho', false); return y ? raceFix(y, base, 'Se busca') : null; }
       return raceFix(x, base, x.t, `Habla con ${nm(x.tg)} y adivina qué contestó en el cuestionario: «${QK[x.qk].q}». Solo tienes un intento: si fallas, esperas 3 minutos y te toca otra persona.`); }
     case 'trio': { const mine = QS.filter(Q => !Q.text && m.q[Q.k] != null).map(Q => [Q.k, m.q[Q.k]]).filter(([qk, i]) => memberIds(S).filter(p => p !== pid && cm(S, p).q[qk] === i).length >= 3);
@@ -6319,16 +6319,27 @@ const gateOpen = (S, m) => m.xp >= gateReq(S, m);
     mis.st = 'failed'; const min = mis.gate ? RACE.gateFailMin : (mis.raceTy === 'adivina' ? RACE.askFailMin : RACE.failMin); m.cool = NOW() + min * 60000; m.coolWhy = why; N.mis = null; N.st = 'locked'; m.node = -1;
     flash(S, pid, `✖ ${why} · ${min} min de espera`, false); m.log.unshift({t: mis.t, ic: mis.ic, ok: false, at: NOW()}); }; }
 
+// ---------- encuentro para preguntar: aceptar, preguntar en persona y confirmar los dos ----------
+const askMis = (S, pid, mid) => { const H = cm(S, pid); return H && [activeMis(S, pid), H.side].find(y => y && y.id === mid && y.st === 'active' && y.need === 'askq'); };
+function askCheck(S, pid, x){ const t = x.tg; if (!(x.okA && x.okB)){ flash(S, x.okA ? pid : t, `Hecho. Falta que ${S.players[x.okA ? t : pid].name} lo confirme.`); return; }
+  const it = (cm(S, t).inbox || []).find(i => i.k === 'askq2' && i.from === pid && i.mid === x.id); if (it) dropInbox(S, t, it.id);
+  meet(S, pid, t); giveXP(S, t, 20, 'Respondiste una pregunta'); flash(S, t, 'Encuentro completado · +20 XP'); misDone(S, pid, x); }
 // ---------- acciones del móvil ----------
 { const _caR = clubAct; clubAct = function(S, pid, a){ const C = S.club; if (!C || !C.race) return _caR(S, pid, a); const m = cm(S, pid); if (!m) return false; const me = S.players[pid];
     const misOf = id => [activeMis(S, pid), m.side].find(x => x && x.id === +id && x.st === 'active');
-    if (['rclaim', 'qswap', 'qsend', 'rcard', 'rcode', 'rrank'].includes(a.a) && C.v && ['intro', 'brief'].includes(C.v.k)){ flash(S, pid, 'Espera: la carrera empieza cuando el Ojo termine de hablar', false); return true; }
+    if (['rclaim', 'qswap', 'qsend', 'qdone', 'rcard', 'rcode', 'rrank'].includes(a.a) && C.v && ['intro', 'brief'].includes(C.v.k)){ flash(S, pid, 'Espera: la carrera empieza cuando el Ojo termine de hablar', false); return true; }
     switch (a.a){
       case 'rclaim': { const x = misOf(a.mid); if (!x || x.need !== 'rclaim' || x.wait) return false; x.wait = true;
         pushInbox(S, x.tg, {k: 'rconf', t: x.ty === 'brindis' ? `🥂 ${me.name} dice que habéis brindado` : '🎭 ¿Te han pillado?', d: x.ty === 'brindis' ? '¿Es verdad que habéis brindado juntos?' : `${me.name} dice que ha conseguido que ${x.task.replace(/\bte\b/g, 'le').replace(/\btu\b/g, 'su').replace(/\bti\b/g, 'él')}. ¿Es verdad?`, from: pid, mid: x.id});
         flash(S, pid, `Esperando a que ${S.players[x.tg].name} lo confirme…`); return true; }
       case 'qswap': { const x = misOf(a.mid); if (!x || x.need !== 'askq' || x.sent) return false; C.qUsed ||= []; const q = pick(PREGUNTAS.filter(y => !C.qUsed.includes(y))) || pick(PREGUNTAS); C.qUsed.push(q); x.q = q; return true; }
-      case 'qsend': { const x = misOf(a.mid); if (!x || x.need !== 'askq' || x.sent) return false; x.sent = true; pushInbox(S, x.tg, {k: 'askq', t: `💬 ${me.name} te pregunta`, d: x.q, from: pid, mid: x.id}); flash(S, pid, `Pregunta enviada a ${S.players[x.tg].name}. Espera su respuesta.`); return true; }
+      case 'qsend': { const x = misOf(a.mid); if (!x || x.need !== 'askq' || x.sent) return false; x.sent = true; x.ph = 'req'; x.okA = x.okB = false;
+        pushInbox(S, x.tg, {k: 'askmeet', t: `💬 ${me.name} quiere un encuentro contigo`, d: 'Te va a hacer una pregunta en persona. ¿Aceptas?', from: pid, mid: x.id}); flash(S, pid, `Encuentro pedido a ${S.players[x.tg].name}. Espera a que acepte.`); return true; }
+      case 'qacc': { const it = m.inbox.find(i => i.id === +a.id && i.k === 'askmeet'); if (!it) return false; dropInbox(S, pid, it.id); const x = askMis(S, it.from, it.mid); if (!x) return true;
+        if (!a.yes){ x.sent = false; x.ph = ''; flash(S, it.from, `${me.name} ahora no puede. Pídeselo otra vez en un rato.`, false); return true; }
+        x.ph = 'on'; pushInbox(S, pid, {k: 'askq2', t: `💬 Encuentro con ${S.players[it.from].name}`, d: x.q, from: it.from, mid: x.id}); flash(S, it.from, `${me.name} ha aceptado. ¡Hazle la pregunta en persona!`); return true; }
+      case 'qdone': { const x = misOf(a.mid); if (!x || x.need !== 'askq' || x.ph !== 'on') return false; x.okA = true; askCheck(S, pid, x); return true; }
+      case 'qok': { const it = m.inbox.find(i => i.id === +a.id && i.k === 'askq2'); if (!it) return false; const x = askMis(S, it.from, it.mid); if (!x){ dropInbox(S, pid, it.id); return true; } x.okB = true; askCheck(S, it.from, x); return true; }
       case 'qans': { const it = m.inbox.find(i => i.id === +a.id && i.k === 'askq'); if (!it) return false; const v = String(a.v || '').trim().slice(0, 200); if (v.length < 2){ flash(S, pid, 'Escribe una respuesta', false); return true; }
         dropInbox(S, pid, it.id); const H = cm(S, it.from); const x = H && [activeMis(S, it.from), H.side].find(y => y && y.id === it.mid && y.st === 'active'); giveXP(S, pid, 20, 'Respondiste una pregunta'); meet(S, it.from, pid);
         pushInbox(S, it.from, {k: 'note', t: `💬 ${me.name} responde`, d: `«${it.d}» → «${v}»`}); if (x) misDone(S, it.from, x); flash(S, pid, 'Respuesta enviada · +20 XP'); return true; }
@@ -6401,6 +6412,7 @@ const raceTop = S => memberIds(S).slice().sort((a, b) => cm(S, b).rank - cm(S, a
 crown = function(S, V){ if (!V.win) return; const m = cm(S, V.win); m.rank = 5; feed(S, `${S.players[V.win].name} se sienta en la silla de la Corporación`, '👁️'); };
 // los jugadores de prueba también corren
 { const _cbR = clubBot; clubBot = function(S, p){ const C = S.club; if (!C || !C.race) return _cbR(S, p); const m = cm(S, p); const x = activeMis(S, p);
+    (m.inbox || []).slice().forEach(it => { if (it.k === 'askmeet') clubAct(S, p, {a: 'qacc', id: it.id, yes: 1}); else if (it.k === 'askq2') clubAct(S, p, {a: 'qok', id: it.id}); else if (it.k === 'rconf') clubAct(S, p, {a: 'inbox', id: it.id, yes: 1}); });
     if (x && x.st === 'active'){ if (x.gate && !gateOpen(S, m)){ if (m.side) misDone(S, p, m.side); else giveXP(S, p, 40, 'Encargo'); return; } if (Math.random() < .12) return misFail(S, p, x, 'Fallo de prueba'); return misDone(S, p, x); }
     if (m.side) misDone(S, p, m.side); }; }
 // el reloj: encargos al instante si estás esperando XP para la reliquia
@@ -6426,7 +6438,8 @@ const rtIn = (id, act, ph, max = 12, num) => `<div class="codein"><input class="
 function raceMisCard(P, me, x, side){ const c = me.club; const id = x.id; let ui = '';
   switch (x.need){
     case 'rclaim': ui = x.wait ? `<div class="rwait">⏳ Esperando a que ${esc(x.tgName || '')} lo confirme en su móvil…</div>` : cxB({a: 'rclaim', mid: id}, esc(x.okTxt || '¡Hecho!'), 'btn gold wide'); break;
-    case 'askq': ui = x.sent ? `<div class="qcard sent">«${esc(x.q)}»</div><div class="rwait">⏳ Enviada. Esperando la respuesta de ${esc(x.tgName || '')}…</div>` : `<div class="qcard">«${esc(x.q)}»</div><div class="row2">${cxB({a: 'qsend', mid: id}, 'Enviar pregunta', 'btn gold')}${cxB({a: 'qswap', mid: id}, '↻ Otra', 'btn')}</div>`; break;
+    case 'askq': ui = x.ph === 'on' ? `<div class="qcard">«${esc(x.q)}»</div><p class="muted">${esc(x.tgName || '')} ha aceptado. Hazle la pregunta en persona y escucha su respuesta.</p>${x.okA ? `<div class="rwait">⏳ Esperando a que ${esc(x.tgName || '')} lo confirme…</div>` : cxB({a: 'qdone', mid: id}, '✅ Pregunta hecha y respondida', 'btn gold wide')}`
+      : x.sent ? `<div class="qcard sent">«${esc(x.q)}»</div><div class="rwait">⏳ Esperando a que ${esc(x.tgName || '')} acepte el encuentro…</div>` : `<div class="qcard">«${esc(x.q)}»</div><div class="row2">${cxB({a: 'qsend', mid: id}, 'Pedir encuentro', 'btn gold')}${cxB({a: 'qswap', mid: id}, '↻ Otra', 'btn')}</div>`; break;
     case 'rcard': ui = rtIn(id, 'rcard', 'Código de la carta', 3); break;
     case 'rcode': ui = c.race && !c.race.open ? raceLockH(c) : x.ty === 'aguila' ? (x.stage ? `<a class="agthumb" href="${location.pathname}#aguila" target="_blank"><img src="reliquia/fundador.jpg" alt="El fundador"><span>Toca para verlo en grande</span></a>${rtIn(id, 'rcode', 'Código de la copia (ej. K4)', 4)}` : rtIn(id, 'rcode', 'Código del marco', 10)) : `${x.ty === 'camaras' ? '<p class="muted">Cuando resuelvas el caso, escribe aquí el código del culpable.</p>' : ''}${rtIn(id, 'rcode', 'Código', 8)}`; break;
     case 'rclaimrank': ui = c.race && !c.race.open ? raceLockH(c) : cxB({a: 'rrank', mid: id}, x.ty === 'silla' ? '🚪 Cruzar la última puerta' : '🔏 Reclamar el sello', 'btn gold wide'); break;
@@ -6435,6 +6448,8 @@ function raceMisCard(P, me, x, side){ const c = me.club; const id = x.id; let ui
 { const _mcR = misCard; misCard = function(P, me, x, side){ if (x && me.club && me.club.race){ const h = raceMisCard(P, me, x, side); if (h) return h;
       if (x.raceTy || x.apt) return _mcR(P, me, x, side).replace(/<small>[^<]*<\/small>/, `<small>${esc(x.cat)}</small>`); } return _mcR(P, me, x, side); }; }
 { const _ibR = inboxH; inboxH = function(it){ if (it.k === 'rconf') return `<div class="inb k-rconf"><b>${esc(it.t)}</b><p>${esc(it.d)}</p><div class="row2">${cxB({a: 'inbox', id: it.id, yes: 1}, 'Sí, es verdad', 'btn gold')}${cxB({a: 'inbox', id: it.id, yes: 0}, 'No', 'btn')}</div></div>`;
+    if (it.k === 'askmeet') return `<div class="inb k-rconf"><b>${esc(it.t)}</b><p>${esc(it.d)}</p><div class="row2">${cxB({a: 'qacc', id: it.id, yes: 1}, 'Aceptar', 'btn gold')}${cxB({a: 'qacc', id: it.id, yes: 0}, 'Ahora no', 'btn')}</div></div>`;
+    if (it.k === 'askq2') return `<div class="inb k-askq"><b>${esc(it.t)}</b><p>Te va a preguntar esto. Respóndele en voz alta:</p><div class="qcard">«${esc(it.d)}»</div>${cxB({a: 'qok', id: it.id}, '✅ Me ha preguntado y he respondido', 'btn gold wide')}</div>`;
     if (it.k === 'askq') return `<div class="inb k-askq"><b>${esc(it.t)}</b><div class="qcard">«${esc(it.d)}»</div><textarea class="field" id="qa${it.id}" maxlength="200" rows="2" placeholder="Tu respuesta"></textarea><button class="btn gold wide" data-qans="${it.id}">Responder</button></div>`;
     return _ibR(it); }; }
 // el camino de la carrera, estilo mapa de niveles
