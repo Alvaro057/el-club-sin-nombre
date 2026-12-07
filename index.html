@@ -1273,7 +1273,7 @@ body.v-ph:has(#nbn.on) #toast{top:120px}
 .qcard{font-family:var(--serif);font-style:italic;font-size:18px;line-height:1.35;padding:14px;border-radius:12px;background:rgba(212,175,106,.08);border-left:3px solid var(--gold);margin:10px 0}.qcard.sent{opacity:.7}
 .rwait{padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.04);color:var(--mute);font-size:14px;margin-top:8px}
 .rcool{margin:0 12px 10px;padding:12px;border-radius:12px;background:rgba(224,88,107,.1);border:1px solid rgba(224,88,107,.4)}.rcool p{margin:4px 0;font-size:14px}.rc-t{font-family:var(--disp);font-size:22px;color:#ff9aa8}
-.rr.seat.future{opacity:.4}.rr.seat.here{border-color:var(--gold);background:radial-gradient(120% 120% at 50% 0%,rgba(212,175,106,.2),transparent)}
+.rr.rseat.future{opacity:.4}.rr.rseat.here{border-color:var(--gold);background:radial-gradient(120% 120% at 50% 0%,rgba(212,175,106,.2),transparent)}
 .k-askq textarea{width:100%;margin:6px 0 8px;font-size:16px}
 /* ===== reliquia Ojo de Águila (pantalla del QR) ===== */
 body.v-ag{background:#0b0908}.ag-ref{max-width:720px;margin:0 auto;padding:22px 16px 40px;text-align:center}.ag-k{color:var(--gold2);font-size:13px;letter-spacing:1px;text-transform:uppercase}.ag-ref h1{font-family:var(--disp);font-size:28px;margin:6px 0 14px}
@@ -1309,6 +1309,23 @@ body.v-cam,body.v-exp{background:#07090b;color:#d7e3e8;font-family:var(--sans,sy
 .frame-poster{height:279mm;box-sizing:border-box}
 @media print{html,body{height:auto!important}body.v-print #app{display:block}.psheet{break-inside:avoid}}
 .ccard{width:45mm;height:63mm}.ccard .pc-m{place-items:start center;padding-top:13mm;font-size:22mm;line-height:1}.ccard .pc-code{bottom:11mm}
+/* ===== tele: mapa de la carrera ===== */
+.race{height:100%;display:flex;flex-direction:column;padding:3vh 3vw 2vh;box-sizing:border-box}.race-h{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:2vh}.race-h h1{font-family:var(--disp);font-size:5.4vh;margin:.4vh 0 0}
+.race-t{flex:1;display:flex;align-items:stretch;gap:.6vw;min-height:0}.rl{flex:1;display:flex;flex-direction:column;border:1px solid rgba(212,175,106,.25);border-radius:1.6vh;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.01));overflow:hidden}
+.rl.seat{flex:.8;border-color:var(--gold);background:radial-gradient(120% 70% at 50% 0%,rgba(212,175,106,.22),rgba(0,0,0,.2))}.rl-arrow{align-self:center;color:rgba(212,175,106,.5);font-size:4vh}
+.rl-h{padding:1.4vh 1vw;text-align:center;border-bottom:1px solid rgba(212,175,106,.18);display:flex;flex-direction:column;align-items:center;gap:.2vh}.rl-h span{font-size:3.4vh;line-height:1;color:var(--gold2)}.rl-h span svg{width:3.4vh;height:3.4vh}.rl-h b{font-family:var(--disp);font-size:2.3vh}.rl-h small{color:var(--mute);font-size:1.5vh}
+.rl-b{flex:1;display:grid;grid-template-columns:1fr 1fr;align-content:start;gap:1vh .5vw;padding:1.2vh .6vw;overflow:hidden}.rl.seat .rl-b{grid-template-columns:1fr}.rl-e{grid-column:1/-1;text-align:center;color:rgba(255,255,255,.15);font-size:3vh;margin:2vh 0}
+.rp{display:flex;flex-direction:column;align-items:center;gap:.4vh;padding:.8vh .2vw;border-radius:1.2vh;transition:transform .5s}.rp .av.md{width:6vh;height:6vh;font-size:2.6vh}.rp b{font-size:1.6vh;font-weight:600;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rp.lead{background:rgba(212,175,106,.14);box-shadow:0 0 0 1px rgba(212,175,106,.6)}.rp.lead::before{content:'👑';font-size:2vh;margin-bottom:-.6vh}.rp.cool{opacity:.5}
+.rp-d{display:flex;gap:.3vw;align-items:center;font-style:normal}.rp-d u{width:.9vh;height:.9vh;border-radius:50%;background:rgba(255,255,255,.15)}.rp-d u.on{background:#5fc48c}.rp-d em{font-style:normal;font-size:1.5vh}
+.race-f{display:flex;gap:2vw;justify-content:center;padding-top:1.6vh;color:var(--mute);font-size:1.8vh}.race-f span{display:flex;gap:.6vw;align-items:center}.race-f i{font-style:normal}
+.rfin{text-align:center;font-size:2.6vh;color:var(--gold2);margin-bottom:1.4vh;font-family:var(--disp)}
+.rbrief h1{margin-bottom:3vh}.rbr{display:grid;grid-template-columns:repeat(3,1fr);gap:2vw;max-width:150vh;margin:0 auto 3vh;text-align:left}.rbr>div{padding:2.6vh 1.6vw;border:1px solid rgba(212,175,106,.35);border-radius:1.6vh;background:rgba(255,255,255,.03)}.rbr b{display:inline-grid;place-items:center;width:4.6vh;height:4.6vh;border-radius:50%;background:var(--gold);color:#1a1206;font-size:2.4vh}.rbr h3{font-family:var(--disp);font-size:2.8vh;margin:1.4vh 0 .8vh}.rbr p{font-size:2vh;line-height:1.4;color:#e7dcc3;margin:0}
+.rl.dense .rp .av.md{width:4.6vh;height:4.6vh;font-size:2vh}.rl.dense .rp b{font-size:1.4vh}.rl.dense .rl-b{gap:.6vh .3vw}
+.rlb{border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:12px;background:rgba(255,255,255,.025)}.rlb-h{font-family:var(--disp);font-size:17px;margin-bottom:8px}.rlb-r{display:grid;grid-template-columns:22px 34px 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;padding:7px 4px;border-bottom:1px solid rgba(255,255,255,.04)}
+.rlb-r i{grid-row:1/3;font-style:normal;color:var(--mute);font-weight:700;text-align:center}.rlb-r .av{grid-row:1/3}.rlb-r b{font-size:15px}.rlb-r small{color:var(--mute);font-size:12.5px}.rlb-r.me{background:rgba(212,175,106,.1);border-radius:10px}
+.rpos{position:absolute;right:62px;top:14px;text-align:center;line-height:1}.rpos b{display:block;font-family:var(--disp);font-size:20px;color:var(--gold2)}.rpos small{font-size:10px;color:var(--mute)}
+.phh.noche2{position:relative}
 </style></head><body><div id="app"></div><div id="toast"></div>
 <script>
 // =====================================================================
@@ -6413,7 +6430,7 @@ function racePathH(P, me){ const c = me.club; const R = c.race; const al = alert
       return `<div class="cz-n ${st} ${N.gate ? 'gate' : ''}"><div class="cz-d">${st === 'done' ? '✓' : ic}</div><div class="cz-b"><div class="cz-t">${N.now ? '<small>Ahora</small>' : st === 'locked' ? (N.gate ? 'Reliquia: ' + esc(RANKS[r].gate) : esc(N.cat || 'Aptitud')) : esc(N.t)}</div>${N.now && c.mis ? misCard(P, me, c.mis, false) : ''}</div></div>`; }).join('');
     const cool = R && R.cool && !c.mis ? `<div class="rcool"><b>⏳ Penalización</b><p>${esc(R.coolWhy || 'Has fallado.')}</p><div class="rc-t" data-left="${R.cool}"></div></div>` : '';
     return `<div class="rr here">${head}${cool}<div class="cz-nodes">${list}</div></div>`; }).join('');
-  const seat = `<div class="rr ${c.rank >= 4 ? 'here past' : 'future'} seat"><div class="rr-h"><span class="rr-ic">🪑</span><div><b>La silla</b><small>${c.rank >= 4 ? '¡Has llegado!' : R && R.first ? `${esc(R.first)} ya ha llegado` : 'Nadie ha llegado todavía'}</small></div></div></div>`;
+  const seat = `<div class="rr ${c.rank >= 4 ? 'here past' : 'future'} rseat"><div class="rr-h"><span class="rr-ic">🪑</span><div><b>La silla</b><small>${c.rank >= 4 ? '¡Has llegado!' : R && R.first ? `${esc(R.first)} ya ha llegado` : 'Nadie ha llegado todavía'}</small></div></div></div>`;
   return `${al}<div class="rprog">${[0, 1, 2, 3, 4].map(r => `<i class="${c.rank > r ? 'on' : c.rank === r ? 'cur' : ''}">${r < 4 ? RANKS[r].ic : '🪑'}</i>`).join('<b></b>')}</div><div class="rpath">${ranks}${seat}</div>${sideH(P, me)}`; }
 { const _phR = pathH; pathH = function(P, me){ if (me.club && me.club.race) return racePathH(P, me); return _phR(P, me); }; }
 if (typeof document !== 'undefined' && document.addEventListener) document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('[data-rtx],[data-qans]'); if (!t) return;
@@ -6428,6 +6445,41 @@ if (typeof document !== 'undefined' && document.addEventListener) document.addEv
 { const _nhC = nocheHead; nocheHead = function(me, P){ let h = _nhC(me, P); if (me.club && me.club.race) h = h.replace(/<button class="fch fbtn[^>]*>[\s\S]*?<\/button>/, '').replace(/Siguiente: la prueba[^<]*/, 'Siguiente: la reliquia'); return h; }; }
 // herramientas del anfitrión: material de la carrera
 { const _taR = tvAdmision; tvAdmision = function(P){ const h = _taR(P); return h.replace(/(<div class="lob-tools[^"]*">)/, `$1<a class="tool" href="${location.pathname}#imprimir" target="_blank">🖨️ Material para imprimir</a><a class="tool" href="${location.pathname}#camaras" target="_blank">📹 Sala de vigilancia</a><a class="tool" href="${location.pathname}#aguila" target="_blank">🦅 Ojo de Águila</a>`); }; }
+
+// ================= LA TELE: el mapa de la carrera =================
+Object.assign(INTRO.find(x => x.v === 'chair') || {}, {h: 'La silla vacía', say: 'En lo más alto de la Corporación hay una silla. Quien se sienta en ella, manda. Esta noche ha quedado vacía.'});
+Object.assign(INTRO.find(x => x.v === 'ranks') || {}, {h: 'El ascenso', say: 'Para llegar a ella hay que subir. Desconocido. Aspirante. Confidente. Élite. El poder no se regala. Se arrebata.'});
+Object.assign(INTRO.find(x => x.v === 'house') || {}, {h: 'Las reliquias', say: 'Por esta casa hay reliquias escondidas. Solo quienes demuestren lo que valen podrán abrirlas.'});
+Object.assign(INTRO.find(x => x.v === 'tv') || {}, {h: 'La campana', say: 'Cuando suene la campana, todos ante la pantalla. Aquí se celebran las pruebas. Quien gana, se acerca a la silla.'});
+Object.assign(INTRO.find(x => x.v === 'danger') || {}, {h: 'La carrera', say: 'Esto es una carrera. El primero que llegue a la silla tendrá diez minutos de ventaja. Después, la Corporación decidirá.'});
+{ const _pvR = pubView; pubView = function(S){ const P = _pvR(S); const C = S.club; if (!C || !C.race) return P;
+    P.race = {first: C.race.first, seat: C.race.seat, endAt: C.race.endAt || 0, members: memberIds(S).map(p => { const m = cm(S, p); const N = m.path[m.node];
+      return {pid: p, rank: m.rank, xp: m.xp, apt: m.path.filter(n => n.r === m.rank && !n.gate && n.st === 'done').length, tot: m.path.filter(n => n.r === m.rank && !n.gate).length, gate: !!(N && N.gate), open: gateOpen(S, m), cool: !!(m.cool && m.cool > NOW())}; })};
+    return P; }; }
+function tvRaceH(P, V){ const R = P.race; const cols = [0, 1, 2, 3, 4];
+  const score = m => m.rank * 1000 + (m.gate ? 600 : 0) + m.apt * 100 + Math.min(99, m.xp / 50);
+  const all = R.members.slice().sort((a, b) => score(b) - score(a)); const lead = all[0];
+  const lane = r => { const ms = all.filter(m => Math.min(4, m.rank) === r);
+    const nc = r === 4 ? 1 : ms.length > 8 ? 3 : 2; return `<div class="rl ${r === 4 ? 'seat' : ''} ${ms.length > 8 ? 'dense' : ''}" style="flex:${r === 4 ? .8 : 1 + Math.max(0, ms.length - 4) / 4}"><div class="rl-h">${r < 4 ? `<span>${RANKS[r].ic}</span><b>${esc(RANKS[r].n)}</b><small>Reliquia: ${esc(RANKS[r].gate)}</small>` : '<span>🪑</span><b>La silla</b><small>la meta</small>'}</div>
+      <div class="rl-b" style="grid-template-columns:repeat(${nc},1fr)">${ms.map(m => { const p = pOf(P, m.pid); return `<div class="rp ${m === lead && m.rank + m.apt > 0 ? 'lead' : ''} ${m.cool ? 'cool' : ''}" data-pid="${m.pid}">${avH(p, 'md')}<b>${esc(p.name)}</b>${r < 4 ? `<i class="rp-d">${Array.from({length: m.tot}, (_, k) => `<u class="${k < m.apt ? 'on' : ''}"></u>`).join('')}${m.gate ? `<em>${m.open ? '🔓' : '🔒'}</em>` : ''}</i>` : ''}</div>`; }).join('') || '<p class="rl-e">—</p>'}</div></div>`; };
+  const C = P.club; const fin = R.endAt ? `<div class="rfin">🪑 ${esc(pOf(P, R.first).name)} ha llegado a la silla · los demás tienen hasta el final de este bloque</div>` : '';
+  return `<div class="race"><div class="race-h"><div><div class="rkick">La carrera hacia la silla</div><h1>${R.first ? '¿Quién más llegará?' : '¿Quién llegará primero?'}</h1></div><div class="chub-cd"><small>${C.next ? 'Después: ' + esc(C.next) : ''}</small>${cdH(P, V.t1)}</div></div>
+    ${fin}<div class="race-t">${cols.map(lane).join('<div class="rl-arrow">›</div>')}</div><div class="race-f">${((C.feed || []).slice(0, 3)).map(f => `<span><i>${f.ic}</i>${esc(f.t)}</span>`).join('')}</div></div>`; }
+function tvRaceBrief(P, V){ return `<div class="ccall brief rbrief"><div class="rkick">Las reglas de la carrera</div><h1>Llega el primero a la silla</h1>
+  <div class="rbr"><div><b>1</b><h3>4 aptitudes por rango</h3><p>Tu móvil te va dando las pruebas una a una: conocer gente, fotos, manipular y observar.</p></div><div><b>2</b><h3>La reliquia</h3><p>Al final de cada rango hay una reliquia con candado. Se abre con las aptitudes hechas y la experiencia suficiente.</p></div><div><b>3</b><h3>La silla</h3><p>Quien llegue primero tendrá 10 minutos de ventaja. Después, la final.</p></div></div>
+  <p>La carrera empieza en</p><div class="bigcd">${cdH(P, V.t1)}</div></div>`; }
+{ const _tvR = tvClub; tvClub = function(P, v){ const C = P.club; const V = C && C.v; if (P.race && V){ if (V.k === 'ops') return tvRaceH(P, V); if (V.k === 'brief') return tvRaceBrief(P, V); } return _tvR(P, v); }; }
+// textos del móvil adaptados a la carrera
+{ const _shR = sideH; sideH = function(P, me){ let h = _shR(P, me); if (!(me.club && me.club.race)) return h; return h.replace('<b>Encargo suelto</b><span>No forma parte del camino: solo suma experiencia</span>', '<b>📜 Encargos del Ojo</b><span>Suman XP para abrir el candado de la reliquia</span>').replace(/Misión secundaria · /g, ''); }; }
+{ const _chR = clubH; clubH = function(P, me, tOn){ const h = _chR(P, me, tOn); if (!(me.club && me.club.race) || !P.race) return h; const R = P.race;
+    const sc = m => m.rank * 1000 + (m.gate ? 600 : 0) + m.apt * 100 + Math.min(99, m.xp / 50); const all = R.members.slice().sort((a, b) => sc(b) - sc(a));
+    const lb = `<div class="rlb"><div class="rlb-h">🏁 Clasificación de la carrera</div>${all.map((m, i) => { const p = pOf(P, m.pid); return `<div class="rlb-r ${m.pid === me.pid ? 'me' : ''}"><i>${i + 1}</i>${avH(p, 'sm')}<b>${esc(p.name)}</b><small>${m.rank >= 4 ? '🪑 En la silla' : `${RANKS[m.rank].ic} ${esc(RANKS[m.rank].n.replace(/^(El|La) /, ''))} · ${m.gate ? 'reliquia' : m.apt + '/' + m.tot}`}</small></div>`; }).join('')}</div>`;
+    return lb + h; }; }
+{ const _nhR2 = nocheHead; nocheHead = function(me, P){ let h = _nhR2(me, P); const c = me.club; if (!(c && c.race) || !P.race) return h; const R = c.race;
+    const sc = m => m.rank * 1000 + (m.gate ? 600 : 0) + m.apt * 100 + Math.min(99, m.xp / 50); const pos = P.race.members.slice().sort((a, b) => sc(b) - sc(a)).findIndex(m => m.pid === me.pid) + 1;
+    const nx = c.rank >= 4 ? '🪑 Has llegado a la silla' : R.atGate ? (R.open ? '🔓 Reliquia desbloqueada' : `🔒 Reliquia: ${c.xp.toLocaleString('es-ES')}/${R.req.toLocaleString('es-ES')} XP`) : `Aptitudes ${R.aptDone}/${R.aptTot} · ${c.xp.toLocaleString('es-ES')} XP`;
+    return h.replace(/(<div class="nx[^"]*">)[^<]*/, `$1${nx}`).replace(/Siguiente: [^<]*/, nx).replace('</header>', `<div class="rpos">${pos ? `<b>${pos}º</b><small>de ${P.race.members.length}</small>` : ''}</div></header>`); }; }
+{ const _cdR = codeH; codeH = function(P, me){ const h = _cdR(P, me); if (!(me.club && me.club.race)) return h; return h.replace(/Vale para todo: el de una persona \(3 cifras\), una tarjeta escondida \(PALABRA-00\) o el del libro de firmas de la Trastienda \(T0000\)\./, 'Escribe aquí el código de 3 cifras de la persona que tengas delante. Los códigos de cartas y reliquias se escriben en la propia misión.'); }; }
 
 // ================= RELIQUIAS Y MATERIAL PARA IMPRIMIR =================
 const SITE_URL = () => location.origin + location.pathname;
