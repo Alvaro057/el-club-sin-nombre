@@ -1335,6 +1335,23 @@ body.v-cam,body.v-exp{background:#07090b;color:#d7e3e8;font-family:var(--sans,sy
 .cere.blind.rev h1{font-family:var(--disp);font-size:7vh;margin:1vh 0}.bl-nums{display:flex;gap:8vw;justify-content:center;margin:2vh 0}.bl-nums small{display:block;font-size:2.2vh;color:var(--mute);letter-spacing:.3vh;text-transform:uppercase}.bl-nums b{font-family:var(--disp);font-size:14vh;line-height:1;color:var(--gold2)}
 .bl-nums b.cnt{animation:blPop 3.2s ease-out both}@keyframes blPop{0%,80%{opacity:0;transform:scale(.6)}100%{opacity:1;transform:none}}
 .bl-v{font-family:var(--disp);font-size:5vh;animation:blPop 3.6s ease-out both}.bl-v.over{color:#e0586b}.bl-v.exact{color:#5fc48c}.bl-prev{display:flex;gap:3vw;justify-content:center;margin-top:3vh;color:var(--mute);font-size:2.2vh}
+
+/* clasificación en la tele */
+.trk .race-h{margin-bottom:1.4vh}
+.trk-st{display:flex;align-items:center;justify-content:center;gap:.8vw;margin-bottom:2vh}.trk-s{display:flex;align-items:center;gap:.6vw;padding:.8vh 1.2vw;border:1px solid rgba(212,175,106,.18);border-radius:99px;opacity:.45;font-size:1.9vh}.trk-s.on{opacity:1;border-color:rgba(212,175,106,.45);background:rgba(212,175,106,.06)}.trk-s span{font-size:2.2vh}.trk-s em{font-style:normal;font-family:var(--disp);font-size:2.4vh;color:var(--gold2);min-width:1.4vw;text-align:center}.trk-ar{color:var(--mute);font-style:normal;font-size:2.4vh}
+.trk-l{flex:1;min-height:0;display:grid;grid-template-rows:repeat(var(--rows),minmax(0,1fr));grid-auto-flow:column;gap:1vh 2.2vw;width:min(62vw,100%);margin:0 auto;max-height:66vh}.trk-l.two{width:100%;grid-template-columns:1fr 1fr}
+.trk-r{position:relative;display:flex;align-items:center;gap:1.1vw;padding:0 1.4vw;border:1px solid rgba(255,255,255,.07);border-radius:1.4vh;background:linear-gradient(90deg,rgba(255,255,255,.045),rgba(255,255,255,.015));min-height:0;max-height:10vh;will-change:transform}
+.trk-r.top{border-color:rgba(212,175,106,.55);background:linear-gradient(90deg,rgba(212,175,106,.16),rgba(212,175,106,.03))}.trk-r.top .trk-p{color:var(--gold2)}.trk-r.cool{opacity:.6}.trk-r.moving{z-index:2;box-shadow:0 1vh 3vh rgba(0,0,0,.5)}
+.trk-p{font-style:normal;font-family:var(--disp);font-size:3.4vh;width:2.6vw;text-align:center;color:var(--ink,#eee)}
+.trk-mv{width:1.2vw;font-size:1.8vh;text-align:center}.trk-mv.up{color:#6fcf8e;animation:trkMv 1.2s ease-in-out 3}.trk-mv.down{color:#e07a6a;animation:trkMv 1.2s ease-in-out 3}@keyframes trkMv{50%{opacity:.25}}
+.trk-r .av{flex:none}.trk-m{flex:1;min-width:0;display:flex;flex-direction:column;gap:.4vh}.trk-m b{font-size:2.6vh;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.trk-m small{font-size:1.6vh;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trk-b{display:block;height:.8vh;border-radius:1vh;background:rgba(255,255,255,.08);overflow:hidden}.trk-b i{display:block;height:100%;border-radius:1vh;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width 1s ease}
+.trk-g{font-style:normal;font-size:2.8vh;width:2.6vw;text-align:center}
+.trk .race-f .trk-fin{color:var(--gold2)}
+.rlb-g{grid-column:3;display:flex;align-items:center;gap:8px}.rlb-b{flex:1;height:5px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden}.rlb-b i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2))}.rlb-g em{font-style:normal;font-size:13px}.rlb-r{grid-template-rows:auto auto auto}.rlb-n{margin:8px 4px 0;font-size:12.5px;color:var(--mute)}
+.rlb-r i,.rlb-r .av{grid-row:1/4}
+.trk-l{position:relative}.trk-s b{font-family:inherit;letter-spacing:.02em;text-transform:none;font-size:1.8vh;white-space:nowrap;font-weight:600}
+.trk-m b,.trk-m small{text-transform:none;letter-spacing:.01em}.trk-m b{font-family:var(--disp);font-size:2.8vh}.trk-m small{font-family:inherit;font-size:1.7vh}
 </style></head><body><div id="app"></div><div id="toast"></div>
 <script>
 // =====================================================================
@@ -4853,7 +4870,7 @@ function nocheHead(me, P){ const c = me.club; const pct = c.next ? Math.min(100,
   return `<header class="phh noche2">${avH(me, 'md')}<div class="phh-n"><b>${esc(me.name)}</b><span class="rk-mini">${RANKS[c.rank].n}${c.fallen ? ' · caído' : ''}</span><div class="hxp"><i style="width:${pct}%"></i></div><span class="hxl">${P.phase === 'lobby' ? 'La noche aún no ha empezado' : nx}</span></div><div class="phh-s"><span class="fch"><b>${me.fichas}</b><small>fichas</small></span>${me.host && P.phase !== 'lobby' ? '<button class="menub" data-menu="1" aria-label="Menú del anfitrión">⋯</button>' : ''}</div></header>`; }
 // el cuestionario en el móvil, una pregunta cada vez
 function quizH(me){ const c = me.club; const q = c.q || {}; const test = PH.ctx && PH.ctx.mode === 'local'; const list = QS.filter(Q => q[Q.k] == null && !q['_s_' + Q.k] && !q['_o_' + Q.k]);
-  if (!PH.quizGo) return `<div class="pc quizin"><div class="stampc">EXPEDIENTE</div><h2>Tu admisión</h2><p>Antes de cruzar la puerta, el club necesita conocerte. Son ${QS.length} preguntas rápidas. Hay que responderlas todas para entrar${test ? ' (en el modo de prueba puedes saltártelas)' : ''}.</p><p class="muted">Algunas respuestas podrán aparecer durante la noche en las pruebas de la noche. Nada más.</p><button class="btn gold wide huge" data-cq="go">Empezar</button>${test ? '<button class="lnk" data-cq="later">Ahora no</button>' : ''}</div>`;
+  if (!PH.quizGo) return `<div class="pc quizin"><div class="stampc">EXPEDIENTE</div><h2>Tu admisión</h2><p>Antes de cruzar la puerta, el club necesita conocerte. Son ${QS.length} preguntas rápidas. Hay que responderlas todas para entrar${test ? ' (en el modo de prueba puedes saltártelas)' : ''}.</p><p class="muted">Algunas respuestas podrán salir en las pruebas de la noche. Nada más.</p><button class="btn gold wide huge" data-cq="go">Empezar</button>${test ? '<button class="lnk" data-cq="later">Ahora no</button>' : ''}</div>`;
   const Q = list[0]; if (!Q) return `<div class="pc quizin"><div class="stampc ok">ADMITIDO</div><h2>Expediente completo</h2><p>Bienvenido al club. Empiezas como <b>El Desconocido</b>.</p><button class="btn gold wide huge" data-cq="done">Abrir mi expediente</button></div>`;
   const i = QS.indexOf(Q) + 1; return `<div class="pc quizin"><div class="qprog"><i style="width:${Math.round((QS.length - list.length) / QS.length * 100)}%"></i></div><small class="muted">Pregunta ${i} de ${QS.length}</small><h2>${esc(Q.q)}</h2>
     ${Q.text ? `<textarea id="cqtxt" class="field" rows="3" maxlength="140" placeholder="Escribe aquí"></textarea><button class="btn gold wide" data-cq="txt" data-k="${Q.k}">Siguiente</button>` : `<div class="qopts">${Q.o.map((o, j) => `<button class="qo" data-cq="opt" data-k="${Q.k}" data-v="${j}">${esc(o[0])}</button>`).join('')}</div>${PH.qOther === Q.k ? `<div class="codein"><input class="field" id="cqother" maxlength="60" placeholder="Tu respuesta"><button class="btn gold" data-cq="othergo" data-k="${Q.k}">Siguiente</button></div>` : `<button class="qo qother" data-cq="other" data-k="${Q.k}">Otra respuesta…</button>`}`}
@@ -6486,7 +6503,29 @@ for (const k of ['danger', 'house', 'purga']){ const j = INTRO.findIndex(x => x.
     P.race = {first: C.race.first, seat: C.race.seat, endAt: C.race.endAt || 0, members: memberIds(S).map(p => { const m = cm(S, p); const N = m.path[m.node];
       return {pid: p, rank: m.rank, xp: m.xp, apt: m.path.filter(n => n.r === m.rank && !n.gate && n.st === 'done').length, tot: m.path.filter(n => n.r === m.rank && !n.gate).length, gate: !!(N && N.gate), open: gateOpen(S, m), cool: !!(m.cool && m.cool > NOW())}; })};
     return P; }; }
-function tvRaceH(P, V){ const R = P.race; const cols = [0, 1, 2, 3, 4];
+// orden de la clasificación = el mismo que decide la final (rango y luego XP) y progreso hacia la siguiente reliquia (sin cifras)
+const rSort = (a, b) => b.rank - a.rank || b.xp - a.xp;
+function rProg(m){ if (m.rank >= 4 || (m.gate && m.open)) return 1; const lo = RACE.xp[m.rank], hi = RACE.xp[m.rank + 1]; const fx = Math.max(0, Math.min(1, (m.xp - lo) / Math.max(1, hi - lo))); const fa = m.tot ? m.apt / m.tot : 0; return Math.min(.96, .5 * fa + .5 * fx); }
+const rLock = m => m.rank >= 4 ? '👁️' : m.gate && m.open ? '🔓' : m.cool ? '⏳' : '🔒';
+const TVR = {pos: {}, mv: {}};
+function tvRaceH(P, V){ return tvTrackH(P, V); }
+function tvTrackH(P, V){ const R = P.race; const C = P.club; const all = R.members.slice().sort(rSort); const now = Date.now();
+  all.forEach((m, i) => { const was = TVR.pos[m.pid]; if (was != null && was !== i) TVR.mv[m.pid] = {d: was > i ? 'up' : 'down', until: now + 12000}; TVR.pos[m.pid] = i; });
+  const rows = all.length > 7 ? Math.ceil(all.length / 2) : all.length;
+  const steps = [0, 1, 2, 3, 4].map(r => { const n = all.filter(m => Math.min(4, m.rank) === r).length; return `<div class="trk-s ${n ? 'on' : ''}"><span>${r < 4 ? RANKS[r].ic : '👁️'}</span><b>${esc(r < 4 ? RANKS[r].n : 'El Círculo Interno')}</b><em>${n}</em></div>`; }).join('<i class="trk-ar">›</i>');
+  const row = (m, i) => { const p = pOf(P, m.pid); const mv = TVR.mv[m.pid]; const r = Math.min(4, m.rank);
+    return `<div class="trk-r ${i < 3 ? 'top' : ''} ${m.cool ? 'cool' : ''}" data-pid="${m.pid}"><i class="trk-p">${i + 1}</i><span class="trk-mv ${mv && mv.until > now ? mv.d : ''}">${mv && mv.until > now ? (mv.d === 'up' ? '▲' : '▼') : ''}</span>${avH(p, 'md')}<div class="trk-m"><b>${esc(p.name)}</b><small>${r < 4 ? RANKS[r].ic : '👁️'} ${esc(r < 4 ? RANKS[r].n : 'El Círculo Interno')}${r < 4 ? ` · ${m.gate ? 'ante la reliquia' : `${m.apt}/${m.tot} aptitudes`}` : ''}</small><span class="trk-b"><i style="width:${Math.round(rProg(m) * 100)}%"></i></span></div><em class="trk-g">${rLock(m)}</em></div>`; };
+  return `<div class="race trk"><div class="race-h"><div><div class="rkick">La escalada · Clasificación</div><h1>¿Quién llegará más alto?</h1></div><div class="chub-cd"><small>${C.next ? 'Después: ' + esc(C.next) : ''}</small>${cdH(P, V.t1)}</div></div>
+    <div class="trk-st">${steps}</div><div class="trk-l ${rows < all.length ? 'two' : ''}" style="--rows:${rows}">${all.map(row).join('')}</div>
+    <div class="race-f"><span class="trk-fin"><i>🏆</i>Los 3 primeros van a la final</span>${((C.feed || []).slice(0, 2)).map(f => `<span><i>${f.ic}</i>${esc(f.t)}</span>`).join('')}</div></div>`; }
+// la tele anima los cambios de puesto (las filas se deslizan a su nuevo sitio)
+if (typeof MutationObserver !== 'undefined' && typeof document !== 'undefined' && document.querySelector && document.querySelector('body')){ const TOPS = {}; const SEEN = new WeakSet();
+  new MutationObserver(() => { const rows = [...document.querySelectorAll('.trk-r[data-pid]')].filter(el => !SEEN.has(el)); if (!rows.length) return;
+    rows.forEach(el => { SEEN.add(el); const id = el.dataset.pid, n = [el.offsetLeft, el.offsetTop], o = TOPS[id]; TOPS[id] = n;
+      if (!o || (Math.abs(o[0] - n[0]) < 2 && Math.abs(o[1] - n[1]) < 2)) return;
+      el.style.transition = 'none'; el.style.transform = `translate(${o[0] - n[0]}px,${o[1] - n[1]}px)`; el.classList.add('moving'); void el.offsetWidth;
+      requestAnimationFrame(() => { el.style.transition = 'transform 1.1s cubic-bezier(.2,.8,.2,1)'; el.style.transform = ''; setTimeout(() => el.classList.remove('moving'), 1200); }); }); }).observe(document.body, {childList: true, subtree: true}); }
+function tvRaceH_old(P, V){ const R = P.race; const cols = [0, 1, 2, 3, 4];
   const score = m => m.rank * 1000 + (m.gate ? 600 : 0) + m.apt * 100 + Math.min(99, m.xp / 50);
   const all = R.members.slice().sort((a, b) => score(b) - score(a)); const lead = all[0];
   const lane = r => { const ms = all.filter(m => Math.min(4, m.rank) === r);
@@ -6502,12 +6541,14 @@ function tvRaceBrief(P, V){ return `<div class="ccall brief rbrief"><div class="
 // textos del móvil adaptados a la carrera
 { const _shR = sideH; sideH = function(P, me){ let h = _shR(P, me); if (!(me.club && me.club.race)) return h; return h.replace('<b>Encargo suelto</b><span>No forma parte del camino: solo suma experiencia</span>', '<b>📜 Encargos del Ojo</b><span>Suman XP para abrir el candado de la reliquia</span>').replace(/Misión secundaria · /g, ''); }; }
 { const _chR = clubH; clubH = function(P, me, tOn){ const h = _chR(P, me, tOn); if (!(me.club && me.club.race) || !P.race) return h; const R = P.race;
-    const sc = m => m.rank * 1000 + (m.gate ? 600 : 0) + m.apt * 100 + Math.min(99, m.xp / 50); const all = R.members.slice().sort((a, b) => sc(b) - sc(a));
-    const lb = `<div class="rlb"><div class="rlb-h">🏁 Clasificación de la noche</div>${all.map((m, i) => { const p = pOf(P, m.pid); return `<div class="rlb-r ${m.pid === me.pid ? 'me' : ''}"><i>${i + 1}</i>${avH(p, 'sm')}<b>${esc(p.name)}</b><small>${m.rank >= 4 ? '👁️ Círculo Interno' : `${RANKS[m.rank].ic} ${esc(RANKS[m.rank].n.replace(/^(El|La) /, ''))} · ${m.gate ? 'reliquia' : m.apt + '/' + m.tot}`}</small></div>`; }).join('')}</div>`;
+    const all = R.members.slice().sort(rSort);
+    const lb = `<div class="rlb"><div class="rlb-h">🏁 Clasificación de la noche</div>${all.map((m, i) => { const p = pOf(P, m.pid); return `<div class="rlb-r ${m.pid === me.pid ? 'me' : ''}"><i>${i + 1}</i>${avH(p, 'sm')}<b>${esc(p.name)}</b><small>${m.rank >= 4 ? '👁️ Círculo Interno' : `${RANKS[m.rank].ic} ${esc(RANKS[m.rank].n.replace(/^(El|La) /, ''))} · ${m.gate ? 'ante la reliquia' : m.apt + '/' + m.tot + ' aptitudes'}`}</small><span class="rlb-g"><span class="rlb-b"><i style="width:${Math.round(rProg(m) * 100)}%"></i></span><em>${rLock(m)}</em></span></div>`; }).join('')}<p class="rlb-n">Los 3 primeros van a la final.</p></div>`;
     return lb + h; }; }
 { const _nhR2 = nocheHead; nocheHead = function(me, P){ let h = _nhR2(me, P); const c = me.club; if (!(c && c.race) || !P.race) return h; const R = c.race;
-    const sc = m => m.rank * 1000 + (m.gate ? 600 : 0) + m.apt * 100 + Math.min(99, m.xp / 50); const pos = P.race.members.slice().sort((a, b) => sc(b) - sc(a)).findIndex(m => m.pid === me.pid) + 1;
-    const nx = c.rank >= 4 ? '👁️ Estás en el Círculo Interno' : R.atGate ? (R.open ? '🔓 Reliquia desbloqueada' : `🔒 Reliquia: ${c.xp.toLocaleString('es-ES')}/${R.req.toLocaleString('es-ES')} XP`) : `Aptitudes ${R.aptDone}/${R.aptTot} · ${c.xp.toLocaleString('es-ES')} XP`;
+    const pos = P.race.members.slice().sort(rSort).findIndex(m => m.pid === me.pid) + 1; const f = n => n.toLocaleString('es-ES');
+    const pm = {rank: c.rank, xp: c.xp, apt: R.aptDone, tot: R.aptTot, gate: R.atGate, open: R.open}; const pct = Math.round(rProg(pm) * 100);
+    const nx = c.rank >= 4 ? '👁️ Estás en el Círculo Interno' : `${R.atGate && R.open ? '🔓' : '🔒'} ${RANKS[c.rank].gate} · ${f(c.xp)}/${f(R.req)} XP · ${R.aptDone}/${R.aptTot} aptitudes`;
+    h = h.replace(/(<div class="hxp[^"]*"><i style="width:)\d+%/, `$1${pct}%`);
     return h.replace(/(<div class="nx[^"]*">)[^<]*/, `$1${nx}`).replace(/Siguiente: [^<]*/, nx).replace('</header>', `<div class="rpos">${pos ? `<b>${pos}º</b><small>de ${P.race.members.length}</small>` : ''}</div></header>`); }; }
 { const _cdR = codeH; codeH = function(P, me){ const h = _cdR(P, me); if (!(me.club && me.club.race)) return h; return h.replace(/Vale para todo: el de una persona \(3 cifras\), una tarjeta escondida \(PALABRA-00\) o el del libro de firmas de la Trastienda \(T0000\)\./, 'Escribe aquí el código de 3 cifras de la persona que tengas delante. Los códigos de cartas y reliquias se escriben en la propia misión.'); }; }
 // menú del anfitrión: fuera los eventos que ya no existen
