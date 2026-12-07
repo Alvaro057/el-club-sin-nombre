@@ -1326,6 +1326,9 @@ body.v-cam,body.v-exp{background:#07090b;color:#d7e3e8;font-family:var(--sans,sy
 .rlb-r i{grid-row:1/3;font-style:normal;color:var(--mute);font-weight:700;text-align:center}.rlb-r .av{grid-row:1/3}.rlb-r b{font-size:15px}.rlb-r small{color:var(--mute);font-size:12.5px}.rlb-r.me{background:rgba(212,175,106,.1);border-radius:10px}
 .rpos{position:absolute;right:62px;top:14px;text-align:center;line-height:1}.rpos b{display:block;font-family:var(--disp);font-size:20px;color:var(--gold2)}.rpos small{font-size:10px;color:var(--mute)}
 .phh.noche2{position:relative}
+.ag-img img{display:block;width:100%;height:auto}.agthumb{display:block;margin:10px 0;border:3px solid #8a6a33;border-radius:8px;overflow:hidden;position:relative;text-decoration:none}.agthumb img{display:block;width:100%;height:auto}.agthumb span{position:absolute;left:0;right:0;bottom:0;padding:6px;background:rgba(0,0,0,.65);color:var(--cream);font-size:13px;text-align:center}
+.fp-code{font-family:'Courier New',monospace;font-weight:700;font-size:22mm;letter-spacing:4mm;border:1mm solid #8a6a33;padding:4mm 10mm;border-radius:3mm}.fp-s{font-size:5mm!important;color:#444}
+.psheet.one{display:flex;align-items:center;justify-content:center}.agcopy.v{border:4mm solid #8a6a33;outline:0.8mm solid #c9a45c;display:block;position:relative;width:180mm}.agcopy.v img{display:block;width:100%;height:auto}.agcopy.v .agc-code{font-size:7mm}
 </style></head><body><div id="app"></div><div id="toast"></div>
 <script>
 // =====================================================================
@@ -6292,7 +6295,7 @@ function raceMk(S, pid, ty, gate){ const m = cm(S, pid); const nm = p => S.playe
     case 'carta0': case 'carta1': case 'carta2': case 'carta3': { const K = raceCards(S, pid); const v = +ty.slice(-1); const ex = RCARDS.find(c => c.code === K.ex);
       const want = [`la carta exacta: ${rcardName(ex)}`, `una carta de color ${K.col}`, `una carta de ${CARD_S.find(s => s[0] === K.suit)[1]} ${K.suit}`, `una carta con el número ${K.num === 'A' ? 'as' : K.num}`][v];
       return Object.assign(base, {need: 'rcard', cv: v, t: ['La carta exacta', 'El color', 'El palo', 'El número'][v], d: `Hay cartas escondidas por la casa. Encuentra ${want} y escribe el código que lleva impreso.`}); }
-    case 'aguila': return Object.assign(base, {need: 'rcode', t: 'Reliquia: Ojo de Águila', d: 'Busca el marco dorado y escanea su QR: verás una imagen. Por la casa hay varias copias casi idénticas, pero solo una es exacta. Encuéntrala y escribe su código. Si fallas, 5 minutos de espera.'});
+    case 'aguila': return Object.assign(base, {need: 'rcode', stage: 0, t: 'Reliquia: Ojo de Águila', d: 'Busca el marco del fundador y escribe aquí el código que tiene. Verás su retrato: por la casa hay varias copias casi idénticas, pero solo una es exacta. Si fallas la copia, 5 minutos de espera.'});
     case 'camaras': return Object.assign(base, {need: 'rcode', t: 'Reliquia: Cámaras de seguridad', d: 'Ve al ordenador de la Sala de vigilancia. Revisa las grabaciones y las declaraciones y resuelve el caso. Si fallas, 5 minutos de espera.'});
     case 'sello': return Object.assign(base, {need: 'rclaimrank', t: 'El sello del Ojo', d: 'Has demostrado lo que vales. Reclama el sello del Ojo para subir de rango.'});
     case 'silla': return Object.assign(base, {need: 'rclaimrank', t: 'La silla', d: 'Solo te queda un paso. Ve al salón, siéntate en la silla de la Corporación y reclámala.'});
@@ -6328,6 +6331,7 @@ const gateOpen = (S, m) => m.xp >= gateReq(S, m);
         const ok = [c.code === K.ex, c.col === K.col, c.s === K.suit, c.v === K.num][x.cv]; if (ok) return misDone(S, pid, x, `${rcardName(c)}`), true; misFail(S, pid, x, `Esa carta (${rcardName(c)}) no es la que buscabas`); return true; }
       case 'rcode': { const x = misOf(a.mid); if (!x || x.need !== 'rcode') return false; if (!gateOpen(S, m)) { flash(S, pid, `Necesitas ${gateReq(S, m)} XP para intentar la reliquia`, false); return true; }
         const v = String(a.v || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); const R = RELIQ[x.ty]; if (!R) return false;
+        if (x.ty === 'aguila' && !x.stage){ if (normTxt(String(a.v || '')).replace(/[^a-z0-9]/gi, '').toUpperCase() === 'HALCON'){ x.stage = 1; flash(S, pid, '🦅 Marco encontrado: mira el retrato y busca la copia exacta'); } else flash(S, pid, 'Ese no es el código del marco', false); return true; }
         if (R.ok(S, pid, v)){ feed(S, `${me.name} ha superado la reliquia ${x.t.replace('Reliquia: ', '')}`, '🏺'); return misDone(S, pid, x), true; }
         if (R.valid && !R.valid(v)){ flash(S, pid, 'Ese código no existe. Míralo bien.', false); return true; }
         misFail(S, pid, x, 'Respuesta incorrecta'); return true; }
@@ -6411,7 +6415,7 @@ function raceMisCard(P, me, x, side){ const c = me.club; const id = x.id; let ui
     case 'rclaim': ui = x.wait ? `<div class="rwait">⏳ Esperando a que ${esc(x.tgName || '')} lo confirme en su móvil…</div>` : cxB({a: 'rclaim', mid: id}, esc(x.okTxt || '¡Hecho!'), 'btn gold wide'); break;
     case 'askq': ui = x.sent ? `<div class="qcard sent">«${esc(x.q)}»</div><div class="rwait">⏳ Enviada. Esperando la respuesta de ${esc(x.tgName || '')}…</div>` : `<div class="qcard">«${esc(x.q)}»</div><div class="row2">${cxB({a: 'qsend', mid: id}, 'Enviar pregunta', 'btn gold')}${cxB({a: 'qswap', mid: id}, '↻ Otra', 'btn')}</div>`; break;
     case 'rcard': ui = rtIn(id, 'rcard', 'Código de la carta', 3); break;
-    case 'rcode': ui = c.race && !c.race.open ? raceLockH(c) : `${x.ty === 'camaras' ? '<p class="muted">Cuando resuelvas el caso, escribe aquí el código de la solución.</p>' : ''}${rtIn(id, 'rcode', x.ty === 'aguila' ? 'Código de la copia (ej. K4)' : 'Código', 8)}`; break;
+    case 'rcode': ui = c.race && !c.race.open ? raceLockH(c) : x.ty === 'aguila' ? (x.stage ? `<a class="agthumb" href="${location.pathname}#aguila" target="_blank"><img src="reliquia/fundador.jpg" alt="El fundador"><span>Toca para verlo en grande</span></a>${rtIn(id, 'rcode', 'Código de la copia (ej. K4)', 4)}` : rtIn(id, 'rcode', 'Código del marco', 10)) : `${x.ty === 'camaras' ? '<p class="muted">Cuando resuelvas el caso, escribe aquí el código del culpable.</p>' : ''}${rtIn(id, 'rcode', 'Código', 8)}`; break;
     case 'rclaimrank': ui = c.race && !c.race.open ? raceLockH(c) : cxB({a: 'rrank', mid: id}, x.ty === 'silla' ? '🪑 Reclamar la silla' : '🔏 Reclamar el sello', 'btn gold wide'); break;
     default: return null; }
   return `<div class="mis rmis ${x.gate ? 'gate' : ''}"><div class="mis-h"><span class="mis-ic">${x.ic}</span><div><small>${side ? 'Encargo del Ojo' : x.gate ? 'Reliquia' : esc(x.cat)}</small><b>${esc(x.t)}</b></div>${x.xp ? `<em>+${x.xp} XP</em>` : ''}</div><p>${esc(x.d)}</p>${ui}</div>`; }
@@ -6444,7 +6448,7 @@ if (typeof document !== 'undefined' && document.addEventListener) document.addEv
 
 { const _nhC = nocheHead; nocheHead = function(me, P){ let h = _nhC(me, P); if (me.club && me.club.race) h = h.replace(/<button class="fch fbtn[^>]*>[\s\S]*?<\/button>/, '').replace(/Siguiente: la prueba[^<]*/, 'Siguiente: la reliquia'); return h; }; }
 // herramientas del anfitrión: material de la carrera
-{ const _taR = tvAdmision; tvAdmision = function(P){ const h = _taR(P); return h.replace(/(<div class="lob-tools[^"]*">)/, `$1<a class="tool" href="${location.pathname}#imprimir" target="_blank">🖨️ Material para imprimir</a><a class="tool" href="${location.pathname}#camaras" target="_blank">📹 Sala de vigilancia</a><a class="tool" href="${location.pathname}#aguila" target="_blank">🦅 Ojo de Águila</a>`); }; }
+{ const _taR = tvAdmision; tvAdmision = function(P){ const h = _taR(P); return h.replace(/(<div class="lob-tools[^"]*">)/, `$1<a class="tool" href="${location.pathname}#imprimir" target="_blank">🖨️ Material para imprimir</a><a class="tool" href="${location.pathname}#camaras" target="_blank">📹 Sala de vigilancia</a><a class="tool" href="${location.pathname}#aguila" target="_blank">🦅 Retrato del fundador</a>`); }; }
 
 // ================= LA TELE: el mapa de la carrera =================
 Object.assign(INTRO.find(x => x.v === 'chair') || {}, {h: 'La silla vacía', say: 'En lo más alto de la Corporación hay una silla. Quien se sienta en ella, manda. Esta noche ha quedado vacía.'});
@@ -6524,22 +6528,19 @@ function aguilaSVG(code){ const d = code === 'REF' ? {} : (AG_DIFF[code] || {});
   <g transform="translate(170 214)"><path d="M0 34 h30 v-6 h-4 c2 -10 -2 -20 -10 -26 c-8 2 -14 8 -14 16 l6 4 c-2 4 -4 6 -8 8 Z" fill="#1d1712" stroke="#c9a45c" stroke-width="1"/></g>
   <g transform="translate(110 250)"><ellipse cx="0" cy="0" rx="22" ry="6" fill="#1a1109"/><rect x="-18" y="-16" width="36" height="14" rx="3" fill="#6b1d24"/><text x="0" y="-6" font-size="8" text-anchor="middle" fill="#e8d6a8" font-family="serif">CSN</text></g>
   </svg>`; }
-// la pantalla que abre el QR del marco
+const AG_FRAME = 'HALCON';
+const AG_IMG = 'reliquia/fundador.jpg';
 function bootAguila(){ document.body.className = 'v-ag';
-  $('#app').innerHTML = `<div class="ag-ref"><div class="ag-k">🦅 Reliquia · Ojo de Águila</div><h1>El estudio del fundador</h1><div class="ag-img">${aguilaSVG('REF')}</div>
-    <p>Por la casa hay varias copias de esta imagen. Solo una es exacta: las demás tienen un detalle cambiado. Encuéntrala y escribe su código en tu móvil.</p><p class="muted">Si te equivocas, 5 minutos de penalización. Mira bien.</p></div>`; }
-
-// ---------- material para imprimir ----------
+  $('#app').innerHTML = `<div class="ag-ref"><div class="ag-k">🦅 Reliquia · Ojo de Águila</div><h1>El fundador, 1926</h1><div class="ag-img"><img src="${AG_IMG}" alt="Retrato del fundador"></div>
+    <p>Por la casa hay varias copias de este retrato. Solo una es exacta: las demás tienen un detalle cambiado. Encuéntrala y escribe su código en tu móvil.</p><p class="muted">Si te equivocas, 5 minutos de penalización.</p></div>`; }
 function bootPrint(){ document.body.className = 'v-print';
   const suitCol = c => c.col === 'rojo' ? '#b3202e' : '#141414';
   const cards = RCARDS.map(c => `<div class="ccard" style="color:${suitCol(c)}"><div class="pc-tl"><b>${c.v}</b><i>${c.s}</i></div><div class="pc-m">${c.s}</div><div class="pc-code">${c.code}</div><div class="pc-br"><b>${c.v}</b><i>${c.s}</i></div></div>`).join('');
-  const copies = Object.keys(AG_DIFF).map(code => `<div class="agcopy"><div class="agc-img">${aguilaSVG(code)}</div><div class="agc-code">${code}</div></div>`).join('');
-  $('#app').innerHTML = `<div class="prt-bar no-print"><b>Material de la carrera</b><span>Imprime con «Ajustar a la página» desactivado y márgenes por defecto.</span><button class="btn gold" onclick="window.print()">🖨️ Imprimir</button></div>
+  $('#app').innerHTML = `<div class="prt-bar no-print"><b>Material de la carrera</b><span>Imprime en A4, a color, con «Gráficos de fondo» activado.</span><button class="btn gold" onclick="window.print()">🖨️ Imprimir</button></div>
   <section class="psheet"><h2 class="sh-t">Observador · 16 cartas <small>Recórtalas y escóndelas por la casa (a la vista pero discretas)</small></h2><div class="ccards">${cards}</div></section>
-  <section class="psheet"><div class="frame-poster"><div class="fp-k">El Club Sin Nombre</div><h1>🦅 Ojo de Águila</h1><p>Escanea el código. Encuentra en la casa la copia exacta.</p><div class="fp-qr" id="qr-ag"></div><small>Reliquia del primer rango</small></div></section>
-  ${[0, 2, 4].map(i => `<section class="psheet two">${Object.keys(AG_DIFF).slice(i, i + 2).map(code => `<div class="agcopy"><div class="agc-img">${aguilaSVG(code)}</div><div class="agc-code">${code}</div></div>`).join('')}</section>`).join('')}
-  <section class="psheet no-print"><h2 class="sh-t">Chuleta (no imprimir)</h2><p>La copia exacta del Ojo de Águila es la <b>${AGUILA.ok}</b>. Diferencias: K4 reloj, M7 libro de abajo, T9 llave girada, X5 vela más corta, Z3 pupila del ojo.</p></section>`;
-  loadQR().then(() => { const el = $('#qr-ag'); if (el) el.innerHTML = qrSvg(SITE_URL() + '#aguila') || '<p>(Sin conexión: el QR no ha cargado)</p>'; }); }
+  <section class="psheet"><div class="frame-poster"><div class="fp-k">El Club Sin Nombre · 1926</div><h1>🦅 Ojo de Águila</h1><p>Has encontrado el marco del fundador. Escribe este código en la reliquia de tu móvil:</p><div class="fp-code">${AG_FRAME}</div><p class="fp-s">Después, busca por la casa la copia exacta de su retrato.</p><small>Reliquia del primer rango</small></div></section>
+  ${Object.keys(AG_DIFF).map(code => `<section class="psheet one"><div class="agcopy v"><img src="reliquia/copia-${code}.jpg" alt=""><div class="agc-code">${code}</div></div></section>`).join('')}
+  <section class="psheet no-print"><h2 class="sh-t">Chuleta (no imprimir)</h2><p>Código del marco: <b>${AG_FRAME}</b>. La copia exacta es la <b>${AGUILA.ok}</b>. Diferencias: K4 pañuelo del bolsillo azul · M7 sin la corona del cuadro · T9 corbata verde · X5 sin el broche de la solapa · Z3 le falta un botón del chaleco.</p></section>`; }
 
 // ---------- Cámaras de seguridad: el caso de la Llave del Fundador ----------
 const CAM_T = ['22:30', '22:45', '23:00', '23:15', '23:30', '23:45'];
