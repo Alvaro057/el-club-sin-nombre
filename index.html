@@ -7025,10 +7025,13 @@ async function bootTV(ctx){
   if (!S.hostKey) S.hostKey = hostKeyNew();
   else if (!S.pause && !['lobby', 'final'].includes(S.phase) && S.savedAt) S.pause = {at: S.savedAt};
   // tras recargar, el tiempo en pausa o de desconexión no cuenta
-  E = new Engine(HUB, ctx, S); window.__E = E; try { const g = JSON.parse(localStorage.getItem('ccsn-guests') || 'null'); if (g && g.length && !(E.S.club && E.S.club.guests && E.S.club.guests.length)) setTimeout(() => E.host('guests', {names: g}), 300); } catch {}
+  const startE = async S => { E = new Engine(HUB, ctx, S); window.__E = E; E.onChange = () => renderTV(E); await E.start(); };
+  try { await startE(S); }
+  catch (e){ if (/Supabase/.test(String(e && e.message))) throw e; console.error('Partida guardada incompatible', e);
+    try { localStorage.setItem('ccsn-S-' + ctx.room + '-antigua', localStorage.getItem('ccsn-S-' + ctx.room) || ''); localStorage.removeItem('ccsn-S-' + ctx.room); } catch {}
+    S = newState(ctx.room, ctx.mode); S.hostKey = hostKeyNew(); await startE(S); setTimeout(() => toast('La partida guardada en esta tele era de una versión anterior y no se podía abrir. He empezado la sala limpia.', 9000), 1500); }
+  try { const g = JSON.parse(localStorage.getItem('ccsn-guests') || 'null'); if (g && g.length && !(E.S.club && E.S.club.guests && E.S.club.guests.length)) setTimeout(() => E.host('guests', {names: g}), 300); } catch {}
   JOINURL = linkFor('p', ctx);
-  E.onChange = () => renderTV(E);
-  await E.start();
   requestAnimationFrame(timerLoop);
   bindHost(); formAutoLoad();
 }
@@ -7082,7 +7085,7 @@ window.addEventListener('DOMContentLoaded', async () => {
     if (view === 'expedientes') return bootExpedientes();
     if (view === 'p'){ const ctx = ctxFromURL(p); if (ctx) return await bootPlayer(ctx, p); return phCodeScreen(); }
     landing();
-  } catch (e){ console.error(e); $('#app').innerHTML = `<div class="land">${logoH('big')}<h2>No se pudo conectar</h2><p class="tagline">Revisa la conexión a internet y vuelve a intentarlo.</p><button class="btn gold" onclick="location.reload()">Reintentar</button></div>`; }
+  } catch (e){ console.error(e); $('#app').innerHTML = `<div class="land">${logoH('big')}<h2>No se pudo conectar</h2><p class="tagline">Revisa la conexión a internet y vuelve a intentarlo.</p><small class="muted">${esc(String(e && e.message || e).slice(0, 160))}</small><button class="btn gold" onclick="location.reload()">Reintentar</button></div>`; }
 });
 window.addEventListener('hashchange', () => location.reload());
 
