@@ -1386,6 +1386,32 @@ body.v-rq{background:#0b0806;color:#f3e6c4;overflow:hidden}#rqroot{position:fixe
 .rqshelf{display:grid;grid-template-columns:repeat(5,1fr);gap:2vh 2vw;padding:3vh 4vw;align-content:center}.rqbt{display:flex;flex-direction:column;align-items:center;gap:.6vh;text-align:center}.rqbt svg{height:18vh;filter:drop-shadow(0 1vh 1.4vh rgba(0,0,0,.6))}.rqbt b{font-family:Georgia,serif;font-size:4.4vh;color:var(--gold2);line-height:1}.rqbt span{font-size:2.1vh;line-height:1.15;max-width:16vw}.rqbt.dim svg{height:22vh;opacity:.7}.rqclosed .rqshelf{grid-template-columns:repeat(10,1fr);padding:0 4vw}
 .rqfeed{display:flex;gap:2vw;justify-content:center;padding:2vh 3vw;border-top:1px solid rgba(201,164,92,.3);min-height:11vh}.rqf{display:flex;align-items:center;gap:.8vw;font-size:2vh}.rqf b{font-family:var(--disp);font-size:2.4vh}.rqf span{opacity:.75}.rqf.ko span{color:#e07a6a}.rqcup{height:7vh}
 .rqpop{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(8,5,3,.88);animation:rqpop .5s ease-out}.rqpop .rqcup{height:34vh}.rqpop h1{font-family:var(--disp);font-size:8vh;margin:1vh 0;color:var(--gold2)}.rqpop p{font-size:4vh;margin:0}.rqpop.ko p{color:#e07a6a}
+/* casino más grande */
+.rqcas header{padding:1.2vh 2.4vw}.rqcas header>span{font-size:4.2vh}.rqcode b{font-size:5.6vh}
+.rqt{gap:1.2vh;padding:1.6vh 1.6vw 1.4vh;justify-content:flex-start}.rqt h2{font-size:4.4vh}.rqt-st{font-size:3.4vh;min-height:4.4vh}.rqcd{font-size:4.4vh}
+.rqwheel{width:min(56vh,40vw);height:min(56vh,40vw)}.rqwh-p{font-size:4.6vh;top:-3.6vh}.rqnumbig{width:20vh;height:20vh;font-size:11vh}
+.rqcards{height:min(56vh,40vw);gap:2.4vw}.rqbig{width:min(30vh,18vw);height:min(42vh,25vw);border-radius:2vh}.rqbig b{font-size:min(17vh,10vw)}.rqbig i{font-size:min(11vh,6.5vw)}.rqbig.back{font-size:14vh}.rqcards .rqarr{font-size:7vh}
+.rqhist{gap:.6vw;min-height:4.4vh}.rqhist i{min-width:4.4vh;font-size:2.6vh;padding:.5vh .6vw}
+.rqseats{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:1vh 1vw;margin-top:auto}.rqs{display:flex;align-items:center;gap:.9vw;padding:1vh 1.4vw;border-radius:99px;font-size:2.6vh;border:1px solid rgba(201,164,92,.35)}.rqs b{font-size:3vh}.rqs em{min-width:0;font-size:2.6vh}.rqempty{font-size:2.8vh}
+/* letra más grande y clara */
+body.v-ph .rpos small{font-size:12.5px}
+body.v-ph .nowbar small{font-size:13px}body.v-ph .nowbar b{font-size:14.5px}body.v-ph .nowbar em{font-size:14px}
+body.v-ph .cz-t small{font-size:12.5px;letter-spacing:.06em}
+body.v-ph .hxl{font-size:13px;line-height:1.3;white-space:normal}
+body.v-ph .rk-mini{font-size:13.5px}
+body.v-ph .sidebox-h span{font-size:13.5px}
+body.v-ph .rr-h small{font-size:13.5px}
+body.v-ph .mis-h small{font-size:13px}body.v-ph .mis-h em{font-size:14px}body.v-ph .mis p{font-size:16px;line-height:1.45}
+body.v-ph .rlb-r small{font-size:14px}body.v-ph .rlb-r b{font-size:16px}body.v-ph .rlb-n{font-size:14px}
+body.v-ph .muted.sm{font-size:13.5px}body.v-ph .enc small{font-size:14px}
+body.v-ph .rqchips small{font-size:13.5px}body.v-ph .rqtab>small{font-size:13.5px}body.v-ph .rqo small{font-size:12.5px}
+body.v-ph .inb p{font-size:15px;line-height:1.4}body.v-ph .inb b{font-size:16px}
+.trk-m small{font-size:2.15vh}.trk-s b{font-size:2.15vh}.trk .race-f span{font-size:2.3vh}.trk .rkick{font-size:2.2vh}
+.rqs em.w{color:#6fcf8e;font-weight:700}.rqs em.l{color:#e07a6a;font-weight:700}
+.rqwheel{margin-top:2.6vh}
+.rqbt span{font-size:2.6vh;font-weight:600;color:#f3e6c4}.rqbt b{font-size:5vh}.rqf{font-size:2.6vh}.rqf b{font-size:3vh}
+body.v-ph .rk-mini{font-size:13.5px!important}
+.trk .race-f{gap:2.4vw;justify-content:center}.trk .race-f span{letter-spacing:.01em;text-transform:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:2.5vh;max-width:30vw}.trk .race-f .trk-fin{font-weight:700}
 </style></head><body><div id="app"></div><div id="toast"></div>
 <script>
 // =====================================================================
@@ -6556,7 +6582,7 @@ function tvTrackH(P, V){ const R = P.race; const C = P.club; const all = R.membe
     return `<div class="trk-r ${i < 3 ? 'top' : ''} ${m.cool ? 'cool' : ''}" data-pid="${m.pid}"><i class="trk-p">${i + 1}</i><span class="trk-mv ${mv && mv.until > now ? mv.d : ''}">${mv && mv.until > now ? (mv.d === 'up' ? '▲' : '▼') : ''}</span>${avH(p, 'md')}<div class="trk-m"><b>${esc(p.name)}</b><small>${r < 4 ? RANKS[r].ic : '👁️'} ${esc(r < 4 ? RANKS[r].n : 'El Círculo Interno')}${r < 4 ? ` · ${m.gate ? 'ante la reliquia' : `${m.apt}/${m.tot} aptitudes`}` : ''}</small><span class="trk-b"><i style="width:${Math.round(rProg(m) * 100)}%"></i></span></div><em class="trk-g">${rLock(m)}</em></div>`; };
   return `<div class="race trk"><div class="race-h"><div><div class="rkick">La escalada · Clasificación</div><h1>¿Quién llegará más alto?</h1></div><div class="chub-cd"><small>${C.next ? 'Después: ' + esc(C.next) : ''}</small>${cdH(P, V.t1)}</div></div>
     <div class="trk-st">${steps}</div><div class="trk-l ${rows < all.length ? 'two' : ''}" style="--rows:${rows}">${all.map(row).join('')}</div>
-    <div class="race-f"><span class="trk-fin"><i>🏆</i>Los 3 primeros van a la final</span>${((C.feed || []).slice(0, 2)).map(f => `<span><i>${f.ic}</i>${esc(f.t)}</span>`).join('')}</div></div>`; }
+    <div class="race-f"><span class="trk-fin"><i>🏆</i>Los 3 primeros van a la final</span>${((C.feed || []).slice(0, 2)).map(f => `<span><i>${f.ic}</i>${esc(String(f.t).replace(' a El ', ' al '))}</span>`).join('')}</div></div>`; }
 // la tele anima los cambios de puesto (las filas se deslizan a su nuevo sitio)
 if (typeof MutationObserver !== 'undefined' && typeof document !== 'undefined' && document.querySelector && document.querySelector('body')){ const TOPS = {}; const SEEN = new WeakSet();
   new MutationObserver(() => { const rows = [...document.querySelectorAll('.trk-r[data-pid]')].filter(el => !SEEN.has(el)); if (!rows.length) return;
@@ -6586,7 +6612,7 @@ function tvRaceBrief(P, V){ return `<div class="ccall brief rbrief"><div class="
 { const _nhR2 = nocheHead; nocheHead = function(me, P){ let h = _nhR2(me, P); const c = me.club; if (!(c && c.race) || !P.race) return h; const R = c.race;
     const pos = P.race.members.slice().sort(rSort).findIndex(m => m.pid === me.pid) + 1; const f = n => n.toLocaleString('es-ES');
     const pm = {rank: c.rank, xp: c.xp, apt: R.aptDone, tot: R.aptTot, gate: R.atGate, open: R.open}; const pct = Math.round(rProg(pm) * 100);
-    const nx = c.rank >= 4 ? '👁️ Estás en el Círculo Interno' : `${R.atGate && R.open ? '🔓' : '🔒'} ${(() => { const G = (c.path || []).find(N => N.gate && N.r === c.rank); return G && typeof rqName === 'function' ? rqName(G.gty) : 'Reliquia'; })()} · ${f(c.xp)}/${f(R.req)} XP · ${R.aptDone}/${R.aptTot} aptitudes`;
+    const nx = c.rank >= 4 ? '👁️ Estás en el Círculo Interno' : `${R.atGate && R.open ? '🔓' : '🔒'} ${(() => { const G = (c.path || []).find(N => N.gate && N.r === c.rank); return G && typeof rqName === 'function' ? rqName(G.gty) : 'Reliquia'; })()}<br>${f(c.xp)}/${f(R.req)} XP · ${R.aptDone}/${R.aptTot} aptitudes`;
     h = h.replace(/(<div class="hxp[^"]*"><i style="width:)\d+%/, `$1${pct}%`);
     return h.replace(/(<div class="nx[^"]*">)[^<]*/, `$1${nx}`).replace(/Siguiente: [^<]*/, nx).replace('</header>', `<div class="rpos">${pos ? `<b>${pos}º</b><small>de ${P.race.members.length}</small>` : ''}</div></header>`); }; }
 { const _cdR = codeH; codeH = function(P, me){ const h = _cdR(P, me); if (!(me.club && me.club.race)) return h; return h.replace(/Vale para todo: el de una persona \(3 cifras\), una tarjeta escondida \(PALABRA-00\) o el del libro de firmas de la Trastienda \(T0000\)\./, 'Escribe aquí el código de 3 cifras de la persona que tengas delante. Los códigos de cartas y reliquias se escriben en la propia misión.'); }; }
@@ -6894,7 +6920,7 @@ const RQ_WORDER = [0, 32, 15, 19, 4, 21, 2, 25, 17, 34, 6, 27, 13, 36, 11, 30, 8
 function rqCasScreen(){ const P = PH.pub; const root = $('#rqroot'); if (!root) return;
   if (!P || !P.rq || !P.rq.on || !P.rq.code){ if (RQV.key !== 'closed'){ RQV.key = 'closed'; root.innerHTML = rqClosedH('casino'); } return; }
   const R = P.rq; const [T0, T1] = R.t; const key = JSON.stringify([R.code, T0 && [T0.st, T0.n, T0.hist, T0.seats], T1 && [T1.st, T1.card, T1.next, T1.seats]]); if (key === RQV.key) return; const prevSt = RQV.st0; RQV.key = key; RQV.st0 = T0.st;
-  const seatsH = T => T.seats.length ? T.seats.map(s => `<div class="rqs"><b>${esc(s.name)}</b><span>${s.chips} 🪙</span><em>${s.b ? (s.b.win != null ? (s.b.win ? `+${s.b.win}` : `−${s.b.a}`) : `${s.b.a} a ${T.k === 'ruleta' ? RQ_RBETS.find(b => b[0] === s.b.o)[1] : s.b.o === 'up' ? 'mayor' : 'menor'}`) : (T.st === 'bet' ? 'pensando…' : '')}</em></div>`).join('') : '<p class="rqempty">Mesa libre</p>';
+  const seatsH = T => T.seats.length ? T.seats.map(s => `<div class="rqs"><b>${esc(s.name)}</b><span>${s.chips} 🪙</span><em class="${s.b && s.b.win != null ? (s.b.win ? 'w' : 'l') : ''}">${s.b ? (s.b.win != null ? (s.b.win ? `+${s.b.win}` : `−${s.b.a}`) : `${s.b.a} a ${T.k === 'ruleta' ? RQ_RBETS.find(b => b[0] === s.b.o)[1] : s.b.o === 'up' ? 'mayor' : 'menor'}`) : (T.st === 'bet' ? 'pensando…' : '')}</em></div>`).join('') : '<p class="rqempty">Mesa libre</p>';
   const st = (T, txt) => T.st === 'idle' ? 'Esperando jugadores' : T.st === 'bet' ? `Hagan juego <b class="rqcd" data-ends="${T.t1}"></b>` : txt;
   const card = c => c ? `<div class="rqbig ${'♥♦'.includes(c.s) ? 'red' : ''}"><b>${rqCV(c.v)}</b><i>${c.s}</i></div>` : '<div class="rqbig back"></div>';
   const res0 = T0.st === 'rev' && T0.n != null ? `<div class="rqnumbig ${T0.n === 0 ? 'verde' : RQ_RED.includes(T0.n) ? 'rojo' : 'negro'}">${T0.n}</div>` : '';
