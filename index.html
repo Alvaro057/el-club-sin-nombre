@@ -1353,6 +1353,39 @@ body.v-cam,body.v-exp{background:#07090b;color:#d7e3e8;font-family:var(--sans,sy
 .trk-l{position:relative}.trk-s b{font-family:inherit;letter-spacing:.02em;text-transform:none;font-size:1.8vh;white-space:nowrap;font-weight:600}
 .trk-m b,.trk-m small{text-transform:none;letter-spacing:.01em}.trk-m b{font-family:var(--disp);font-size:2.8vh}.trk-m small{font-family:inherit;font-size:1.7vh}
 .hm-time{margin:6px 0;padding:8px 0;border-top:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.08);display:flex;flex-direction:column;gap:8px}.hm-late{margin:0;color:#e9b44c;font-weight:600;text-align:center}
+/* ===== reliquias v2: móvil ===== */
+.rqchips{display:flex;align-items:center;gap:12px;margin:10px 0}.rqchips div{display:flex;flex-direction:column;line-height:1}.rqchips b{font-family:var(--disp);font-size:30px;color:var(--gold2)}.rqchips small{color:var(--mute);font-size:12px}
+.rqbar{flex:1;display:block;height:8px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden}.rqbar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .4s}.rqbar.big{height:14px;margin:14px 0}
+.rqtab{border:1px solid rgba(212,175,106,.25);border-radius:14px;padding:12px;background:radial-gradient(circle at 50% 0,rgba(31,122,74,.25),rgba(0,0,0,0) 70%);margin-bottom:8px}.rqtab>small{display:block;color:var(--mute);margin-bottom:6px}
+.rqh{margin:10px 0 6px;font-weight:600}.rqamt{display:flex;gap:6px;margin-bottom:10px}.rqamt button{flex:1;padding:8px 0;border-radius:10px;border:1px solid rgba(212,175,106,.3);background:transparent;color:inherit;font-weight:700}.rqamt button.on{background:var(--gold);color:#1a1208;border-color:var(--gold)}
+.rqopts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.rqo{padding:12px 4px;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:inherit;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px}.rqo small{font-weight:400;color:var(--mute);font-size:11px}.rqo.rojo{background:#7d1820}.rqo.negro{background:#161616}
+.rqwait{padding:16px 6px;text-align:center;color:var(--mute)}.rqwait.spin{font-size:18px;color:var(--gold2)}
+.rqres{display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px}.rqres .ok{color:#6fcf8e;font-size:20px}.rqres .ko{color:#e07a6a;font-size:18px}
+.rqnum{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-family:var(--disp);font-size:30px;color:#fff;border:2px solid var(--gold)}.rqnum.rojo{background:#9e1b22}.rqnum.negro{background:#141414}.rqnum.verde{background:#1f7a4a}
+.rqmm{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding:8px 0}.rqmm p{width:100%;text-align:center;margin:6px 0 0}.rqcard{width:58px;height:82px;border-radius:8px;background:#f6efe0;color:#111;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--disp);font-size:28px;line-height:1}.rqcard i{font-style:normal;font-size:22px}.rqcard.red{color:#b0121e}.rqarr{font-size:22px;color:var(--gold2)}
+.muted.sm{font-size:12px}
+.rqrec small{display:block;font-size:11px;color:var(--mute);margin-bottom:4px;font-style:normal}
+.rqbots{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:10px 0 12px}.rqb{aspect-ratio:1;border-radius:12px;border:1px solid rgba(212,175,106,.3);background:rgba(255,255,255,.03);color:var(--gold2);font-family:Georgia,serif;font-size:26px}.rqb.on{background:var(--gold);color:#1a1208;box-shadow:0 0 0 3px rgba(233,196,106,.3)}
+.rqsafe{font-size:46px;text-align:center;margin:6px 0}
+#rqov{position:fixed;inset:0;z-index:999;background:radial-gradient(circle at 50% 30%,#2b1d10,#0c0906);display:flex;align-items:center;justify-content:center;padding:20px}.rqov-in{width:100%;max-width:420px;text-align:center;display:flex;flex-direction:column;gap:12px}.rqov-in h2{font-family:var(--disp);color:var(--gold2);margin:0}.rqov-in p{margin:0;color:#d8ccb4}
+.rqglass{width:180px;height:240px;margin:0 auto;display:block}.rqmsg{color:var(--gold2)!important;font-weight:600}.rqhold{user-select:none;-webkit-user-select:none;touch-action:none}
+/* ===== reliquias v2: pantallas ===== */
+body.v-rq{background:#0b0806;color:#f3e6c4;overflow:hidden}#rqroot{position:fixed;inset:0}
+#rqstart{position:fixed;inset:0;display:grid;place-items:center;background:#0b0806;z-index:5;text-align:center}#rqstart h2{font-family:var(--disp);color:var(--gold2)}
+.rqclosed{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vh;background:radial-gradient(circle at 50% 40%,#1d3a26,#0b0806 70%)}.rqclosed.bar{background:radial-gradient(circle at 50% 30%,#3a2614,#0b0806 70%)}.rqclosed h1{font-family:var(--disp);font-size:6vh;color:var(--gold2);margin:0}.rqclosed p{font-size:2.6vh;opacity:.7;margin:0}
+.rqc-wheel{width:40vh;position:relative;opacity:.55;animation:rqspin 40s linear infinite}@keyframes rqspin{to{transform:rotate(360deg)}}.rqc-wheel .rqwh-p{display:none}
+.rqcas,.rqbar-s{position:absolute;inset:0;display:grid;grid-template-rows:auto 1fr;background:radial-gradient(ellipse at 50% 40%,#17432a,#0b1a10 70%,#070504)}.rqbar-s{grid-template-rows:auto 1fr auto;background:radial-gradient(ellipse at 50% 20%,#3a2614,#120c07 70%)}
+.rqcas header,.rqbar-s header{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;padding:1.6vh 3vw;border-bottom:1px solid rgba(201,164,92,.3)}.rqcas header>span,.rqbar-s header>span{font-family:var(--disp);font-size:3.6vh;color:var(--gold2)}
+.rqcode{text-align:right;font-size:2.2vh}.rqcode b{font-family:var(--disp);font-size:4.6vh;letter-spacing:.18em;color:#fff;margin-left:1vw}.rqcode small{display:block;opacity:.6;font-size:1.6vh}
+.rqcas{grid-template-columns:1fr 1fr}.rqt{display:flex;flex-direction:column;align-items:center;gap:1.4vh;padding:2vh 2vw;min-height:0}.rqt+.rqt{border-left:1px solid rgba(201,164,92,.25)}.rqt h2{font-family:var(--disp);font-size:3.4vh;margin:0;color:#f3e6c4}.rqt-st{font-size:2.4vh;color:var(--gold2);min-height:3vh}.rqcd{font-family:var(--disp);font-size:3vh;margin-left:.6vw}
+.rqwheel{position:relative;width:36vh;height:36vh}.rqwh{width:100%;height:100%}.rqwh-r{transform-origin:0 0}.rqwh-p{position:absolute;top:-2.4vh;left:50%;transform:translateX(-50%);color:#f3e6c4;font-size:3vh}
+.rqnumbig{position:absolute;inset:0;margin:auto;width:13vh;height:13vh;border-radius:50%;display:grid;place-items:center;font-family:var(--disp);font-size:7vh;color:#fff;border:.5vh solid var(--gold2);box-shadow:0 0 4vh rgba(0,0,0,.7);animation:rqpop .5s ease-out}.rqnumbig.rojo{background:#9e1b22}.rqnumbig.negro{background:#141414}.rqnumbig.verde{background:#1f7a4a}@keyframes rqpop{from{transform:scale(.3);opacity:0}}
+.rqhist{display:flex;gap:.5vw;min-height:3.4vh}.rqhist i{font-style:normal;min-width:3.2vh;padding:.3vh .5vw;border-radius:.6vh;text-align:center;font-size:1.8vh;font-weight:700}.rqhist i.rojo{background:#9e1b22}.rqhist i.negro{background:#161616;border:1px solid #444}.rqhist i.verde{background:#1f7a4a}
+.rqcards{display:flex;align-items:center;gap:2vw;height:36vh}.rqbig{width:20vh;height:28vh;border-radius:1.6vh;background:#f6efe0;color:#111;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--disp);box-shadow:0 2vh 4vh rgba(0,0,0,.5);animation:rqpop .4s ease-out}.rqbig b{font-size:11vh;line-height:1}.rqbig i{font-style:normal;font-size:7vh}.rqbig.red{color:#b0121e}.rqbig.back{background:repeating-linear-gradient(45deg,#6b1a1f 0 1.2vh,#561419 1.2vh 2.4vh);border:.6vh solid #f6efe0;color:#f6efe0;font-size:9vh;display:grid;place-items:center}.rqcards .rqarr{font-size:5vh}
+.rqseats{width:100%;display:flex;flex-direction:column;gap:.8vh;margin-top:auto}.rqs{display:grid;grid-template-columns:1fr auto auto;gap:1vw;align-items:center;padding:1vh 1.2vw;border-radius:1vh;background:rgba(0,0,0,.35);font-size:2.2vh}.rqs b{font-family:var(--disp);font-size:2.6vh}.rqs em{font-style:normal;color:var(--gold2);min-width:9vw;text-align:right}.rqempty{opacity:.5;text-align:center;font-size:2.2vh}
+.rqshelf{display:grid;grid-template-columns:repeat(5,1fr);gap:2vh 2vw;padding:3vh 4vw;align-content:center}.rqbt{display:flex;flex-direction:column;align-items:center;gap:.6vh;text-align:center}.rqbt svg{height:18vh;filter:drop-shadow(0 1vh 1.4vh rgba(0,0,0,.6))}.rqbt b{font-family:Georgia,serif;font-size:4.4vh;color:var(--gold2);line-height:1}.rqbt span{font-size:2.1vh;line-height:1.15;max-width:16vw}.rqbt.dim svg{height:22vh;opacity:.7}.rqclosed .rqshelf{grid-template-columns:repeat(10,1fr);padding:0 4vw}
+.rqfeed{display:flex;gap:2vw;justify-content:center;padding:2vh 3vw;border-top:1px solid rgba(201,164,92,.3);min-height:11vh}.rqf{display:flex;align-items:center;gap:.8vw;font-size:2vh}.rqf b{font-family:var(--disp);font-size:2.4vh}.rqf span{opacity:.75}.rqf.ko span{color:#e07a6a}.rqcup{height:7vh}
+.rqpop{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(8,5,3,.88);animation:rqpop .5s ease-out}.rqpop .rqcup{height:34vh}.rqpop h1{font-family:var(--disp);font-size:8vh;margin:1vh 0;color:var(--gold2)}.rqpop p{font-size:4vh;margin:0}.rqpop.ko p{color:#e07a6a}
 </style></head><body><div id="app"></div><div id="toast"></div>
 <script>
 // =====================================================================
@@ -6334,7 +6367,7 @@ const gateOpen = (S, m) => m.xp >= gateReq(S, m);
 // fallar: penalización y otra oportunidad (nunca se salta una aptitud)
 { const _mfR = misFail; misFail = function(S, pid, mis, why){ const C = S.club; const m = cm(S, pid); if (!C || !C.race || !mis || m.side === mis) return _mfR(S, pid, mis, why);
     const N = m.path[m.node]; if (!N || N.mis !== mis) return _mfR(S, pid, mis, why);
-    mis.st = 'failed'; const min = mis.gate ? RACE.gateFailMin : (mis.raceTy === 'adivina' ? RACE.askFailMin : RACE.failMin); m.cool = NOW() + min * 60000; m.coolWhy = why; N.mis = null; N.st = 'locked'; m.node = -1;
+    mis.st = 'failed'; const min = mis.failMin ? mis.failMin : mis.gate ? RACE.gateFailMin : (mis.raceTy === 'adivina' ? RACE.askFailMin : RACE.failMin); m.cool = NOW() + min * 60000; m.coolWhy = why; N.mis = null; N.st = 'locked'; m.node = -1;
     flash(S, pid, `✖ ${why} · ${min} min de espera`, false); m.log.unshift({t: mis.t, ic: mis.ic, ok: false, at: NOW()}); }; }
 
 // ---------- encuentro para preguntar: aceptar, preguntar en persona y confirmar los dos ----------
@@ -6443,6 +6476,7 @@ Object.entries(APT).forEach(([k, l]) => l.forEach(ty => { MIS_INFO[ty] = {cat: A
 // lo que ve cada móvil
 { const _cmR = clubMe; clubMe = function(S, pid){ const M = _cmR(S, pid); const C = S.club; if (!M || !C || !C.race) return M; const m = cm(S, pid);
     const N = m.path[m.node]; const aptDone = m.path.filter(n => n.r === m.rank && !n.gate && n.st === 'done').length, aptTot = m.path.filter(n => n.r === m.rank && !n.gate).length;
+    if (M.path) M.path.forEach((n, i) => { if (m.path[i] && m.path[i].gate) n.gty = m.path[i].ty; });
     M.race = {cool: m.cool && m.cool > NOW() ? vnowC(S) + (m.cool - NOW()) : 0, coolWhy: m.coolWhy || '', req: gateReq(S, m), open: gateOpen(S, m), aptDone, aptTot, atGate: !!(N && N.gate), first: C.race.first ? S.players[C.race.first].name : null, seat: C.race.seat.length};
     if (M.vote && M.vote.k === 'cere') M.vote.q = '¿Quién merece la silla de la Corporación?'; return M; }; }
 
@@ -6477,7 +6511,7 @@ function racePathH(P, me){ const c = me.club; const R = c.race; const al = alert
     const head = `<div class="rr-h ${here ? 'here' : past ? 'past' : ''}"><span class="rr-ic">${RANKS[r].ic}</span><div><b>${esc(RANKS[r].n)}</b><small>${past ? 'Superado' : here ? 'Estás aquí' : 'Bloqueado'}</small></div>${past ? '<em>✓</em>' : ''}</div>`;
     if (!here) return `<div class="rr ${past ? 'past' : 'future'}">${head}</div>`;
     const list = nodes.map(N => { const st = N.now ? 'now' : N.st === 'done' ? 'done' : 'locked'; const ic = N.gate ? '🏺' : N.ic;
-      return `<div class="cz-n ${st} ${N.gate ? 'gate' : ''}"><div class="cz-d">${st === 'done' ? '✓' : ic}</div><div class="cz-b"><div class="cz-t">${N.now ? '<small>Ahora</small>' : st === 'locked' ? (N.gate ? 'Reliquia: ' + esc(RANKS[r].gate) : esc(N.cat || 'Aptitud')) : esc(N.t)}</div>${N.now && c.mis ? misCard(P, me, c.mis, false) : ''}</div></div>`; }).join('');
+      return `<div class="cz-n ${st} ${N.gate ? 'gate' : ''}"><div class="cz-d">${st === 'done' ? '✓' : ic}</div><div class="cz-b"><div class="cz-t">${N.now ? '<small>Ahora</small>' : st === 'locked' ? (N.gate ? 'Reliquia: ' + esc(typeof rqName === 'function' ? rqName(N.gty) : RANKS[r].gate) : esc(N.cat || 'Aptitud')) : esc(N.t)}</div>${N.now && c.mis ? misCard(P, me, c.mis, false) : ''}</div></div>`; }).join('');
     const cool = R && R.cool && !c.mis ? `<div class="rcool"><b>⏳ Penalización</b><p>${esc(R.coolWhy || 'Has fallado.')}</p><div class="rc-t" data-left="${R.cool}"></div></div>` : '';
     return `<div class="rr here">${head}${cool}<div class="cz-nodes">${list}</div></div>`; }).join('');
   const seat = `<div class="rr ${c.rank >= 4 ? 'here past' : 'future'} rseat"><div class="rr-h"><span class="rr-ic">👁️</span><div><b>El Círculo Interno</b><small>${c.rank >= 4 ? '¡Has llegado! Ya eres candidato a la final' : R && R.first ? `${esc(R.first)} ya ha llegado` : 'Nadie ha llegado todavía'}</small></div></div></div>`;
@@ -6494,7 +6528,7 @@ if (typeof document !== 'undefined' && document.addEventListener) document.addEv
 
 { const _nhC = nocheHead; nocheHead = function(me, P){ let h = _nhC(me, P); if (me.club && me.club.race) h = h.replace(/<button class="fch fbtn[^>]*>[\s\S]*?<\/button>/, '').replace(/Siguiente: la prueba[^<]*/, 'Siguiente: la reliquia'); return h; }; }
 // herramientas del anfitrión: material de la carrera
-{ const _taR = tvAdmision; tvAdmision = function(P){ const h = _taR(P); return h.replace(/(<div class="lob-tools[^"]*">)/, `$1<a class="tool" href="${location.pathname}#imprimir" target="_blank">🖨️ Material para imprimir</a><a class="tool" href="${location.pathname}#camaras" target="_blank">📹 Sala de vigilancia</a><a class="tool" href="${location.pathname}#aguila" target="_blank">🦅 Retrato del fundador</a>`); }; }
+{ const _taR = tvAdmision; tvAdmision = function(P){ const h = _taR(P); return h.replace(/(<div class="lob-tools[^"]*">)/, `$1<a class="tool" href="${location.pathname}#imprimir" target="_blank">🖨️ Material para imprimir</a><a class="tool" href="${location.pathname}#mesas?r=${encodeURIComponent(P.room || '')}${P.mode === 'local' ? '&m=local' : ''}" target="_blank">🎰 Pantalla del casino</a><a class="tool" href="${location.pathname}#barra?r=${encodeURIComponent(P.room || '')}${P.mode === 'local' ? '&m=local' : ''}" target="_blank">🍸 Pantalla de la barra</a><a class="tool" href="${location.pathname}#aguila" target="_blank">🦅 Retrato del fundador</a>`); }; }
 
 // ================= LA TELE: el mapa de la carrera =================
 // intro: se mantienen las frases originales (ya tienen voz). Se quitan las dos que ya no encajan (rangos con Iniciado, papeles secretos, estancias y la purga).
@@ -6536,7 +6570,7 @@ function tvRaceH_old(P, V){ const R = P.race; const cols = [0, 1, 2, 3, 4];
   return `<div class="race"><div class="race-h"><div><div class="rkick">La escalada</div><h1>¿Quién llegará más alto?</h1></div><div class="chub-cd"><small>${C.next ? 'Después: ' + esc(C.next) : ''}</small>${cdH(P, V.t1)}</div></div>
     ${fin}<div class="race-t">${cols.map(lane).join('<div class="rl-arrow">›</div>')}</div><div class="race-f">${((C.feed || []).slice(0, 3)).map(f => `<span><i>${f.ic}</i>${esc(f.t)}</span>`).join('')}</div></div>`; }
 function tvRaceBrief(P, V){ return `<div class="ccall brief rbrief"><div class="rkick">Las reglas de la noche</div><h1>Sube lo más alto que puedas</h1>
-  <div class="rbr"><div><b>1</b><h3>3 aptitudes por rango</h3><p>Tu móvil te va dando las pruebas una a una: conocer gente, fotos, manipular y observar.</p></div><div><b>2</b><h3>La reliquia</h3><p>Al final de cada rango hay una reliquia con candado. Se abre con las aptitudes hechas y la experiencia suficiente.</p></div><div><b>3</b><h3>La final</h3><p>Los tres más altos de la noche se juegan la silla. Y el club tendrá mucho que decir.</p></div></div>
+  <div class="rbr"><div><b>1</b><h3>3 aptitudes por rango</h3><p>Tu móvil te va dando las pruebas una a una: conocer gente, fotos, manipular y observar.</p></div><div><b>2</b><h3>La reliquia</h3><p>Al final de cada rango hay una reliquia con candado, y a cada uno le tocan en un orden distinto. Se abre con las aptitudes hechas y la experiencia suficiente.</p></div><div><b>3</b><h3>La final</h3><p>Los tres más altos de la noche se juegan la silla. Y el club tendrá mucho que decir.</p></div></div>
   <p>La noche empieza en</p><div class="bigcd">${cdH(P, V.t1)}</div></div>`; }
 { const _tvR = tvClub; tvClub = function(P, v){ const C = P.club; const V = C && C.v; if (P.race && V){ if (V.k === 'ops') return tvRaceH(P, V); if (V.k === 'brief') return tvRaceBrief(P, V); } return _tvR(P, v); }; }
 // textos del móvil adaptados a la carrera
@@ -6548,7 +6582,7 @@ function tvRaceBrief(P, V){ return `<div class="ccall brief rbrief"><div class="
 { const _nhR2 = nocheHead; nocheHead = function(me, P){ let h = _nhR2(me, P); const c = me.club; if (!(c && c.race) || !P.race) return h; const R = c.race;
     const pos = P.race.members.slice().sort(rSort).findIndex(m => m.pid === me.pid) + 1; const f = n => n.toLocaleString('es-ES');
     const pm = {rank: c.rank, xp: c.xp, apt: R.aptDone, tot: R.aptTot, gate: R.atGate, open: R.open}; const pct = Math.round(rProg(pm) * 100);
-    const nx = c.rank >= 4 ? '👁️ Estás en el Círculo Interno' : `${R.atGate && R.open ? '🔓' : '🔒'} ${RANKS[c.rank].gate} · ${f(c.xp)}/${f(R.req)} XP · ${R.aptDone}/${R.aptTot} aptitudes`;
+    const nx = c.rank >= 4 ? '👁️ Estás en el Círculo Interno' : `${R.atGate && R.open ? '🔓' : '🔒'} ${(() => { const G = (c.path || []).find(N => N.gate && N.r === c.rank); return G && typeof rqName === 'function' ? rqName(G.gty) : 'Reliquia'; })()} · ${f(c.xp)}/${f(R.req)} XP · ${R.aptDone}/${R.aptTot} aptitudes`;
     h = h.replace(/(<div class="hxp[^"]*"><i style="width:)\d+%/, `$1${pct}%`);
     return h.replace(/(<div class="nx[^"]*">)[^<]*/, `$1${nx}`).replace(/Siguiente: [^<]*/, nx).replace('</header>', `<div class="rpos">${pos ? `<b>${pos}º</b><small>de ${P.race.members.length}</small>` : ''}</div></header>`); }; }
 { const _cdR = codeH; codeH = function(P, me){ const h = _cdR(P, me); if (!(me.club && me.club.race)) return h; return h.replace(/Vale para todo: el de una persona \(3 cifras\), una tarjeta escondida \(PALABRA-00\) o el del libro de firmas de la Trastienda \(T0000\)\./, 'Escribe aquí el código de 3 cifras de la persona que tengas delante. Los códigos de cartas y reliquias se escriben en la propia misión.'); }; }
@@ -6625,6 +6659,255 @@ function raceLate(S){ const C = S.club; if (!C || !C.race || !C.dir || C.t0 == n
   if (h && late >= 15 && !(C.lateWarn >= late - 5)){ C.lateWarn = late; pushInbox(S, h, {k: 'late', t: `⏰ La noche va unos ${late} min tarde`, d: 'Puedes recuperarlo sin que se note: quita un minijuego de la próxima parada o acorta esta escalada.'}); } }; }
 { const _pvT = pubView; pubView = function(S){ const P = _pvT(S); if (S.club && S.club.race){ P.late = raceLate(S); P.cutN = (S.club.dir.blocks.slice(S.club.dir.bi + 1).find(b => b.k === 'conv') || {}).cut || 0; } return P; }; }
 { const _ibT = inboxH; inboxH = function(it){ if (it.k === 'late') return `<div class="inb k-rconf"><b>${esc(it.t)}</b><p>${esc(it.d)}</p><div class="row2"><button class="btn gold" data-hop="nless">➖ Un minijuego menos</button><button class="btn" data-hop="nmin5">⏱️ −5 min</button></div></div>`; return _ibT(it); }; }
+
+// ================= reliquias v2: Casino del Círculo, Elixir del fundador y Caja fuerte =================
+// Cada jugador hace Ojo de Águila, Casino y Elixir en un orden distinto (repartido por turnos);
+// la Caja fuerte siempre es la última y se abre con una cifra de cada una de las otras tres.
+// Las salas (pantalla del casino y pantalla de la barra) solo dejan entrar a quien tiene esa reliquia
+// desbloqueada, y antes de empezar la noche solo muestran decoración.
+const RQ = {
+  aguila: {n: 'Ojo de Águila', ic: '🦅', d: 'observación'},
+  rcas: {n: 'El Casino del Círculo', ic: '🎰', d: 'riesgo'},
+  coctel: {n: 'El elixir del fundador', ic: '🍸', d: 'ingenio'},
+  caja: {n: 'La caja fuerte', ic: '🗄️', d: 'constancia'},
+};
+const RQ_ORD = [['aguila', 'rcas', 'coctel'], ['rcas', 'coctel', 'aguila'], ['coctel', 'aguila', 'rcas'], ['aguila', 'coctel', 'rcas'], ['rcas', 'aguila', 'coctel'], ['coctel', 'rcas', 'aguila']];
+const RQ_GOAL = 20, RQ_START = 10;
+RGATE.splice(0, RGATE.length, 'aguila', 'rcas', 'coctel', 'caja');
+RANKS.slice(0, 4).forEach(R => { R.gate = 'Reliquia'; });
+const rqName = ty => (RQ[ty] || {n: 'Reliquia'}).n;
+const rqWord = () => { const c = 'BCDFGHJKLMNPRSTVXZ'; let s = ''; for (let i = 0; i < 4; i++) s += c[rnd(c.length)]; return s; };
+function rqInit(S){ const C = S.club; if (C.rq) return C.rq;
+  C.rq = {code: {casino: rqWord(), barra: rqWord()}, ordI: rnd(6), sec: {},
+    t: [{k: 'ruleta', st: 'idle', t1: 0, n: null, bets: {}, hist: []}, {k: 'mayor', st: 'idle', t1: 0, card: rqCard(), next: null, bets: {}, hist: []}], seat: {}, feed: []};
+  return C.rq; }
+
+// orden de reliquias por jugador y cifras de la caja
+{ const _bpQ = buildPath; buildPath = function(S, pid){ const C = S.club; const m = cm(S, pid);
+    if (C && m){ const R = rqInit(S); if (!m.rord){ m.rord = RQ_ORD[R.ordI % RQ_ORD.length].concat('caja'); R.ordI++; }
+      if (!m.rqd) m.rqd = {aguila: 1 + rnd(9), rcas: 1 + rnd(9), coctel: 1 + rnd(9)}; }
+    _bpQ(S, pid);
+    if (C && m && m.rord && C.race !== false) m.path.forEach(N => { if (N.gate && RGATE.includes(N.ty)) N.ty = m.rord[N.r]; }); }; }
+
+// ---------- misiones de reliquia ----------
+{ const _rmQ = raceMk; raceMk = function(S, pid, ty, gate){ if (!['rcas', 'coctel', 'caja'].includes(ty)) return _rmQ(S, pid, ty, gate);
+    const C = S.club; const base = {id: C.nid++, ty, gate: true, cat: 'Reliquia', ic: RQ[ty].ic, xp: RACE.gate, tries: 0, at: NOW(), st: 'active', apt: null};
+    if (ty === 'rcas') return Object.assign(base, {need: 'rqcas', chips: RQ_START, inside: false, failMin: 3, t: 'Reliquia: El Casino del Círculo', d: `Busca el casino y escribe su código para sentarte. Empiezas con ${RQ_START} fichas: llega a ${RQ_GOAL} jugando en la ruleta o en Mayor o menor. Si te quedas sin fichas, la banca gana y esperas 3 minutos.`});
+    if (ty === 'coctel'){ const rec = rqRecipe(); rqInit(S).sec[pid] = rec; return Object.assign(base, {need: 'rqbar', inside: false, failMin: 3, rtxt: rec.txt, t: 'Reliquia: El elixir del fundador', d: 'Busca la barra del fundador y escribe su código. Descifra la receta, elige las tres botellas, sírvelas sin pasarte y agita la coctelera. Si el Ojo lo rechaza, esperas 3 minutos y te llega otra receta.'}); }
+    return Object.assign(base, {need: 'rqsafe', failMin: 2, t: 'Reliquia: La caja fuerte', d: 'La última puerta. La combinación son tus tres cifras de las reliquias, en este orden: Ojo de Águila, Casino y Elixir. Las tienes guardadas en «Para ti».'}); }; }
+{ const _mkQ = mkMission; mkMission = function(S, pid, ty, gate){ if (S.club && S.club.race && ['rcas', 'coctel', 'caja'].includes(ty)) return raceMk(S, pid, ty, gate); return _mkQ(S, pid, ty, gate); }; }
+
+// al superar una de las tres primeras reliquias, la cifra para la caja
+{ const _mdQ = misDone; misDone = function(S, pid, mis, extra = ''){ const was = mis && mis.st !== 'done'; const r = _mdQ(S, pid, mis, extra);
+    if (was && mis.gate && S.club && S.club.race && RQ[mis.ty] && mis.ty !== 'caja'){ const m = cm(S, pid); const d = (m.rqd || {})[mis.ty];
+      if (d){ pushInbox(S, pid, {k: 'note', t: `🔢 Cifra de la caja: ${RQ[mis.ty].n}`, d: `Tu cifra es el ${d}. Guárdala: la caja fuerte se abre con las tres (Ojo de Águila, Casino y Elixir, en ese orden).`}); flash(S, pid, `${RQ[mis.ty].ic} ¡Reliquia superada! Tu cifra para la caja: ${d}`); } }
+    return r; }; }
+
+// ---------- el casino: ruleta y mayor o menor, mesas compartidas ----------
+const RQ_RED = [1, 3, 5, 7, 9, 12, 14, 16, 18, 19, 21, 23, 25, 27, 30, 32, 34, 36];
+const RQ_RBETS = [['rojo', 'Rojo', 2], ['negro', 'Negro', 2], ['par', 'Par', 2], ['impar', 'Impar', 2], ['bajo', '1 – 18', 2], ['alto', '19 – 36', 2], ['d1', '1.ª docena', 3], ['d2', '2.ª docena', 3], ['d3', '3.ª docena', 3]];
+function rqRWin(o, n){ if (!n) return false; return {rojo: RQ_RED.includes(n), negro: !RQ_RED.includes(n), par: n % 2 === 0, impar: n % 2 === 1, bajo: n <= 18, alto: n >= 19, d1: n <= 12, d2: n > 12 && n <= 24, d3: n > 24}[o]; }
+function rqCard(){ return {v: 1 + rnd(13), s: '♠♥♦♣'[rnd(4)]}; }
+const rqCV = v => ({1: 'A', 11: 'J', 12: 'Q', 13: 'K'})[v] || String(v);
+function rqMult(card, o){ const n = o === 'up' ? 13 - card.v : card.v - 1; if (n <= 0) return 0; return Math.max(1.25, Math.round(1.03 * 13 / n * 4) / 4); }
+const rqCasMis = (S, pid) => { const x = activeMis(S, pid); return x && x.st === 'active' && x.need === 'rqcas' ? x : null; };
+function rqSeated(S, ti){ const R = S.club.rq; return Object.keys(R.seat).filter(p => R.seat[p] === ti && rqCasMis(S, p)); }
+function rqPay(S, T){ const R = S.club.rq; Object.entries(T.bets).forEach(([p, b]) => { const x = rqCasMis(S, p); if (!x) return;
+    let win = 0; if (T.k === 'ruleta'){ if (T.n === 0) win = b.a; else if (rqRWin(b.o, T.n)) win = b.a * b.m; } else { const ok = b.o === 'up' ? T.next.v > T.card.v : T.next.v < T.card.v; if (ok) win = Math.max(b.a + 1, Math.round(b.a * b.m)); }
+    b.win = win; x.chips += win; }); }
+function rqSettle(S){ const R = S.club.rq; Object.keys(R.seat).forEach(p => { const x = rqCasMis(S, p); if (!x){ delete R.seat[p]; return; }
+    const pend = R.t.some(T => T.bets[p] && T.bets[p].win == null);
+    if (x.chips >= RQ_GOAL){ delete R.seat[p]; R.feed.unshift({p, name: S.players[p].name, ok: true, at: NOW(), k: 'casino'}); R.feed = R.feed.slice(0, 8); feed(S, `${S.players[p].name} ha desbancado al Casino del Círculo`, '🎰'); misDone(S, p, x); }
+    else if (x.chips <= 0 && !pend){ delete R.seat[p]; misFail(S, p, x, 'La banca gana: te has quedado sin fichas'); } }); }
+function rqTick(S){ const C = S.club; if (!C || !C.race || !C.rq) return false; const R = C.rq; const v = vnow(S); let ch = false;
+  R.t.forEach((T, ti) => { const n = rqSeated(S, ti).length;
+    if (T.st === 'idle'){ if (n){ T.st = 'bet'; T.t0 = v; T.t1 = v + (T.k === 'ruleta' ? 16000 : 11000); T.bets = {}; ch = true; } return; }
+    if (v < T.t1) return; ch = true;
+    if (T.k === 'ruleta'){
+      if (T.st === 'bet'){ if (!Object.keys(T.bets).length){ T.st = n ? 'bet' : 'idle'; T.t0 = v; T.t1 = v + 16000; return; } T.st = 'spin'; T.n = rnd(37); T.t0 = v; T.t1 = v + 6500; }
+      else if (T.st === 'spin'){ rqPay(S, T); T.hist.unshift(T.n); T.hist = T.hist.slice(0, 10); T.st = 'rev'; T.t0 = v; T.t1 = v + 5000; rqSettle(S); }
+      else { T.st = n ? 'bet' : 'idle'; T.bets = {}; T.t0 = v; T.t1 = v + 16000; } }
+    else {
+      if (T.st === 'bet'){ if (!Object.keys(T.bets).length){ T.st = n ? 'bet' : 'idle'; T.t0 = v; T.t1 = v + 11000; return; } let nx = rqCard(); while (nx.v === T.card.v && nx.s === T.card.s) nx = rqCard(); T.next = nx; rqPay(S, T); T.st = 'rev'; T.t0 = v; T.t1 = v + 4500; rqSettle(S); }
+      else { T.hist.unshift(T.card); T.hist = T.hist.slice(0, 8); T.card = T.next || rqCard(); T.next = null; T.st = n ? 'bet' : 'idle'; T.bets = {}; T.t0 = v; T.t1 = v + 11000; } } });
+  return ch; }
+{ const _ctQ = clubTick; clubTick = function(S){ const ch = _ctQ(S); return rqTick(S) || ch; }; }
+
+// ---------- el elixir: recetas ----------
+const RQ_BOT = [
+  {id: 'G', sym: 'Α', n: 'Ginebra de Londres', col: '#d8e4e8', g: 'claro', c: ['algo transparente que viene de la ciudad de la niebla', 'el licor de los ingleses, claro como el agua']},
+  {id: 'L', sym: 'Β', n: 'Licor de limón', col: '#f0d548', g: 'amarillo', c: ['lo que llora el limonero', 'algo amarillo y ácido']},
+  {id: 'A', sym: 'Γ', n: 'Bíter de Angostura', col: '#6e2716', g: 'marron', c: ['unas gotas amargas que vienen de Venezuela', 'lo más amargo de la barra']},
+  {id: 'V', sym: 'Δ', n: 'Vermut rojo de Turín', col: '#a01f2b', g: 'rojo', c: ['el rojo de la ciudad italiana', 'el aperitivo de los domingos']},
+  {id: 'C', sym: 'Θ', n: 'Licor de café', col: '#3a2215', g: 'marron', c: ['lo que te despierta por la mañana', 'algo negro como la noche']},
+  {id: 'M', sym: 'Λ', n: 'Licor de menta', col: '#3fa66a', g: 'verde', c: ['algo verde que refresca como un caramelo', 'lo que sabe a chicle de hierbabuena']},
+  {id: 'R', sym: 'Σ', n: 'Jarabe de granadina', col: '#c81e5b', g: 'rojo', c: ['el dulce de la fruta llena de granos', 'un rojo muy dulce']},
+  {id: 'B', sym: 'Φ', n: 'Licor de almendra amarga', col: '#caa169', g: 'claro', c: ['lo que huele a almendras… y a veneno', 'el licor de los frutos secos amargos']},
+  {id: 'H', sym: 'Ψ', n: 'Ron de La Habana', col: '#b3631d', g: 'marron', c: ['lo que bebían los piratas del Caribe', 'algo dorado que viene de una isla']},
+  {id: 'X', sym: 'Ω', n: 'Absenta', col: '#86c03c', g: 'verde', c: ['el hada verde de los poetas', 'algo verde que estuvo prohibido']},
+];
+function rqRecipe(){ const need = shuffle(RQ_BOT).slice(0, 3); const rest = RQ_BOT.filter(b => !need.includes(b));
+  const twin = rest.filter(b => need.some(n => n.g === b.g)); const forbid = pick(twin.length ? twin : rest);
+  const c = need.map(b => pick(b.c)); const txt = `Mi elixir lleva ${c[0]}, ${c[1]} y ${c[2]}. Y ni una gota de ${pick(forbid.c)}.`;
+  return {need: need.map(b => b.id), forbid: forbid.id, txt}; }
+
+// ---------- acciones del móvil ----------
+{ const _caQ = clubAct; clubAct = function(S, pid, a){ const C = S.club; if (!C || !C.race || !a || !/^rq/.test(a.a || '')) return _caQ(S, pid, a);
+    const m = cm(S, pid); const R = rqInit(S); const x = activeMis(S, pid); const me = S.players[pid];
+    const deny = msg => { flash(S, pid, msg, false); return true; };
+    if (!C.on || S.phase !== 'club') return deny('Las salas abren cuando empieza la noche');
+    switch (a.a){
+      case 'rqenter': { const code = String(a.v || '').toUpperCase().replace(/[^A-Z]/g, ''); const k = code === R.code.casino ? 'rcas' : code === R.code.barra ? 'coctel' : null;
+        if (!k) return deny('Ese código no abre ninguna sala');
+        if (!x || x.st !== 'active' || x.ty !== k) return deny(`🔒 Acceso denegado. ${RQ[k].n} solo está abierto para quien tiene esa reliquia desbloqueada`);
+        if (!gateOpen(S, m)) return deny(`🔒 Todavía no: te faltan ${gateReq(S, m) - m.xp} XP para esta reliquia`);
+        x.inside = true; flash(S, pid, k === 'rcas' ? '🎰 Bienvenido al Casino del Círculo. Elige mesa' : '🍸 La barra es tuya. Lee la receta y elige las botellas'); return true; }
+      case 'rqsit': { if (!x || x.need !== 'rqcas' || !x.inside) return false; const ti = +a.mesa; if (![0, 1].includes(ti)) return false; if (R.t.some(T => T.bets[pid] && T.bets[pid].win == null)) return deny('Espera a que termine tu apuesta'); R.seat[pid] = ti; return true; }
+      case 'rqbet': { if (!x || x.need !== 'rqcas') return false; const ti = R.seat[pid]; const T = R.t[ti]; if (!T || T.st !== 'bet') return deny('Ahora no se aceptan apuestas');
+        if (T.bets[pid]) return deny('Ya has apostado en esta mano'); const amt = Math.max(1, Math.min(x.chips, Math.floor(+a.n || 1)));
+        if (T.k === 'ruleta'){ const B = RQ_RBETS.find(b => b[0] === a.o); if (!B) return false; T.bets[pid] = {o: a.o, a: amt, m: B[2]}; }
+        else { if (!['up', 'down'].includes(a.o)) return false; const mu = rqMult(T.card, a.o); if (!mu) return deny('Eso es imposible con esta carta'); T.bets[pid] = {o: a.o, a: amt, m: mu}; }
+        x.chips -= amt; return true; }
+      case 'rqserve': { if (!x || x.need !== 'rqbar' || !x.inside) return false; const sec = R.sec[pid]; if (!sec) return false; const ids = [].concat(a.ids || []).map(String);
+        const ok = ids.length === 3 && sec.need.every(i => ids.includes(i)); const col = rqMix(ids);
+        R.feed.unshift({p: pid, name: me.name, ok, col, at: NOW(), k: 'coctel', poison: ids.includes(sec.forbid)}); R.feed = R.feed.slice(0, 8);
+        if (ok){ feed(S, `${me.name} ha preparado el elixir del fundador`, '🍸'); misDone(S, pid, x); }
+        else misFail(S, pid, x, ids.includes(sec.forbid) ? 'Has echado lo prohibido: el Ojo escupe el elixir' : 'Ese no es el elixir del fundador');
+        return true; }
+      case 'rqsafe': { if (!x || x.need !== 'rqsafe') return false; if (!gateOpen(S, m)) return deny(`Te faltan ${gateReq(S, m) - m.xp} XP`); const d = String(a.v || '').replace(/\D/g, ''); const want = `${m.rqd.aguila}${m.rqd.rcas}${m.rqd.coctel}`;
+        if (d.length !== 3) return deny('Son tres cifras'); if (d === want){ feed(S, `${me.name} ha abierto la caja fuerte`, '🗄️'); misDone(S, pid, x); } else misFail(S, pid, x, 'La caja no se abre: combinación incorrecta'); return true; }
+    }
+    return false; }; }
+function rqMix(ids){ const cs = ids.map(i => (RQ_BOT.find(b => b.id === i) || {col: '#888888'}).col); let r = 0, g = 0, b = 0; cs.forEach(c => { r += parseInt(c.slice(1, 3), 16); g += parseInt(c.slice(3, 5), 16); b += parseInt(c.slice(5, 7), 16); });
+  const n = Math.max(1, cs.length); return '#' + [r, g, b].map(v => Math.round(v / n).toString(16).padStart(2, '0')).join(''); }
+
+// ---------- datos para móviles y pantallas ----------
+{ const _pvQ = pubView; pubView = function(S){ const P = _pvQ(S); const C = S.club; if (C && C.race){ const on = !!(C.on && S.phase === 'club'); const R = C.rq;
+    P.rq = {on, code: on && R ? R.code : null, t: R ? R.t.map((T, ti) => ({k: T.k, st: T.st, t0: T.t0, t1: T.t1, n: T.st === 'spin' || T.st === 'rev' ? T.n : null, card: T.card, next: T.next, hist: T.hist,
+      seats: rqSeated(S, ti).map(p => { const b = T.bets[p]; const x = rqCasMis(S, p); return {pid: p, name: S.players[p].name, chips: x ? x.chips : 0, b: b ? {o: b.o, a: b.a, win: b.win} : null}; })})) : [], feed: R ? R.feed.filter(f => NOW() - f.at < 15 * 60000) : []}; } return P; }; }
+{ const _cmQ = clubMe; clubMe = function(S, pid){ const M = _cmQ(S, pid); const C = S.club; if (!M || !C || !C.race) return M; const R = C.rq; const m = cm(S, pid);
+    M.rq = {seat: R && R.seat[pid] != null ? R.seat[pid] : null, ord: (m.rord || []).slice()};
+    if (R){ const T = M.rq.seat != null ? R.t[M.rq.seat] : null; M.rq.bet = T && T.bets[pid] ? T.bets[pid] : null; }
+    return M; }; }
+
+// ================= interfaz en el móvil =================
+const rqBotH = (b, sel) => `<button class="rqb ${sel ? 'on' : ''}" data-rqsel="${b.id}"><span>${b.sym}</span></button>`;
+function rqCasPh(P, me, x){ const id = x.id; const c = me.club; const R = P.rq || {}; const seat = c.rq ? c.rq.seat : null;
+  const prog = `<div class="rqchips"><div><b>${x.chips}</b><small>de ${RQ_GOAL} fichas</small></div><span class="rqbar"><i style="width:${Math.min(100, Math.round(x.chips / RQ_GOAL * 100))}%"></i></span></div>`;
+  if (!x.inside) return `<p class="muted">Busca el casino y escribe el código que verás allí.</p>${rtIn(id, 'rqenter', 'Código del casino', 6)}`;
+  if (seat == null) return `${prog}<p class="muted">Elige mesa. Puedes cambiar cuando quieras.</p><div class="row2">${cxB({a: 'rqsit', mesa: 0}, '🎡 Ruleta', 'btn gold')}${cxB({a: 'rqsit', mesa: 1}, '🃏 Mayor o menor', 'btn gold')}</div>`;
+  const T = (R.t || [])[seat]; if (!T) return prog; const my = c.rq.bet; const amt = Math.min(x.chips, PH.rqAmt || 2);
+  const amts = x.chips > 0 && T.st === 'bet' && !my ? `<div class="rqamt">${[1, 2, 5].filter(n => n <= x.chips).concat(x.chips > 5 ? ['todo'] : []).map(n => `<button class="${(n === 'todo' ? x.chips : n) === amt ? 'on' : ''}" data-rqamt="${n === 'todo' ? x.chips : n}">${n === 'todo' ? 'Todo' : n}</button>`).join('')}</div>` : '';
+  let body = '';
+  if (T.k === 'ruleta'){
+    if (T.st === 'bet' && !my) body = `${barH(T.t0, T.t1)}<p class="rqh">¿A qué apuestas ${amt} ficha${amt > 1 ? 's' : ''}?</p>${amts}<p class="muted sm">Si sale el 0, recuperas lo apostado.</p><div class="rqopts">${RQ_RBETS.map(b => `<button class="rqo ${b[0]}" data-rqb="${b[0]}">${b[1]}<small>x${b[2]}</small></button>`).join('')}</div>`;
+    else if (T.st === 'bet' || T.st === 'idle') body = `<div class="rqwait">${my ? `Has apostado <b>${my.a}</b> a <b>${RQ_RBETS.find(b => b[0] === my.o)[1]}</b>.` : ''} Mira la mesa: la bola sale enseguida.</div>`;
+    else if (T.st === 'spin') body = `<div class="rqwait spin">🎡 La bola gira… mira la mesa</div>`;
+    else { const n = T.n; body = `<div class="rqres"><span class="rqnum ${n === 0 ? 'verde' : RQ_RED.includes(n) ? 'rojo' : 'negro'}">${n}</span>${my ? (n === 0 ? '<b>El cero: recuperas tu apuesta</b>' : my.win ? `<b class="ok">+${my.win} fichas</b>` : `<b class="ko">Pierdes ${my.a}</b>`) : '<small>No apostaste</small>'}</div>`; } }
+  else {
+    const card = cc => `<span class="rqcard ${'♥♦'.includes(cc.s) ? 'red' : ''}">${rqCV(cc.v)}<i>${cc.s}</i></span>`;
+    if (T.st === 'bet' && !my){ const up = rqMult(T.card, 'up'), dn = rqMult(T.card, 'down');
+      body = `${barH(T.t0, T.t1)}<div class="rqmm">${card(T.card)}<p>¿La siguiente será mayor o menor?</p></div>${amts}<div class="row2">${up ? `<button class="btn gold" data-rqb="up">⬆ Mayor <small>x${up}</small></button>` : ''}${dn ? `<button class="btn gold" data-rqb="down">⬇ Menor <small>x${dn}</small></button>` : ''}</div><p class="muted sm">Si sale igual, pierdes.</p>`; }
+    else if (T.st === 'rev' && T.next) body = `<div class="rqmm">${card(T.card)}<span class="rqarr">→</span>${card(T.next)}</div><div class="rqres">${my ? (my.win ? `<b class="ok">+${my.win} fichas</b>` : `<b class="ko">Pierdes ${my.a}</b>`) : '<small>No apostaste</small>'}</div>`;
+    else body = `<div class="rqmm">${card(T.card)}</div><div class="rqwait">${my ? `Has apostado <b>${my.a}</b> a <b>${my.o === 'up' ? 'mayor' : 'menor'}</b>. ` : ''}Mira la mesa.</div>`; }
+  return `${prog}<div class="rqtab"><small>${T.k === 'ruleta' ? '🎡 Mesa de ruleta' : '🃏 Mesa de Mayor o menor'}</small>${body}</div>${cxB({a: 'rqsit', mesa: seat ? 0 : 1}, seat ? 'Cambiar a la ruleta' : 'Cambiar a Mayor o menor', 'lnk')}`; }
+function rqBarPh(P, me, x){ const id = x.id;
+  if (!x.inside) return `<p class="muted">Busca la barra del fundador y escribe el código que verás allí.</p>${rtIn(id, 'rqenter', 'Código de la barra', 6)}`;
+  if (PH.rqMid !== id){ PH.rqMid = id; PH.rqSel = []; }
+  const sel = PH.rqSel; return `<div class="qcard rqrec"><small>La receta del fundador</small>«${esc(x.rtxt || '')}»</div><p class="muted sm">En la barra verás qué botella lleva cada símbolo. Elige tres.</p>
+    <div class="rqbots">${RQ_BOT.map(b => rqBotH(b, sel.includes(b.id))).join('')}</div>
+    <button class="btn gold wide" data-rqshake="1" ${sel.length === 3 ? '' : 'disabled'}>🍸 Coger la coctelera (${sel.length}/3)</button>`; }
+{ const _rmcQ = raceMisCard; raceMisCard = function(P, me, x, side){ if (x && !side){ const c = me.club;
+      if (x.need === 'rqcas' || x.need === 'rqbar' || x.need === 'rqsafe'){
+        const ui = c.race && !c.race.open ? raceLockH(c) : x.need === 'rqcas' ? rqCasPh(P, me, x) : x.need === 'rqbar' ? rqBarPh(P, me, x) : `<div class="rqsafe">🗄️</div>${rtIn(x.id, 'rqsafe', 'Combinación (3 cifras)', 3, true)}`;
+        return `<div class="mis rmis gate rq-${x.ty}"><div class="mis-h"><span class="mis-ic">${x.ic}</span><div><small>Reliquia · ${esc(RQ[x.ty].d)}</small><b>${esc(x.t.replace('Reliquia: ', ''))}</b></div>${x.xp ? `<em>+${x.xp} XP</em>` : ''}</div><p>${esc(x.d)}</p>${ui}</div>`; } }
+    return _rmcQ(P, me, x, side); }; }
+if (typeof document !== 'undefined' && document.addEventListener) document.addEventListener('click', e => { if (!document.body.classList.contains('v-ph')) return; const t = e.target.closest && e.target.closest('[data-rqamt],[data-rqb],[data-rqsel],[data-rqshake]'); if (!t) return;
+  if (t.dataset.rqamt){ PH.rqAmt = +t.dataset.rqamt; PH.lastHTML = ''; phRender(); return; }
+  if (t.dataset.rqb){ const me = PH.me; const x = me && me.club && me.club.mis; const n = Math.min(x ? x.chips : 1, PH.rqAmt || 2); phSend({t: 'club', a: 'rqbet', o: t.dataset.rqb, n}); try { navigator.vibrate && navigator.vibrate(30); } catch {} return; }
+  if (t.dataset.rqsel){ const i = t.dataset.rqsel; PH.rqSel = PH.rqSel || []; if (PH.rqSel.includes(i)) PH.rqSel = PH.rqSel.filter(k => k !== i); else if (PH.rqSel.length < 3) PH.rqSel.push(i); PH.lastHTML = ''; phRender(); return; }
+  if (t.dataset.rqshake){ if ((PH.rqSel || []).length === 3) rqShaker(PH.rqSel.slice()); } });
+
+// ---- la coctelera: servir inclinando el móvil y agitar ----
+function rqShaker(ids){ const bots = ids.map(i => RQ_BOT.find(b => b.id === i)); const ov = document.createElement('div'); ov.id = 'rqov'; document.body.appendChild(ov);
+  const S = {i: 0, lvl: 0, layers: [], marks: [], stage: 'perm', tilt: 0, hold: false, shake: 0, lastA: null, over: false};
+  let top = 0; bots.forEach((b, k) => { top += 22 + Math.random() * 8; S.marks.push(Math.min(92, Math.round(top))); });
+  const ask = async () => { try { if (typeof DeviceOrientationEvent !== 'undefined' && DeviceOrientationEvent.requestPermission) await DeviceOrientationEvent.requestPermission(); } catch {}
+    try { if (typeof DeviceMotionEvent !== 'undefined' && DeviceMotionEvent.requestPermission) await DeviceMotionEvent.requestPermission(); } catch {} S.stage = 'pour'; draw(); };
+  const onOr = e => { if (e.gamma != null) S.tilt = Math.abs(e.gamma); };
+  const onMo = e => { const a = e.accelerationIncludingGravity || e.acceleration; if (!a || S.stage !== 'shake') return; const m = Math.hypot(a.x || 0, a.y || 0, a.z || 0); if (S.lastA != null && Math.abs(m - S.lastA) > 14){ S.shake = Math.min(100, S.shake + 3); try { navigator.vibrate && navigator.vibrate(15); } catch {} } S.lastA = m; };
+  window.addEventListener('deviceorientation', onOr); window.addEventListener('devicemotion', onMo);
+  const close = () => { window.removeEventListener('deviceorientation', onOr); window.removeEventListener('devicemotion', onMo); cancelAnimationFrame(S.raf); ov.remove(); };
+  const glass = () => { let y = 0; const segs = S.layers.map(l => { const h = l.h; const r = `<rect x="22" y="${150 - (y + h) * 1.3}" width="76" height="${h * 1.3}" fill="${l.col}"/>`; y += h; return r; }).join('');
+    const cur = S.stage === 'pour' ? `<rect x="22" y="${150 - (y + S.lvl) * 1.3}" width="76" height="${S.lvl * 1.3}" fill="${bots[S.i].col}"/>` : '';
+    const mk = S.stage === 'pour' ? `<line x1="14" x2="106" y1="${150 - S.marks[S.i] * 1.3}" y2="${150 - S.marks[S.i] * 1.3}" stroke="#e9c46a" stroke-width="2" stroke-dasharray="5 4"/>` : '';
+    const mixed = S.stage !== 'pour' && S.stage !== 'perm' ? `<rect x="22" y="${150 - y * 1.3}" width="76" height="${y * 1.3}" fill="${rqMix(ids)}" opacity="${Math.min(1, .35 + S.shake / 100)}"/>` : '';
+    return `<svg viewBox="0 0 120 160" class="rqglass"><defs><clipPath id="rqcl"><path d="M22 20 L98 20 L94 150 L26 150 Z"/></clipPath></defs><g clip-path="url(#rqcl)">${segs}${cur}${mixed}</g>${mk}<path d="M22 20 L98 20 L94 150 L26 150 Z" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="2.5"/></svg>`; };
+  const draw = () => { const b = bots[S.i]; let h;
+    if (S.stage === 'perm') h = `<h2>La coctelera del fundador</h2><p>Vas a servir las tres botellas inclinando el móvil hacia un lado, como si sirvieras de verdad, y después agitarás la coctelera.</p><button class="btn gold huge wide" id="rqgo">Empezar</button>`;
+    else if (S.stage === 'pour') h = `<h2>Sirve la botella ${b.sym}</h2><p>Inclina el móvil hacia un lado hasta la raya dorada. ¡Sin pasarte!</p>${glass()}<p class="rqmsg">${S.over ? '¡Te has pasado! Vuelve a servir esta botella' : `${S.i + 1} de 3`}</p><button class="btn wide rqhold" id="rqhold">Mantén pulsado para servir</button><button class="btn gold wide" id="rqnext" ${S.lvl > 0 ? '' : 'disabled'}>Listo</button>`;
+    else if (S.stage === 'shake') h = `<h2>¡Agita la coctelera!</h2><p>Agita el móvil con fuerza (o toca el botón muy rápido).</p>${glass()}<span class="rqbar big"><i style="width:${S.shake}%"></i></span><button class="btn wide" id="rqtap">Agitar</button>`;
+    else if (S.stage === 'serve') h = `<h2>El elixir está listo</h2>${glass()}<p>Sírvelo al Ojo. Si es el del fundador, la reliquia es tuya.</p><button class="btn gold huge wide" id="rqserve">Servir al Ojo</button><button class="lnk" id="rqx">Cancelar</button>`;
+    else h = `<h2>El Ojo está catando…</h2>${glass()}<p>Mira la barra.</p>`;
+    ov.innerHTML = `<div class="rqov-in">${h}</div>`;
+    const g = id => ov.querySelector('#' + id);
+    if (g('rqgo')) g('rqgo').onclick = ask;
+    if (g('rqhold')){ const on = e => { e.preventDefault(); S.hold = true; }, off = () => { S.hold = false; }; g('rqhold').addEventListener('pointerdown', on); g('rqhold').addEventListener('pointerup', off); g('rqhold').addEventListener('pointerleave', off); }
+    if (g('rqnext')) g('rqnext').onclick = () => { const base = S.layers.reduce((a, l) => a + l.h, 0); const tot = base + S.lvl; const mk = S.marks[S.i];
+      if (tot < mk - 7){ toast('Aún falta: llega hasta la raya'); return; }
+      S.layers.push({h: S.lvl, col: b.col}); S.lvl = 0; S.over = false; S.i++; if (S.i >= 3){ S.stage = 'shake'; } draw(); };
+    if (g('rqtap')) g('rqtap').onclick = () => { S.shake = Math.min(100, S.shake + 7); try { navigator.vibrate && navigator.vibrate(12); } catch {} if (S.shake >= 100){ S.stage = 'serve'; } draw(); };
+    if (g('rqserve')) g('rqserve').onclick = () => { S.stage = 'done'; draw(); phSend({t: 'club', a: 'rqserve', ids}); setTimeout(close, 2200); };
+    if (g('rqx')) g('rqx').onclick = close; };
+  const loop = () => { if (S.stage === 'pour'){ const rate = S.hold ? .55 : S.tilt > 35 ? Math.min(1.1, (S.tilt - 35) / 30) : 0;
+      if (rate){ S.lvl += rate; const base = S.layers.reduce((a, l) => a + l.h, 0); if (base + S.lvl > S.marks[S.i] + 6){ S.lvl = 0; S.over = true; S.hold = false; try { navigator.vibrate && navigator.vibrate([80, 40, 80]); } catch {} draw(); } else { const svg = ov.querySelector('.rqglass'); if (svg) svg.outerHTML = glass(); const nb = ov.querySelector('#rqnext'); if (nb) nb.disabled = false; } } }
+    if (S.stage === 'shake'){ if (S.shake >= 100){ S.stage = 'serve'; draw(); } else { const bar = ov.querySelector('.rqbar i'); if (bar) bar.style.width = S.shake + '%'; } }
+    S.raf = requestAnimationFrame(loop); };
+  draw(); S.raf = requestAnimationFrame(loop); }
+
+// ================= las pantallas: casino y barra =================
+const RQV = {ang: 0, key: '', fk: ''};
+async function rqBootScreen(ctx, kind){ document.body.className = 'v-rq rq-' + kind;
+  $('#app').innerHTML = `<div id="rqroot"></div><div id="rqstart"><div>${logoH('big')}<h2>${kind === 'casino' ? 'El Casino del Círculo' : 'La barra del fundador'}</h2><button class="btn gold huge" id="rqgo2">Encender la pantalla</button><p>Pone la pantalla completa. Déjala abierta toda la noche.</p></div></div>`;
+  $('#rqgo2').onclick = () => { $('#rqstart').remove(); try { document.documentElement.requestFullscreen().catch(() => {}); } catch {} try { navigator.wakeLock && navigator.wakeLock.request('screen').catch(() => {}); } catch {} };
+  await connectHub(ctx); PH.ctx = ctx; const ch = HUB.room(roomPub(ctx.room)); await ch.ready(); VNOW = phV;
+  const render = () => kind === 'casino' ? rqCasScreen() : rqBarScreen();
+  ch.onKey('pub', v => { if (!v) return; PH.pub = v; if (v.ts){ PH.offs.push(v.ts - Date.now()); if (PH.offs.length > 20) PH.offs.shift(); PH.off = Math.max(...PH.offs); } render(); });
+  setInterval(render, 500); requestAnimationFrame(timerLoop); render(); }
+function rqClosedH(kind){ return kind === 'casino'
+  ? `<div class="rqclosed"><div class="rqc-felt"><div class="rqc-wheel">${rqWheelSVG()}</div></div><h1>El Casino del Círculo</h1><p>Cerrado hasta que el Ojo lo ordene.</p></div>`
+  : `<div class="rqclosed bar"><div class="rqshelf">${RQ_BOT.map(b => `<div class="rqbt dim"><svg viewBox="0 0 40 100"><path d="M16 4h8v22c8 6 12 14 12 24v44H4V50c0-10 4-18 12-24z" fill="#2a2018" stroke="rgba(233,196,106,.25)"/></svg></div>`).join('')}</div><h1>La barra del fundador</h1><p>Cerrada hasta que empiece la noche.</p></div>`; }
+function rqWheelSVG(){ const order = [0, 32, 15, 19, 4, 21, 2, 25, 17, 34, 6, 27, 13, 36, 11, 30, 8, 23, 10, 5, 24, 16, 33, 1, 20, 14, 31, 9, 22, 18, 29, 7, 28, 12, 35, 3, 26]; const a = 360 / 37;
+  return `<svg viewBox="-100 -100 200 200" class="rqwh"><g class="rqwh-r">${order.map((n, i) => { const a0 = (i * a - 90 - a / 2) * Math.PI / 180, a1 = ((i + 1) * a - 90 - a / 2) * Math.PI / 180; const col = n === 0 ? '#1f7a4a' : RQ_RED.includes(n) ? '#9e1b22' : '#141414';
+    const tx = Math.cos((i * a - 90) * Math.PI / 180) * 80, ty = Math.sin((i * a - 90) * Math.PI / 180) * 80;
+    return `<path d="M0 0 L${Math.cos(a0) * 95} ${Math.sin(a0) * 95} A95 95 0 0 1 ${Math.cos(a1) * 95} ${Math.sin(a1) * 95} Z" fill="${col}" stroke="#c9a45c" stroke-width=".6"/><text x="${tx}" y="${ty}" transform="rotate(${i * a} ${tx} ${ty})" text-anchor="middle" dominant-baseline="middle" font-size="8" fill="#f3e6c4">${n}</text>`; }).join('')}<circle r="55" fill="#3a2a14" stroke="#c9a45c"/><circle r="12" fill="#c9a45c"/></g></svg><div class="rqwh-p">▼</div>`; }
+const RQ_WORDER = [0, 32, 15, 19, 4, 21, 2, 25, 17, 34, 6, 27, 13, 36, 11, 30, 8, 23, 10, 5, 24, 16, 33, 1, 20, 14, 31, 9, 22, 18, 29, 7, 28, 12, 35, 3, 26];
+function rqCasScreen(){ const P = PH.pub; const root = $('#rqroot'); if (!root) return;
+  if (!P || !P.rq || !P.rq.on){ if (RQV.key !== 'closed'){ RQV.key = 'closed'; root.innerHTML = rqClosedH('casino'); } return; }
+  const R = P.rq; const [T0, T1] = R.t; const key = JSON.stringify([R.code, T0 && [T0.st, T0.n, T0.hist, T0.seats], T1 && [T1.st, T1.card, T1.next, T1.seats]]); if (key === RQV.key) return; const prevSt = RQV.st0; RQV.key = key; RQV.st0 = T0.st;
+  const seatsH = T => T.seats.length ? T.seats.map(s => `<div class="rqs"><b>${esc(s.name)}</b><span>${s.chips} 🪙</span><em>${s.b ? (s.b.win != null ? (s.b.win ? `+${s.b.win}` : `−${s.b.a}`) : `${s.b.a} a ${T.k === 'ruleta' ? RQ_RBETS.find(b => b[0] === s.b.o)[1] : s.b.o === 'up' ? 'mayor' : 'menor'}`) : (T.st === 'bet' ? 'pensando…' : '')}</em></div>`).join('') : '<p class="rqempty">Mesa libre</p>';
+  const st = (T, txt) => T.st === 'idle' ? 'Esperando jugadores' : T.st === 'bet' ? `Hagan juego <b class="rqcd" data-ends="${T.t1}"></b>` : txt;
+  const card = c => c ? `<div class="rqbig ${'♥♦'.includes(c.s) ? 'red' : ''}"><b>${rqCV(c.v)}</b><i>${c.s}</i></div>` : '<div class="rqbig back"></div>';
+  const res0 = T0.st === 'rev' && T0.n != null ? `<div class="rqnumbig ${T0.n === 0 ? 'verde' : RQ_RED.includes(T0.n) ? 'rojo' : 'negro'}">${T0.n}</div>` : '';
+  root.innerHTML = `<div class="rqcas"><header><span>El Casino del Círculo</span><div class="rqcode">Para entrar: <b>${esc(R.code.casino)}</b><small>Solo con la reliquia desbloqueada</small></div></header>
+    <section class="rqt"><h2>🎡 Ruleta</h2><div class="rqt-st">${st(T0, T0.st === 'spin' ? 'No va más' : 'Pagando')}</div><div class="rqwheel">${rqWheelSVG()}${res0}</div><div class="rqhist">${T0.hist.map(n => `<i class="${n === 0 ? 'verde' : RQ_RED.includes(n) ? 'rojo' : 'negro'}">${n}</i>`).join('')}</div><div class="rqseats">${seatsH(T0)}</div></section>
+    <section class="rqt"><h2>🃏 Mayor o menor</h2><div class="rqt-st">${st(T1, 'Se descubre la carta')}</div><div class="rqcards">${card(T1.card)}${T1.st === 'rev' ? `<span class="rqarr">→</span>${card(T1.next)}` : '<span class="rqarr">→</span><div class="rqbig back">?</div>'}</div><div class="rqhist">${(T1.hist || []).map(c => `<i class="${'♥♦'.includes(c.s) ? 'rojo' : 'negro'}">${rqCV(c.v)}${c.s}</i>`).join('')}</div><div class="rqseats">${seatsH(T1)}</div></section></div>`;
+  const g = root.querySelector('.rqwh-r'); const idx = T0.n != null ? RQ_WORDER.indexOf(T0.n) : 0; const final = -idx * 360 / 37;
+  if (T0.st === 'spin'){ g.style.transform = `rotate(${RQV.ang}deg)`; requestAnimationFrame(() => requestAnimationFrame(() => { RQV.ang = final - 360 * 6; g.style.transition = 'transform 6s cubic-bezier(.15,.7,.2,1)'; g.style.transform = `rotate(${RQV.ang}deg)`; })); }
+  else if (T0.st === 'rev'){ RQV.ang = final; g.style.transform = `rotate(${final}deg)`; }
+  else g.style.transform = `rotate(${RQV.ang % 360}deg)`;
+  try { if (T0.st === 'spin' && prevSt !== 'spin') SFX.cards(); if (T0.st === 'rev' && prevSt === 'spin') SFX.chips(); } catch {} }
+function rqBarScreen(){ const P = PH.pub; const root = $('#rqroot'); if (!root) return;
+  if (!P || !P.rq || !P.rq.on){ if (RQV.key !== 'closed'){ RQV.key = 'closed'; root.innerHTML = rqClosedH('barra'); } return; }
+  const R = P.rq; const fd = R.feed.filter(f => f.k === 'coctel'); const last = fd[0]; const fresh = last && Date.now() - last.at < 9000;
+  const key = JSON.stringify([R.code, fd.map(f => f.at), fresh]); if (key === RQV.key) return; RQV.key = key;
+  const bottle = b => `<div class="rqbt"><svg viewBox="0 0 40 100"><path d="M16 4h8v22c8 6 12 14 12 24v44H4V50c0-10 4-18 12-24z" fill="${b.col}" stroke="rgba(255,255,255,.35)"/><rect x="7" y="56" width="26" height="22" rx="2" fill="#f3e6c4"/><text x="20" y="72" text-anchor="middle" font-size="15" fill="#2a1a0c" font-family="Georgia,serif">${b.sym}</text></svg><b>${b.sym}</b><span>${esc(b.n)}</span></div>`;
+  const glass = col => `<svg viewBox="0 0 60 80" class="rqcup"><path d="M6 6h48L32 40v26h12v6H16v-6h12V40z" fill="none" stroke="#e9c46a" stroke-width="2"/><path d="M10 10h40L30 34z" fill="${col}"/></svg>`;
+  root.innerHTML = `<div class="rqbar-s"><header><span>La barra del fundador · 1926</span><div class="rqcode">Para entrar: <b>${esc(R.code.barra)}</b><small>Solo con la reliquia desbloqueada</small></div></header>
+    <div class="rqshelf">${RQ_BOT.map(bottle).join('')}</div>
+    <div class="rqfeed">${fd.slice(0, 4).map(f => `<div class="rqf ${f.ok ? 'ok' : 'ko'}">${glass(f.col)}<b>${esc(f.name)}</b><span>${f.ok ? 'Digno del fundador' : f.poison ? 'Veneno. El Ojo lo escupe' : 'Esto no lo bebería ni un aspirante'}</span></div>`).join('') || '<p class="rqempty">Nadie ha servido todavía su elixir</p>'}</div>
+    ${fresh ? `<div class="rqpop ${last.ok ? 'ok' : 'ko'}">${glass(last.col)}<h1>${esc(last.name)}</h1><p>${last.ok ? '«Digno del fundador»' : last.poison ? '«¡Veneno!»' : '«Esto no lo bebería ni un aspirante»'}</p></div>` : ''}</div>`;
+  try { if (fresh && RQV.fk !== last.at){ RQV.fk = last.at; last.ok ? SFX.reveal() : SFX.buzz && SFX.buzz(); } } catch {} }
 
 // ================= RELIQUIAS Y MATERIAL PARA IMPRIMIR =================
 const SITE_URL = () => location.origin + location.pathname;
@@ -6783,6 +7066,7 @@ window.addEventListener('DOMContentLoaded', async () => {
     if (view === 'tv'){ const ctx = ctxFromURL(p); if (ctx) return await bootTV(ctx); }
     if (view === 'firmas'){ const ctx = ctxFromURL(p); if (ctx) return await bootBook(ctx); }
     if (view === 'casino'){ const ctx = ctxFromURL(p); if (ctx) return await bootCasino(ctx, p); }
+    if (view === 'mesas' || view === 'barra'){ const ctx = ctxFromURL(p); if (ctx) return await rqBootScreen(ctx, view === 'mesas' ? 'casino' : 'barra'); }
     if (view === 'aguila') return bootAguila();
     if (view === 'imprimir') return bootPrint();
     if (view === 'camaras') return bootCamaras();
