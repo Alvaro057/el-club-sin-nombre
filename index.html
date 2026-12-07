@@ -4743,7 +4743,7 @@ function tvIntroScene(P, V){ const C = P.club; const ps = P.players; let art = '
     case 'candle': art = `<div class="isc-candle"><span>🕯️</span></div>`; break;
     case 'logo': art = `<div class="isc-logo">${sealSVG('huge')}</div>`; break;
     case 'guests': art = `<div class="isc-guests">${ps.map((p, i) => `<div class="ig" style="animation-delay:${.4 + i * .35}s">${avH(p, 'xl')}<b>${esc(p.name)}</b><small>El Desconocido</small></div>`).join('')}</div>`; break;
-    case 'ranks': art = `<div class="isc-ranks">${RANKS.map((R, i) => `<div class="ir r${i}" style="animation-delay:${.6 + i * 1.1}s"><span>${R.ic}</span><b>${R.n}</b></div>`).join('')}</div>`; break;
+    case 'ranks': art = `<div class="isc-ranks">${RANKS.slice(0, 5).map((R, i) => `<div class="ir r${i}" style="animation-delay:${.6 + i * 1.1}s"><span>${R.ic}</span><b>${R.n}</b></div>`).join('')}</div>`; break;
     case 'phone': art = `<div class="isc-phone"><div class="iph"><div class="iph-st">CONFIDENCIAL</div><div class="iph-r">🕳️ El Desconocido</div><div class="iph-m"><small>Aptitud · Conoce a tus competidores</small><b>Una pregunta para ${esc((ps[1] || ps[0] || {name: 'alguien'}).name)}</b><p>Búscale y hazle la pregunta que te toca.</p></div><div class="iph-m side"><small>Reliquia · 🔒 Con candado</small><b>Ojo de Águila</b><p>Se abre con las aptitudes hechas y la experiencia suficiente.</p></div></div></div>`; break;
     case 'code': art = `<div class="isc-code"><div class="icd">${[4, 1, 9].map((d, i) => `<span style="animation-delay:${.5 + i * .4}s">${d}</span>`).join('')}</div><div class="icd-bar"><i></i></div><p>Cambia cada minuto</p></div>`; break;
     case 'house': art = `<div class="isc-house">${[['🥂', 'El Salón', 'Las pruebas'], ['🍳', 'La Cocina', 'Algo se cuece'], ['🚪', 'La Trastienda', 'Asuntos privados'], ['⛔', 'Prohibido el paso', 'Aquí no hay nada']].map(([e, n, s], i) => `<div class="ih ${i === 3 ? 'no' : ''}" style="animation-delay:${.5 + i * 1.6}s"><span>${e}</span><b>${n}</b><small>${s}</small></div>`).join('')}</div>`; break;
@@ -6480,7 +6480,8 @@ if (typeof document !== 'undefined' && document.addEventListener) document.addEv
 
 // ================= LA TELE: el mapa de la carrera =================
 // intro: se mantienen las frases originales (ya tienen voz). Se quitan las dos que ya no encajan (rangos con Iniciado, papeles secretos, estancias y la purga).
-for (const k of ['ranks', 'danger', 'house', 'purga']){ const j = INTRO.findIndex(x => x.v === k); if (j >= 0) INTRO.splice(j, 1); }
+Object.assign(INTRO.find(x => x.v === 'ranks') || {}, {h: 'El ascenso', say: 'Para llegar a esa silla hay que subir. Desconocido. Aspirante. Confidente. Élite. Círculo Interno. El poder no se regala. Se arrebata.'});
+for (const k of ['danger', 'house', 'purga']){ const j = INTRO.findIndex(x => x.v === k); if (j >= 0) INTRO.splice(j, 1); }
 { const _pvR = pubView; pubView = function(S){ const P = _pvR(S); const C = S.club; if (!C || !C.race) return P;
     P.race = {first: C.race.first, seat: C.race.seat, endAt: C.race.endAt || 0, members: memberIds(S).map(p => { const m = cm(S, p); const N = m.path[m.node];
       return {pid: p, rank: m.rank, xp: m.xp, apt: m.path.filter(n => n.r === m.rank && !n.gate && n.st === 'done').length, tot: m.path.filter(n => n.r === m.rank && !n.gate).length, gate: !!(N && N.gate), open: gateOpen(S, m), cool: !!(m.cool && m.cool > NOW())}; })};
