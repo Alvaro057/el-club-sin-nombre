@@ -1257,6 +1257,24 @@ body.v-ph:has(#nbn.on) #toast{top:120px}
 .ibx-h{font-family:var(--disp);color:var(--gold2);font-size:14px;margin:4px 0 8px}.ibx-h:not(:first-child){margin-top:18px;padding-top:12px;border-top:1px solid var(--line)}.ibx-feed .cf{display:flex;gap:10px;align-items:flex-start;padding:7px 0;font-size:14.5px;border-bottom:1px solid rgba(255,255,255,.04)}.ibx-feed .cf i{font-style:normal;width:20px;flex:none}
 #nbn.quick{padding:10px 14px;grid-template-columns:auto 1fr}#nbn.quick small{display:none}#nbn.quick .nb-i{width:30px;height:30px;font-size:16px}body:has(#juice.on) #nbn{opacity:0}
 .mk .btn,.mk button.btn{min-width:96px;white-space:nowrap}
+/* ===== carrera: mapa de niveles en el móvil ===== */
+.rprog{display:flex;align-items:center;justify-content:space-between;margin:4px 2px 14px}.rprog i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:16px;background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--mute);flex:none}
+.rprog i svg{width:18px;height:18px}.rprog i.on{background:linear-gradient(145deg,#e6c77e,#b08a3e);color:#1a1206;border-color:transparent}.rprog i.cur{border:2px solid var(--gold);color:var(--gold2);box-shadow:0 0 0 4px rgba(212,175,106,.15)}.rprog b{flex:1;height:2px;background:var(--line);margin:0 4px}
+.rpath{display:grid;gap:10px}.rr{border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.025);overflow:hidden}.rr.future{opacity:.5}.rr.here{border-color:rgba(212,175,106,.5);background:linear-gradient(180deg,rgba(212,175,106,.07),rgba(255,255,255,.02))}
+.rr-h{display:flex;align-items:center;gap:12px;padding:12px 14px}.rr-h b{display:block;font-family:var(--disp);font-size:17px}.rr-h small{color:var(--mute);font-size:12.5px}.rr-h em{margin-left:auto;font-style:normal;color:var(--gold2)}.rr-ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.05);font-size:18px}.rr-ic svg{width:20px;height:20px}
+.cz-nodes{padding:4px 12px 14px;position:relative}.cz-nodes::before{content:'';position:absolute;left:31px;top:8px;bottom:24px;width:2px;background:var(--line)}
+.cz-n{display:grid;grid-template-columns:40px 1fr;gap:10px;align-items:start;padding:6px 0;position:relative}.cz-d{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#15120f;border:2px solid var(--line);font-size:17px;z-index:1}.cz-d svg{width:18px;height:18px}
+.cz-n.done .cz-d{background:linear-gradient(145deg,#5fc48c,#2e8a5a);border-color:transparent;color:#fff;font-weight:800}.cz-n.now .cz-d{border-color:var(--gold);background:#231b10;box-shadow:0 0 0 5px rgba(212,175,106,.15);animation:rnPulse 2s infinite}
+@keyframes rnPulse{0%,100%{box-shadow:0 0 0 5px rgba(212,175,106,.15)}50%{box-shadow:0 0 0 9px rgba(212,175,106,.05)}}
+.cz-n.locked .cz-t{color:var(--mute)}.cz-n.gate .cz-d{border-radius:12px}.cz-t{padding-top:10px;font-size:15px;font-weight:600}.cz-t small{display:block;color:var(--gold2);font-size:11px;text-transform:uppercase;letter-spacing:.8px;margin-bottom:2px}.cz-n.done .cz-t{color:#cfc4ad;font-weight:500}
+.cz-n.now .cz-b .mis{margin-top:8px}
+.rlock{border:1px dashed rgba(212,175,106,.5);border-radius:12px;padding:12px;margin-top:10px;background:rgba(0,0,0,.25)}.rl-h{font-weight:700;margin-bottom:8px}.rl-c{display:flex;align-items:center;gap:8px;font-size:14.5px;padding:3px 0;color:var(--mute)}.rl-c i{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-style:normal;font-size:11px}.rl-c.ok{color:var(--cream)}.rl-c.ok i{background:#4fb07d;border-color:transparent;color:#fff}
+.rl-bar{height:8px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden;margin:8px 0}.rl-bar b{display:block;height:100%;background:linear-gradient(90deg,#b08a3e,#f0d48e);border-radius:99px}
+.qcard{font-family:var(--serif);font-style:italic;font-size:18px;line-height:1.35;padding:14px;border-radius:12px;background:rgba(212,175,106,.08);border-left:3px solid var(--gold);margin:10px 0}.qcard.sent{opacity:.7}
+.rwait{padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.04);color:var(--mute);font-size:14px;margin-top:8px}
+.rcool{margin:0 12px 10px;padding:12px;border-radius:12px;background:rgba(224,88,107,.1);border:1px solid rgba(224,88,107,.4)}.rcool p{margin:4px 0;font-size:14px}.rc-t{font-family:var(--disp);font-size:22px;color:#ff9aa8}
+.rr.seat.future{opacity:.4}.rr.seat.here{border-color:var(--gold);background:radial-gradient(120% 120% at 50% 0%,rgba(212,175,106,.2),transparent)}
+.k-askq textarea{width:100%;margin:6px 0 8px;font-size:16px}
 </style></head><body><div id="app"></div><div id="toast"></div>
 <script>
 // =====================================================================
@@ -6140,6 +6158,240 @@ let SM_OFF = 0;
 function smNetTick(){ const H = window.__HUB, el = $('#netwarn'); if (!H || !el) return; if (H.mode === 'local' || H.online){ SM_OFF = 0; el.classList.remove('on'); return; }
   if (!SM_OFF) SM_OFF = Date.now(); el.classList.toggle('on', Date.now() - SM_OFF > 20000 && !SM.on); }
 if (typeof setInterval !== 'undefined' && typeof document !== 'undefined') { const iv = setInterval(() => { if (document.body && document.body.classList.contains('v-tv')) smNetTick(); }, 2000); iv && iv.unref && iv.unref(); }
+
+// ================= LA CARRERA A LA SILLA =================
+// Una sola meta: ser el primero en sentarse en la silla de la Corporación.
+// Cada rango: 4 aptitudes (una de cada tipo, en orden aleatorio) y una reliquia con candado (aptitudes hechas + XP).
+const RACE = {xp: [0, 450, 1000, 1600, 2300], apt: 100, brindis: 50, gate: 150, side: 40, failMin: 2, gateFailMin: 5, askFailMin: 3};
+RANKS.splice(0, RANKS.length,
+  {n: 'El Desconocido', ic: '🕳️', gate: 'Ojo de Águila'},
+  {n: 'El Aspirante', ic: '🗝️', gate: 'Cámaras de seguridad'},
+  {n: 'El Confidente', ic: '🤫', gate: 'El sello del Ojo'},
+  {n: 'La Élite', ic: '💎', gate: 'La silla'},
+  {n: 'Ante la silla', ic: '🪑', gate: ''},
+  {n: 'El Elegido', ic: '👁️', gate: ''});
+PLACE_XP.splice(0, PLACE_XP.length, 150, 100, 75, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25);
+Object.assign(NIGHT_PLAN, {'Primera parada': ['emoji', 'caballos'], 'Segunda parada': ['quien', 'respuesta'], 'Tercera parada': ['dosverdades', 'apuesta']});
+const RACE_NIGHT = () => [{k: 'intro', n: 'La escena de introducción'}, {k: 'brief', n: 'Las reglas de la carrera'},
+  {k: 'ops', n: 'La carrera', mins: 27}, {k: 'conv', n: 'Primera parada'}, {k: 'ops', n: 'La carrera', mins: 27}, {k: 'conv', n: 'Segunda parada'},
+  {k: 'ops', n: 'La carrera', mins: 27}, {k: 'conv', n: 'Tercera parada'}, {k: 'ops', n: 'La carrera', mins: 30, last: true}, {k: 'cere', n: 'La silla'}];
+
+// ---------- contenido de las aptitudes ----------
+const PREGUNTAS = ['Si pudieras borrar un invento de la humanidad, ¿cuál sería?', '¿Qué cosa completamente inútil se te da sorprendentemente bien?', 'Si fueras un villano, ¿cuál sería tu malvado plan?', 'Si tuvieras que vivir dentro de una película, ¿cuál escogerías y por qué?',
+  '¿Qué pequeña cosa te hace increíblemente feliz y casi nadie entiende?', '¿Qué detalle hace que una persona te caiga bien inmediatamente?', '¿Qué personaje de dibujos animados describe mejor tu personalidad?', 'Si tuvieras que cambiarte el nombre por el de un alimento, ¿cuál serías?',
+  'Si te hicieran famoso mañana, ¿por qué sería?', 'Si te diesen 24 horas para gastar un millón de euros, ¿en qué lo gastarías?', '¿Qué famoso crees que sería tu mejor amigo?', 'Si tuvieras que inventar un deporte absurdo, ¿cuál sería?',
+  'Si tuvieras que vivir dentro de un videojuego, ¿cuál elegirías?', 'Si mañana despertaras con una habilidad nueva, ¿cuál te gustaría que fuera?', 'Si los sueños se pudieran grabar, ¿de qué género serían los tuyos?', 'Si pudieras visitar cualquier época durante una semana, ¿cuál elegirías?',
+  'Si tuvieras que construir una ciudad temática, ¿de qué sería?', '¿Qué comida podrías comer siete días seguidos?', '¿Qué olor te encanta y probablemente a otros les parece extraño?', '¿Qué comprarías si tuvieses espacio infinito en casa?',
+  '¿Qué asignatura inventarías para los colegios?', '¿Qué personaje histórico te gustaría tener como vecino?', 'Si los extraterrestres te pidieran aprender una costumbre humana, ¿cuál elegirías?', '¿Qué animal crees que sería el peor jefe?',
+  '¿Qué época histórica te parece más fascinante?', '¿Qué tres cosas comprarías si te tocase la lotería?', 'Si fueras un sabor de helado, ¿cuál serías?', 'Si pudieras vivir dentro de una serie, ¿cuál escogerías?',
+  '¿Qué nombre le pondrías a un barco?', 'Si los perros gobernasen el mundo, ¿qué sería lo primero que cambiarían?', 'Si pudieras hacer que lloviese algo que no fuese agua, ¿qué elegirías?', 'Si abrieras un negocio en la Luna, ¿qué venderías?',
+  '¿Qué actividad podrías hacer durante horas sin aburrirte?', '¿Qué lugar te transmite tranquilidad?', '¿Qué país crees que tiene la gastronomía más interesante?', '¿Qué comida es la más difícil de comer con elegancia?',
+  '¿Cuál es la canción que nunca falla para animarte?', 'Si fueras un mueble, ¿cuál serías?', '¿Qué superpoder sería el más inútil del mundo?', '¿Qué objeto salvarías de un incendio (sin contar personas ni mascotas)?',
+  'Si tu vida fuera un reality, ¿cómo se llamaría?', '¿Cuál es el mejor consejo que te han dado?', '¿A qué famoso te han dicho que te pareces?', 'Si pudieras cenar con un personaje de ficción, ¿con quién?',
+  '¿Qué tradición inventarías para Navidad?', '¿Cuál es tu plan perfecto de domingo?', 'Si pudieras dominar un idioma al instante, ¿cuál sería?', '¿Qué serie has visto más veces?',
+  '¿Qué te gustaría que dijera tu epitafio, en broma?', 'Si fueras un emoji, ¿cuál serías?', '¿En qué concurso de la tele ganarías seguro?', '¿Cuál es la peor moda que has seguido?'];
+const MAN = [
+  [['te diga «salud»', 'Le hizo decir «salud»'], ['te choque la mano', 'Le chocó la mano'], ['te diga la hora', 'Le dijo la hora'], ['te recomiende una serie', 'Le recomendó una serie'], ['te sujete la copa un momento', 'Le sujetó la copa'], ['te haga un cumplido', 'Le hizo un cumplido'], ['diga tu nombre en voz alta', 'Dijo su nombre'], ['te pregunte algo sobre ti', 'Le hizo una pregunta']],
+  [['diga la palabra «pistacho»', 'Dijo «pistacho»'], ['diga «qué noche más rara»', 'Dijo «qué noche más rara»'], ['te diga «te admiro»', 'Le dijo «te admiro»'], ['diga «la Corporación lo sabe todo»', 'Dijo la frase'], ['diga «mañana me apunto al gimnasio»', 'Dijo la frase'], ['diga «Houston, tenemos un problema»', 'Dijo la frase'], ['diga el nombre de un dinosaurio', 'Dijo un dinosaurio'], ['diga «abracadabra»', 'Dijo «abracadabra»']],
+  [['te dé a probar su bebida', 'Le dio a probar su bebida'], ['baile contigo unos segundos', 'Bailó con su cazador'], ['brinde por ti delante de otros', 'Brindó por su cazador'], ['te preste algo que lleve puesto', 'Le prestó algo que llevaba puesto'], ['cante un trozo de una canción contigo', 'Cantó con su cazador'], ['te enseñe la última foto de su galería', 'Le enseñó su última foto'], ['te cuente una anécdota vergonzosa', 'Le contó una anécdota']],
+  [['haga una imitación de un famoso', 'Hizo una imitación'], ['te dé un abrazo de oso', 'Le dio un abrazo'], ['baile 10 segundos sin música', 'Bailó sin música'], ['te cuente su peor cita', 'Le contó su peor cita'], ['diga un trabalenguas entero sin fallar', 'Dijo un trabalenguas'], ['haga una reverencia ante ti', 'Le hizo una reverencia'], ['proponga un brindis en voz alta para todos', 'Propuso un brindis']]];
+const FCON = ['como si fuerais un grupo de música en la portada de un disco', 'haciendo de espías en plena misión', 'como en una foto de boda', 'imitando una estatua famosa', 'como en una orla de graduación', 'como detectives que acaban de encontrar una pista', 'brindando de la forma más exagerada posible', 'como en un anuncio de colonia', 'como dos villanos de película', 'como si acabarais de ganar un Óscar'];
+const FPAL = ['TRAICIÓN', 'PODER', 'LUJO', 'SECRETO', 'AMBICIÓN', 'MISTERIO', 'CAOS', 'ELEGANCIA', 'CONSPIRACIÓN', 'VICTORIA', 'CODICIA', 'LEALTAD', 'VENGANZA', 'TENTACIÓN'];
+const FGRUPO = ['como el jurado de un concurso de talentos', 'como una banda criminal en su foto de ficha policial', 'como una cena de la mafia', 'como superhéroes antes de la batalla', 'como un equipo en la foto oficial de la temporada', 'como una familia real en el balcón', 'como el consejo secreto de la Corporación'];
+// las cartas del Observador: 16 (4 palos × 4 números), con un código impreso en cada una
+const CARD_S = [['♠', 'picas', 'negro'], ['♥', 'corazones', 'rojo'], ['♦', 'rombos', 'rojo'], ['♣', 'tréboles', 'negro']];
+const CARD_V = ['A', '4', '7', '10'];
+const CARD_CODES = ['BRK', 'TZM', 'QLV', 'HXP', 'DNW', 'GKF', 'VPS', 'MRJ', 'KCT', 'PLX', 'WFN', 'SZB', 'JHD', 'NVQ', 'FTG', 'XMC'];
+const RCARDS = CARD_S.flatMap((s, si) => CARD_V.map((v, vi) => ({s: s[0], sn: s[1], col: s[2], v, code: CARD_CODES[si * 4 + vi]})));
+const rcardName = c => `el ${c.v === 'A' ? 'as' : c.v} de ${c.sn}`;
+
+// ---------- el camino de cada jugador ----------
+const APT = {C: ['pregunta', 'adivina', 'trio', 'gusto'], F: ['fcon', 'fpal', 'fsigilo', 'fgrupo4'], M: ['manip0', 'manip1', 'manip2', 'manip3'], O: ['carta0', 'carta1', 'carta2', 'carta3']};
+const APT_CAT = {C: ['🗣️', 'Conoce a tus competidores'], F: ['📸', 'Capturador'], M: ['🎭', 'Manipulación'], O: ['👁️', 'Observador']};
+const RGATE = ['aguila', 'camaras', 'sello', 'silla'];
+buildPath = function(S, pid){ const m = cm(S, pid); m.path = [];
+  for (let r = 0; r < 4; r++){ const row = shuffle(['C', 'F', 'M', 'O']).map(k => APT[k][r]); if (r === 0) row.unshift('brindis');
+    row.forEach(ty => m.path.push({r, ty, gate: false, st: 'locked', mis: null})); m.path.push({r, ty: RGATE[r], gate: true, st: 'locked', mis: null}); }
+  m.node = -1; nextNode(S, pid); };
+{ const _nnR = nextNode; nextNode = function(S, pid){ const m = cm(S, pid); if (m && m.cool && m.cool > NOW()){ m.node = -1; return; } return _nnR(S, pid); }; }
+const aptKind = ty => Object.keys(APT).find(k => APT[k].includes(ty));
+function raceCards(S, pid){ const m = cm(S, pid); if (m.rcards) return m.rcards; const C = S.club; C.cardI = C.cardI || 0; C.deck ||= shuffle(RCARDS.map((c, i) => i));
+  const ex = RCARDS[C.deck[C.cardI++ % RCARDS.length]]; const col = ex.col === 'rojo' ? 'negro' : 'rojo'; const suits = CARD_S.filter(s => s[0] !== ex.s); const vals = CARD_V.filter(v => v !== ex.v);
+  return (m.rcards = {ex: ex.code, col, suit: pick(suits)[0], num: pick(vals)}); }
+function raceMk(S, pid, ty, gate){ const m = cm(S, pid); const nm = p => S.players[p].name; const C = S.club; const r = m.rank;
+  const k = aptKind(ty); const [ic, cat] = k ? APT_CAT[k] : ty === 'brindis' ? ['🥂', 'Bienvenida'] : ['🏺', 'Reliquia'];
+  const base = {id: C.nid++, ty, gate: !!gate, cat, ic, xp: gate ? RACE.gate : ty === 'brindis' ? RACE.brindis : RACE.apt, tries: 0, at: NOW(), st: 'active', apt: k || null};
+  const tgPick = () => pick(unmetOnline(S, pid)) || pick(othersOnline(S, pid)); const tgOf = o => o ? Object.assign(base, {tg: o}) : null;
+  switch (ty){
+    case 'brindis': { const t = tgPick(); if (!t) return null; return Object.assign(tgOf(t), {need: 'rclaim', task: 'brindar contigo', t: 'Brindis de bienvenida', d: `Busca a ${nm(t)} y brindad juntos por la noche. Cuando lo hayáis hecho, pulsa «Brindamos»: ${nm(t)} tendrá que confirmarlo.`, okTxt: 'Brindamos'}); }
+    case 'pregunta': { const t = tgPick(); if (!t) return null; C.qUsed ||= []; const q = pick(PREGUNTAS.filter(x => !C.qUsed.includes(x))) || pick(PREGUNTAS); C.qUsed.push(q);
+      return Object.assign(tgOf(t), {need: 'askq', q, t: `Pregúntale a ${nm(t)}`, d: `Busca a ${nm(t)} y hazle esta pregunta. Le llegará al móvil para que te la conteste. Puedes cambiar la pregunta antes de enviarla.`}); }
+    case 'adivina': { const x = mkMission(S, pid, 'ask', false); if (!x || x.ty !== 'ask'){ const y = mkMission(S, pid, 'findwho', false); return y ? raceFix(y, base, 'Se busca') : null; }
+      return raceFix(x, base, x.t, `Habla con ${nm(x.tg)} y adivina qué contestó en el cuestionario: «${QK[x.qk].q}». Solo tienes un intento: si fallas, esperas 3 minutos y te toca otra persona.`); }
+    case 'trio': { const mine = QS.filter(Q => !Q.text && m.q[Q.k] != null).map(Q => [Q.k, m.q[Q.k]]).filter(([qk, i]) => memberIds(S).filter(p => p !== pid && cm(S, p).q[qk] === i).length >= 3);
+      if (!mine.length){ const x = mkMission(S, pid, 'findwho', false); return x ? raceFix(x, base, 'Se busca') : null; } const [qk, i] = pick(mine);
+      return Object.assign(base, {need: 'code2', codes: [], n: 3, qk, opt: i, t: 'Almas gemelas', d: `Encuentra a 3 personas que ${qPhrase(qk, i)}, igual que tú. Registra el código de encuentro de las tres.`}); }
+    case 'gusto': { const x = mkMission(S, pid, 'findwho', false); return x ? raceFix(x, base, 'Se busca') : null; }
+    case 'fcon': { const t = tgPick(); if (!t) return null; return Object.assign(tgOf(t), {need: 'photo', t: `Foto con ${nm(t)}`, d: `Hazte una foto con ${nm(t)} ${pick(FCON)}.`}); }
+    case 'fpal': { const w = pick(FPAL); return Object.assign(base, {need: 'photo', t: `La palabra: ${w}`, d: `Haz una foto que represente la palabra «${w}». Con personas, objetos o lo que se te ocurra.`}); }
+    case 'fsigilo': { const t = pick(othersOnline(S, pid)); if (!t) return null; return Object.assign(tgOf(t), {need: 'photo', t: 'Foto sigilosa', d: `Hazle una foto a ${nm(t)} sin que se dé cuenta. Si te pilla, disimula.`}); }
+    case 'fgrupo4': return Object.assign(base, {need: 'photo', poster: 0, t: 'Foto de grupo', d: `Reúne al menos a 4 personas para una foto ${pick(FGRUPO)}.`});
+    case 'manip0': case 'manip1': case 'manip2': case 'manip3': { const t = pick(othersOnline(S, pid)); if (!t) return null; const w = pick(MAN[+ty.slice(-1)]);
+      return Object.assign(tgOf(t), {need: 'rclaim', task: w[0], done: w[1], t: ['Un pequeño favor', 'Las palabras exactas', 'Operación encubierta', 'Golpe maestro'][+ty.slice(-1)], d: `Consigue que ${nm(t)} ${w[0]}, sin que sospeche que es una misión. Cuando lo consigas, pulsa «¡Hecho!»: tendrá que confirmarlo.`, okTxt: '¡Hecho!'}); }
+    case 'carta0': case 'carta1': case 'carta2': case 'carta3': { const K = raceCards(S, pid); const v = +ty.slice(-1); const ex = RCARDS.find(c => c.code === K.ex);
+      const want = [`la carta exacta: ${rcardName(ex)}`, `una carta de color ${K.col}`, `una carta de ${CARD_S.find(s => s[0] === K.suit)[1]} ${K.suit}`, `una carta con el número ${K.num === 'A' ? 'as' : K.num}`][v];
+      return Object.assign(base, {need: 'rcard', cv: v, t: ['La carta exacta', 'El color', 'El palo', 'El número'][v], d: `Hay cartas escondidas por la casa. Encuentra ${want} y escribe el código que lleva impreso.`}); }
+    case 'aguila': return Object.assign(base, {need: 'rcode', t: 'Reliquia: Ojo de Águila', d: 'Busca el marco dorado y escanea su QR: verás una imagen. Por la casa hay varias copias casi idénticas, pero solo una es exacta. Encuéntrala y escribe su código. Si fallas, 5 minutos de espera.'});
+    case 'camaras': return Object.assign(base, {need: 'rcode', t: 'Reliquia: Cámaras de seguridad', d: 'Ve al ordenador de la Sala de vigilancia. Revisa las grabaciones y las declaraciones y resuelve el caso. Si fallas, 5 minutos de espera.'});
+    case 'sello': return Object.assign(base, {need: 'rclaimrank', t: 'El sello del Ojo', d: 'Has demostrado lo que vales. Reclama el sello del Ojo para subir de rango.'});
+    case 'silla': return Object.assign(base, {need: 'rclaimrank', t: 'La silla', d: 'Solo te queda un paso. Ve al salón, siéntate en la silla de la Corporación y reclámala.'});
+  }
+  return null; }
+function raceFix(x, base, t, d){ if (!x) return null; return Object.assign(x, {id: base.id, raceTy: base.ty, gate: base.gate, cat: base.cat, ic: base.ic, xp: base.xp, apt: base.apt, t: t || x.t, d: d || x.d}); }
+{ const _mkR = mkMission; mkMission = function(S, pid, ty, gate){ if (S.club && S.club.race && (APT_ALL.includes(ty) || RGATE.includes(ty) || ty === 'brindis')) return raceMk(S, pid, ty, gate); return _mkR(S, pid, ty, gate); }; }
+const APT_ALL = [].concat(...Object.values(APT));
+const gateReq = (S, m) => RACE.xp[Math.min(4, m.rank + 1)];
+const gateOpen = (S, m) => m.xp >= gateReq(S, m);
+
+// fallar: penalización y otra oportunidad (nunca se salta una aptitud)
+{ const _mfR = misFail; misFail = function(S, pid, mis, why){ const C = S.club; const m = cm(S, pid); if (!C || !C.race || !mis || m.side === mis) return _mfR(S, pid, mis, why);
+    const N = m.path[m.node]; if (!N || N.mis !== mis) return _mfR(S, pid, mis, why);
+    mis.st = 'failed'; const min = mis.gate ? RACE.gateFailMin : (mis.raceTy === 'adivina' ? RACE.askFailMin : RACE.failMin); m.cool = NOW() + min * 60000; m.coolWhy = why; N.mis = null; N.st = 'locked'; m.node = -1;
+    flash(S, pid, `✖ ${why} · ${min} min de espera`, false); m.log.unshift({t: mis.t, ic: mis.ic, ok: false, at: NOW()}); }; }
+
+// ---------- acciones del móvil ----------
+{ const _caR = clubAct; clubAct = function(S, pid, a){ const C = S.club; if (!C || !C.race) return _caR(S, pid, a); const m = cm(S, pid); if (!m) return false; const me = S.players[pid];
+    const misOf = id => [activeMis(S, pid), m.side].find(x => x && x.id === +id && x.st === 'active');
+    if (['rclaim', 'qswap', 'qsend', 'rcard', 'rcode', 'rrank'].includes(a.a) && C.v && ['intro', 'brief'].includes(C.v.k)){ flash(S, pid, 'Espera: la carrera empieza cuando el Ojo termine de hablar', false); return true; }
+    switch (a.a){
+      case 'rclaim': { const x = misOf(a.mid); if (!x || x.need !== 'rclaim' || x.wait) return false; x.wait = true;
+        pushInbox(S, x.tg, {k: 'rconf', t: x.ty === 'brindis' ? `🥂 ${me.name} dice que habéis brindado` : '🎭 ¿Te han pillado?', d: x.ty === 'brindis' ? '¿Es verdad que habéis brindado juntos?' : `${me.name} dice que ha conseguido que ${x.task.replace(/\bte\b/g, 'le').replace(/\btu\b/g, 'su').replace(/\bti\b/g, 'él')}. ¿Es verdad?`, from: pid, mid: x.id});
+        flash(S, pid, `Esperando a que ${S.players[x.tg].name} lo confirme…`); return true; }
+      case 'qswap': { const x = misOf(a.mid); if (!x || x.need !== 'askq' || x.sent) return false; C.qUsed ||= []; const q = pick(PREGUNTAS.filter(y => !C.qUsed.includes(y))) || pick(PREGUNTAS); C.qUsed.push(q); x.q = q; return true; }
+      case 'qsend': { const x = misOf(a.mid); if (!x || x.need !== 'askq' || x.sent) return false; x.sent = true; pushInbox(S, x.tg, {k: 'askq', t: `💬 ${me.name} te pregunta`, d: x.q, from: pid, mid: x.id}); flash(S, pid, `Pregunta enviada a ${S.players[x.tg].name}. Espera su respuesta.`); return true; }
+      case 'qans': { const it = m.inbox.find(i => i.id === +a.id && i.k === 'askq'); if (!it) return false; const v = String(a.v || '').trim().slice(0, 200); if (v.length < 2){ flash(S, pid, 'Escribe una respuesta', false); return true; }
+        dropInbox(S, pid, it.id); const H = cm(S, it.from); const x = H && [activeMis(S, it.from), H.side].find(y => y && y.id === it.mid && y.st === 'active'); giveXP(S, pid, 20, 'Respondiste una pregunta'); meet(S, it.from, pid);
+        pushInbox(S, it.from, {k: 'note', t: `💬 ${me.name} responde`, d: `«${it.d}» → «${v}»`}); if (x) misDone(S, it.from, x); flash(S, pid, 'Respuesta enviada · +20 XP'); return true; }
+      case 'rcard': { const x = misOf(a.mid); if (!x || x.need !== 'rcard') return false; const code = String(a.v || '').toUpperCase().replace(/[^A-Z]/g, ''); const c = RCARDS.find(cc => cc.code === code); const K = raceCards(S, pid);
+        if (!c){ flash(S, pid, 'Ese código no es de ninguna carta. Revísalo.', false); return true; }
+        const ok = [c.code === K.ex, c.col === K.col, c.s === K.suit, c.v === K.num][x.cv]; if (ok) return misDone(S, pid, x, `${rcardName(c)}`), true; misFail(S, pid, x, `Esa carta (${rcardName(c)}) no es la que buscabas`); return true; }
+      case 'rcode': { const x = misOf(a.mid); if (!x || x.need !== 'rcode') return false; if (!gateOpen(S, m)) { flash(S, pid, `Necesitas ${gateReq(S, m)} XP para intentar la reliquia`, false); return true; }
+        const v = String(a.v || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); const R = RELIQ[x.ty]; if (!R) return false;
+        if (R.ok(S, pid, v)){ feed(S, `${me.name} ha superado la reliquia ${x.t.replace('Reliquia: ', '')}`, '🏺'); return misDone(S, pid, x), true; }
+        if (R.valid && !R.valid(v)){ flash(S, pid, 'Ese código no existe. Míralo bien.', false); return true; }
+        misFail(S, pid, x, 'Respuesta incorrecta'); return true; }
+      case 'rrank': { const x = misOf(a.mid); if (!x || x.need !== 'rclaimrank') return false; if (!gateOpen(S, m)){ flash(S, pid, `Te faltan ${gateReq(S, m) - m.xp} XP`, false); return true; } misDone(S, pid, x); return true; }
+      case 'inbox': { const it = m.inbox.find(i => i.id === +a.id); if (it && it.k === 'rconf'){ dropInbox(S, pid, it.id); const H = cm(S, it.from); const x = H && [activeMis(S, it.from), H.side].find(y => y && y.id === it.mid);
+          if (!x) return true; x.wait = false; if (a.yes){ meet(S, it.from, pid); giveXP(S, pid, 20, 'Confirmaste una misión'); misDone(S, it.from, x, x.done || ''); } else flash(S, it.from, `${me.name} dice que no. Inténtalo otra vez.`, false); return true; }
+        return _caR(S, pid, a); }
+      case 'ans': { const x = misOf(a.mid); if (x && x.ty === 'ask' && x.raceTy){ if (cm(S, x.tg).q[x.qk] === +a.v){ meet(S, pid, x.tg); misDone(S, pid, x); } else misFail(S, pid, x, `No era eso. ${S.players[x.tg].name} contestó otra cosa`); return true; } return _caR(S, pid, a); }
+      case 'reroll': { const x = misOf(a.mid); if (!x) return false; if (x.tg && isOn(S, x.tg)){ flash(S, pid, 'Las misiones no se cambian: hay que cumplirlas', false); return true; }
+        const N = m.path[m.node]; if (N && N.mis === x){ N.mis = null; N.st = 'locked'; nextNode(S, pid); return true; } return _caR(S, pid, a); }
+    }
+    return _caR(S, pid, a); }; }
+// tres personas que coinciden contigo (códigos de encuentro)
+{ const _ucR = useCode; useCode = function(S, pid, digits, mcode){ const C = S.club; const m = cm(S, pid); const x = activeMis(S, pid);
+    if (C && C.race && x && x.st === 'active' && x.ty === 'trio'){ const owners = codeOwner(S, digits, pid); if (!owners.length) return flash(S, pid, 'Ese código no es válido o ha caducado. Pídelo otra vez.', false);
+      const t = owners[0]; if (x.codes.includes(t)) return flash(S, pid, `${S.players[t].name} ya está en tu lista`, false); meet(S, pid, t);
+      if (cm(S, t).q[x.qk] !== x.opt) return flash(S, pid, `${S.players[t].name} no coincide contigo en eso. Busca a otra persona.`, false);
+      x.codes.push(t); if (x.codes.length >= x.n) return misDone(S, pid, x); return flash(S, pid, `${S.players[t].name} coincide contigo. Llevas ${x.codes.length} de ${x.n}.`); }
+    return _ucR(S, pid, digits, mcode); }; }
+
+// ---------- reliquias ----------
+const AGUILA = {copies: ['K4', 'M7', 'R2', 'T9', 'X5', 'Z3'], ok: 'R2'};
+const RELIQ = {
+  aguila: {ok: (S, pid, v) => v === AGUILA.ok, valid: v => AGUILA.copies.includes(v)},
+  camaras: {ok: (S, pid, v) => typeof camOk === 'function' ? camOk(S, pid, v) : false},
+};
+
+// ---------- encargos extra: siempre hay algo que hacer ----------
+const RACE_SIDES = ['contact_any', 'fraro', 'fcome', 'fportada', 'contact_any', 'findwho', 'ask', 'contact_any'];
+newSide = function(S, pid){ const m = cm(S, pid); for (const ty of shuffle(RACE_SIDES)){ if ((m.lim[ty] || 0) >= (ty === 'contact_any' ? 8 : 2)) continue; const x = mkMission(S, pid, ty, false);
+    if (x){ x.xp = RACE.side; x.cat = 'Encargo del Ojo'; x.ic = '📜'; x.t = x.t; m.side = x; return; } } m.side = null; };
+
+// ---------- la noche ----------
+nocheStart = function(S){ const C = clubInit(S); C.on = true; C.race = {t0: NOW(), first: null, seat: []}; C.cfg.xp = RACE.xp.concat([99999]); C.dir = {bi: -1, blocks: RACE_NIGHT()};
+  pidsAll(S).forEach(p => { const m = clubMember(S, p); S.players[p].pts = 0; S.players[p].fichas = 0; S.players[p].wins = 0; S.players[p].stats = {}; m.side = null; m.sideAt = 0; m.inbox = []; m.cool = 0; m.rcards = null; m.role = null; m.rival = null; if (m.qDone) buildPath(S, p); });
+  S.hist = []; S.gres = null; S.award = null; S.prevRank = rankOrder(S); feed(S, 'Empieza la carrera hacia la silla', '🏁'); nextBlock(S); };
+{ const _nbR = nextBlock; nextBlock = function(S){ const r = _nbR(S); const C = S.club; if (C && C.race && C.v && C.v.k === 'ops' && C.v.B && C.v.B.mins){ C.v.t1 = C.v.t0 + C.v.B.mins * 60000; C.v.evAt = 0; S.ends = C.v.t1; } if (C && C.race && C.v && C.v.k === 'brief'){ C.v.t1 = C.v.t0 + 90000; S.ends = C.v.t1; } return r; }; }
+unlock = function(S, k){ const C = S.club; if (C && C.race) return; };
+casOpenNow = function(){ return false; };
+// alguien llega a la silla: quedan 10 minutos para que otros le alcancen
+{ const _crR = checkRank; checkRank = function(S, pid){ const C = S.club; const before = cm(S, pid) && cm(S, pid).rank; _crR(S, pid); if (!C || !C.race) return; const m = cm(S, pid); if (!m || m.rank < 4 || before >= 4) return;
+    C.race.seat.push(pid); const nm = S.players[pid].name;
+    if (!C.race.first){ C.race.first = pid; const v = vnowC(S); C.race.endAt = v + 10 * 60000;
+      annc(S, {k: 'msg', ic: '🪑', h: `${nm} ha llegado a la silla`, p: 'Quedan 10 minutos. Quien llegue arriba en ese tiempo se jugará la silla en la final.', say: `${nm} ha llegado a la silla. Os quedan diez minutos para alcanzarle.`});
+      const D = C.dir; const cur = D.blocks[D.bi]; D.blocks = D.blocks.slice(0, D.bi + 1).concat(cur && cur.k === 'ops' ? [] : [{k: 'ops', n: 'Últimos minutos', mins: 10}]).concat([{k: 'cere', n: 'La silla'}]);
+      if (C.v && C.v.k === 'ops'){ C.v.t1 = Math.min(C.v.t1, C.race.endAt); S.ends = C.v.t1; } }
+    else annc(S, {k: 'msg', ic: '🪑', h: `${nm} también llega a la silla`, p: 'Habrá duelo por el asiento.', say: `${nm} también llega a la silla.`});
+    feed(S, `${nm} llega a la silla`, '🪑'); }; }
+// la final: quienes han llegado a la silla (o los 3 que más alto estén)
+{ const _csR = cereStart; cereStart = function(S, B){ _csR(S, B); const C = S.club; if (!C || !C.race || !C.v) return; const V = C.v;
+    V.awards = (V.awards || []).filter(a => !/banquero|estratega|intruso/i.test(a.t));
+    const ids = memberIds(S); const top = ids.slice().sort((a, b) => cm(S, b).rank - cm(S, a).rank || cm(S, b).xp - cm(S, a).xp);
+    V.fin = C.race.seat.length ? C.race.seat.slice(0, 4) : top.slice(0, Math.min(3, top.length)); V.cands = V.fin; }; }
+crown = function(S, V){ if (!V.win) return; const m = cm(S, V.win); m.rank = 5; feed(S, `${S.players[V.win].name} se sienta en la silla de la Corporación`, '👁️'); };
+// los jugadores de prueba también corren
+{ const _cbR = clubBot; clubBot = function(S, p){ const C = S.club; if (!C || !C.race) return _cbR(S, p); const m = cm(S, p); const x = activeMis(S, p);
+    if (x && x.st === 'active'){ if (x.gate && !gateOpen(S, m)){ if (m.side) misDone(S, p, m.side); else giveXP(S, p, 40, 'Encargo'); return; } if (Math.random() < .12) return misFail(S, p, x, 'Fallo de prueba'); return misDone(S, p, x); }
+    if (m.side) misDone(S, p, m.side); }; }
+// el reloj: encargos al instante si estás esperando XP para la reliquia
+{ const _ctR = clubTick; clubTick = function(S){ const ch = _ctR(S); const C = S.club; if (!C || !C.on || !C.race) return ch; let c2 = false;
+    memberIds(S).forEach(p => { const m = cm(S, p); if (!m.qDone) return; const x = activeMis(S, p); if (x && x.gate && !gateOpen(S, m) && !m.side){ newSide(S, p); c2 = true; } if (m.node < 0 && m.cool && m.cool <= NOW()){ m.cool = 0; nextNode(S, p); c2 = true; } });
+    return ch || c2; }; }
+
+Object.assign(MIS_INFO, {brindis: {cat: 'Bienvenida', ic: '🥂', xp: RACE.brindis}, aguila: {cat: 'Reliquia', ic: '🦅', xp: RACE.gate}, camaras: {cat: 'Reliquia', ic: '📹', xp: RACE.gate}, sello: {cat: 'Reliquia', ic: '🔏', xp: RACE.gate}, silla: {cat: 'La silla', ic: '🪑', xp: RACE.gate}});
+Object.entries(APT).forEach(([k, l]) => l.forEach(ty => { MIS_INFO[ty] = {cat: APT_CAT[k][1], ic: APT_CAT[k][0], xp: RACE.apt}; }));
+// lo que ve cada móvil
+{ const _cmR = clubMe; clubMe = function(S, pid){ const M = _cmR(S, pid); const C = S.club; if (!M || !C || !C.race) return M; const m = cm(S, pid);
+    const N = m.path[m.node]; const aptDone = m.path.filter(n => n.r === m.rank && !n.gate && n.st === 'done').length, aptTot = m.path.filter(n => n.r === m.rank && !n.gate).length;
+    M.race = {cool: m.cool && m.cool > NOW() ? vnowC(S) + (m.cool - NOW()) : 0, coolWhy: m.coolWhy || '', req: gateReq(S, m), open: gateOpen(S, m), aptDone, aptTot, atGate: !!(N && N.gate), first: C.race.first ? S.players[C.race.first].name : null, seat: C.race.seat.length};
+    if (M.vote && M.vote.k === 'cere') M.vote.q = '¿Quién merece la silla de la Corporación?'; return M; }; }
+
+// ================= INTERFAZ DEL MÓVIL (carrera) =================
+const RACE_NODE_IC = {C: '🗣️', F: '📸', M: '🎭', O: '🃏'};
+function raceLockH(c){ const R = c.race; const pct = Math.min(100, Math.round(c.xp / R.req * 100));
+  return `<div class="rlock"><div class="rl-h">🔒 Candado de la reliquia</div><div class="rl-c ${R.aptDone >= R.aptTot ? 'ok' : ''}"><i>${R.aptDone >= R.aptTot ? '✓' : ''}</i>Aptitudes ${R.aptDone}/${R.aptTot}</div>
+    <div class="rl-c ${R.open ? 'ok' : ''}"><i>${R.open ? '✓' : ''}</i>Experiencia ${c.xp.toLocaleString('es-ES')}/${R.req.toLocaleString('es-ES')}</div><div class="rl-bar"><b style="width:${pct}%"></b></div>
+    ${R.open ? '' : `<p class="muted">Te faltan <b>${(R.req - c.xp).toLocaleString('es-ES')} XP</b>. Haz los encargos del Ojo (abajo) o gana en los minijuegos de la tele.</p>`}</div>`; }
+const rtIn = (id, act, ph, max = 12, num) => `<div class="codein"><input class="field" id="rt${id}" maxlength="${max}" ${num ? 'inputmode="numeric"' : 'autocapitalize="characters"'} autocomplete="off" placeholder="${ph}"><button class="btn gold" data-rtx="${id}" data-ra="${act}">Comprobar</button></div>`;
+function raceMisCard(P, me, x, side){ const c = me.club; const id = x.id; let ui = '';
+  switch (x.need){
+    case 'rclaim': ui = x.wait ? `<div class="rwait">⏳ Esperando a que ${esc(x.tgName || '')} lo confirme en su móvil…</div>` : cxB({a: 'rclaim', mid: id}, esc(x.okTxt || '¡Hecho!'), 'btn gold wide'); break;
+    case 'askq': ui = x.sent ? `<div class="qcard sent">«${esc(x.q)}»</div><div class="rwait">⏳ Enviada. Esperando la respuesta de ${esc(x.tgName || '')}…</div>` : `<div class="qcard">«${esc(x.q)}»</div><div class="row2">${cxB({a: 'qsend', mid: id}, 'Enviar pregunta', 'btn gold')}${cxB({a: 'qswap', mid: id}, '↻ Otra', 'btn')}</div>`; break;
+    case 'rcard': ui = rtIn(id, 'rcard', 'Código de la carta', 3); break;
+    case 'rcode': ui = c.race && !c.race.open ? raceLockH(c) : `${x.ty === 'camaras' ? '<p class="muted">Cuando resuelvas el caso, escribe aquí el código de la solución.</p>' : ''}${rtIn(id, 'rcode', x.ty === 'aguila' ? 'Código de la copia (ej. K4)' : 'Código', 8)}`; break;
+    case 'rclaimrank': ui = c.race && !c.race.open ? raceLockH(c) : cxB({a: 'rrank', mid: id}, x.ty === 'silla' ? '🪑 Reclamar la silla' : '🔏 Reclamar el sello', 'btn gold wide'); break;
+    default: return null; }
+  return `<div class="mis rmis ${x.gate ? 'gate' : ''}"><div class="mis-h"><span class="mis-ic">${x.ic}</span><div><small>${side ? 'Encargo del Ojo' : x.gate ? 'Reliquia' : esc(x.cat)}</small><b>${esc(x.t)}</b></div>${x.xp ? `<em>+${x.xp} XP</em>` : ''}</div><p>${esc(x.d)}</p>${ui}</div>`; }
+{ const _mcR = misCard; misCard = function(P, me, x, side){ if (x && me.club && me.club.race){ const h = raceMisCard(P, me, x, side); if (h) return h;
+      if (x.raceTy || x.apt) return _mcR(P, me, x, side).replace(/<small>[^<]*<\/small>/, `<small>${esc(x.cat)}</small>`); } return _mcR(P, me, x, side); }; }
+{ const _ibR = inboxH; inboxH = function(it){ if (it.k === 'rconf') return `<div class="inb k-rconf"><b>${esc(it.t)}</b><p>${esc(it.d)}</p><div class="row2">${cxB({a: 'inbox', id: it.id, yes: 1}, 'Sí, es verdad', 'btn gold')}${cxB({a: 'inbox', id: it.id, yes: 0}, 'No', 'btn')}</div></div>`;
+    if (it.k === 'askq') return `<div class="inb k-askq"><b>${esc(it.t)}</b><div class="qcard">«${esc(it.d)}»</div><textarea class="field" id="qa${it.id}" maxlength="200" rows="2" placeholder="Tu respuesta"></textarea><button class="btn gold wide" data-qans="${it.id}">Responder</button></div>`;
+    return _ibR(it); }; }
+// el camino de la carrera, estilo mapa de niveles
+function racePathH(P, me){ const c = me.club; const R = c.race; const al = alertsH(P, me);
+  if (!P.club.on) return al + `<div class="mis idle"><p>La carrera empieza cuando se abra la noche. Mientras tanto, enseña tu código y conoce a la gente.</p></div>`;
+  const ranks = [0, 1, 2, 3].map(r => { const nodes = c.path.map((N, i) => Object.assign({i}, N)).filter(N => N.r === r); const here = c.rank === r, past = c.rank > r;
+    const head = `<div class="rr-h ${here ? 'here' : past ? 'past' : ''}"><span class="rr-ic">${RANKS[r].ic}</span><div><b>${esc(RANKS[r].n)}</b><small>${past ? 'Superado' : here ? 'Estás aquí' : 'Bloqueado'}</small></div>${past ? '<em>✓</em>' : ''}</div>`;
+    if (!here) return `<div class="rr ${past ? 'past' : 'future'}">${head}</div>`;
+    const list = nodes.map(N => { const st = N.now ? 'now' : N.st === 'done' ? 'done' : 'locked'; const ic = N.gate ? '🏺' : N.ic;
+      return `<div class="cz-n ${st} ${N.gate ? 'gate' : ''}"><div class="cz-d">${st === 'done' ? '✓' : ic}</div><div class="cz-b"><div class="cz-t">${N.now ? '<small>Ahora</small>' : st === 'locked' ? (N.gate ? 'Reliquia: ' + esc(RANKS[r].gate) : esc(N.cat || 'Aptitud')) : esc(N.t)}</div>${N.now && c.mis ? misCard(P, me, c.mis, false) : ''}</div></div>`; }).join('');
+    const cool = R && R.cool && !c.mis ? `<div class="rcool"><b>⏳ Penalización</b><p>${esc(R.coolWhy || 'Has fallado.')}</p><div class="rc-t" data-left="${R.cool}"></div></div>` : '';
+    return `<div class="rr here">${head}${cool}<div class="cz-nodes">${list}</div></div>`; }).join('');
+  const seat = `<div class="rr ${c.rank >= 4 ? 'here past' : 'future'} seat"><div class="rr-h"><span class="rr-ic">🪑</span><div><b>La silla</b><small>${c.rank >= 4 ? '¡Has llegado!' : R && R.first ? `${esc(R.first)} ya ha llegado` : 'Nadie ha llegado todavía'}</small></div></div></div>`;
+  return `${al}<div class="rprog">${[0, 1, 2, 3, 4].map(r => `<i class="${c.rank > r ? 'on' : c.rank === r ? 'cur' : ''}">${r < 4 ? RANKS[r].ic : '🪑'}</i>`).join('<b></b>')}</div><div class="rpath">${ranks}${seat}</div>${sideH(P, me)}`; }
+{ const _phR = pathH; pathH = function(P, me){ if (me.club && me.club.race) return racePathH(P, me); return _phR(P, me); }; }
+if (typeof document !== 'undefined' && document.addEventListener) document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('[data-rtx],[data-qans]'); if (!t) return;
+  if (t.dataset.rtx){ const i = $('#rt' + t.dataset.rtx); if (!i || !i.value.trim()) return; phSend({t: 'club', a: t.dataset.ra, mid: +t.dataset.rtx, v: i.value.trim()}); i.value = ''; }
+  if (t.dataset.qans){ const i = $('#qa' + t.dataset.qans); if (!i || !i.value.trim()) return; phSend({t: 'club', a: 'qans', id: +t.dataset.qans, v: i.value.trim()}); } });
+
+// nada de roles ni intrusos en la carrera
+{ const _raR = rolesAssign; rolesAssign = function(S){ if (S.club && S.club.race) return; return _raR(S); }; }
+{ const _agR = agAssign; agAssign = function(S){ if (S.club && S.club.race) return; return _agR(S); }; }
+{ const _rtR = rolesTick; rolesTick = function(S){ if (S.club && S.club.race) return false; return _rtR(S); }; }
+
+{ const _nhC = nocheHead; nocheHead = function(me, P){ let h = _nhC(me, P); if (me.club && me.club.race) h = h.replace(/<button class="fch fbtn[^>]*>[\s\S]*?<\/button>/, '').replace(/Siguiente: la prueba[^<]*/, 'Siguiente: la reliquia'); return h; }; }
 
 // ================= arranque =================
 let HUB = null, E = null;
