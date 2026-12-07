@@ -6464,11 +6464,8 @@ if (typeof document !== 'undefined' && document.addEventListener) document.addEv
 { const _taR = tvAdmision; tvAdmision = function(P){ const h = _taR(P); return h.replace(/(<div class="lob-tools[^"]*">)/, `$1<a class="tool" href="${location.pathname}#imprimir" target="_blank">🖨️ Material para imprimir</a><a class="tool" href="${location.pathname}#camaras" target="_blank">📹 Sala de vigilancia</a><a class="tool" href="${location.pathname}#aguila" target="_blank">🦅 Retrato del fundador</a>`); }; }
 
 // ================= LA TELE: el mapa de la carrera =================
-Object.assign(INTRO.find(x => x.v === 'chair') || {}, {h: 'La silla vacía', say: 'En lo más alto de la Corporación hay una silla. Quien se sienta en ella, manda. Esta noche ha quedado vacía.'});
-Object.assign(INTRO.find(x => x.v === 'ranks') || {}, {h: 'El ascenso', say: 'Para llegar a ella hay que subir. Desconocido. Aspirante. Confidente. Élite. El poder no se regala. Se arrebata.'});
-Object.assign(INTRO.find(x => x.v === 'house') || {}, {h: 'Las reliquias', say: 'Por esta casa hay reliquias escondidas. Solo quienes demuestren lo que valen podrán abrirlas.'});
-Object.assign(INTRO.find(x => x.v === 'tv') || {}, {h: 'La campana', say: 'Cuando suene la campana, todos ante la pantalla. Aquí se celebran las pruebas. Quien gana, se acerca a la silla.'});
-Object.assign(INTRO.find(x => x.v === 'danger') || {}, {h: 'La final', say: 'Solo los tres que lleguen más alto se jugarán la silla. Y la última palabra… la tendrá el club.'});
+// intro: se mantienen las frases originales (ya tienen voz). Se quitan las dos que ya no encajan (rangos con Iniciado y papeles secretos).
+for (const k of ['ranks', 'danger']){ const j = INTRO.findIndex(x => x.v === k); if (j >= 0) INTRO.splice(j, 1); }
 { const _pvR = pubView; pubView = function(S){ const P = _pvR(S); const C = S.club; if (!C || !C.race) return P;
     P.race = {first: C.race.first, seat: C.race.seat, endAt: C.race.endAt || 0, members: memberIds(S).map(p => { const m = cm(S, p); const N = m.path[m.node];
       return {pid: p, rank: m.rank, xp: m.xp, apt: m.path.filter(n => n.r === m.rank && !n.gate && n.st === 'done').length, tot: m.path.filter(n => n.r === m.rank && !n.gate).length, gate: !!(N && N.gate), open: gateOpen(S, m), cool: !!(m.cool && m.cool > NOW())}; })};
