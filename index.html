@@ -6731,7 +6731,12 @@ function rqTick(S){ const C = S.club; if (!C || !C.race || !C.rq) return false; 
       if (T.st === 'bet'){ if (!Object.keys(T.bets).length){ T.st = n ? 'bet' : 'idle'; T.t0 = v; T.t1 = v + 11000; return; } let nx = rqCard(); while (nx.v === T.card.v && nx.s === T.card.s) nx = rqCard(); T.next = nx; rqPay(S, T); T.st = 'rev'; T.t0 = v; T.t1 = v + 4500; rqSettle(S); }
       else { T.hist.unshift(T.card); T.hist = T.hist.slice(0, 8); T.card = T.next || rqCard(); T.next = null; T.st = n ? 'bet' : 'idle'; T.bets = {}; T.t0 = v; T.t1 = v + 11000; } } });
   return ch; }
-{ const _ctQ = clubTick; clubTick = function(S){ const ch = _ctQ(S); return rqTick(S) || ch; }; }
+// partidas empezadas con la versión anterior: se pasan a las reliquias nuevas sin tocar lo ya hecho
+function rqMigrate(S){ const C = S.club; if (!C || !C.race || C.rqMig) return false; C.rqMig = true; const R = rqInit(S);
+  memberIds(S).forEach(p => { const m = cm(S, p); if (!m || !m.path) return; if (!m.rord){ m.rord = RQ_ORD[R.ordI % RQ_ORD.length].concat('caja'); R.ordI++; } if (!m.rqd) m.rqd = {aguila: 1 + rnd(9), rcas: 1 + rnd(9), coctel: 1 + rnd(9)};
+    m.path.forEach((N, i) => { if (!N.gate || N.st === 'done') return; const want = m.rord[N.r]; if (N.ty === want) return; if (i === m.node){ N.mis = null; N.st = 'locked'; m.node = -1; } N.ty = want; }); if (m.node < 0) nextNode(S, p); });
+  return true; }
+{ const _ctQ = clubTick; clubTick = function(S){ const ch = _ctQ(S); const mg = rqMigrate(S); return rqTick(S) || mg || ch; }; }
 
 // ---------- el elixir: recetas ----------
 const RQ_BOT = [
@@ -6782,7 +6787,7 @@ function rqMix(ids){ const cs = ids.map(i => (RQ_BOT.find(b => b.id === i) || {c
   const n = Math.max(1, cs.length); return '#' + [r, g, b].map(v => Math.round(v / n).toString(16).padStart(2, '0')).join(''); }
 
 // ---------- datos para móviles y pantallas ----------
-{ const _pvQ = pubView; pubView = function(S){ const P = _pvQ(S); const C = S.club; if (C && C.race){ const on = !!(C.on && S.phase === 'club'); const R = C.rq;
+{ const _pvQ = pubView; pubView = function(S){ const P = _pvQ(S); const C = S.club; if (C && C.race){ const on = !!(C.on && S.phase === 'club'); const R = rqInit(S);
     P.rq = {on, code: on && R ? R.code : null, t: R ? R.t.map((T, ti) => ({k: T.k, st: T.st, t0: T.t0, t1: T.t1, n: T.st === 'spin' || T.st === 'rev' ? T.n : null, card: T.card, next: T.next, hist: T.hist,
       seats: rqSeated(S, ti).map(p => { const b = T.bets[p]; const x = rqCasMis(S, p); return {pid: p, name: S.players[p].name, chips: x ? x.chips : 0, b: b ? {o: b.o, a: b.a, win: b.win} : null}; })})) : [], feed: R ? R.feed.filter(f => NOW() - f.at < 15 * 60000) : []}; } return P; }; }
 { const _cmQ = clubMe; clubMe = function(S, pid){ const M = _cmQ(S, pid); const C = S.club; if (!M || !C || !C.race) return M; const R = C.rq; const m = cm(S, pid);
@@ -6883,7 +6888,7 @@ function rqWheelSVG(){ const order = [0, 32, 15, 19, 4, 21, 2, 25, 17, 34, 6, 27
     return `<path d="M0 0 L${Math.cos(a0) * 95} ${Math.sin(a0) * 95} A95 95 0 0 1 ${Math.cos(a1) * 95} ${Math.sin(a1) * 95} Z" fill="${col}" stroke="#c9a45c" stroke-width=".6"/><text x="${tx}" y="${ty}" transform="rotate(${i * a} ${tx} ${ty})" text-anchor="middle" dominant-baseline="middle" font-size="8" fill="#f3e6c4">${n}</text>`; }).join('')}<circle r="55" fill="#3a2a14" stroke="#c9a45c"/><circle r="12" fill="#c9a45c"/></g></svg><div class="rqwh-p">▼</div>`; }
 const RQ_WORDER = [0, 32, 15, 19, 4, 21, 2, 25, 17, 34, 6, 27, 13, 36, 11, 30, 8, 23, 10, 5, 24, 16, 33, 1, 20, 14, 31, 9, 22, 18, 29, 7, 28, 12, 35, 3, 26];
 function rqCasScreen(){ const P = PH.pub; const root = $('#rqroot'); if (!root) return;
-  if (!P || !P.rq || !P.rq.on){ if (RQV.key !== 'closed'){ RQV.key = 'closed'; root.innerHTML = rqClosedH('casino'); } return; }
+  if (!P || !P.rq || !P.rq.on || !P.rq.code){ if (RQV.key !== 'closed'){ RQV.key = 'closed'; root.innerHTML = rqClosedH('casino'); } return; }
   const R = P.rq; const [T0, T1] = R.t; const key = JSON.stringify([R.code, T0 && [T0.st, T0.n, T0.hist, T0.seats], T1 && [T1.st, T1.card, T1.next, T1.seats]]); if (key === RQV.key) return; const prevSt = RQV.st0; RQV.key = key; RQV.st0 = T0.st;
   const seatsH = T => T.seats.length ? T.seats.map(s => `<div class="rqs"><b>${esc(s.name)}</b><span>${s.chips} 🪙</span><em>${s.b ? (s.b.win != null ? (s.b.win ? `+${s.b.win}` : `−${s.b.a}`) : `${s.b.a} a ${T.k === 'ruleta' ? RQ_RBETS.find(b => b[0] === s.b.o)[1] : s.b.o === 'up' ? 'mayor' : 'menor'}`) : (T.st === 'bet' ? 'pensando…' : '')}</em></div>`).join('') : '<p class="rqempty">Mesa libre</p>';
   const st = (T, txt) => T.st === 'idle' ? 'Esperando jugadores' : T.st === 'bet' ? `Hagan juego <b class="rqcd" data-ends="${T.t1}"></b>` : txt;
@@ -6898,7 +6903,7 @@ function rqCasScreen(){ const P = PH.pub; const root = $('#rqroot'); if (!root) 
   else g.style.transform = `rotate(${RQV.ang % 360}deg)`;
   try { if (T0.st === 'spin' && prevSt !== 'spin') SFX.cards(); if (T0.st === 'rev' && prevSt === 'spin') SFX.chips(); } catch {} }
 function rqBarScreen(){ const P = PH.pub; const root = $('#rqroot'); if (!root) return;
-  if (!P || !P.rq || !P.rq.on){ if (RQV.key !== 'closed'){ RQV.key = 'closed'; root.innerHTML = rqClosedH('barra'); } return; }
+  if (!P || !P.rq || !P.rq.on || !P.rq.code){ if (RQV.key !== 'closed'){ RQV.key = 'closed'; root.innerHTML = rqClosedH('barra'); } return; }
   const R = P.rq; const fd = R.feed.filter(f => f.k === 'coctel'); const last = fd[0]; const fresh = last && Date.now() - last.at < 9000;
   const key = JSON.stringify([R.code, fd.map(f => f.at), fresh]); if (key === RQV.key) return; RQV.key = key;
   const bottle = b => `<div class="rqbt"><svg viewBox="0 0 40 100"><path d="M16 4h8v22c8 6 12 14 12 24v44H4V50c0-10 4-18 12-24z" fill="${b.col}" stroke="rgba(255,255,255,.35)"/><rect x="7" y="56" width="26" height="22" rx="2" fill="#f3e6c4"/><text x="20" y="72" text-anchor="middle" font-size="15" fill="#2a1a0c" font-family="Georgia,serif">${b.sym}</text></svg><b>${b.sym}</b><span>${esc(b.n)}</span></div>`;
