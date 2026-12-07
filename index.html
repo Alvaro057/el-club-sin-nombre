@@ -1275,6 +1275,40 @@ body.v-ph:has(#nbn.on) #toast{top:120px}
 .rcool{margin:0 12px 10px;padding:12px;border-radius:12px;background:rgba(224,88,107,.1);border:1px solid rgba(224,88,107,.4)}.rcool p{margin:4px 0;font-size:14px}.rc-t{font-family:var(--disp);font-size:22px;color:#ff9aa8}
 .rr.seat.future{opacity:.4}.rr.seat.here{border-color:var(--gold);background:radial-gradient(120% 120% at 50% 0%,rgba(212,175,106,.2),transparent)}
 .k-askq textarea{width:100%;margin:6px 0 8px;font-size:16px}
+/* ===== reliquia Ojo de Águila (pantalla del QR) ===== */
+body.v-ag{background:#0b0908}.ag-ref{max-width:720px;margin:0 auto;padding:22px 16px 40px;text-align:center}.ag-k{color:var(--gold2);font-size:13px;letter-spacing:1px;text-transform:uppercase}.ag-ref h1{font-family:var(--disp);font-size:28px;margin:6px 0 14px}
+.ag-img{border:6px solid #8a6a33;border-radius:6px;box-shadow:0 0 0 2px #c9a45c,0 18px 50px #000c;overflow:hidden;touch-action:pinch-zoom}.ag-img svg{display:block;width:100%;height:auto}.ag-ref p{font-size:16px;line-height:1.5;margin:14px 0 0}
+/* ===== material para imprimir ===== */
+body.v-print{background:#e9e6df;color:#111}.prt-bar{position:sticky;top:0;z-index:5;display:flex;gap:14px;align-items:center;padding:12px 18px;background:#141210;color:#f2e8d0}.prt-bar span{flex:1;font-size:13px;opacity:.75}
+.psheet{width:210mm;min-height:297mm;margin:12px auto;background:#fff;padding:10mm;box-sizing:border-box;box-shadow:0 4px 20px #0003;page-break-after:always;break-after:page}
+.sh-t{font-family:Georgia,serif;font-size:16px;margin:0 0 6mm}.sh-t small{display:block;font-size:11px;font-weight:400;color:#555;margin-top:2px}
+.ccards{display:grid;grid-template-columns:repeat(4,46mm);grid-auto-rows:64mm;gap:3mm;justify-content:center}
+.ccard{position:relative;border:0.4mm solid #222;border-radius:3mm;background:#fff;font-family:Georgia,serif;overflow:hidden}.ccard::after{content:'';position:absolute;inset:2mm;border:0.2mm solid #c9a45c;border-radius:2mm}
+.pc-tl,.pc-br{position:absolute;display:flex;flex-direction:column;align-items:center;line-height:1}.pc-tl{top:3mm;left:3mm}.pc-br{bottom:3mm;right:3mm;transform:rotate(180deg)}.pc-tl b,.pc-br b{font-size:6mm}.pc-tl i,.pc-br i{font-style:normal;font-size:5mm}
+.pc-m{position:absolute;inset:0;display:grid;place-items:center;font-size:20mm;opacity:.9}.pc-code{position:absolute;left:50%;bottom:9mm;transform:translateX(-50%);font-family:'Courier New',monospace;font-weight:700;font-size:5mm;letter-spacing:1mm;color:#111;background:#fff;border:0.3mm solid #111;padding:0.6mm 2mm;border-radius:1mm}
+.frame-poster{border:2mm double #8a6a33;height:270mm;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-family:Georgia,serif;gap:6mm}.fp-k{letter-spacing:2mm;text-transform:uppercase;font-size:4mm;color:#8a6a33}.frame-poster h1{font-size:16mm;margin:0}.frame-poster p{font-size:6mm;max-width:150mm;margin:0}.fp-qr{width:110mm;height:110mm}.fp-qr svg{width:100%;height:100%}
+.psheet.two{display:grid;grid-template-rows:1fr 1fr;gap:8mm}.agcopy{position:relative;border:3mm solid #8a6a33;outline:0.6mm solid #c9a45c;display:flex}.agc-img{flex:1}.agc-img svg{display:block;width:100%;height:100%}.agc-code{position:absolute;right:3mm;bottom:3mm;background:#fff;color:#111;font-family:'Courier New',monospace;font-weight:700;font-size:5mm;padding:0.6mm 2mm;border:0.3mm solid #111}
+@media print{.no-print{display:none!important}body.v-print{background:#fff}.psheet{margin:0;box-shadow:none}@page{size:A4;margin:0}}
+/* ===== reliquia Cámaras de seguridad ===== */
+body.v-cam,body.v-exp{background:#07090b;color:#d7e3e8;font-family:var(--sans,system-ui)}
+.cam-top{display:flex;align-items:center;gap:2vw;padding:1.6vh 2vw;border-bottom:1px solid #1d2a30;font-size:2vh}.cam-top b{flex:1;font-weight:600;letter-spacing:.3vh;text-transform:uppercase;color:#9fc3cf}.cam-rec{color:#ff4d4d;font-weight:800;animation:recB 1.2s steps(2) infinite}@keyframes recB{50%{opacity:.2}}
+.cam-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.2vh;padding:1.2vh 2vw;height:74vh}.cam{position:relative;background:#000;border:1px solid #1d2a30;overflow:hidden}.cam svg{width:100%;height:100%;display:block;filter:saturate(.7) contrast(1.05)}
+.cam-l,.cam-ts{position:absolute;top:1vh;z-index:2;font-family:'Courier New',monospace;font-size:2vh;background:rgba(0,0,0,.55);padding:.3vh .8vw;color:#e6f3f7}.cam-l{left:1vw}.cam-ts{right:1vw;color:#ffd76a}
+.cam-tl{display:flex;gap:.8vw;justify-content:center;padding:1vh 2vw}.cam-tl button{font-family:'Courier New',monospace;font-size:2.2vh;padding:1vh 1.4vw;background:#0f171b;border:1px solid #2a3b42;color:#bcd3db;border-radius:.8vh;cursor:pointer}.cam-tl button.on{background:#ffd76a;color:#111;border-color:#ffd76a}
+.cam-note{text-align:center;color:#6f8790;font-size:1.8vh;margin:0}
+.exp{padding:3vh 3vw;height:100vh;box-sizing:border-box;display:flex;flex-direction:column;background:linear-gradient(180deg,#14110d,#0b0908);color:#efe4c8;font-family:Georgia,serif}
+.exp-h{display:flex;justify-content:space-between;align-items:center}.exp-h small{letter-spacing:.4vh;text-transform:uppercase;color:#c9a45c;font-size:1.6vh}.exp-h h1{font-size:4.4vh;margin:.6vh 0 0}.exp-stamp{border:.5vh solid #b3202e;color:#d44;padding:.6vh 1.6vw;font-size:3vh;letter-spacing:.6vh;transform:rotate(-8deg);font-family:var(--disp,serif)}
+.exp-intro{font-size:2.2vh;line-height:1.45;max-width:120vh;margin:2vh 0}.exp-b{display:grid;grid-template-columns:2fr 1fr;gap:2.4vw;flex:1;min-height:0}
+.exp-sus{display:grid;grid-template-columns:1fr 1fr;gap:1.4vh;align-content:start}.sus{display:flex;gap:1vw;padding:1.4vh 1vw;background:rgba(255,255,255,.04);border:1px solid rgba(201,164,92,.3);border-radius:1vh}.sus-ic{font-size:4vh;width:6vh;height:6vh;border-radius:50%;background:#e8dcc0;display:grid;place-items:center;flex:none}.sus-ic svg{width:3.6vh;height:3.6vh}
+.sus-n{font-weight:700;font-size:2.2vh}.sus-n i{font-style:normal;font-family:'Courier New',monospace;background:#efe4c8;color:#111;padding:0 .6vw;border-radius:.4vh;margin-left:.6vw}.sus p{margin:.6vh 0 0;font-size:1.9vh;line-height:1.4;font-style:italic;color:#e0d3b6}
+.exp-door{background:#0d1418;border:1px solid #2a3b42;border-radius:1vh;padding:2vh 1.4vw;font-family:'Courier New',monospace;color:#bcd3db}.exp-door h3{font-family:Georgia,serif;font-size:2.2vh;color:#efe4c8;margin:0 0 1.4vh}.dl{display:flex;gap:1.4vw;font-size:2vh;padding:.7vh 0;border-bottom:1px dashed #22333a}.dl b{color:#ffd76a}.exp-door .muted{font-size:1.7vh;margin-top:1.6vh;color:#6f8790}
+.sus-ic{color:#fff;font-family:var(--sans,system-ui);font-weight:800;font-size:2.2vh}
+.psheet{height:297mm;min-height:0;padding:8mm;overflow:hidden;position:relative}
+.ccards{grid-template-columns:repeat(4,45mm);grid-auto-rows:63mm;gap:3mm}
+.psheet.two{display:flex;flex-direction:column;gap:8mm;justify-content:center}.psheet.two .agcopy{height:132mm;flex:none}.agc-img{display:flex;align-items:center;justify-content:center;background:#21170d}.agc-img svg{width:100%;height:100%}
+.frame-poster{height:279mm;box-sizing:border-box}
+@media print{html,body{height:auto!important}body.v-print #app{display:block}.psheet{break-inside:avoid}}
+.ccard{width:45mm;height:63mm}.ccard .pc-m{place-items:start center;padding-top:13mm;font-size:22mm;line-height:1}.ccard .pc-code{bottom:11mm}
 </style></head><body><div id="app"></div><div id="toast"></div>
 <script>
 // =====================================================================
@@ -6392,6 +6426,86 @@ if (typeof document !== 'undefined' && document.addEventListener) document.addEv
 { const _rtR = rolesTick; rolesTick = function(S){ if (S.club && S.club.race) return false; return _rtR(S); }; }
 
 { const _nhC = nocheHead; nocheHead = function(me, P){ let h = _nhC(me, P); if (me.club && me.club.race) h = h.replace(/<button class="fch fbtn[^>]*>[\s\S]*?<\/button>/, '').replace(/Siguiente: la prueba[^<]*/, 'Siguiente: la reliquia'); return h; }; }
+// herramientas del anfitrión: material de la carrera
+{ const _taR = tvAdmision; tvAdmision = function(P){ const h = _taR(P); return h.replace(/(<div class="lob-tools[^"]*">)/, `$1<a class="tool" href="${location.pathname}#imprimir" target="_blank">🖨️ Material para imprimir</a><a class="tool" href="${location.pathname}#camaras" target="_blank">📹 Sala de vigilancia</a><a class="tool" href="${location.pathname}#aguila" target="_blank">🦅 Ojo de Águila</a>`); }; }
+
+// ================= RELIQUIAS Y MATERIAL PARA IMPRIMIR =================
+const SITE_URL = () => location.origin + location.pathname;
+// ---------- Ojo de Águila: el estudio del fundador ----------
+// cada copia cambia un detalle pequeño; la R2 es la exacta
+const AG_DIFF = {K4: {clock: 1}, M7: {book: 1}, R2: {}, T9: {key: 1}, X5: {candle: 1}, Z3: {eye: 1}};
+function aguilaSVG(code){ const d = code === 'REF' ? {} : (AG_DIFF[code] || {});
+  const hm = d.clock ? [[200, 128, 200, 112], [200, 128, 211, 133]] : [[200, 128, 200, 112], [200, 128, 189, 133]];
+  const books = d.book ? ['#7a2a2a', '#28406a', '#7a2a2a'] : ['#7a2a2a', '#28406a', '#2f5a3a'];
+  const key = d.key ? 'translate(300 244) scale(-1 1)' : 'translate(300 244)';
+  const pupil = d.eye ? '<ellipse cx="200" cy="58" rx="2.2" ry="7" fill="#1b140c"/>' : '<circle cx="200" cy="58" r="5" fill="#1b140c"/>';
+  return `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" class="agsvg">
+  <defs><radialGradient id="agl${code}" cx="30%" cy="40%" r="70%"><stop offset="0" stop-color="#5a4128"/><stop offset="1" stop-color="#21170d"/></radialGradient></defs>
+  <rect width="400" height="300" fill="url(#agl${code})"/>
+  <g opacity=".25" stroke="#c9a45c" stroke-width=".6">${Array.from({length: 12}, (_, i) => `<line x1="${i * 36}" y1="0" x2="${i * 36}" y2="200"/>`).join('')}</g>
+  <path d="M170 58 Q200 34 230 58 Q200 82 170 58Z" fill="#e8d6a8" stroke="#c9a45c" stroke-width="2"/><circle cx="200" cy="58" r="10" fill="#8a6a33"/>${pupil}
+  <g fill="#c9a45c"><circle cx="160" cy="40" r="2"/><circle cx="240" cy="40" r="2"/><circle cx="150" cy="70" r="2"/><circle cx="250" cy="70" r="2"/></g>
+  <circle cx="200" cy="128" r="22" fill="#f1e5c6" stroke="#8a6a33" stroke-width="4"/>${[0, 1, 2, 3].map(i => `<rect x="199" y="${108 + (i % 2) * 37}" width="2" height="5" fill="#3a2a16" transform="rotate(${i * 90} 200 128)"/>`).join('')}
+  ${hm.map(h => `<line x1="${h[0]}" y1="${h[1]}" x2="${h[2]}" y2="${h[3]}" stroke="#1b140c" stroke-width="2.4" stroke-linecap="round"/>`).join('')}
+  <rect x="0" y="200" width="400" height="100" fill="#3b2614"/><rect x="0" y="200" width="400" height="8" fill="#5c3c1f"/>
+  <g>${books.map((c, i) => `<rect x="${40}" y="${186 - i * 14}" width="${86 - i * 6}" height="13" rx="2" fill="${c}" stroke="#110b05" stroke-width="1"/>`).join('')}<rect x="44" y="190" width="6" height="5" fill="#c9a45c"/></g>
+  <g><rect x="326" y="${d.candle ? 172 : 160}" width="14" height="${d.candle ? 28 : 40}" fill="#efe4c8"/><path d="M333 ${d.candle ? 160 : 148} q6 8 0 12 q-6 -4 0 -12Z" fill="#f4b23e"/><rect x="318" y="198" width="30" height="5" rx="2" fill="#c9a45c"/></g>
+  <g transform="${key}"><circle cx="0" cy="0" r="8" fill="none" stroke="#c9a45c" stroke-width="3"/><rect x="7" y="-1.6" width="30" height="3.2" fill="#c9a45c"/><rect x="30" y="1" width="3" height="7" fill="#c9a45c"/><rect x="24" y="1" width="3" height="5" fill="#c9a45c"/></g>
+  <g transform="translate(170 214)"><path d="M0 34 h30 v-6 h-4 c2 -10 -2 -20 -10 -26 c-8 2 -14 8 -14 16 l6 4 c-2 4 -4 6 -8 8 Z" fill="#1d1712" stroke="#c9a45c" stroke-width="1"/></g>
+  <g transform="translate(110 250)"><ellipse cx="0" cy="0" rx="22" ry="6" fill="#1a1109"/><rect x="-18" y="-16" width="36" height="14" rx="3" fill="#6b1d24"/><text x="0" y="-6" font-size="8" text-anchor="middle" fill="#e8d6a8" font-family="serif">CSN</text></g>
+  </svg>`; }
+// la pantalla que abre el QR del marco
+function bootAguila(){ document.body.className = 'v-ag';
+  $('#app').innerHTML = `<div class="ag-ref"><div class="ag-k">🦅 Reliquia · Ojo de Águila</div><h1>El estudio del fundador</h1><div class="ag-img">${aguilaSVG('REF')}</div>
+    <p>Por la casa hay varias copias de esta imagen. Solo una es exacta: las demás tienen un detalle cambiado. Encuéntrala y escribe su código en tu móvil.</p><p class="muted">Si te equivocas, 5 minutos de penalización. Mira bien.</p></div>`; }
+
+// ---------- material para imprimir ----------
+function bootPrint(){ document.body.className = 'v-print';
+  const suitCol = c => c.col === 'rojo' ? '#b3202e' : '#141414';
+  const cards = RCARDS.map(c => `<div class="ccard" style="color:${suitCol(c)}"><div class="pc-tl"><b>${c.v}</b><i>${c.s}</i></div><div class="pc-m">${c.s}</div><div class="pc-code">${c.code}</div><div class="pc-br"><b>${c.v}</b><i>${c.s}</i></div></div>`).join('');
+  const copies = Object.keys(AG_DIFF).map(code => `<div class="agcopy"><div class="agc-img">${aguilaSVG(code)}</div><div class="agc-code">${code}</div></div>`).join('');
+  $('#app').innerHTML = `<div class="prt-bar no-print"><b>Material de la carrera</b><span>Imprime con «Ajustar a la página» desactivado y márgenes por defecto.</span><button class="btn gold" onclick="window.print()">🖨️ Imprimir</button></div>
+  <section class="psheet"><h2 class="sh-t">Observador · 16 cartas <small>Recórtalas y escóndelas por la casa (a la vista pero discretas)</small></h2><div class="ccards">${cards}</div></section>
+  <section class="psheet"><div class="frame-poster"><div class="fp-k">El Club Sin Nombre</div><h1>🦅 Ojo de Águila</h1><p>Escanea el código. Encuentra en la casa la copia exacta.</p><div class="fp-qr" id="qr-ag"></div><small>Reliquia del primer rango</small></div></section>
+  ${[0, 2, 4].map(i => `<section class="psheet two">${Object.keys(AG_DIFF).slice(i, i + 2).map(code => `<div class="agcopy"><div class="agc-img">${aguilaSVG(code)}</div><div class="agc-code">${code}</div></div>`).join('')}</section>`).join('')}
+  <section class="psheet no-print"><h2 class="sh-t">Chuleta (no imprimir)</h2><p>La copia exacta del Ojo de Águila es la <b>${AGUILA.ok}</b>. Diferencias: K4 reloj, M7 libro de abajo, T9 llave girada, X5 vela más corta, Z3 pupila del ojo.</p></section>`;
+  loadQR().then(() => { const el = $('#qr-ag'); if (el) el.innerHTML = qrSvg(SITE_URL() + '#aguila') || '<p>(Sin conexión: el QR no ha cargado)</p>'; }); }
+
+// ---------- Cámaras de seguridad: el caso de la Llave del Fundador ----------
+const CAM_T = ['22:30', '22:45', '23:00', '23:15', '23:30', '23:45'];
+const CAM_ROOMS = {S: 'Salón', B: 'Biblioteca', K: 'Cocina', J: 'Jardín'};
+const CAM_SUS = [
+  {c: 'A3', n: 'La Condesa Valdés', ic: 'CV', col: '#b0476b', pos: 'SSBBSS', dec: 'Toda la noche entre el salón y la biblioteca. A las once fui a por un libro de poemas y me quedé leyendo un buen rato.'},
+  {c: 'B7', n: 'El Notario Ruiz', ic: 'NR', col: '#3f6fb5', pos: 'BBSSSD', dec: 'A las doce menos veinte fui al despacho a firmar unos papeles. La caja ya estaba abierta y la llave no estaba. Di la voz de alarma.'},
+  {c: 'C2', n: 'El Chófer Mateo', ic: 'CM', col: '#5f8f3e', pos: 'JJJWJJ', dec: 'Casi toda la noche en el jardín, con el coche. Hacia las once y cuarto entré un momento al baño.'},
+  {c: 'D9', n: 'La Cocinera Pilar', ic: 'CP', col: '#c9822e', pos: 'KKKKKK', dec: 'Desde las once estuve sola en la cocina con los postres. No salí para nada.'},
+  {c: 'E5', n: 'El Sobrino Álex', ic: 'SA', col: '#7a55b5', pos: 'SDSJSS', dec: 'Antes de las once entré al despacho a por un cargador, lo reconozco. Después salí al jardín a fumar.'},
+  {c: 'F1', n: 'La Secretaria Inés', ic: 'SI', col: '#2c9a9a', pos: 'BSSDBS', dec: 'De once a once y media estuve en la cocina ayudando a Pilar con el café.'}];
+const CAM_DOOR = [['22:47', 'Se abre la puerta del despacho'], ['22:48', 'Se cierra'], ['23:12', 'Se abre la puerta del despacho'], ['23:14', 'Se cierra'], ['23:41', 'Se abre la puerta del despacho'], ['23:44', 'Se cierra']];
+const CAM_OK = 'F1';
+function camOk(S, pid, v){ return v === CAM_OK; }
+RELIQ.camaras.valid = v => CAM_SUS.some(s => s.c === v);
+function camRoomSVG(k, ti){ const here = CAM_SUS.filter(s => s.pos[ti] === k); const bg = {S: '#2b2236', B: '#23302a', K: '#33291c', J: '#1b2a2f'}[k];
+  const furn = {S: '<rect x="20" y="120" width="120" height="40" rx="8" fill="#4a3a5c"/><rect x="200" y="40" width="70" height="50" fill="#1a1522" stroke="#6b5a84"/>', B: '<rect x="10" y="20" width="60" height="140" fill="#2f4538"/><rect x="250" y="20" width="60" height="140" fill="#2f4538"/><rect x="130" y="120" width="70" height="30" fill="#4a3424"/>',
+    K: '<rect x="10" y="100" width="300" height="20" fill="#5a4630"/><circle cx="60" cy="90" r="10" fill="#777"/><circle cx="100" cy="90" r="10" fill="#777"/><rect x="240" y="30" width="60" height="70" fill="#d8d0c0" opacity=".3"/>', J: '<circle cx="250" cy="70" r="40" fill="#20402a"/><rect x="40" y="110" width="90" height="35" rx="6" fill="#30343a"/><path d="M0 160 L320 160" stroke="#2f4f3a" stroke-width="10"/>'}[k];
+  return `<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" class="camsvg"><rect width="320" height="180" fill="${bg}"/>${furn}${here.map((s, i) => `<g transform="translate(${70 + i * 62} 96)"><ellipse cy="62" rx="24" ry="6" fill="#000" opacity=".4"/><path d="M-22 60 q0 -30 22 -32 q22 2 22 32z" fill="${s.col}"/><circle cy="8" r="15" fill="${s.col}"/><circle cy="8" r="15" fill="#fff" opacity=".15"/><text y="13" font-size="12" font-weight="700" text-anchor="middle" fill="#fff" font-family="sans-serif">${s.ic}</text><rect x="-30" y="66" width="60" height="14" rx="3" fill="#000" opacity=".6"/><text y="77" font-size="10" text-anchor="middle" fill="#fff" font-family="sans-serif">${s.n.split(' ').slice(-1)[0]}</text></g>`).join('')}
+    <rect width="320" height="180" fill="url(#scan)" opacity=".12"/></svg>`; }
+function camScreenH(ti){ return `<div class="cam-top"><div class="cam-rec">● REC</div><b>Sala de vigilancia · Mansión del Fundador</b><span>Noche del robo</span></div>
+  <div class="cam-grid">${Object.keys(CAM_ROOMS).map((k, i) => `<div class="cam"><div class="cam-l">CAM ${i + 1} · ${CAM_ROOMS[k]}</div><div class="cam-ts">${CAM_T[ti]}</div>${camRoomSVG(k, ti)}</div>`).join('')}</div>
+  <div class="cam-tl">${CAM_T.map((t, i) => `<button class="${i === ti ? 'on' : ''}" data-camt="${i}">${t}</button>`).join('')}<button data-camplay="1">${CAMV.play ? '⏸ Pausa' : '▶ Reproducir'}</button></div>
+  <p class="cam-note">Sin cámaras en: despacho, pasillo y baño.</p>`; }
+const CAMV = {ti: 0, play: true, tm: null};
+function camRender(){ const r = $('#camroot'); if (r) r.innerHTML = camScreenH(CAMV.ti); }
+function bootCamaras(){ document.body.className = 'v-cam';
+  $('#app').innerHTML = `<svg width="0" height="0" style="position:absolute"><defs><pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="2" fill="#000"/></pattern></defs></svg><div id="camroot"></div><div id="casstart" class="bk-start"><div>${logoH('big')}<h2>Sala de vigilancia</h2><button class="btn gold huge" id="camgo">Encender las cámaras</button><p>Pone la pantalla completa y abre los expedientes en otra ventana: arrástrala a la otra pantalla.</p></div></div>`;
+  $('#camgo').onclick = () => { $('#casstart').remove(); try { document.documentElement.requestFullscreen().catch(() => {}); } catch {} try { window.open(SITE_URL() + '#expedientes', 'csn-exp', 'width=1280,height=800'); } catch {} };
+  camRender(); CAMV.tm = setInterval(() => { if (CAMV.play){ CAMV.ti = (CAMV.ti + 1) % CAM_T.length; camRender(); } }, 6000);
+  document.addEventListener('click', e => { const t = e.target.closest('[data-camt],[data-camplay]'); if (!t) return; if (t.dataset.camplay){ CAMV.play = !CAMV.play; } else { CAMV.ti = +t.dataset.camt; CAMV.play = false; } camRender(); }); }
+function bootExpedientes(){ document.body.className = 'v-exp';
+  $('#app').innerHTML = `<div class="exp"><div class="exp-h"><div><small>Informe confidencial · Ojos del Fundador</small><h1>El robo de la Llave del Fundador</h1></div><div class="exp-stamp">CONFIDENCIAL</div></div>
+    <p class="exp-intro">Esta noche, la Llave del Fundador ha desaparecido de la caja fuerte del despacho. Solo seis personas estaban en la mansión. Una de ellas miente. Revisa las grabaciones de la otra pantalla, compáralas con las declaraciones y el registro de la puerta, y escribe en tu móvil el <b>código del culpable</b>.</p>
+    <div class="exp-b"><div class="exp-sus">${CAM_SUS.map(s => `<div class="sus"><div class="sus-ic" style="background:${s.col}">${s.ic}</div><div><div class="sus-n">${esc(s.n)} <i>${s.c}</i></div><p>«${esc(s.dec)}»</p></div></div>`).join('')}</div>
+    <div class="exp-door"><h3>🚪 Registro electrónico · puerta del despacho</h3>${CAM_DOOR.map(d => `<div class="dl"><b>${d[0]}</b><span>${d[1]}</span></div>`).join('')}<p class="muted">La caja se abre desde dentro del despacho. El despacho no tiene cámara.</p></div></div></div>`; }
 
 // ================= arranque =================
 let HUB = null, E = null;
@@ -6475,6 +6589,10 @@ window.addEventListener('DOMContentLoaded', async () => {
     if (view === 'tv'){ const ctx = ctxFromURL(p); if (ctx) return await bootTV(ctx); }
     if (view === 'firmas'){ const ctx = ctxFromURL(p); if (ctx) return await bootBook(ctx); }
     if (view === 'casino'){ const ctx = ctxFromURL(p); if (ctx) return await bootCasino(ctx, p); }
+    if (view === 'aguila') return bootAguila();
+    if (view === 'imprimir') return bootPrint();
+    if (view === 'camaras') return bootCamaras();
+    if (view === 'expedientes') return bootExpedientes();
     if (view === 'p'){ const ctx = ctxFromURL(p); if (ctx) return await bootPlayer(ctx, p); return phCodeScreen(); }
     landing();
   } catch (e){ console.error(e); $('#app').innerHTML = `<div class="land">${logoH('big')}<h2>No se pudo conectar</h2><p class="tagline">Revisa la conexión a internet y vuelve a intentarlo.</p><button class="btn gold" onclick="location.reload()">Reintentar</button></div>`; }
