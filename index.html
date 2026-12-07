@@ -6378,7 +6378,7 @@ function askCheck(S, pid, x){ const t = x.tg; if (!(x.okA && x.okB)){ flash(S, x
 // ---------- acciones del móvil ----------
 { const _caR = clubAct; clubAct = function(S, pid, a){ const C = S.club; if (!C || !C.race) return _caR(S, pid, a); const m = cm(S, pid); if (!m) return false; const me = S.players[pid];
     const misOf = id => [activeMis(S, pid), m.side].find(x => x && x.id === +id && x.st === 'active');
-    if (['rclaim', 'qswap', 'qsend', 'qdone', 'rcard', 'rcode', 'rrank'].includes(a.a) && C.v && ['intro', 'brief'].includes(C.v.k)){ flash(S, pid, 'Espera: la carrera empieza cuando el Ojo termine de hablar', false); return true; }
+    if (['rclaim', 'mswap', 'qswap', 'qsend', 'qdone', 'rcard', 'rcode', 'rrank'].includes(a.a) && C.v && ['intro', 'brief'].includes(C.v.k)){ flash(S, pid, 'Espera: la carrera empieza cuando el Ojo termine de hablar', false); return true; }
     switch (a.a){
       case 'rclaim': { const x = misOf(a.mid); if (!x || x.need !== 'rclaim' || x.wait) return false; x.wait = true;
         pushInbox(S, x.tg, {k: 'rconf', t: x.ty === 'brindis' ? `🥂 ${me.name} dice que habéis brindado` : '🎭 ¿Te han pillado?', d: x.ty === 'brindis' ? '¿Es verdad que habéis brindado juntos?' : `${me.name} dice que ha conseguido que ${x.task.replace(/\bte\b/g, 'le').replace(/\btu\b/g, 'su').replace(/\bti\b/g, 'él')}. ¿Es verdad?`, from: pid, mid: x.id});
@@ -6403,9 +6403,12 @@ function askCheck(S, pid, x){ const t = x.tg; if (!(x.okA && x.okB)){ flash(S, x
         if (R.ok(S, pid, v)){ feed(S, `${me.name} ha superado la reliquia ${x.t.replace('Reliquia: ', '')}`, '🏺'); return misDone(S, pid, x), true; }
         if (R.valid && !R.valid(v)){ flash(S, pid, 'Ese código no existe. Míralo bien.', false); return true; }
         misFail(S, pid, x, 'Respuesta incorrecta'); return true; }
+      case 'mswap': { const x = misOf(a.mid); const N = m.path[m.node]; if (!x || !N || N.mis !== x || !/^manip/.test(x.ty) || x.st !== 'active') return false; if ((x.swaps || 0) >= 2) return false;
+        if (x.wait){ flash(S, pid, 'Espera a que te conteste antes de cambiar', false); return true; } const nx = raceMk(S, pid, x.ty, false); if (!nx){ flash(S, pid, 'Ahora no hay otro reto disponible', false); return true; }
+        nx.swaps = (x.swaps || 0) + 1; N.mis = nx; flash(S, pid, '↻ Nuevo reto de manipulación'); return true; }
       case 'rrank': { const x = misOf(a.mid); if (!x || x.need !== 'rclaimrank') return false; if (!gateOpen(S, m)){ flash(S, pid, `Te faltan ${gateReq(S, m) - m.xp} XP`, false); return true; } misDone(S, pid, x); return true; }
       case 'inbox': { const it = m.inbox.find(i => i.id === +a.id); if (it && it.k === 'rconf'){ dropInbox(S, pid, it.id); const H = cm(S, it.from); const x = H && [activeMis(S, it.from), H.side].find(y => y && y.id === it.mid);
-          if (!x) return true; x.wait = false; if (a.yes){ meet(S, it.from, pid); giveXP(S, pid, 20, 'Confirmaste una misión'); misDone(S, it.from, x, x.done || ''); } else flash(S, it.from, `${me.name} dice que no. Inténtalo otra vez.`, false); return true; }
+          if (!x) return true; x.wait = false; if (a.yes){ meet(S, it.from, pid); giveXP(S, pid, 20, 'Confirmaste una misión'); misDone(S, it.from, x, x.done || ''); } else flash(S, it.from, `${me.name} dice que no. Inténtalo otra vez${/^manip/.test(x.ty) ? ' o cambia de reto' : ''}.`, false); return true; }
         return _caR(S, pid, a); }
       case 'ans': { const x = misOf(a.mid); if (x && x.ty === 'ask' && x.raceTy){ if (cm(S, x.tg).q[x.qk] === +a.v){ meet(S, pid, x.tg); misDone(S, pid, x); } else misFail(S, pid, x, `No era eso. ${S.players[x.tg].name} contestó otra cosa`); return true; } return _caR(S, pid, a); }
       case 'reroll': { const x = misOf(a.mid); if (!x) return false; if (x.tg && isOn(S, x.tg)){ flash(S, pid, 'Las misiones no se cambian: hay que cumplirlas', false); return true; }
@@ -6489,7 +6492,8 @@ function raceLockH(c){ const R = c.race; const pct = Math.min(100, Math.round(c.
 const rtIn = (id, act, ph, max = 12, num) => `<div class="codein"><input class="field" id="rt${id}" maxlength="${max}" ${num ? 'inputmode="numeric"' : 'autocapitalize="characters"'} autocomplete="off" placeholder="${ph}"><button class="btn gold" data-rtx="${id}" data-ra="${act}">Comprobar</button></div>`;
 function raceMisCard(P, me, x, side){ const c = me.club; const id = x.id; let ui = '';
   switch (x.need){
-    case 'rclaim': ui = x.wait ? `<div class="rwait">⏳ Esperando a que ${esc(x.tgName || '')} lo confirme en su móvil…</div>` : cxB({a: 'rclaim', mid: id}, esc(x.okTxt || '¡Hecho!'), 'btn gold wide'); break;
+    case 'rclaim': ui = (x.wait ? `<div class="rwait">⏳ Esperando a que ${esc(x.tgName || '')} lo confirme en su móvil…</div>` : cxB({a: 'rclaim', mid: id}, esc(x.okTxt || '¡Hecho!'), 'btn gold wide'))
+      + (/^manip/.test(x.ty) && !x.wait ? ((x.swaps || 0) < 2 ? cxB({a: 'mswap', mid: id}, `↻ No me sale: cambiar de reto (${2 - (x.swaps || 0)})`, 'lnk') : '<p class="muted sm">Ya no puedes cambiar más este reto.</p>') : ''); break;
     case 'askq': ui = x.ph === 'on' ? `<div class="qcard">«${esc(x.q)}»</div><p class="muted">${esc(x.tgName || '')} ha aceptado. Hazle la pregunta en persona y escucha su respuesta.</p>${x.okA ? `<div class="rwait">⏳ Esperando a que ${esc(x.tgName || '')} lo confirme…</div>` : cxB({a: 'qdone', mid: id}, '✅ Pregunta hecha y respondida', 'btn gold wide')}`
       : x.sent ? `<div class="qcard sent">«${esc(x.q)}»</div><div class="rwait">⏳ Esperando a que ${esc(x.tgName || '')} acepte el encuentro…</div>` : `<div class="qcard">«${esc(x.q)}»</div><div class="row2">${cxB({a: 'qsend', mid: id}, 'Pedir encuentro', 'btn gold')}${cxB({a: 'qswap', mid: id}, '↻ Otra', 'btn')}</div>`; break;
     case 'rcard': ui = rtIn(id, 'rcard', 'Código de la carta', 3); break;
