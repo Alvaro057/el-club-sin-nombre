@@ -4744,7 +4744,7 @@ function tvIntroScene(P, V){ const C = P.club; const ps = P.players; let art = '
     case 'logo': art = `<div class="isc-logo">${sealSVG('huge')}</div>`; break;
     case 'guests': art = `<div class="isc-guests">${ps.map((p, i) => `<div class="ig" style="animation-delay:${.4 + i * .35}s">${avH(p, 'xl')}<b>${esc(p.name)}</b><small>El Desconocido</small></div>`).join('')}</div>`; break;
     case 'ranks': art = `<div class="isc-ranks">${RANKS.map((R, i) => `<div class="ir r${i}" style="animation-delay:${.6 + i * 1.1}s"><span>${R.ic}</span><b>${R.n}</b></div>`).join('')}</div>`; break;
-    case 'phone': art = `<div class="isc-phone"><div class="iph"><div class="iph-st">CONFIDENCIAL</div><div class="iph-r">🕳️ El Desconocido</div><div class="iph-m"><small>Misión principal · Contactos</small><b>Contacto con ${esc((ps[1] || ps[0] || {name: 'alguien'}).name)}</b><p>Búscale, preséntate y pídele su código de encuentro.</p></div><div class="iph-m side"><small>Misión secundaria · Investigación</small><b>Se busca</b><p>Encuentra a alguien que prefiera la montaña.</p></div></div></div>`; break;
+    case 'phone': art = `<div class="isc-phone"><div class="iph"><div class="iph-st">CONFIDENCIAL</div><div class="iph-r">🕳️ El Desconocido</div><div class="iph-m"><small>Aptitud · Conoce a tus competidores</small><b>Una pregunta para ${esc((ps[1] || ps[0] || {name: 'alguien'}).name)}</b><p>Búscale y hazle la pregunta que te toca.</p></div><div class="iph-m side"><small>Reliquia · 🔒 Con candado</small><b>Ojo de Águila</b><p>Se abre con las aptitudes hechas y la experiencia suficiente.</p></div></div></div>`; break;
     case 'code': art = `<div class="isc-code"><div class="icd">${[4, 1, 9].map((d, i) => `<span style="animation-delay:${.5 + i * .4}s">${d}</span>`).join('')}</div><div class="icd-bar"><i></i></div><p>Cambia cada minuto</p></div>`; break;
     case 'house': art = `<div class="isc-house">${[['🥂', 'El Salón', 'Las pruebas'], ['🍳', 'La Cocina', 'Algo se cuece'], ['🚪', 'La Trastienda', 'Asuntos privados'], ['⛔', 'Prohibido el paso', 'Aquí no hay nada']].map(([e, n, s], i) => `<div class="ih ${i === 3 ? 'no' : ''}" style="animation-delay:${.5 + i * 1.6}s"><span>${e}</span><b>${n}</b><small>${s}</small></div>`).join('')}</div>`; break;
     case 'tv': art = `<div class="isc-tv"><span class="bellx">🔔</span><span class="tvx">📺</span></div>`; break;
@@ -4853,7 +4853,7 @@ function nocheHead(me, P){ const c = me.club; const pct = c.next ? Math.min(100,
   return `<header class="phh noche2">${avH(me, 'md')}<div class="phh-n"><b>${esc(me.name)}</b><span class="rk-mini">${RANKS[c.rank].n}${c.fallen ? ' · caído' : ''}</span><div class="hxp"><i style="width:${pct}%"></i></div><span class="hxl">${P.phase === 'lobby' ? 'La noche aún no ha empezado' : nx}</span></div><div class="phh-s"><span class="fch"><b>${me.fichas}</b><small>fichas</small></span>${me.host && P.phase !== 'lobby' ? '<button class="menub" data-menu="1" aria-label="Menú del anfitrión">⋯</button>' : ''}</div></header>`; }
 // el cuestionario en el móvil, una pregunta cada vez
 function quizH(me){ const c = me.club; const q = c.q || {}; const test = PH.ctx && PH.ctx.mode === 'local'; const list = QS.filter(Q => q[Q.k] == null && !q['_s_' + Q.k] && !q['_o_' + Q.k]);
-  if (!PH.quizGo) return `<div class="pc quizin"><div class="stampc">EXPEDIENTE</div><h2>Tu admisión</h2><p>Antes de cruzar la puerta, el club necesita conocerte. Son ${QS.length} preguntas rápidas. Hay que responderlas todas para entrar${test ? ' (en el modo de prueba puedes saltártelas)' : ''}.</p><p class="muted">Algunas respuestas podrán aparecer durante la noche en pruebas y misiones. Nada más.</p><button class="btn gold wide huge" data-cq="go">Empezar</button>${test ? '<button class="lnk" data-cq="later">Ahora no</button>' : ''}</div>`;
+  if (!PH.quizGo) return `<div class="pc quizin"><div class="stampc">EXPEDIENTE</div><h2>Tu admisión</h2><p>Antes de cruzar la puerta, el club necesita conocerte. Son ${QS.length} preguntas rápidas. Hay que responderlas todas para entrar${test ? ' (en el modo de prueba puedes saltártelas)' : ''}.</p><p class="muted">Algunas respuestas podrán aparecer durante la noche en las pruebas de la noche. Nada más.</p><button class="btn gold wide huge" data-cq="go">Empezar</button>${test ? '<button class="lnk" data-cq="later">Ahora no</button>' : ''}</div>`;
   const Q = list[0]; if (!Q) return `<div class="pc quizin"><div class="stampc ok">ADMITIDO</div><h2>Expediente completo</h2><p>Bienvenido al club. Empiezas como <b>El Desconocido</b>.</p><button class="btn gold wide huge" data-cq="done">Abrir mi expediente</button></div>`;
   const i = QS.indexOf(Q) + 1; return `<div class="pc quizin"><div class="qprog"><i style="width:${Math.round((QS.length - list.length) / QS.length * 100)}%"></i></div><small class="muted">Pregunta ${i} de ${QS.length}</small><h2>${esc(Q.q)}</h2>
     ${Q.text ? `<textarea id="cqtxt" class="field" rows="3" maxlength="140" placeholder="Escribe aquí"></textarea><button class="btn gold wide" data-cq="txt" data-k="${Q.k}">Siguiente</button>` : `<div class="qopts">${Q.o.map((o, j) => `<button class="qo" data-cq="opt" data-k="${Q.k}" data-v="${j}">${esc(o[0])}</button>`).join('')}</div>${PH.qOther === Q.k ? `<div class="codein"><input class="field" id="cqother" maxlength="60" placeholder="Tu respuesta"><button class="btn gold" data-cq="othergo" data-k="${Q.k}">Siguiente</button></div>` : `<button class="qo qother" data-cq="other" data-k="${Q.k}">Otra respuesta…</button>`}`}
@@ -6384,7 +6384,7 @@ casOpenNow = function(){ return false; };
 // la final: los 3 más altos. El club vota en secreto; cada finalista apuesta cuántos votos cree tener. Gana quien más se acerque sin pasarse.
 const raceTop = S => memberIds(S).slice().sort((a, b) => cm(S, b).rank - cm(S, a).rank || cm(S, b).xp - cm(S, a).xp);
 { const _csR = cereStart; cereStart = function(S, B){ _csR(S, B); const C = S.club; if (!C || !C.race || !C.v) return; const V = C.v;
-    V.awards = (V.awards || []).filter(a => !/banquero|estratega|intruso/i.test(a.t)); V.an = V.awards.length; V.aw = V.awards[V.ai];
+    V.awards = (V.awards || []).filter(a => !/banquero|estratega|intruso/i.test(a.t)).map(a => Object.assign(a, {s: a.s.replace('Más misiones cumplidas', 'Más aptitudes cumplidas')})); V.an = V.awards.length; V.aw = V.awards[V.ai];
     V.fin = raceTop(S).slice(0, Math.min(3, memberIds(S).length)); V.cands = V.fin; V.voters = memberIds(S).filter(p => !V.fin.includes(p)); V.bets = {}; V.blind = true; }; }
 { const _ctkR = cereTick; cereTick = function(S, V, v){ const C = S.club; if (!C || !C.race || !V.blind) return _ctkR(S, V, v);
     if (V.st === 'awards' && v >= V.t1 && V.ai + 1 >= (V.awards || []).length){ V.st = 'fin'; V.t0 = v; V.t1 = v + 22000; S.ends = V.t1; return true; }
@@ -6464,8 +6464,8 @@ if (typeof document !== 'undefined' && document.addEventListener) document.addEv
 { const _taR = tvAdmision; tvAdmision = function(P){ const h = _taR(P); return h.replace(/(<div class="lob-tools[^"]*">)/, `$1<a class="tool" href="${location.pathname}#imprimir" target="_blank">🖨️ Material para imprimir</a><a class="tool" href="${location.pathname}#camaras" target="_blank">📹 Sala de vigilancia</a><a class="tool" href="${location.pathname}#aguila" target="_blank">🦅 Retrato del fundador</a>`); }; }
 
 // ================= LA TELE: el mapa de la carrera =================
-// intro: se mantienen las frases originales (ya tienen voz). Se quitan las dos que ya no encajan (rangos con Iniciado y papeles secretos).
-for (const k of ['ranks', 'danger']){ const j = INTRO.findIndex(x => x.v === k); if (j >= 0) INTRO.splice(j, 1); }
+// intro: se mantienen las frases originales (ya tienen voz). Se quitan las dos que ya no encajan (rangos con Iniciado, papeles secretos, estancias y la purga).
+for (const k of ['ranks', 'danger', 'house', 'purga']){ const j = INTRO.findIndex(x => x.v === k); if (j >= 0) INTRO.splice(j, 1); }
 { const _pvR = pubView; pubView = function(S){ const P = _pvR(S); const C = S.club; if (!C || !C.race) return P;
     P.race = {first: C.race.first, seat: C.race.seat, endAt: C.race.endAt || 0, members: memberIds(S).map(p => { const m = cm(S, p); const N = m.path[m.node];
       return {pid: p, rank: m.rank, xp: m.xp, apt: m.path.filter(n => n.r === m.rank && !n.gate && n.st === 'done').length, tot: m.path.filter(n => n.r === m.rank && !n.gate).length, gate: !!(N && N.gate), open: gateOpen(S, m), cool: !!(m.cool && m.cool > NOW())}; })};
@@ -6540,6 +6540,10 @@ function tvBlindH(P, V){ const nm = p => pOf(P, p); const fins = V.fin || [];
       if (V.st === 'rev' && V.res){ const r = V.res[V.res.length - 1]; SFX.drum(10); setTimeout(() => say(`${nm(r.p)} apostó ${r.b}. Tiene… ${r.n}. ${r.over ? 'Se ha pasado.' : r.d === 0 ? 'La ha clavado.' : ''}`, null, EPIC), 900); if (r.over) setTimeout(() => SFX.boom(), 3600); else setTimeout(() => SFX.gold(), 3600); }
       return; }
     return _ctsB(P); }; }
+
+// restos de la versión anterior: sin fichas en la cabecera y la barra de estado habla de aptitudes
+NOW_TXT.ops = ['🧗', 'La escalada', 'Completa tus aptitudes'];
+{ const _nhX = nocheHead; nocheHead = function(me, P){ return _nhX(me, P).replace(/<(button|span) class="fch[^"]*"[^>]*>[\s\S]*?<\/\1>/, ''); }; }
 
 // ================= RELIQUIAS Y MATERIAL PARA IMPRIMIR =================
 const SITE_URL = () => location.origin + location.pathname;
