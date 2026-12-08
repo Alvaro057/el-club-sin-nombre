@@ -1428,6 +1428,8 @@ body.v-ph .rk-mini{font-size:13.5px!important}
 .prb-l{display:flex;gap:2vw;justify-content:center;font-size:2.6vh;opacity:.8;margin-top:2vh}
 .lev-l{display:flex;flex-wrap:wrap;justify-content:center;gap:2vh 2vw;max-width:90vw}.lev-p{display:flex;flex-direction:column;align-items:center;gap:.6vh;animation:rqpop .5s ease-out both}.lev-p b{font-family:var(--disp);font-size:2.8vh}
 .tit{display:grid;grid-template-columns:1fr 1fr;gap:3vw;align-items:center;width:100%;padding:0 3vw}.tit .rtag{position:absolute;top:12vh;left:4vw}.tit-img{display:flex;justify-content:center}.tit-img img{max-height:66vh;max-width:44vw;border-radius:1.4vh;border:.6vh solid #f3e6c4;box-shadow:0 3vh 6vh rgba(0,0,0,.6);transform:rotate(-1.5deg)}.tit-av{display:flex;flex-direction:column;align-items:center;gap:1vh;transform:scale(1.6)}.tit-r{display:flex;flex-direction:column;gap:1.6vh}.tit .resp-it span{font-size:2.8vh}
+.bgo{margin-top:16px;border:1px solid rgba(212,175,106,.3);border-radius:16px;padding:12px;background:rgba(255,255,255,.02)}.bgo-h b{display:block;font-family:var(--disp);font-size:18px;color:var(--gold2)}.bgo-h small{font-size:13.5px;color:var(--mute)}
+.bgo-g{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}.bgo-c{min-height:78px;padding:6px;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:inherit;font-size:12.5px;line-height:1.25;text-align:center}.bgo-c.on{background:var(--gold);color:#1a1208;border-color:var(--gold);font-weight:700;text-decoration:line-through}
 </style></head><body><div id="app"></div><div id="toast"></div>
 <script>
 // =====================================================================
@@ -7224,6 +7226,27 @@ GAMES.dibujo.name = 'Dibújalo';
     tv(P, gp){ return GAMES.dibujo.tv.call(this, P, gp).replace(/ dibuja · \d+ letras · ¡gritad!/, ' dibuja a alguien de la fiesta · ¡gritad quién es!').replace('Era: <b>', 'Era: <b>'); },
   })); }
 Object.assign(NIGHT_PLAN, {'Primera parada': ['probable', 'caras', 'levanta'], 'Segunda parada': ['retrato', 'tabu', 'gcasino'], 'Tercera parada': ['titulo', 'dibujo', 'gbarra'], 'Cuarta parada': ['anfitrion', 'mayoria', 'gaguila']});
+
+// ===================================================================================
+// 🎱 EL BINGO CLANDESTINO · de fondo toda la noche
+// ===================================================================================
+const BINGO = ['Alguien derrama una copa', 'Alguien se quita la chaqueta', 'Alguien dice «esto ya lo hemos jugado»', 'Alguien se hace un selfi con la tele', 'Suena una canción de los 2000', 'Alguien no encuentra su móvil',
+  'Alguien canta sin que se lo pidan', 'Alguien dice «yo me voy a ir ya»', 'Alguien hace un brindis improvisado', 'Alguien se ríe hasta llorar', 'Alguien dice «madre mía»', 'Alguien se queja del Ojo',
+  'Alguien baila solo', 'Alguien imita a otro invitado', 'Alguien llama a otro por un nombre que no es', 'Alguien pide la contraseña del wifi', 'Alguien hace trampa en un minijuego', 'Alguien se sienta en el sitio de otro',
+  'Alguien se quita la corbata', 'Alguien cuenta una anécdota de cuando era pequeño', 'Alguien jura que no ha bebido nada', 'Alguien se hace una foto con el retrato del fundador', 'Alguien enseña una foto de su mascota',
+  'Alguien cambia la música', 'Alguien dice «la próxima la organizo yo»', 'Alguien se pone a hablar de trabajo', 'Alguien grita de alegría al ganar un minijuego', 'Alguien se sorprende de su rango', 'Alguien abraza a otro invitado', 'Alguien pierde en el casino y se enfada'];
+const BG_LINES = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]];
+function bingoNew(m){ if (!m.bingo) m.bingo = {c: shuffle(BINGO.map((_, i) => i)).slice(0, 9), mk: Array(9).fill(false), line: false, full: false}; return m.bingo; }
+{ const _bpB = buildPath; buildPath = function(S, pid){ _bpB(S, pid); bingoNew(cm(S, pid)); }; }
+{ const _caB = clubAct; clubAct = function(S, pid, a){ if (!a || a.a !== 'bgo') return _caB(S, pid, a); const C = S.club; const m = cm(S, pid); if (!C || !C.on || !m) return false; const B = bingoNew(m); const i = +a.i; if (!(i >= 0 && i < 9)) return false;
+    B.mk[i] = !B.mk[i]; const nm = S.players[pid].name;
+    if (!B.line && BG_LINES.some(L => L.every(k => B.mk[k]))){ B.line = true; giveXP(S, pid, 150, 'Línea en el bingo clandestino'); feed(S, `${nm} canta línea en el bingo clandestino`, '🎱'); annc(S, {k: 'msg', ic: '🎱', h: `¡Línea! ${nm}`, p: 'Ha cantado línea en el bingo clandestino.'}); }
+    if (!B.full && B.mk.every(x => x)){ B.full = true; giveXP(S, pid, 400, '¡Bingo clandestino!'); feed(S, `${nm} canta ¡BINGO!`, '🎱'); annc(S, {k: 'msg', ic: '🎱', h: `¡BINGO! ${nm}`, p: 'Ha completado el cartón del bingo clandestino.'}); }
+    return true; }; }
+{ const _cmB = clubMe; clubMe = function(S, pid){ const M = _cmB(S, pid); if (M && S.club && S.club.race){ const m = cm(S, pid); if (m) M.bingo = bingoNew(m); } return M; }; }
+function bingoH(P, me){ const B = me.club && me.club.bingo; if (!B || !P.club.on) return '';
+  return `<div class="bgo"><div class="bgo-h"><b>🎱 Bingo clandestino</b><small>${B.full ? '¡Cartón completo!' : B.line ? 'Ya tienes línea. ¡A por el cartón!' : 'Marca lo que veas pasar. Línea: +150 XP · Cartón: +400 XP'}</small></div>
+    <div class="bgo-g">${B.c.map((ci, i) => `<button class="bgo-c ${B.mk[i] ? 'on' : ''}" data-cx='${JSON.stringify({a: 'bgo', i})}'>${esc(BINGO[ci] || '')}</button>`).join('')}</div></div>`; }
 
 // ================= RELIQUIAS Y MATERIAL PARA IMPRIMIR =================
 const SITE_URL = () => location.origin + location.pathname;
