@@ -1501,6 +1501,58 @@ body.v-ph .rk-mini{font-size:13.5px!important}
 .gag-r .tbar{width:100%;max-width:none;margin:0}
 .opts:not(.n5):not(.n6) .opt{font-size:2.6vw;padding:3vh 2vw}
 .hotme+.verd{min-height:28vh;margin-top:14px}.hotme{animation:pop .5s cubic-bezier(.2,1.6,.4,1) both,pulse .6s .5s infinite alternate}
+/* Vino Party: aviso a pantalla completa en el móvil */
+#sipov{position:fixed;inset:0;z-index:9999;display:none;background:radial-gradient(ellipse at 50% 35%,#7a1a2e 0,#3a0f19 60%,#1a070c 100%);color:#fbe9ec;overflow:auto}
+#sipov.on{display:flex;align-items:center;justify-content:center;animation:sipin .35s ease-out both}
+@keyframes sipin{from{opacity:0;transform:scale(1.08)}to{opacity:1;transform:none}}
+.sipo{width:100%;max-width:440px;padding:28px 22px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px}
+.sipo-g{color:#f3c9d1}.sipo-g .ico .ic,.sipo-g svg{width:120px!important;height:120px!important;stroke-width:1.1;filter:drop-shadow(0 0 24px #ff8aa0aa)}
+.sipo-g{animation:sipwob 1.2s ease-in-out infinite}
+@keyframes sipwob{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+.sipo h1{font-family:var(--disp);font-size:64px;line-height:1;margin:6px 0 0;color:#fff;letter-spacing:.02em;animation:pop .5s cubic-bezier(.2,1.6,.4,1) both}
+.sipo-n{font-size:30px;font-weight:800;color:#ffd6de}
+.sipo p{font-size:18px;opacity:.9;margin:2px 0 14px}
+.sipo .btn.huge{margin-top:8px}
+.sipo.deal h1{font-size:44px}.sipo.deal .pgrid{width:100%;margin-top:4px}.sipo.deal .pp{background:#ffffff12;border-color:#ffffff30}
+.sipo .lnk{color:#f3c9d1;margin-top:10px}
+/* tele: lista de quién bebe al acabar el minijuego */
+.vino-end{position:fixed;left:50%;bottom:6vh;transform:translateX(-50%);z-index:5;max-width:88vw;display:flex;flex-direction:column;align-items:center;gap:1vh;padding:1.6vh 2.4vw;border-radius:2vh;background:linear-gradient(90deg,#5a1424ee,#3a0f19ee);border:1px solid #b2465c;box-shadow:0 2vh 6vh #000a;animation:stamp .6s 1.8s cubic-bezier(.2,1.6,.4,1) both}
+.vino-end b{font-family:var(--disp);font-size:2.4vw;color:#fff}
+.vino-end div{display:flex;flex-wrap:wrap;justify-content:center;gap:.6vw 1vw}
+.vino-end span{font-size:1.6vw;color:#f6dde2;padding:.3vh .9vw;border-radius:999px;background:#ffffff14}.vino-end span.two{background:#d0566c;color:#fff;font-weight:800}
+.vino-end em{font-style:normal;font-size:1.5vw;color:#e6cd92}
+.vino-r.big.fix{position:fixed;left:50%;bottom:7vh;transform:translateX(-50%);z-index:5;max-width:80vw;text-align:center;animation:stamp2 .6s 1.6s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes stamp2{0%{transform:translateX(-50%) scale(1.8) rotate(-4deg);opacity:0}100%{transform:translateX(-50%);opacity:1}}
+.vino-end{left:25vw;bottom:10vh;max-width:44vw;animation:stamp2 .6s 1.8s cubic-bezier(.2,1.6,.4,1) both}
+/* Pon cara de… con selfies */
+.cf-cnt{font-size:2.2vw;color:var(--mute)}.cf-cnt b{font-family:var(--disp);font-size:4vw;color:var(--gold2);margin-right:.4vw}
+.cfw{width:92vw;display:flex;flex-direction:column;align-items:center;gap:2vh;text-align:center}.cfw .q{font-size:3vw}
+.cfg{display:grid;grid-template-columns:repeat(5,1fr);gap:1.4vh 1.2vw;width:100%;justify-items:center}
+.cfg.n2,.cfg.n3,.cfg.n4{grid-template-columns:repeat(4,1fr)}.cfg.n11,.cfg.n12,.cfg.n13,.cfg.n14{grid-template-columns:repeat(7,1fr)}
+.cf{position:relative;display:flex;flex-direction:column;align-items:center;gap:.6vh;animation:pop .5s cubic-bezier(.2,1.6,.4,1) both}
+.cf img{width:100%;max-width:17vw;aspect-ratio:3/4;object-fit:cover;border-radius:1.2vh;border:.4vh solid #e8dcc0;box-shadow:0 1.4vh 3vh #000a;transform:rotate(-1.5deg);background:#e8dcc0}
+.cf:nth-child(even) img{transform:rotate(1.8deg)}
+.cfg.n11 .cf img,.cfg.n12 .cf img,.cfg.n13 .cf img,.cfg.n14 .cf img{max-width:12vw;max-height:28vh}
+.cfg .cf img{max-height:30vh}
+.cf b{font-family:var(--disp);font-size:1.6vw}.cf em{font-style:normal;color:var(--gold2);font-size:1.3vw}
+.cf-win{display:flex;gap:3vw;justify-content:center;align-items:flex-end}
+.cf.big img{max-width:none;height:60vh;width:auto;border-width:.8vh;transform:rotate(-2deg);animation:pop .7s .9s cubic-bezier(.2,1.5,.4,1) both}
+.cf.big b{font-size:3.2vw}.cf.big em{font-size:2vw}
+.cfw.rev .tag{font-size:2.4vw}
+.cara-shot{margin-top:18px;font-size:22px!important;padding:22px!important}
+.ret-side{display:flex;flex-direction:column;align-items:center;gap:1.6vh;text-align:center}.ret-side .q{font-size:3.6vw}
+.ret-ok{font-size:2vw;color:var(--mute)}.ret-ok b{font-family:var(--disp);font-size:4vw;color:var(--gold2);margin-right:.5vw}
+.ret-side .spot-p .av.xl{width:12vw;height:12vw}
+.ret-left{text-align:center;font-size:26px;color:var(--gold2);letter-spacing:4px;margin:4px 0 10px}.ret-left span{font-size:15px;letter-spacing:0;color:var(--mute);margin-left:8px}
+.pp.ret-no{opacity:.3;filter:grayscale(1);position:relative}.pp.ret-no::after{content:"✕";position:absolute;top:6px;right:10px;color:#e06070;font-size:22px;font-weight:800}
+.cfw.rev .cf.big img{height:52vh}
+.cfw.rev ~ .vino-r.big.fix,.ph-play .vino-r.big.fix{bottom:3vh}
+.vwrap{position:static;width:0;height:0;animation:none!important;transform:none!important}
+.scr.anim>.vwrap{animation:none!important}
+/* resultado con mucha gente: filas más compactas */
+.rrows:has(.rrow:nth-child(11)){gap:.35vh}.rrows:has(.rrow:nth-child(11)) .rrow{padding:.15vw 1vw .15vw .3vw;font-size:1.1vw}.rrows:has(.rrow:nth-child(11)) .rrow .av{width:2vw;height:2vw;font-size:1vw}
+.rrows:has(.rrow:nth-child(11)) .rrow .pl{font-size:1.4vw}
+.vino-r.big.fix{bottom:3vh;font-size:2vw;padding:1vh 2vw}
 </style></head><body><div id="app"></div><div id="toast"></div>
 <script>
 // =====================================================================
@@ -5925,10 +5977,10 @@ const b64ToBlob = (b64, type = 'image/jpeg') => { const bin = atob(b64); const u
 // la tele recibe los trozos de una foto
 async function ftRecv(E, pid, a){ await ftDB(); const k = a.fid; const P = FT.parts[k] ||= {n: a.n, got: {}, at: Date.now()}; P.got[a.i] = a.d;
   if (Object.keys(P.got).length < P.n) return; delete FT.parts[k];
-  if (FT.list.some(x => x.id === k)) return E.host('fotook', {pid, mid: a.mid});
+  if (FT.list.some(x => x.id === k)) return E.host('fotook', {pid, mid: a.mid, fid: k});
   const b64 = Array.from({length: P.n}, (_, i) => P.got[i]).join(''); const S = E.S; const p = S.players[pid];
   await ftPut({id: k, pid, name: p ? p.name : '?', mt: a.mt || 'Foto', room: S.room, at: Date.now(), blob: b64ToBlob(b64)});
-  E.host('fotook', {pid, mid: a.mid, mt: a.mt}); }
+  E.host('fotook', {pid, mid: a.mid, mt: a.mt, fid: k}); }
 // ---------- en el móvil: hacer, revisar y mandar ----------
 const FP = {img: null, mid: null, mt: '', poster: false, b64: '', sending: false};
 function ftPick(mid, mt, poster){ FP.mid = mid; FP.mt = mt; FP.poster = +poster || 0; let inp = $('#ftin'); if (!inp){ inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*'; inp.id = 'ftin'; inp.hidden = true; document.body.appendChild(inp); }
@@ -7348,6 +7400,80 @@ function qMine(pid){ let h = 2166136261; String(pid).split('').forEach(ch => { h
   const a = QS.slice(); for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(rnd2() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a.slice(0, Q_PER); }
 { const _qzF = quizH; quizH = function(me){ const full = QS.slice(); QS.splice(0, QS.length, ...qMine(me.pid)); try { return _qzF(me); } finally { QS.splice(0, QS.length, ...full); } }; }
 
+// ---------- Pon cara de… con selfie: cada uno se hace la foto, salen en la tele y se vota ----------
+{ const C0 = GAMES.caras; const ACT_MS = 30000, VOTE_MS = 20000;
+  const photoMode = ph => Object.keys(ph || {}).length >= 2; const deQ = q => /^el /i.test(q) ? 'del ' + q.slice(3) : 'de ' + q;
+  Object.assign(C0, {
+    desc: 'La tele pide una cara. Hazte un selfie poniéndola: salen todas en la tele y se vota la mejor.',
+    rules: ['La tele dice una situación: «pon cara de…».', 'Hazte un selfie con el móvil poniendo esa cara. ¡Rápido!', 'Las fotos salen en la tele: votad la mejor (la tuya no vale).'], ri: ['📺', '📸', '🗳️'], ctl: 'Selfie y votar',
+    init(S){ const g = {}; rInit(g, shuffle(FACES).slice(0, 3).map(q => ({q})), 0, 7000); g.ph = g.rounds.map(() => ({})); return g; },
+    act_(g, v){ g.st = 'act'; g.t0 = v; g.t1 = v + ACT_MS; },
+    step(S, g, v){ if (g.st === 'act' && (v >= g.t1 || (v - g.t0 > 5000 && allIn(S, g.ph[g.r])))){ g.st = 'q'; g.t0 = v; g.t1 = v + VOTE_MS; return false; }
+      if (g.st === 'q'){ if (v >= g.t1 || (v - g.t0 > 1500 && allIn(S, g.ans[g.r]))){ g.st = 'rev'; g.t0 = v; g.t1 = v + g.rms; } return false; }
+      if (g.st === 'rev' && v >= g.t1){ g.r++; if (g.r >= g.n) return true; this.act_(g, v); } return false; },
+    act(S, g, pid, a){ if (a.a !== 'vote' || g.st !== 'q' || a.pid === pid || !S.players[a.pid] || g.ans[g.r][pid]) return false; const ph = g.ph[g.r]; if (photoMode(ph) && !ph[a.pid]) return false; g.ans[g.r][pid] = a.pid; return true; },
+    pub(S, g){ const R = g.rounds[g.r]; const c = g.st === 'rev' ? this.cnt(g, g.r) : null; const m = c ? Math.max(0, ...Object.values(c)) : 0; const ph = g.ph[g.r] || {};
+      return Object.assign(rPub(g), {q: R.q, top: c ? Object.keys(c).filter(k => c[k] === m) : null, cnt: c, ph, pm: photoMode(ph), nph: Object.keys(ph).length}); },
+    tv(P, gp){ const img = fid => { const rec = (typeof FT !== 'undefined' ? FT.list : []).find(f => f.id === fid); return rec ? `<img src="${ftUrl(rec)}" alt="">` : ''; };
+      const tile = (pid, big) => { const pl = pOf(P, pid); const im = gp.ph[pid] && img(gp.ph[pid]); return `<div class="cf ${big ? 'big' : ''}">${im || avH(pl, 'xl')}<b>${esc(pl.name)}</b>${gp.cnt && gp.cnt[pid] ? `<em>${gp.cnt[pid]} voto${gp.cnt[pid] > 1 ? 's' : ''}</em>` : ''}</div>`; };
+      if (gp.st === 'act') return `<div class="gq">${roundTag(gp)}<div class="tag">📸 Haceos un selfie poniendo cara de…</div><h2 class="q big">${esc(gp.q)}</h2><div class="cf-cnt"><b>${gp.nph}</b> de ${P.players.length} fotos</div>${barH(gp.t0, gp.t1)}${answeredRow(P, Object.keys(gp.ph))}</div>`;
+      if (gp.st === 'q'){ if (!gp.pm) return `<div class="gq">${roundTag(gp)}<h2 class="q">¿Quién ha puesto la mejor cara ${esc(deQ(gp.q))}?</h2>${barH(gp.t0, gp.t1)}${answeredRow(P, gp.done)}</div>`;
+        return `<div class="cfw">${roundTag(gp)}<h2 class="q">¿La mejor cara ${esc(deQ(gp.q))}?</h2><div class="cfg n${Math.min(14, gp.nph)}">${Object.keys(gp.ph).map(p => tile(p)).join('')}</div>${barH(gp.t0, gp.t1)}</div>`; }
+      if (!gp.top || !gp.top.length) return `<div class="gq">${roundTag(gp)}<p class="note">Nadie ha votado.</p></div>`;
+      if (!gp.pm) return `<div class="gq">${roundTag(gp)}<div class="spot ${gp.top.length > 1 ? 'many' : ''}"><div class="spot-row">${gp.top.map(p => `<div class="spot-p">${avH(pOf(P, p), 'xl')}<b>${esc(pOf(P, p).name)}</b></div>`).join('')}</div><div class="spot-n">La mejor cara ${esc(deQ(gp.q))}</div></div></div>`;
+      return `<div class="cfw rev">${roundTag(gp)}<div class="tag">La mejor cara ${esc(deQ(gp.q))}</div><div class="cf-win">${gp.top.slice(0, 3).map(p => tile(p, true)).join('')}</div></div>`; },
+    ph(P, gp, M, me){ if (gp.st === 'act'){ const sent = gp.ph && gp.ph[me.pid]; if (sent) return `<div class="hotme">¡FOTO ENVIADA!<small>Mira la tele</small></div><p class="pnote center">Cara ${esc(deQ(gp.q))}</p>`;
+        const busy = CARA.busy === gp.r; return `<div class="hotme">¡PON CARA DE…!<small>${esc(gp.q)}</small></div><button class="btn gold wide huge cara-shot" data-cara="${gp.r}" data-q="${esc(gp.q)}" ${busy ? 'disabled' : ''}>${busy ? 'Enviando la foto…' : '📸 Hacerme el selfie'}</button><p class="pnote center">Cámara delantera. Exagera, que se vea bien.</p>`; }
+      if (gp.st === 'rev') return phVerdict(gp.top.includes(me.pid), gp.top.includes(me.pid) ? '¡La mejor cara!' : (gp.cnt[me.pid] || 0) + ' votos para ti');
+      if (M.mine) return waitPh('Voto enviado'); const cand = P.players.filter(p => p.pid !== me.pid && (!gp.pm || gp.ph[p.pid]));
+      return `<p class="pq">${gp.pm ? 'Mira las fotos en la tele: ¿quién lo ha bordado?' : '¿Quién lo ha bordado?'}</p><div class="pgrid">${cand.map(p => gbtn({a: 'vote', pid: p.pid}, avH(p, 'lg') + `<b>${esc(p.name)}</b>`, 'pp')).join('')}</div>`; },
+  }); }
+// la tele recibe el selfie y lo coloca en la ronda
+{ const _hcC = hostCmd; hostCmd = function(S, op, a = {}){ if (op === 'fotook' && /^caras:/.test(a.mid || '')){ const g = S.g; const r = +a.mid.split(':')[1]; if (g && S.g.k === 'caras' && g.ph && g.ph[r] && S.players[a.pid] && a.fid){ g.ph[r][a.pid] = a.fid; return true; } return false; } return _hcC(S, op, a); }; }
+// el móvil: abre la cámara delantera, reduce la foto y la manda por trozos
+const CARA = {busy: null};
+function caraShot(r, q){ let inp = $('#carain'); if (!inp){ inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*'; inp.id = 'carain'; inp.hidden = true; document.body.appendChild(inp); }
+  inp.value = ''; inp.setAttribute('capture', 'user'); inp.onchange = () => { const f = inp.files && inp.files[0]; if (!f) return; const url = URL.createObjectURL(f); const im = new Image();
+    im.onload = () => { URL.revokeObjectURL(url); const max = 900, sc = Math.min(1, max / Math.max(im.width, im.height)); const w = Math.round(im.width * sc), h = Math.round(im.height * sc); const cv = document.createElement('canvas'); cv.width = w; cv.height = h; cv.getContext('2d').drawImage(im, 0, 0, w, h);
+      const b64 = cv.toDataURL('image/jpeg', .78).split(',')[1]; const fid = 'c' + Date.now().toString(36) + uid(4); const C = 48000; const n = Math.ceil(b64.length / C); CARA.busy = r; PH.lastHTML = ''; phRender();
+      for (let i = 0; i < n; i++) setTimeout(() => phSend({t: 'foto', fid, i, n, mid: 'caras:' + r, mt: 'Cara de ' + q, d: b64.slice(i * C, (i + 1) * C)}), i * 120);
+      setTimeout(() => { if (CARA.busy === r){ CARA.busy = null; PH.lastHTML = ''; phRender(); } }, 15000); };
+    im.onerror = () => toast('No se pudo abrir la foto. Prueba otra vez.'); im.src = url; }; inp.click(); }
+if (typeof document !== 'undefined' && document.addEventListener) document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-cara]'); if (b && !b.disabled) caraShot(+b.dataset.cara, b.dataset.q || ''); });
+
+// ---------- Retrato: se adivina pulsando el perfil de quien crees que es. Tres intentos. ----------
+{ const R0 = GAMES.retrato, D0 = GAMES.dibujo; const TRIES = 3;
+  Object.assign(R0, {
+    rules: ['A quien le toca, el móvil le dice a quién tiene que dibujar.', 'La tele enseña el retrato en directo.', 'Los demás pulsáis en el móvil el perfil de quien creéis que es. Solo tres intentos: cuanto antes aciertes, más puntos.'], ri: ['🖌️', '📺', '👆'], ctl: 'Dibujar o pulsar perfiles',
+    init(S){ const all = pidsAll(S); const ps = shuffle(all.filter(p => !S.players[p].bot)); const drawers = (ps.length ? ps : shuffle(all)).slice(0, Math.min(4, all.length));
+      return {rounds: drawers.map(pid => { const t = pick(all.filter(p => p !== pid)); return {pid, t, w: S.players[t].name}; }), r: 0, n: drawers.length, st: 'wait', s: [], got: [], ms: 75000, gu: {}}; },
+    go(g, v){ D0.go.call(this, g, v); g.gu = {}; },
+    fin(S, g, pid){ const x = g.gu[pid]; return !!x && (x.ok != null || x.n >= TRIES); },
+    step(S, g, v){ const R = g.rounds[g.r];
+      if (g.st === 'draw'){ const on = pidsOn(S).filter(p => p !== R.pid); const all = on.length && on.every(p => this.fin(S, g, p));
+        if (v >= g.t1 || (v - g.t0 > 3000 && all)){ g.st = 'rev'; g.t0 = v; g.t1 = v + 6000; g.got.push({r: g.r, hits: Object.entries(g.gu).filter(([, x]) => x.ok != null).map(([p, x]) => ({pid: p, ms: x.ok}))});
+          if (typeof sipGive === 'function' && typeof vinoOn === 'function' && vinoOn(S)){ const L = Object.entries(g.gu).filter(([, x]) => x.ok == null && x.n >= TRIES).map(([p]) => p); sipWhyDo(S, 'Has gastado tus tres intentos en el Retrato', () => L.forEach(p => sipGive(S, p, 1))); sipLine(S, 'retrato:' + g.r, L, 'Sin intentos, un sorbo'); }
+          return false; } return false; }
+      if (g.st === 'rev' && v >= g.t1){ g.r++; if (g.r >= g.n) return true; this.go(g, v); } return false; },
+    act(S, g, pid, a, v){ const R = g.rounds[g.r]; if (!R || g.st !== 'draw') return false;
+      if (pid === R.pid){ if (a.a === 'draw' || a.a === 'pass') return D0.act.call(this, S, g, pid, a, v); return false; }
+      if (a.a !== 'guess' || !S.players[a.pid] || a.pid === R.pid) return false; const x = g.gu[pid] || (g.gu[pid] = {n: 0, ok: null, w: []}); if (x.ok != null || x.n >= TRIES || x.w.includes(a.pid)) return false;
+      x.n++; if (a.pid === R.t) x.ok = v - g.t0; else x.w.push(a.pid); return true; },
+    result(S, g){ const raw = {}; pidsAll(S).forEach(p => raw[p] = 0); g.got.forEach(x => { const dr = g.rounds[x.r].pid; (x.hits || []).forEach(h => { const pts = speedPts(h.ms, g.ms, 80, 120); raw[h.pid] += pts; raw[dr] += Math.round(pts / 2); }); }); return {raw}; },
+    pub(S, g){ const R = g.rounds[g.r] || {}; const ok = Object.keys(g.gu || {}).filter(p => g.gu[p].ok != null); return {st: g.st, r: g.r, n: g.n, t0: g.t0, t1: g.t1, drawer: R.pid, word: g.st === 'rev' ? R.w : null, tgt: g.st === 'rev' ? R.t : null, ok, out: Object.keys(g.gu || {}).filter(p => this.fin(S, g, p)), hit: null}; },
+    me(S, g, pid){ const R = g.rounds[g.r] || {}; const x = (g.gu || {})[pid] || {n: 0, ok: null, w: []}; return {isDrawer: R.pid === pid, word: R.pid === pid ? R.w : null, n: x.n, ok: x.ok, w: x.w}; },
+    tv(P, gp){ const D = pOf(P, gp.drawer); const head = `<div class="rtag">Retrato ${gp.r + 1} de ${gp.n}</div>`;
+      if (gp.st === 'rev'){ const T = pOf(P, gp.tgt); return `<div class="gq dibu">${head}<div class="drw-live" data-live="1"><canvas id="drwtv" width="1000" height="1000"></canvas></div><div class="side ret-side"><div class="tag">Era…</div><div class="spot-p">${avH(T, 'xl')}<b>${esc(T.name)}</b></div><p class="note">${gp.ok.length ? `Lo han sacado: ${gp.ok.map(p => esc(pOf(P, p).name)).join(', ')}` : 'Nadie lo ha sacado'}</p></div></div>`; }
+      return `<div class="gq dibu">${head}<div class="drw-live" data-live="1"><canvas id="drwtv" width="1000" height="1000"></canvas></div><div class="side ret-side"><div class="drw-who">${avH(D, 'md')}<b>${esc(D.name)}</b> dibuja a alguien de la fiesta</div><h2 class="q">¿Quién es?</h2><p class="note">Pulsad su perfil en el móvil · 3 intentos</p><div class="ret-ok"><b>${gp.ok.length}</b> lo han sacado</div>${answeredRow(P, gp.ok)}${barH(gp.t0, gp.t1)}</div></div>`; },
+    ph(P, gp, M, me){ if (gp.st === 'rev'){ const T = pOf(P, gp.tgt); return phVerdict(M.ok != null, M.isDrawer ? (gp.ok.length ? `Te han sacado ${gp.ok.length}` : 'Nadie te ha sacado') : M.ok != null ? '¡Era ' + esc(T.name) + '!' : 'Era ' + esc(T.name)); }
+      if (M.isDrawer) return D0.ph.call(this, P, gp, M, me).replace(/<p class="muted center">Cuando alguien lo acierte, márcalo:<\/p><div class="pgrid sm">[\s\S]*?<\/div>(?=<button)/, '<p class="muted center">Los demás lo adivinan desde su móvil.</p>');
+      if (M.ok != null) return waitPh('¡Acertaste!', 'Espera a que acabe el retrato');
+      if (M.n >= TRIES) return waitPh('Sin intentos', 'Mira cómo sufren los demás');
+      const left = TRIES - M.n; return `<p class="pq center">¿A quién está dibujando ${esc(pOf(P, gp.drawer).name)}?</p><p class="ret-left">${'●'.repeat(left)}${'○'.repeat(M.n)} <span>${left} intento${left > 1 ? 's' : ''}</span></p><div class="pgrid">${P.players.filter(p => p.pid !== gp.drawer).map(p => M.w.includes(p.pid) ? `<button class="pp gb ret-no" disabled>${avH(p, 'lg')}<b>${esc(p.name)}</b></button>` : gbtn({a: 'guess', pid: p.pid}, avH(p, 'lg') + `<b>${p.pid === me.pid ? '¡Yo!' : esc(p.name)}</b>`, 'pp')).join('')}</div>`; },
+    bot(S, g, pid, v){ const R = g.rounds[g.r]; if (!R || g.st !== 'draw') return; if (R.pid === pid){ if (v - g.t0 > 40000) this.act(S, g, pid, {a: 'pass'}, v); return; }
+      if (!this.fin(S, g, pid) && v - g.t0 > 5000 + Math.random() * 20000 && Math.random() < .2){ const o = pidsAll(S).filter(p => p !== R.pid); this.act(S, g, pid, {a: 'guess', pid: Math.random() < .35 ? R.t : pick(o)}, v); } },
+  }); }
+
 // ===================================================================================
 // 🍷 MODO VINO PARTY (modo principal): el que pierde bebe, el que gana manda beber.
 // Siempre sorbos. Sin límite: si te toca, te tocó. El anfitrión puede apagarlo (modo sin beber).
@@ -7417,6 +7543,73 @@ const vinoTV = P => !(P.club && P.club.noVino) && P.race;
 { const T = GAMES.gbarra.tv; GAMES.gbarra.tv = function(P, gp){ const h = T.call(this, P, gp); if (gp.st !== 'rev' || !vinoTV(P)) return h; return h.replace(/<\/div>$/, `<p class="vino-r big">🍷 Quien haya echado veneno, un sorbo</p></div>`); }; }
 { const T = GAMES.gcasino.tv; GAMES.gcasino.tv = function(P, gp){ const h = T.call(this, P, gp); if (gp.st !== 'rev' || !vinoTV(P)) return h; return h.replace('<div class="rqhist">', `${gp.res === 0 ? '<p class="vino-r big">🍷 ¡El cero! Brindis general</p>' : '<p class="vino-r">🍷 Quien se arruine, un sorbo</p>'}<div class="rqhist">`); }; }
 
+// ===================================================================================
+// MÁS VINO: en todos los minijuegos se bebe, y el móvil lo avisa a pantalla completa.
+// ===================================================================================
+// cada sorbo deja un aviso para el móvil (motivo incluido)
+{ const _sg = sipGive; sipGive = function(S, pid, n, why){ const k = _sg(S, pid, n); if (k){ const m = cm(S, pid); m.sipEv = {id: S.club.nid++, n: k, why: why || S.club.sipWhy || ''}; } return k; }; }
+const sipWhyDo = (S, why, fn) => { const o = S.club.sipWhy; S.club.sipWhy = why; try { return fn(); } finally { S.club.sipWhy = o; } };
+// motivos para los sorbos que ya existían
+{ const _st = GAMES.probable.step; GAMES.probable.step = function(S, g, v){ return sipWhyDo(S, 'Eres el más votado en «¿Quién es más probable?»', () => _st.call(this, S, g, v)); }; }
+{ const _st = GAMES.levanta.step; GAMES.levanta.step = function(S, g, v){ return sipWhyDo(S, 'Te has levantado: lo has hecho', () => _st.call(this, S, g, v)); }; }
+{ const _st = GAMES.gcasino.step; GAMES.gcasino.step = function(S, g, v){ return sipWhyDo(S, 'La banca gana', () => _st.call(this, S, g, v)); }; }
+{ const _st = GAMES.gbarra.step; GAMES.gbarra.step = function(S, g, v){ return sipWhyDo(S, 'Has echado veneno', () => _st.call(this, S, g, v)); }; }
+// la línea de quién bebe, para que la tele la enseñe dentro del juego
+function sipLine(S, key, pids, txt){ S.club.sipLine = {key, names: pids.map(p => S.players[p] && S.players[p].name).filter(Boolean), txt}; }
+// ronda a ronda: quien no puntúa en esa ronda, bebe
+const SIP_ROUND = {mayoria: 'Has votado distinto a la mayoría', anfitrion: 'Has fallado la pregunta sobre Álvaro', caras: 'Tu cara no ha convencido a nadie', titulo: 'Tu título no se ha llevado ni un voto'};
+Object.keys(SIP_ROUND).forEach(k => { const G = GAMES[k]; if (!G) return; const _st = G.step;
+  G.step = function(S, g, v){ const was = g.st, r0 = g.r; const r = _st.call(this, S, g, v); if (!vinoOn(S) || g.st !== 'rev' || was === 'rev' || !g.rounds || !g.ans && !g.vote) return r;
+    try { const one = Object.assign({}, g, {rounds: [g.rounds[r0]], n: 1}); if (g.ans) one.ans = [g.ans[r0]]; if (Array.isArray(g.vote)) one.vote = [g.vote[r0]];
+      const raw = this.result(S, one).raw || {}; let who = Object.keys(raw).filter(p => raw[p] === 0 && S.players[p]);
+      if (k === 'titulo' || k === 'caras'){ if (who.length === Object.keys(raw).length) who = []; }
+      sipWhyDo(S, SIP_ROUND[k], () => who.forEach(p => sipGive(S, p, 1))); sipLine(S, k + ':' + r0, who, k === 'anfitrion' ? 'Los que han fallado, un sorbo' : k === 'mayoria' ? 'Los que no piensan como la mayoría, un sorbo' : 'Sin votos, un sorbo'); } catch (e) { console.warn('vino ronda', e); }
+    return r; }; });
+// al final de cada minijuego: la mitad de abajo bebe 1 y el último 2; el ganador reparte 2
+{ const _cor2 = clubOnResult; clubOnResult = function(S){ const R = S.gres; const live = vinoOn(S) && R && R.rows;
+    if (!live) return _cor2(S);
+    const hold = S.club.noVino; S.club.noVino = true; _cor2(S); S.club.noVino = hold; // el reparto antiguo queda sustituido por este
+    const placed = R.rows.filter(x => x.place).sort((a, b) => a.place - b.place), zeros = R.rows.filter(x => !x.place && x.raw === 0);
+    const all = placed.concat(zeros); if (all.length < 2) return; const sorted = placed; const n = all.length;
+    const maxP = placed.length ? Math.max(...placed.map(x => x.place)) : 0; const isLast = x => zeros.length ? !x.place : x.place === maxP;
+    const cutI = Math.ceil(n / 2); const cutPlace = all[cutI] && all[cutI].place; const bottom = all.filter((x, i) => x.place !== 1 && (i >= cutI || (cutPlace && x.place === cutPlace) || isLast(x)));
+    sipWhyDo(S, `Has quedado abajo en ${R.name}`, () => bottom.forEach(x => sipGive(S, x.pid, isLast(x) ? 2 : 1, isLast(x) ? `Último en ${R.name}` : null)));
+    const win = sorted.find(x => x.place === 1); if (win) sipDeal(S, win.pid, 2, `Has ganado ${R.name}: elige a quién le toca beber.`);
+    S.club.sipEnd = {gi: S.gi, names: bottom.map(x => ({n: S.players[x.pid].name, k: isLast(x) ? 2 : 1})), win: win ? S.players[win.pid].name : ''}; }; }
+{ const _cpS = clubPub; clubPub = function(S){ const p = _cpS(S); if (p && S.club){ p.sipLine = S.club.sipLine || null; p.sipEnd = S.club.sipEnd || null; } return p; }; }
+{ const _cmS = clubMe; clubMe = function(S, pid){ const M = _cmS(S, pid); const m = cm(S, pid); if (M && m){ M.sipEv = m.sipEv || null; M.sipDeal = (m.inbox || []).filter(i => i.k === 'sipgive').map(i => ({id: i.id, n: i.n, d: i.d})); } return M; }; }
+// tele: en la revelación de cada ronda, quién bebe; en el resultado del juego, la lista
+{ const _ts = tvScreen; tvScreen = function(P, v){ let h = _ts(P, v); if (!vinoTV(P) || !P.club) return h;
+    if (P.phase === 'play' && P.gp && P.gp.st === 'rev' && (SIP_ROUND[P.game.k] || P.game.k === 'retrato') && P.club.sipLine && P.club.sipLine.key === P.game.k + ':' + P.gp.r){ const L = P.club.sipLine;
+      h += (`<div class="vwrap"><p class="vino-r big fix">🍷 ${L.names.length ? (L.names.length <= 5 ? esc(L.names.join(', ')) + (L.names.length > 1 ? ' beben' : ' bebe') + ' un sorbo' : esc(L.txt)) : '¡Esta ronda no bebe nadie!'}</p></div>`); }
+    if (P.phase === 'res' && P.club.sipEnd && P.club.sipEnd.gi === P.gi){ const E = P.club.sipEnd;
+      h += `<div class="vwrap"><div class="vino-end"><b>🍷 A beber</b><div>${E.names.map(x => `<span class="${x.k > 1 ? 'two' : ''}">${esc(x.n)}${x.k > 1 ? ' ×2' : ''}</span>`).join('')}</div>${E.win ? `<em>${esc(E.win)} reparte 2 sorbos</em>` : ''}</div></div>`; }
+    return h; }; }
+// ---------- móvil: aviso a pantalla completa ----------
+const SIPO = {seen: null, deal: {}};
+function sipOverlayTick(){ const M = PH.me; const c = M && M.club; let el = $('#sipov'); if (!c || !c.vino){ if (el) el.classList.remove('on'); return; }
+  if (!el){ el = document.createElement('div'); el.id = 'sipov'; document.body.appendChild(el);
+    el.addEventListener('click', e => { if (e.target.closest('[data-sipok]')){ SIPO.seen = SIPO.cur; el.classList.remove('on'); el.innerHTML = ''; SIPO.shown = null; }
+      const d = e.target.closest('[data-sipno]'); if (d){ SIPO.deal[d.dataset.sipno] = 1; el.classList.remove('on'); el.innerHTML = ''; SIPO.shown = null; } }); }
+  const ev = c.sipEv || {}; const tot = c.sips || 0; if (SIPO.seen == null) SIPO.seen = tot; // al entrar no se repiten los antiguos
+  if (tot < SIPO.seen) SIPO.seen = tot; const dl = (c.sipDeal || []).find(d => !SIPO.deal[d.id]);
+  if (tot > SIPO.seen){ const n = tot - SIPO.seen; const key = 'd' + tot; if (SIPO.shown !== key){ const isNew = !SIPO.shown || SIPO.shown[0] !== 'd'; SIPO.shown = key; SIPO.cur = tot;
+      el.innerHTML = `<div class="sipo"><div class="sipo-g">🍷</div><h1>¡BEBE!</h1><div class="sipo-n">${n} sorbo${n > 1 ? 's' : ''}</div>${ev.why ? `<p>${esc(ev.why)}</p>` : ''}<button class="btn gold wide huge" data-sipok="1">Hecho</button></div>`; el.classList.add('on');
+      try { navigator.vibrate && navigator.vibrate(isNew ? [300, 120, 300, 120, 300] : [200]); } catch {} } return; }
+  if (dl){ const ps = ((PH.pub && PH.pub.players) || []).filter(p => p.pid !== M.pid); const key = 'r' + dl.id + ':' + dl.n;
+    if (SIPO.shown !== key){ SIPO.shown = key; el.innerHTML = `<div class="sipo deal"><div class="sipo-g">🍷</div><h1>¡MANDAS BEBER!</h1><div class="sipo-n">Repartes ${dl.n} sorbo${dl.n > 1 ? 's' : ''}</div><p>${esc(dl.d || '')}</p><div class="pgrid sm">${ps.map(p => cxB({a: 'sipto', id: dl.id, to: p.pid}, avH(p, 'md') + `<b>${esc(p.name)}</b>`, 'pp gb')).join('')}</div><button class="lnk" data-sipno="${dl.id}">Luego</button></div>`; el.classList.add('on');
+      if (!SIPO.vib || SIPO.vib !== dl.id){ SIPO.vib = dl.id; try { navigator.vibrate && navigator.vibrate([120, 60, 120]); } catch {} } } return; }
+  if (SIPO.shown){ el.classList.remove('on'); el.innerHTML = ''; SIPO.shown = null; } }
+if (typeof phRender === 'function'){ const _prS = phRender; phRender = function(){ const r = _prS.apply(this, arguments); try { sipOverlayTick(); } catch (e) { console.warn(e); } return r; }; }
+// el aviso pequeño ya no hace falta para los sorbos
+{ const _sg2 = sipGive; sipGive = function(S, pid, n, why){ const m = cm(S, pid); const f = m && m.flash; const k = _sg2(S, pid, n, why); if (k && m && m.flash && m.flash !== f && /Te toca beber/.test(m.flash.t)) m.flash = f || null; return k; }; }
+{ const _sa = sipAll; sipAll = function(S, why){ return sipWhyDo(S, why || 'Brindis general', () => _sa(S, why)); }; }
+{ const _caS = clubAct; clubAct = function(S, pid, a){ if (a && a.a === 'sipto' && S.players[pid]) return sipWhyDo(S, `${S.players[pid].name} te manda beber`, () => _caS(S, pid, a)); return _caS(S, pid, a); }; }
+{ const _mfS = misFail; misFail = function(S, pid, mis, why){ return sipWhyDo(S, 'Has fallado la adivinanza', () => _mfS(S, pid, mis, why)); }; }
+{ const _mdS = misDone; misDone = function(S, pid, mis, extra){ return sipWhyDo(S, S.players[pid] ? `${S.players[pid].name} te ha adivinado` : '', () => _mdS(S, pid, mis, extra)); }; }
+// con mucha gente, los avisos generales solo para lo que es de todos (brindis, bingo); lo personal va a pantalla completa en el móvil de cada uno
+{ const _saP = sipAnn; sipAnn = function(S, title, lines){ if (!/Brindis|BINGO|Bingo/.test(title)) return; return _saP(S, title, lines); }; }
+
 // =====================================================================
 // PULIDO VISUAL: icono de vino, plurales, clasificación a dos columnas,
 // «te ha tocado» en el móvil y pequeños detalles de acabado.
@@ -7435,12 +7628,27 @@ setInterval(() => { if (/^#tv/.test(location.hash) && !$('#dust')){ const d = do
 // ---------- Música del juego: por defecto solo en la intro, la explicación y la ceremonia ----------
 // (el resto de la noche, silencio para que suene Spotify; efectos y voces siguen igual)
 const MUS = {ok: true, lv: .42};
-const musAllowed = P => { if (!P) return true; if (P.phase === 'lobby') return false; if (!P.club || !P.race || P.club.musAll) return true; if (P.phase === 'final') return true; if (P.phase !== 'club') return false; const k = P.club.v ? P.club.v.k : ''; return ['intro', 'brief', 'cere'].includes(k); };
+let musAllowed = P => { if (!P) return true; if (P.phase === 'lobby') return false; if (!P.club || !P.race || P.club.musAll) return true; if (P.phase === 'final') return true; if (P.phase !== 'club') return false; const k = P.club.v ? P.club.v.k : ''; return ['intro', 'brief', 'cere'].includes(k); };
 if (typeof bsoLevel === 'function'){ const _bl = bsoLevel; bsoLevel = function(l){ MUS.lv = l; _bl(MUS.ok ? l : .0001); }; }
 if (typeof renderTV === 'function'){ const _rtM = renderTV; renderTV = function(E){ _rtM(E); try { const P = Object.assign(pubView(E.S), {}); const ok = musAllowed(P); if (ok !== MUS.ok){ MUS.ok = ok; bsoLevel(MUS.lv); } } catch {} }; }
 { const _hcM = hostCmd; hostCmd = function(S, op, a = {}){ if (op === 'musall'){ const C = S.club; if (!C) return false; C.musAll = !C.musAll; return true; } return _hcM(S, op, a); }; }
 { const _cpM = clubPub; clubPub = function(S){ const p = _cpM(S); if (p && S.club) p.musAll = !!S.club.musAll; return p; }; }
 { const _pmM = phMenu; phMenu = function(P){ let h = _pmM(P); if (!P.race) return h; const all = !!(P.club && P.club.musAll); return h.replace('<button class="btn wide ghost" data-hop="ncere">', `<button class="btn wide" data-hop="musall">🎵 Música del juego: ${all ? 'TODA LA NOCHE' : 'solo intro y ceremonia'}</button><button class="btn wide ghost" data-hop="ncere">`); }; }
+// ---------- La noche del casino: música propia, sonido de ruleta y croupier (narrador) ----------
+const CROUP_SAY = {open: 'Bienvenidos a la noche del casino. Hagan juego, señoras y señores.', bet: 'Hagan juego.', last: 'Última tirada. Hagan juego.', spin: 'No va más.', zero: 'Cero. La banca gana.'};
+const casNum = n => n === 0 ? CROUP_SAY.zero : `${n}, ${RQ_RED.includes(n) ? 'rojo' : 'negro'}.`;
+const musAllowedCas = P => P && P.phase === 'play' && P.game && P.game.k === 'gcasino';
+{ const _ma = musAllowed; musAllowed = P => musAllowedCas(P) || _ma(P); }
+function casSpinSnd(){ if (typeof tone !== 'function') return; let t = 0; for (let i = 0; i < 46; i++){ const gap = .05 + Math.pow(i / 46, 2.4) * .42; t += gap; if (t > 6) break; tone(1500 + (i % 3) * 120, .025, 'square', .045, t); } }
+if (typeof renderTV === 'function'){ const _rtC = renderTV; renderTV = function(E){ _rtC(E); try { const S = E.S; const g = S.g; const inCas = S.phase === 'play' && g && g.k === 'gcasino';
+    if (inCas !== MUS.cas){ MUS.cas = inCas; if (typeof bsoTrack === 'function') bsoTrack(inCas ? 'musica/casino.mp3' : BSO_MAIN); if (inCas){ MUS.ok = true; bsoLevel(.5); } }
+    if (!inCas){ MUS.casK = null; return; } const key = g.st + ':' + g.r; if (key === MUS.casK) return; MUS.casK = key;
+    if (g.st === 'q'){ SFX.chips(); setTimeout(() => SFX.chips(), 350); say(g.r === 0 ? CROUP_SAY.open : g.r === g.n - 1 ? CROUP_SAY.last : CROUP_SAY.bet); }
+    else if (g.st === 'spin'){ say(CROUP_SAY.spin); SFX.whoosh(); casSpinSnd(); }
+    else if (g.st === 'rev'){ const n = g.res; if (n === 0){ SFX.stinger(); } else { SFX.reveal(); setTimeout(() => SFX.chips(), 500); setTimeout(() => SFX.coin(), 900); } say(casNum(n)); }
+  } catch (e) { console.warn('casino snd', e); } }; }
+// las frases del croupier entran en «Preparar todas las voces»
+if (typeof vzLines === 'function'){ const _vlC = vzLines; vzLines = function(){ const L = _vlC(); const add = t => { if (!L.includes(t)) L.push(t); }; Object.values(CROUP_SAY).forEach(add); for (let n = 1; n <= 36; n++) add(casNum(n)); return L; }; }
 
 // ================= RELIQUIAS Y MATERIAL PARA IMPRIMIR =================
 const SITE_URL = () => location.origin + location.pathname;
