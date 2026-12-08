@@ -1434,6 +1434,73 @@ body.v-ph .rk-mini{font-size:13.5px!important}
 .pc .sp-cd{font-family:var(--disp);font-size:46px;color:var(--gold2);margin-top:10px}
 .vino-r{font-size:2.6vh;color:var(--gold2);margin:1vh 0}.sipb b{color:#c96b7a!important}
 .vino-r.big{font-size:3.4vh;font-weight:700}
+
+/* ================= PULIDO VISUAL ================= */
+/* ambiente: polvo dorado muy lento detrás de todo */
+#dust{position:fixed;inset:-60vh -60vw 0 0;width:auto;pointer-events:none;z-index:2;opacity:.5;background-image:radial-gradient(1.5px 1.5px at 12% 22%,#e6cd92aa,transparent 60%),radial-gradient(1px 1px at 78% 14%,#e6cd9288,transparent 60%),radial-gradient(2px 2px at 34% 68%,#c9a45c77,transparent 60%),radial-gradient(1px 1px at 62% 82%,#e6cd9299,transparent 60%),radial-gradient(1.5px 1.5px at 88% 56%,#c9a45c88,transparent 60%),radial-gradient(1px 1px at 22% 88%,#e6cd9277,transparent 60%),radial-gradient(1.5px 1.5px at 50% 40%,#e6cd9266,transparent 60%),radial-gradient(1px 1px at 6% 50%,#c9a45c88,transparent 60%);
+  background-size:60vw 60vh;animation:dust 70s linear infinite;will-change:transform}
+@keyframes dust{from{transform:translate3d(0,0,0)}to{transform:translate3d(60vw,60vh,0)}}
+/* transición: un barrido dorado cuando cambia la pantalla */
+.scr{position:relative}
+.scr.anim::after{content:"";position:absolute;left:0;right:0;top:50%;height:2px;pointer-events:none;background:linear-gradient(90deg,transparent,#e6cd92,transparent);box-shadow:0 0 2vh #e6cd92;animation:sweep .9s cubic-bezier(.6,0,.2,1) both}
+@keyframes sweep{0%{transform:scaleX(0);opacity:1}60%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
+/* intro de minijuego: brillo que cruza la tarjeta */
+.card3d{position:relative;overflow:hidden}
+.card3d::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 35%,#ffffff1c 50%,transparent 65%);transform:translateX(-120%);animation:shine 1.4s 1s ease-out both}
+@keyframes shine{to{transform:translateX(120%)}}
+/* preguntas de minijuego: más grandes y respirando */
+.gq{gap:3.2vh}
+.gq>.tag{font-size:2.2vw;letter-spacing:.02em}
+.q.big{font-size:4.8vw;line-height:1.08;text-wrap:balance}
+.q{text-wrap:balance}
+.arow{gap:.8vw!important;margin-top:1vh}
+.adot .av{width:3.8vw;height:3.8vw;font-size:1.8vw!important}
+.adot{opacity:.28}
+.adot.on{opacity:1;filter:none;transform:none;animation:adot .45s cubic-bezier(.2,1.6,.4,1) both}
+.adot.on .av{box-shadow:0 0 0 .25vw var(--gold),0 0 2vh #c9a45c66}
+@keyframes adot{0%{transform:scale(.6)}100%{transform:scale(1.08)}}
+/* revelación con tensión: primero la frase, luego el elegido */
+.scr .spot{animation:pop .7s .9s cubic-bezier(.2,1.5,.4,1) both}
+.spot-p .av.xl{animation:pop .6s 1s cubic-bezier(.2,1.6,.4,1) both,halo 2.4s 1.6s ease-in-out infinite}
+@keyframes halo{0%,100%{box-shadow:0 0 0 .4vw var(--gold),0 0 4vh #c9a45c55}50%{box-shadow:0 0 0 .4vw var(--gold),0 0 9vh #e6cd92aa}}
+.spot-n{font-size:2.2vw!important}
+.prb-l{display:flex;gap:2vw;font-size:1.8vw;color:var(--mute);animation:rise .5s 1.6s both}
+.lev-l{display:flex;flex-wrap:wrap;justify-content:center;gap:1.6vw}
+.lev-p{display:flex;flex-direction:column;align-items:center;gap:.6vh;animation:pop .5s cubic-bezier(.2,1.6,.4,1) both}
+.lev-p b{font-family:var(--disp);font-size:1.8vw}
+.lev-p .av.lg{width:7vw;height:7vw;font-size:3.6vw}
+.lev-p:nth-child(2){animation-delay:.12s}.lev-p:nth-child(3){animation-delay:.24s}.lev-p:nth-child(4){animation-delay:.36s}.lev-p:nth-child(5){animation-delay:.48s}.lev-p:nth-child(n+6){animation-delay:.6s}
+/* Vino Party: granate, como un sello */
+.vino-r{color:#e7a3ae;display:inline-flex;align-items:center;gap:.8vw;justify-content:center}
+.vino-r .ic{color:#d0566c}
+.vino-r.big{font-size:2.4vw;padding:1.2vh 2.4vw;border-radius:999px;background:linear-gradient(90deg,#5a1424cc,#3a0f19cc);border:1px solid #b2465c;color:#f6dde2;box-shadow:0 1vh 4vh #3a0f1988;animation:stamp .6s 2s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes stamp{0%{transform:scale(1.8) rotate(-4deg);opacity:0}100%{transform:none;opacity:1}}
+/* clasificación entre minijuegos: dos columnas si hay muchos */
+.rank.two{width:90vw}
+.rank.two .rlist{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(var(--rows),auto);gap:1.1vh 2vw}
+.rank.two .rk{grid-template-columns:2.6vw 3vw auto 9vw 1fr 4vw 4vw;font-size:1.35vw;margin:0}
+.rank.two .rk b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* la escalada: el primero lleva aro dorado */
+.trk-r.lead{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 0 4vh #c9a45c40}
+.trk-r.lead::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(105deg,transparent 30%,#ffffff14 50%,transparent 70%);background-size:250% 100%;animation:lshine 4s ease-in-out infinite}
+@keyframes lshine{0%{background-position:120% 0}60%,100%{background-position:-120% 0}}
+.trk-r.lead .trk-p{color:var(--gold2);text-shadow:0 0 2vh #e6cd92}
+/* convocatoria: campana grande */
+.ccall .bell{opacity:1;color:var(--gold2);margin:0}
+.ccall .bell svg,.ccall .bell .ico{width:15vh!important;height:15vh!important}.ccall .bell .ic{stroke-width:1.1;filter:drop-shadow(0 0 3vh #e6cd9266)}
+.ccall h1{font-size:11vh!important}
+.ccall .bigcd{font-size:16vh}
+/* móvil: botones de voto con respuesta al toque */
+.pp,.ob,.gb{transition:transform .12s}
+.pp:active,.ob:active,.gb:active{transform:scale(.95)}
+.reel{clip-path:inset(0)}
+.reel-in{will-change:transform}
+.gag{width:84vw;height:auto;padding:0;gap:5vw}
+.gag-img img{height:66vh;display:block;transform:rotate(-1.5deg)}
+.gag-r{min-width:0}.gag-r .q{font-size:3.6vw;text-align:left}.gag-r .note{font-size:1.8vw;text-align:left}
+.gag-r .tbar{width:100%;max-width:none;margin:0}
+.opts:not(.n5):not(.n6) .opt{font-size:2.6vw;padding:3vh 2vw}
+.hotme+.verd{min-height:28vh;margin-top:14px}.hotme{animation:pop .5s cubic-bezier(.2,1.6,.4,1) both,pulse .6s .5s infinite alternate}
 </style></head><body><div id="app"></div><div id="toast"></div>
 <script>
 // =====================================================================
@@ -5077,7 +5144,7 @@ function misCard(P, me, x, side){ if (!x) return ''; const c = me.club; const id
 // avisos: vibración y mensaje breve cuando el club responde
 function clubPhoneTick(P, me){ const c = me && me.club; if (!c) return;
   if (FP && FP.sending && c.flash && c.flash.id !== PH.flashId && /foto|álbum|Misión|Misión cumplida|\+\d+ XP/i.test(c.flash.t)){ ftReset(); PH.lastHTML = ''; }
-  if (c.flash && c.flash.id !== PH.flashId){ PH.flashId = c.flash.id; toast(c.flash.t); try { navigator.vibrate && navigator.vibrate(c.flash.ok ? [30, 40, 30] : [120]); } catch {} }
+  if (c.flash && c.flash.id !== PH.flashId){ PH.flashId = c.flash.id; toast(c.flash.t); try { navigator.vibrate && navigator.vibrate(/beber|sorbo/i.test(c.flash.t) ? [220, 90, 220, 90, 220] : c.flash.ok ? [30, 40, 30] : [120]); } catch {} }
   const n = c.inbox.length; if (n > (PH.inboxN || 0)){ try { navigator.vibrate && navigator.vibrate([60, 80, 60]); } catch {} } PH.inboxN = n;
   if (c.vote && PH.voteBuzz !== c.vote.k + c.vote.q){ PH.voteBuzz = c.vote.k + c.vote.q; try { navigator.vibrate && navigator.vibrate([200, 100, 200]); } catch {} }
   if (PH.enc && PH.pub && PH.me){ const [mc, d] = String(PH.enc).split('.'); PH.enc = null; phSend({t: 'club', a: 'code', c: d, mc}); PH.tab = 'path'; } }
@@ -6602,7 +6669,7 @@ function tvTrackH(P, V){ const R = P.race; const C = P.club; const all = R.membe
   const rows = all.length > 7 ? Math.ceil(all.length / 2) : all.length;
   const steps = [0, 1, 2, 3, 4].map(r => { const n = all.filter(m => Math.min(4, m.rank) === r).length; return `<div class="trk-s ${n ? 'on' : ''}"><span>${r < 4 ? RANKS[r].ic : '👁️'}</span><b>${esc(r < 4 ? RANKS[r].n : 'El Círculo Interno')}</b><em>${n}</em></div>`; }).join('<i class="trk-ar">›</i>');
   const row = (m, i) => { const p = pOf(P, m.pid); const mv = TVR.mv[m.pid]; const r = Math.min(4, m.rank);
-    return `<div class="trk-r ${i < 3 ? 'top' : ''} ${m.cool ? 'cool' : ''}" data-pid="${m.pid}"><i class="trk-p">${i + 1}</i><span class="trk-mv ${mv && mv.until > now ? mv.d : ''}">${mv && mv.until > now ? (mv.d === 'up' ? '▲' : '▼') : ''}</span>${avH(p, 'md')}<div class="trk-m"><b>${esc(p.name)}</b><small>${r < 4 ? RANKS[r].ic : '👁️'} ${esc(r < 4 ? RANKS[r].n : 'El Círculo Interno')}${r < 4 ? ` · ${m.tot ? (m.gate ? 'ante la reliquia' : `${m.apt}/${m.tot} aptitudes`) : `${m.apt} misiones`}` : ''}</small><span class="trk-b"><i style="width:${Math.round(rProg(m) * 100)}%"></i></span></div><em class="trk-g">${rLock(m)}</em></div>`; };
+    return `<div class="trk-r ${i < 3 ? 'top' : ''} ${i === 0 && (m.xp || m.apt) ? 'lead' : ''} ${m.cool ? 'cool' : ''}" data-pid="${m.pid}"><i class="trk-p">${i + 1}</i><span class="trk-mv ${mv && mv.until > now ? mv.d : ''}">${mv && mv.until > now ? (mv.d === 'up' ? '▲' : '▼') : ''}</span>${avH(p, 'md')}<div class="trk-m"><b>${esc(p.name)}</b><small>${r < 4 ? RANKS[r].ic : '👁️'} ${esc(r < 4 ? RANKS[r].n : 'El Círculo Interno')}${r < 4 ? ` · ${m.tot ? (m.gate ? 'ante la reliquia' : `${m.apt}/${m.tot} aptitudes`) : `${m.apt} ${m.apt === 1 ? 'misión' : 'misiones'}`}` : ''}</small><span class="trk-b"><i style="width:${Math.round(rProg(m) * 100)}%"></i></span></div><em class="trk-g">${rLock(m)}</em></div>`; };
   return `<div class="race trk"><div class="race-h"><div><div class="rkick">La escalada · Clasificación</div><h1>¿Quién llegará más alto?</h1></div><div class="chub-cd"><small>${C.next ? 'Después: ' + esc(C.next) : ''}</small>${cdH(P, V.t1)}</div></div>
     <div class="trk-st">${steps}</div><div class="trk-l ${rows < all.length ? 'two' : ''}" style="--rows:${rows}">${all.map(row).join('')}</div>
     <div class="race-f"><span class="trk-fin"><i>🏆</i>Los 3 primeros van a la final</span>${((C.feed || []).slice(0, 2)).map(f => `<span><i>${f.ic}</i>${esc(String(f.t).replace(' a El ', ' al '))}</span>`).join('')}</div></div>`; }
@@ -6630,7 +6697,7 @@ function tvRaceBrief(P, V){ return `<div class="ccall brief rbrief"><div class="
 { const _shR = sideH; sideH = function(P, me){ let h = _shR(P, me); if (!(me.club && me.club.race)) return h; return h.replace('<b>Encargo suelto</b><span>No forma parte del camino: solo suma experiencia</span>', '<b>📜 Encargos del Ojo</b><span>Suman XP para abrir el candado de la reliquia</span>').replace(/Misión secundaria · /g, ''); }; }
 { const _chR = clubH; clubH = function(P, me, tOn){ const h = _chR(P, me, tOn); if (!(me.club && me.club.race) || !P.race) return h; const R = P.race;
     const all = R.members.slice().sort(rSort);
-    const lb = `<div class="rlb"><div class="rlb-h">🏁 Clasificación de la noche</div>${all.map((m, i) => { const p = pOf(P, m.pid); return `<div class="rlb-r ${m.pid === me.pid ? 'me' : ''}"><i>${i + 1}</i>${avH(p, 'sm')}<b>${esc(p.name)}</b><small>${m.rank >= 4 ? '👁️ Círculo Interno' : `${RANKS[m.rank].ic} ${esc(RANKS[m.rank].n.replace(/^(El|La) /, ''))} · ${m.tot ? (m.gate ? 'ante la reliquia' : m.apt + '/' + m.tot + ' aptitudes') : m.apt + ' misiones'}`}</small><span class="rlb-g"><span class="rlb-b"><i style="width:${Math.round(rProg(m) * 100)}%"></i></span><em>${rLock(m)}</em></span></div>`; }).join('')}<p class="rlb-n">Los 3 primeros van a la final.</p></div>`;
+    const lb = `<div class="rlb"><div class="rlb-h">🏁 Clasificación de la noche</div>${all.map((m, i) => { const p = pOf(P, m.pid); return `<div class="rlb-r ${m.pid === me.pid ? 'me' : ''}"><i>${i + 1}</i>${avH(p, 'sm')}<b>${esc(p.name)}</b><small>${m.rank >= 4 ? '👁️ Círculo Interno' : `${RANKS[m.rank].ic} ${esc(RANKS[m.rank].n.replace(/^(El|La) /, ''))} · ${m.tot ? (m.gate ? 'ante la reliquia' : m.apt + '/' + m.tot + ' aptitudes') : m.apt + (m.apt === 1 ? ' misión' : ' misiones')}`}</small><span class="rlb-g"><span class="rlb-b"><i style="width:${Math.round(rProg(m) * 100)}%"></i></span><em>${rLock(m)}</em></span></div>`; }).join('')}<p class="rlb-n">Los 3 primeros van a la final.</p></div>`;
     return lb + h; }; }
 { const _nhR2 = nocheHead; nocheHead = function(me, P){ let h = _nhR2(me, P); const c = me.club; if (!(c && c.race) || !P.race) return h; const R = c.race;
     const pos = P.race.members.slice().sort(rSort).findIndex(m => m.pid === me.pid) + 1; const f = n => n.toLocaleString('es-ES');
@@ -7044,7 +7111,7 @@ const vnowP = P => (typeof VNOW === 'function' ? VNOW() : Date.now());
 racePathH = function(P, me){ const c = me.club; const R = c.race; const al = alertsH(P, me);
   if (!P.club.on) return al + `<div class="mis idle"><p>La noche empieza enseguida. Mientras tanto, enseña tu código y conoce a la gente.</p></div>`;
   const k = P.club.v && P.club.v.k; const done = (c.path || []).filter(n => n.st === 'done').length;
-  const head = `<div class="fmh"><div><b>${done}</b><small>misiones hechas</small></div><div><b>${(me.club.xp || 0).toLocaleString('es-ES')}</b><small>XP</small></div></div>`;
+  const head = `<div class="fmh"><div><b>${done}</b><small>${done === 1 ? 'misión hecha' : 'misiones hechas'}</small></div><div><b>${(me.club.xp || 0).toLocaleString('es-ES')}</b><small>XP</small></div></div>`;
   let body;
   if (c.speech) body = c.speech.me ? `<div class="mis idle fpause"><div class="fp-ic">🎙️</div><b>¡Tu discurso!</b><p>Tienes 20 segundos para convencer al club. ¡Habla en voz alta!</p></div>` : `<div class="mis idle fpause"><div class="fp-ic">🎙️</div><b>Escucha a ${esc(c.speech.who)}</b><p>Después votarás a quién quieres en la silla.</p></div>`;
   else if (k !== 'ops') body = `<div class="mis idle fpause"><div class="fp-ic">📺</div><b>Misiones en pausa</b><p>${k === 'conv' || k === 'call' || k === 'rise' ? 'Todos a la tele: es la hora de la parada.' : 'Mira la tele.'}</p></div>`;
@@ -7349,6 +7416,22 @@ const vinoTV = P => !(P.club && P.club.noVino) && P.race;
 { const T = GAMES.levanta.tv; GAMES.levanta.tv = function(P, gp){ const h = T.call(this, P, gp); if (gp.st !== 'rev' || !vinoTV(P) || !gp.yes.length) return h; return h.replace(/<\/div>$/, `<p class="vino-r big">🍷 Los que están de pie, un sorbo</p></div>`); }; }
 { const T = GAMES.gbarra.tv; GAMES.gbarra.tv = function(P, gp){ const h = T.call(this, P, gp); if (gp.st !== 'rev' || !vinoTV(P)) return h; return h.replace(/<\/div>$/, `<p class="vino-r big">🍷 Quien haya echado veneno, un sorbo</p></div>`); }; }
 { const T = GAMES.gcasino.tv; GAMES.gcasino.tv = function(P, gp){ const h = T.call(this, P, gp); if (gp.st !== 'rev' || !vinoTV(P)) return h; return h.replace('<div class="rqhist">', `${gp.res === 0 ? '<p class="vino-r big">🍷 ¡El cero! Brindis general</p>' : '<p class="vino-r">🍷 Quien se arruine, un sorbo</p>'}<div class="rqhist">`); }; }
+
+// =====================================================================
+// PULIDO VISUAL: icono de vino, plurales, clasificación a dos columnas,
+// «te ha tocado» en el móvil y pequeños detalles de acabado.
+// =====================================================================
+ICP.wine = '<path d="M7.5 3h9l-.4 5.2a4.1 4.1 0 0 1-8.2 0L7.5 3zM7.8 7h8.4M12 12.4V20M8.5 21h7"/>';
+EMO_MAP['🍷'] = 'wine'; EMO_N[emoKey('🍷')] = 'wine';
+NOW_TXT.ops = ['🧗', 'Misiones', 'A por todas'];
+// clasificación entre juegos: a dos columnas si hay muchos
+{ const _r = tvRank; tvRank = function(P){ const h = _r(P); const n = (P.rank || []).length; if (n <= 8) return h; return h.replace('<div class="rank">', `<div class="rank two" style="--rows:${Math.ceil(n / 2)}">`); }; }
+// «¿Quién es más probable…?»: si te han votado a ti, que se note
+{ const T = GAMES.probable.ph; GAMES.probable.ph = function(P, gp, M, me){ if (gp.st !== 'rev' || !(gp.top || []).includes(me.pid)) return T.call(this, P, gp, M, me);
+    const ok = gp.top.includes(M.mine); return `<div class="hotme">¡TE HA TOCADO!<small>${(gp.cnt || {})[me.pid] || 0} votos van a por ti</small></div>${phVerdict(ok, ok ? 'Y has votado como la mayoría' : 'Tu voto iba por otro lado')}`; }; }
+// el que va primero en la tele: aro dorado
+// polvo dorado de ambiente, solo en la tele
+setInterval(() => { if (/^#tv/.test(location.hash) && !$('#dust')){ const d = document.createElement('div'); d.id = 'dust'; document.body.appendChild(d); } }, 3000);
 
 // ================= RELIQUIAS Y MATERIAL PARA IMPRIMIR =================
 const SITE_URL = () => location.origin + location.pathname;
