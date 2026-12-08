@@ -7888,6 +7888,8 @@ if (typeof renderTV === 'function'){ const _rtC = renderTV; renderTV = function(
   } catch (e) { console.warn('casino snd', e); } }; }
 // las frases del croupier entran en «Preparar todas las voces»
 if (typeof vzLines === 'function'){ const _vlC = vzLines; vzLines = function(){ const L = _vlC(); const add = t => { if (!L.includes(t)) L.push(t); }; Object.values(CROUP_SAY).forEach(add); for (let n = 1; n <= 36; n++) add(casNum(n)); return L; }; }
+// el bingo clandestino queda fuera de la noche
+bingoH = () => '';
 
 // ================= RELIQUIAS Y MATERIAL PARA IMPRIMIR =================
 const SITE_URL = () => location.origin + location.pathname;
