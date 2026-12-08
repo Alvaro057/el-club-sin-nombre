@@ -1430,6 +1430,8 @@ body.v-ph .rk-mini{font-size:13.5px!important}
 .tit{display:grid;grid-template-columns:1fr 1fr;gap:3vw;align-items:center;width:100%;padding:0 3vw}.tit .rtag{position:absolute;top:12vh;left:4vw}.tit-img{display:flex;justify-content:center}.tit-img img{max-height:66vh;max-width:44vw;border-radius:1.4vh;border:.6vh solid #f3e6c4;box-shadow:0 3vh 6vh rgba(0,0,0,.6);transform:rotate(-1.5deg)}.tit-av{display:flex;flex-direction:column;align-items:center;gap:1vh;transform:scale(1.6)}.tit-r{display:flex;flex-direction:column;gap:1.6vh}.tit .resp-it span{font-size:2.8vh}
 .bgo{margin-top:16px;border:1px solid rgba(212,175,106,.3);border-radius:16px;padding:12px;background:rgba(255,255,255,.02)}.bgo-h b{display:block;font-family:var(--disp);font-size:18px;color:var(--gold2)}.bgo-h small{font-size:13.5px;color:var(--mute)}
 .bgo-g{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}.bgo-c{min-height:78px;padding:6px;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:inherit;font-size:12.5px;line-height:1.25;text-align:center}.bgo-c.on{background:var(--gold);color:#1a1208;border-color:var(--gold);font-weight:700;text-decoration:line-through}
+.speech .sp-av{transform:scale(1.4);margin:4vh 0}.speech .sp-q{font-size:3vh;opacity:.85}.speech .sp-cd{font-family:var(--disp);font-size:9vh;color:var(--gold2)}
+.pc .sp-cd{font-family:var(--disp);font-size:46px;color:var(--gold2);margin-top:10px}
 </style></head><body><div id="app"></div><div id="toast"></div>
 <script>
 // =====================================================================
@@ -6664,7 +6666,7 @@ const raceTxt = h => { RACE_TXT.forEach(([a, b]) => { h = typeof a === 'string' 
     if (V.fin.includes(pid)) M.vote = {k: 'cbet', q: '¿Cuántos votos crees que tienes?', max: V.voters.length, mine: V.bets[pid] ?? null};
     else if (M.vote) M.vote.q = '¿Quién quieres que se siente en la silla?'; return M; }; }
 { const _pvB = pubView; pubView = function(S){ const P = _pvB(S); const V = S.club && S.club.v; if (!V || !V.blind || !P.club || !P.club.v) return P;
-    Object.assign(P.club.v, {blind: true, fin: V.fin, betted: Object.keys(V.bets || {}), nVoters: V.voters.length, ri: V.ri || 0, res: V.st === 'rev' || V.st === 'crown' ? (V.res || []).slice(0, V.st === 'crown' ? 9 : (V.ri || 0) + 1) : null, win: V.st === 'crown' ? V.win : null, allOver: V.allOver}); return P; }; }
+    Object.assign(P.club.v, {blind: true, si: V.si || 0, fin: V.fin, betted: Object.keys(V.bets || {}), nVoters: V.voters.length, ri: V.ri || 0, res: V.st === 'rev' || V.st === 'crown' ? (V.res || []).slice(0, V.st === 'crown' ? 9 : (V.ri || 0) + 1) : null, win: V.st === 'crown' ? V.win : null, allOver: V.allOver}); return P; }; }
 { const _vhB = voteH; voteH = function(P, me, vt){ if (vt.k !== 'cbet') return _vhB(P, me, vt); if (vt.mine != null) return waitPh(`Has apostado ${vt.mine}`, 'Mira la tele: el Ojo revelará los votos');
     return `<div class="pc cbet"><div class="rkick">Eres finalista</div><h2>¿Cuántos votos crees que tienes?</h2><p>Los demás están votando en secreto a quién quieren en la silla. <b>Gana quien más se acerque a sus votos reales… sin pasarse.</b> Si te pasas, quedas fuera.</p>
       <div class="cb-grid">${Array.from({length: vt.max + 1}, (_, i) => `<button class="cb-n" data-cx='${JSON.stringify({a: 'cbet', n: i})}'>${i}</button>`).join('')}</div><p class="muted">Pueden votar ${vt.max} personas.</p></div>`; }; }
@@ -6676,9 +6678,9 @@ function tvBlindH(P, V){ const nm = p => pOf(P, p); const fins = V.fin || [];
     return `<div class="cere blind rev"><div class="rkick">Finalista ${V.res.length} de ${fins.length}</div>${avH(p, 'xxl')}<h1>${esc(p.name)}</h1><div class="bl-nums"><div><small>Apostó</small><b>${r.b}</b></div><div><small>Votos</small><b class="cnt" style="--n:${r.n}">${r.n}</b></div></div><div class="bl-v ${r.over ? 'over' : r.d === 0 ? 'exact' : ''}">${verdict}</div>
       <div class="bl-prev">${V.res.slice(0, -1).map(x => `<span>${esc(nm(x.p).name)}: ${x.b} → ${x.n}${x.over ? ' ✖' : ''}</span>`).join('')}</div></div>`; }
   return null; }
-{ const _tvB = tvClub; tvClub = function(P, v){ const V = P.club && P.club.v; if (P.race && V && V.k === 'cere' && V.blind && ['fin', 'vote', 'rev'].includes(V.st)){ const h = tvBlindH(P, V); if (h) return h; } return _tvB(P, v); }; }
+{ const _tvB = tvClub; tvClub = function(P, v){ const V = P.club && P.club.v; if (P.race && V && V.k === 'cere' && V.blind && ['fin', 'speech', 'vote', 'rev'].includes(V.st)){ const h = tvBlindH(P, V); if (h) return h; } return _tvB(P, v); }; }
 // lo que dice el Ojo en la final
-{ const _ctsB = clubTVSay; clubTVSay = function(P){ const V = P.club && P.club.v; if (P.race && V && V.k === 'cere' && V.blind && ['fin', 'vote', 'rev'].includes(V.st)){
+{ const _ctsB = clubTVSay; clubTVSay = function(P){ const V = P.club && P.club.v; if (P.race && V && V.k === 'cere' && V.blind && ['fin', 'speech', 'vote', 'rev'].includes(V.st)){
       const k = 'blind:' + V.st + ':' + (V.ri || 0) + ':' + V.t0; if (TVS.cSaid === k) return; TVS.cSaid = k; const nm = p => pOf(P, p).name;
       if (V.st === 'fin'){ SFX.drum(8); setTimeout(() => say(`Los tres más altos de la noche: ${(V.fin || []).map(p => nm(p) + '.').join(' ')} Ahora, el club votará en secreto a quién quiere en la silla. Y cada uno de vosotros apostará cuántos votos cree tener. Quien más se acerque, sin pasarse, se sentará en la silla.`, null, EPIC), 600); }
       if (V.st === 'vote'){ SFX.heart(4); setTimeout(() => say('Votad. Y vosotros tres… apostad.', null, EPIC), 400); }
@@ -7042,7 +7044,8 @@ racePathH = function(P, me){ const c = me.club; const R = c.race; const al = ale
   const k = P.club.v && P.club.v.k; const done = (c.path || []).filter(n => n.st === 'done').length;
   const head = `<div class="fmh"><div><b>${done}</b><small>misiones hechas</small></div><div><b>${(me.club.xp || 0).toLocaleString('es-ES')}</b><small>XP</small></div></div>`;
   let body;
-  if (k !== 'ops') body = `<div class="mis idle fpause"><div class="fp-ic">📺</div><b>Misiones en pausa</b><p>${k === 'conv' || k === 'call' || k === 'rise' ? 'Todos a la tele: es la hora de la parada.' : 'Mira la tele.'}</p></div>`;
+  if (c.speech) body = c.speech.me ? `<div class="mis idle fpause"><div class="fp-ic">🎙️</div><b>¡Tu discurso!</b><p>Tienes 20 segundos para convencer al club. ¡Habla en voz alta!</p></div>` : `<div class="mis idle fpause"><div class="fp-ic">🎙️</div><b>Escucha a ${esc(c.speech.who)}</b><p>Después votarás a quién quieres en la silla.</p></div>`;
+  else if (k !== 'ops') body = `<div class="mis idle fpause"><div class="fp-ic">📺</div><b>Misiones en pausa</b><p>${k === 'conv' || k === 'call' || k === 'rise' ? 'Todos a la tele: es la hora de la parada.' : 'Mira la tele.'}</p></div>`;
   else if (R && R.cool && !c.mis) body = `<div class="rcool"><b>⏳ Un momento</b><p>${esc(R.coolWhy || 'Has fallado.')}</p><div class="rc-t" data-left="${R.cool}"></div></div>`;
   else body = c.mis ? misCard(P, me, c.mis, false) : `<div class="mis idle"><p>Preparando tu próxima misión…</p></div>`;
   return `${al}${head}${body}${typeof bingoH === 'function' ? bingoH(P, me) : ''}`; };
@@ -7247,6 +7250,22 @@ function bingoNew(m){ if (!m.bingo) m.bingo = {c: shuffle(BINGO.map((_, i) => i)
 function bingoH(P, me){ const B = me.club && me.club.bingo; if (!B || !P.club.on) return '';
   return `<div class="bgo"><div class="bgo-h"><b>🎱 Bingo clandestino</b><small>${B.full ? '¡Cartón completo!' : B.line ? 'Ya tienes línea. ¡A por el cartón!' : 'Marca lo que veas pasar. Línea: +150 XP · Cartón: +400 XP'}</small></div>
     <div class="bgo-g">${B.c.map((ci, i) => `<button class="bgo-c ${B.mk[i] ? 'on' : ''}" data-cx='${JSON.stringify({a: 'bgo', i})}'>${esc(BINGO[ci] || '')}</button>`).join('')}</div></div>`; }
+
+// ===================================================================================
+// 🎙️ LA FINAL CON DISCURSOS: 20 segundos por finalista antes de votar
+// ===================================================================================
+const F_SPEECH = 20000;
+{ const _ctS = cereTick; cereTick = function(S, V, v){ if (S.club && S.club.race && V.blind !== false){
+      if (V.st === 'fin' && v >= V.t1 && !V.spDone && (V.fin || []).length){ V.st = 'speech'; V.si = 0; V.t0 = v; V.t1 = v + F_SPEECH + 2500; S.ends = V.t1; try { SFX.bell && SFX.bell(); } catch {} return true; }
+      if (V.st === 'speech'){ if (v >= V.t1){ V.si++; if (V.si >= V.fin.length){ V.spDone = true; V.st = 'fin'; V.t1 = v; } else { V.t0 = v; V.t1 = v + F_SPEECH + 2500; S.ends = V.t1; try { SFX.bell && SFX.bell(); } catch {} } return true; } return false; } }
+    return _ctS(S, V, v); }; }
+{ const _tbS = tvBlindH; tvBlindH = function(P, V){ if (V.st !== 'speech') return _tbS(P, V); const pid = (V.fin || [])[V.si || 0]; const pl = pOf(P, pid);
+    return `<div class="cere blind speech"><div class="rkick">La final · Los discursos · ${(V.si || 0) + 1} de ${(V.fin || []).length}</div><h1 class="ct">El turno de ${esc(pl.name)}</h1><div class="sp-av">${avH(pl, 'xxl')}</div><p class="sp-q">Tienes 20 segundos para convencer al club de que mereces la silla.</p><div class="sp-cd"><span class="tmr" data-ends="${V.t1}"></span></div></div>`; }; }
+{ const _cmS = clubMe; clubMe = function(S, pid){ const M = _cmS(S, pid); const V = S.club && S.club.v; if (M && V && V.k === 'cere' && V.st === 'speech'){ const sp = (V.fin || [])[V.si || 0]; M.speech = {me: sp === pid, who: (S.players[sp] || {}).name || '', t1: V.t1}; } return M; }; }
+{ const _nbS = nocheBody; nocheBody = function(P, me, v){ const c = me.club; if (c && c.speech && P.phase === 'club'){ const s = c.speech;
+    return s.me ? `<div class="pc center"><div class="crownbig">🎙️</div><p class="big">¡Tu discurso!</p><p class="muted">Tienes 20 segundos para convencer al club de que mereces la silla. ¡Habla en voz alta!</p><div class="sp-cd"><span class="tmr" data-ends="${s.t1}"></span></div></div>`
+      : `<div class="pc center"><div class="crownbig">🎙️</div><p class="big">Escucha a ${esc(s.who)}</p><p class="muted">Después votarás en secreto a quién quieres en la silla.</p></div>`; }
+  return _nbS(P, me, v); }; }
 
 // ================= RELIQUIAS Y MATERIAL PARA IMPRIMIR =================
 const SITE_URL = () => location.origin + location.pathname;
