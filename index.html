@@ -1594,6 +1594,52 @@ body:has(.etabs2) #normabar{bottom:calc(64px + env(safe-area-inset-bottom,0px))}
 body:has(.etabs2) #root{padding-bottom:140px}
 .scr.ph-rank .vino-r.big.fix{left:28vw;max-width:46vw;font-size:1.5vw;white-space:nowrap;padding:.8vh 1.6vw}
 #normabox.hide{opacity:0;transition:opacity .3s}
+/* ===== salvapantallas del club ===== */
+body.salon-on #hostbar,body.salon-on .tvtop,body.salon-on #normabox{opacity:0;pointer-events:none}
+body.salon-on #hostbar:hover{opacity:1;pointer-events:auto}
+.salon{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#1d1a12 0,#0b0b09 55%,#050504 100%)}
+.sal-rings{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.sal-rings i{position:absolute;border:1px solid #c9a45c33;border-radius:50%;width:62vh;height:62vh;animation:salrot 80s linear infinite}
+.sal-rings i:nth-child(2){width:82vh;height:82vh;border-style:dashed;border-color:#c9a45c22;animation-duration:140s;animation-direction:reverse}
+.sal-rings i:nth-child(3){width:104vh;height:104vh;border-color:#c9a45c14;animation-duration:200s}
+.sal-rings i::after{content:"";position:absolute;top:-4px;left:50%;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#e6cd92;box-shadow:0 0 12px #e6cd92}
+@keyframes salrot{to{transform:rotate(360deg)}}
+.sal-c{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:2.4vh}
+.sal-eye{width:24vh;height:24vh;color:#d9b56a;filter:drop-shadow(0 0 4vh #c9a45c55);animation:salbreath 7s ease-in-out infinite}
+.sal-eye svg{width:100%;height:100%}
+@keyframes salbreath{0%,100%{transform:scale(1);filter:drop-shadow(0 0 3vh #c9a45c44)}50%{transform:scale(1.04);filter:drop-shadow(0 0 7vh #e6cd9277)}}
+.sal-t{display:flex;flex-direction:column;align-items:center;line-height:1}
+.sal-t span{font-family:var(--disp);font-size:3.2vh;letter-spacing:1.2em;margin-right:-1.2em;color:#c9a45c;text-transform:uppercase}
+.sal-t b{font-family:var(--disp);font-size:11vh;font-weight:600;color:#f1e3bf;letter-spacing:.06em;margin-top:1vh;background:linear-gradient(100deg,#b8913f 0%,#f6e7c1 40%,#c9a45c 60%,#f6e7c1 80%,#b8913f 100%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:salshine 9s ease-in-out infinite}
+@keyframes salshine{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+.sal-l{width:28vw;height:1px;background:linear-gradient(90deg,transparent,#c9a45c,transparent)}
+.sal-fr{position:relative;height:5vh;width:70vw}
+.sal-fr p{position:absolute;inset:0;margin:0;font-family:var(--disp);font-style:italic;font-size:3vh;color:#d8c89f;opacity:0;animation:salfr calc(var(--n) * 8s) linear infinite;animation-delay:calc(var(--i) * 8s)}
+@keyframes salfr{0%{opacity:0;transform:translateY(1vh)}3%{opacity:1;transform:none}13%{opacity:1}16.5%{opacity:0}100%{opacity:0}}
+.sal-foot{position:absolute;bottom:5vh;left:0;right:0;text-align:center;font-size:1.7vh;letter-spacing:.6em;text-transform:uppercase;color:#8a7a55}
+/* cortina al abrir las puertas */
+#doorsov{position:fixed;inset:0;z-index:9000;pointer-events:none;overflow:hidden}
+#doorsov .dr{position:absolute;top:0;bottom:0;width:50.5%;background:linear-gradient(90deg,#0b0a08,#1c180f 60%,#2a2314);box-shadow:inset 0 0 0 1px #c9a45c55}
+#doorsov .dr.l{left:0;border-right:2px solid #c9a45c;animation:drl 2.6s 2.4s cubic-bezier(.7,0,.2,1) both}
+#doorsov .dr.r{right:0;border-left:2px solid #c9a45c;transform-origin:right;background:linear-gradient(270deg,#0b0a08,#1c180f 60%,#2a2314);animation:drr 2.6s 2.4s cubic-bezier(.7,0,.2,1) both}
+#doorsov .dr::after{content:"";position:absolute;top:10%;bottom:10%;width:1px;background:linear-gradient(180deg,transparent,#c9a45c88,transparent)}
+#doorsov .dr.l::after{right:6vw}#doorsov .dr.r::after{left:6vw}
+@keyframes drl{to{transform:translateX(-101%)}}@keyframes drr{to{transform:translateX(101%)}}
+#doorsov .dr-eye{position:absolute;left:50%;top:42%;width:22vh;height:22vh;margin:-11vh 0 0 -11vh;color:#e6cd92;animation:dreye 3.2s cubic-bezier(.3,0,.2,1) both;filter:drop-shadow(0 0 5vh #e6cd92aa)}
+#doorsov .dr-eye svg{width:100%;height:100%}
+@keyframes dreye{0%{transform:scale(.4);opacity:0}25%{transform:scale(1);opacity:1}70%{transform:scale(1.05);opacity:1}100%{transform:scale(3);opacity:0}}
+#doorsov .dr-t{position:absolute;left:0;right:0;top:62%;text-align:center;font-family:var(--disp);font-size:5vh;color:#f1e3bf;letter-spacing:.08em;animation:drt 3.3s .5s ease both}
+@keyframes drt{0%{opacity:0;letter-spacing:.5em}30%{opacity:1;letter-spacing:.08em}75%{opacity:1}100%{opacity:0}}
+#doorsov .dr-flash{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,#fff3d0 0,#e6cd92 20%,transparent 60%);opacity:0;animation:drf 1.6s 2.3s ease-out both}
+@keyframes drf{0%{opacity:0}25%{opacity:.85}100%{opacity:0}}
+/* móvil del anfitrión */
+.salbox{display:flex;flex-direction:column;gap:8px;margin:6px 0 14px;padding:14px;border-radius:14px;border:1px solid #c9a45c55;background:#c9a45c10;text-align:center}
+.salbox b{font-family:var(--disp);font-size:18px;color:var(--gold2)}.salbox small{color:var(--mute);font-size:13px}
+@media (prefers-reduced-motion:reduce){.sal-rings i,.sal-eye,.sal-t b{animation:none}}
+.sal-t span{letter-spacing:.55em;margin-right:-.55em}
+#doorsov .dr-t{animation:drt 2.2s .5s ease both}
+#doorsov .dr-eye{animation:dreye 2.9s cubic-bezier(.3,0,.2,1) both}
+body.salon-on #arrive{display:none!important}
 </style></head><body><div id="app"></div><div id="toast"></div>
 <script>
 // =====================================================================
@@ -7893,6 +7939,31 @@ if (typeof renderTV === 'function'){ const _rtC = renderTV; renderTV = function(
 if (typeof vzLines === 'function'){ const _vlC = vzLines; vzLines = function(){ const L = _vlC(); const add = t => { if (!L.includes(t)) L.push(t); }; Object.values(CROUP_SAY).forEach(add); for (let n = 1; n <= 36; n++) add(casNum(n)); return L; }; }
 // el bingo clandestino queda fuera de la noche
 bingoH = () => '';
+// ===================================================================================
+// SALVAPANTALLAS DEL CLUB: la tele queda de decoración (sin códigos ni pistas) hasta que
+// el anfitrión pulsa «Abrir las puertas» en su móvil. Entonces, animación y sala de espera.
+// ===================================================================================
+const SALON_FR = ['Lo que se dice en el club, se queda en el club.', 'Las altas esferas no se regalan.', 'Esta noche, alguien ascenderá.', 'El Ojo lo ve todo.', 'Bienvenidos a la noche más exclusiva del año.', 'Discreción, elegancia y una copa en la mano.'];
+{ const _hcS = hostCmd; hostCmd = function(S, op, a = {}){ if (op === 'salon'){ if (S.phase !== 'lobby') return false; S.salon = !S.salon; return true; }
+    if (op === 'abrir'){ if (S.phase !== 'lobby') return false; S.salon = false; S.openAt = Date.now(); return true; } return _hcS(S, op, a); }; }
+{ const _pvS = pubView; pubView = function(S){ const P = _pvS(S); P.salon = !!S.salon && S.phase === 'lobby'; P.openAt = S.openAt || 0; return P; }; }
+function tvSalonH(){ const fr = SALON_FR.map((t, i) => `<p style="--i:${i};--n:${SALON_FR.length}">${esc(t)}</p>`).join('');
+  return `<div class="salon"><div class="sal-rings"><i></i><i></i><i></i></div><div class="sal-c"><div class="sal-eye">${sealSVG()}</div><div class="sal-t"><span>El club</span><b>sin nombre</b></div><div class="sal-l"></div><div class="sal-fr">${fr}</div></div><div class="sal-foot">Sesión privada · Solo socios</div></div>`; }
+{ const _tsS = tvScreen; tvScreen = function(P, v){ if (P.phase === 'lobby' && P.salon) return tvSalonH(); return _tsS(P, v); }; }
+// la tele: cuando el anfitrión abre las puertas, cortina dorada y voz
+if (typeof renderTV === 'function'){ const _rtS = renderTV; renderTV = function(E){ _rtS(E); try { const S = E.S; document.body.classList.toggle('salon-on', !!S.salon && S.phase === 'lobby');
+    const oa = S.openAt || 0; if (TVS.openSeen == null){ TVS.openSeen = oa; return; } if (oa && oa !== TVS.openSeen){ TVS.openSeen = oa; if (Date.now() - oa < 15000) salonOpenFX(); } } catch (e) { console.warn('salon', e); } }; }
+function salonOpenFX(){ const o = document.createElement('div'); o.id = 'doorsov'; o.innerHTML = `<div class="dr l"></div><div class="dr r"></div><div class="dr-eye">${sealSVG()}</div><div class="dr-t">Las puertas del club están abiertas</div><div class="dr-flash"></div>`; document.body.appendChild(o);
+  try { SFX.whoosh(); setTimeout(() => SFX.stinger(), 1400); setTimeout(() => SFX.reveal(), 2600); } catch {} try { setTimeout(() => say('Bienvenidos. Las puertas del club están abiertas.'), 900); } catch {}
+  setTimeout(() => o.remove(), 7200); }
+// móvil del anfitrión: botones del salvapantallas y de abrir las puertas (encima de «Tu papel esta noche»)
+const salBoxH = P => P.salon ? `<div class="salbox"><b>🌙 La tele está en modo salvapantallas</b><small>Nadie ve el código para unirse. Cuando quieras, abre las puertas.</small><button class="btn gold wide huge" data-hop="abrir">🚪 Abrir las puertas del club</button><button class="lnk" data-hop="salon">Quitar el salvapantallas sin animación</button></div>`
+  : `<div class="salbox"><button class="btn wide" data-hop="salon">🌙 Poner la tele en salvapantallas</button><small>La tele queda de decoración, sin código ni pistas, hasta que abras las puertas.</small></div>`;
+const salInj = (P, me, h) => (me && me.host && P.phase === 'lobby' && !h.includes('class="salbox"')) ? h.replace('<div class="modesel">', salBoxH(P) + '<div class="modesel">') : h;
+{ const _eS = expH; expH = function(P, me){ return salInj(P, me, _eS(P, me)); }; }
+{ const _dS = directH; directH = function(P, me){ return salInj(P, me, _dS(P, me)); }; }
+// voz nueva
+if (typeof vzLines === 'function'){ const _vlS = vzLines; vzLines = function(){ const L = _vlS(); ['Bienvenidos.', 'Las puertas del club están abiertas.'].forEach(t => { if (!L.includes(t)) L.push(t); }); return L; }; }
 
 // ================= RELIQUIAS Y MATERIAL PARA IMPRIMIR =================
 const SITE_URL = () => location.origin + location.pathname;
