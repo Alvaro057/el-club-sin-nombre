@@ -1425,6 +1425,9 @@ body.v-ph .rk-mini{font-size:13.5px!important}
 .gbar{display:flex;flex-direction:column;align-items:center;gap:1.4vh;width:100%}.gbar .rqshelf{width:100%}.gbar-rev{display:flex;flex-direction:column;align-items:center;gap:2vh;width:100%}.gbr{display:flex;flex-wrap:wrap;justify-content:center;gap:2vh 2.4vw;max-width:94vw}.gbr .rqf{flex-direction:column;text-align:center;animation:rqpop .5s ease-out both;font-size:2.4vh}.gbr .rqcup{height:12vh}
 .gag{display:grid;grid-template-columns:auto 1fr;gap:4vw;align-items:center;height:100%;padding:2vh 4vw}.gag-img img{height:72vh;border-radius:1vh;border:.8vh solid #6b4f22;box-shadow:0 3vh 6vh rgba(0,0,0,.6)}.gag-r{display:flex;flex-direction:column;gap:2vh}.gag-l{display:flex;flex-direction:column;gap:1vh}.gag-bad{color:#e07a6a;font-weight:600;text-align:center}
 .gwrot .rqwh-p{display:none}.gwp{position:absolute;top:-4.4vh;left:50%;transform:translateX(-50%);font-size:5vh;color:#f3e6c4;text-shadow:0 .5vh 1vh rgba(0,0,0,.6)}.rqwheel.big{position:relative}
+.prb-l{display:flex;gap:2vw;justify-content:center;font-size:2.6vh;opacity:.8;margin-top:2vh}
+.lev-l{display:flex;flex-wrap:wrap;justify-content:center;gap:2vh 2vw;max-width:90vw}.lev-p{display:flex;flex-direction:column;align-items:center;gap:.6vh;animation:rqpop .5s ease-out both}.lev-p b{font-family:var(--disp);font-size:2.8vh}
+.tit{display:grid;grid-template-columns:1fr 1fr;gap:3vw;align-items:center;width:100%;padding:0 3vw}.tit .rtag{position:absolute;top:12vh;left:4vw}.tit-img{display:flex;justify-content:center}.tit-img img{max-height:66vh;max-width:44vw;border-radius:1.4vh;border:.6vh solid #f3e6c4;box-shadow:0 3vh 6vh rgba(0,0,0,.6);transform:rotate(-1.5deg)}.tit-av{display:flex;flex-direction:column;align-items:center;gap:1vh;transform:scale(1.6)}.tit-r{display:flex;flex-direction:column;gap:1.6vh}.tit .resp-it span{font-size:2.8vh}
 </style></head><body><div id="app"></div><div id="toast"></div>
 <script>
 // =====================================================================
@@ -3559,7 +3562,7 @@ def('dibujo', {name: 'Dibujo Clandestino', cat: 'Creatividad', icon: '🎨', des
   bot(S, g, pid, v){ const R = g.rounds[g.r]; if (R && R.pid === pid && g.st === 'draw' && v - g.t0 > 8000 + Math.random() * 20000) this.act(S, g, pid, {a: 'hit', pid: pick(pidsAll(S).filter(p => p !== pid))}, v); },
 });
 // la tele pinta el dibujo en directo (sin pasar por el estado que viaja a los móviles)
-function drwPaint(){ const cv = $('#drwtv'); if (!cv || !window.__E || !__E.S.g || __E.S.g.k !== 'dibujo') return; const s = __E.S.g.s || []; const key = JSON.stringify(s).length + ':' + s.length; if (cv.dataset.k === key) return; cv.dataset.k = key;
+function drwPaint(){ const cv = $('#drwtv'); if (!cv || !window.__E || !__E.S.g || !['dibujo', 'retrato'].includes(__E.S.g.k)) return; const s = __E.S.g.s || []; const key = JSON.stringify(s).length + ':' + s.length; if (cv.dataset.k === key) return; cv.dataset.k = key;
   const ctx = cv.getContext('2d'); ctx.fillStyle = '#f5efe3'; ctx.fillRect(0, 0, 1000, 1000); ctx.strokeStyle = '#1b1720'; ctx.lineWidth = 12; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
   s.forEach(st => { ctx.beginPath(); for (let i = 0; i + 1 < st.length; i += 2){ if (!i) ctx.moveTo(st[i], st[i + 1]); else ctx.lineTo(st[i], st[i + 1]); } if (st.length === 2) ctx.arc(st[0], st[1], 5, 0, 7); ctx.stroke(); }); }
 if (typeof setInterval !== 'undefined' && typeof document !== 'undefined'){ const iv = setInterval(() => { if (document.body && document.body.classList.contains('v-tv')) drwPaint(); }, 250); iv && iv.unref && iv.unref(); }
@@ -6973,6 +6976,7 @@ const QUIZ_ALVARO = [
   {tf: true, q: 'Hizo beatbox con un famoso en un programa', a: true},
   {tf: true, q: 'Tuvo que hacer un escape room como parte de una entrevista de trabajo', a: true},
   {tf: true, q: 'Ganó 1.000 euros en un solo día', a: false},
+  {tf: true, q: 'Tiene cuatro formaciones profesionales acabadas', a: false},
   {q: '¿Cuántos funkos oficiales tiene expuestos en su cuarto?', o: ['12', '7', '18', '25']},
   {tf: true, q: 'Tuvo un gato llamado Pepo', a: false},
   {q: '¿De cuántas formas distintas le llaman?', o: ['3', '1', '2', '5']},
@@ -7137,6 +7141,89 @@ def('gaguila', {name: 'El Ojo de Águila', cat: 'Gran prueba', icon: '🦅', des
 });
 if (typeof document !== 'undefined' && document.addEventListener) document.addEventListener('click', e => { if (!document.body.classList.contains('v-ph')) return; const t = e.target.closest && e.target.closest('[data-agc]'); if (!t) return; const i = document.getElementById('agc'); const val = i && i.value.trim(); if (!val) return toast('Escribe el código de la copia'); phSend({t: 'g', a: 'code', v: val}); PH.lastHTML = ''; });
 Object.assign(NIGHT_PLAN, {'Primera parada': ['caras', 'quien', 'caballos'], 'Segunda parada': ['respuesta', 'colores', 'gcasino'], 'Tercera parada': ['dosverdades', 'dibujo', 'gbarra'], 'Cuarta parada': ['anfitrion', 'mayoria', 'gaguila']});
+
+// ===================================================================================
+// MINIJUEGOS DE RISA
+// ===================================================================================
+// ---------- ¿Quién es más probable que…? ----------
+const PROBABLE = ['acabe la noche sin zapatos', 'se case con un millonario', 'llore viendo una película de dibujos', 'sobreviva a un apocalipsis zombi', 'se haga famoso por un vídeo viral', 'llegue tarde a su propia boda',
+  'gane un concurso de la tele', 'acabe cantando en el karaoke esta noche', 'se pierda en su propia ciudad', 'tenga una doble vida secreta', 'monte un negocio absurdo y se haga rico', 'se duerma en el sofá antes de medianoche',
+  'se cuele en una boda sin conocer a los novios', 'conteste un audio de cinco minutos con un «ok»', 'se haga amigo del camarero en cinco minutos', 'acabe en la tele por error'];
+{ const base = Object.assign({}, GAMES.caras); delete base.k;
+  def('probable', Object.assign(base, {name: '¿Quién es más probable que…?', cat: 'Social', icon: '🗳️', desc: 'Votad quién es más probable que haga cada cosa. La tele revela al «ganador».', min: 3,
+    rules: ['La tele hace una pregunta: «¿Quién es más probable que…?».', 'Vota en tu móvil a otra persona (a ti no vale).', 'Si votas lo mismo que la mayoría, sumas puntos.'], ri: ['❔', '🗳️', '😂'], ctl: 'Votar a alguien',
+    init(S){ const g = {}; rInit(g, shuffle(PROBABLE).slice(0, 6).map(q => ({q})), 15000, 6500); return g; },
+    start(S, g, v){ g.st = 'q'; g.t0 = v; g.t1 = v + 15000; },
+    step(S, g, v){ if (g.st === 'q'){ if (v >= g.t1 || (v - g.t0 > 2500 && allIn(S, g.ans[g.r]))){ g.st = 'rev'; g.t0 = v; g.t1 = v + g.rms; } return false; }
+      if (g.st === 'rev' && v >= g.t1){ g.r++; if (g.r >= g.n) return true; g.st = 'q'; g.t0 = v; g.t1 = v + 15000; } return false; },
+    result(S, g){ const raw = {}; pidsAll(S).forEach(p => raw[p] = 0); g.rounds.forEach((_, r) => { const c = this.cnt(g, r); const m = Math.max(0, ...Object.values(c)); const top = Object.keys(c).filter(k => c[k] === m);
+      Object.entries(g.ans[r]).forEach(([p, t]) => { if (top.includes(t)) raw[p] += 100; }); }); return {raw}; },
+    tv(P, gp){ if (gp.st === 'q') return `<div class="gq">${roundTag(gp)}<div class="tag">¿Quién es más probable que…</div><h2 class="q big">…${esc(gp.q)}?</h2>${barH(gp.t0, gp.t1)}${answeredRow(P, gp.done)}</div>`;
+      const c = gp.cnt || {}; const L = Object.entries(c).sort((a, b) => b[1] - a[1]);
+      return `<div class="gq">${roundTag(gp)}<div class="tag">…${esc(gp.q)}</div>${gp.top && gp.top.length ? `<div class="spot ${gp.top.length > 1 ? 'many' : ''}"><div class="spot-row">${gp.top.map(p => `<div class="spot-p">${avH(pOf(P, p), 'xl')}<b>${esc(pOf(P, p).name)}</b></div>`).join('')}</div><div class="spot-n">${c[gp.top[0]]} votos</div></div><div class="prb-l">${L.slice(gp.top.length, gp.top.length + 4).map(([p, n]) => `<span>${esc(pOf(P, p).name)} · ${n}</span>`).join('')}</div>` : '<p class="note">Nadie ha votado.</p>'}</div>`; },
+    ph(P, gp, M, me){ if (gp.st === 'rev') return phVerdict(gp.top.includes(M.mine), gp.top.includes(me.pid) ? '¡Te ha tocado a ti!' : gp.top.includes(M.mine) ? 'Has votado como la mayoría' : 'La mayoría pensaba otra cosa');
+      if (M.mine) return waitPh('Voto enviado'); return `<p class="pq">¿Quién es más probable que ${esc(gp.q)}?</p><div class="pgrid">${P.players.filter(p => p.pid !== me.pid).map(p => gbtn({a: 'vote', pid: p.pid}, avH(p, 'lg') + `<b>${esc(p.name)}</b>`, 'pp')).join('')}</div>`; },
+    bot(S, g, pid, v){ if (g.st === 'q' && !g.ans[g.r][pid] && v - g.t0 > 1500 + Math.random() * 8000){ const o = pidsAll(S).filter(p => p !== pid); this.act(S, g, pid, {a: 'vote', pid: o[(g.r * 3 + (Math.random() < .5 ? 0 : rnd(o.length))) % o.length]}); } },
+  })); }
+
+// ---------- Levántate si… ----------
+const LEVANTA = ['alguna vez te has colado en una fiesta sin invitación', 'has llorado con un anuncio de la tele', 'has fingido estar enfermo para no ir a trabajar o a clase', 'has mandado un mensaje a la persona equivocada',
+  'te has dormido en el autobús o el metro y te has pasado de parada', 'has cantado a pleno pulmón en la ducha esta semana', 'has mentido sobre tu edad', 'has cotilleado el perfil de tu ex en redes',
+  'has ido a una boda sin conocer bien a los novios', 'has bailado encima de una mesa', 'te has caído en público y has hecho como si nada', 'has regalado algo que te habían regalado a ti',
+  'te has hecho el dormido para no fregar', 'has saludado a alguien que no te saludaba a ti'];
+const LEV_R = [[0, 2, '0 – 2'], [3, 5, '3 – 5'], [6, 8, '6 – 8'], [9, 99, '9 o más']];
+def('levanta', {name: 'Levántate si…', cat: 'Social', icon: '🙋', desc: 'Confiesa si lo has hecho y adivina cuántos se levantarán.', min: 3,
+  rules: ['La tele dice: «Levántate si…».', 'En el móvil di la verdad (¿lo has hecho?) y apuesta cuántos se levantarán.', 'Al revelar, los que lo han hecho se ponen de pie. ¡Sin trampas!'], ri: ['🙋', '🔢', '😂'], ctl: 'Sí/No y un número',
+  init(S){ const g = {}; rInit(g, shuffle(LEVANTA).slice(0, 6).map(q => ({q})), 16000, 8000); return g; },
+  start(S, g, v){ g.st = 'q'; g.t0 = v; g.t1 = v + 16000; },
+  step(S, g, v){ const A = g.ans[g.r]; if (g.st === 'q'){ const full = {}; Object.entries(A).forEach(([p, x]) => { if (x.y != null && x.n != null) full[p] = 1; }); if (v >= g.t1 || (v - g.t0 > 2500 && allIn(S, full))){ g.st = 'rev'; g.t0 = v; g.t1 = v + g.rms; } return false; }
+    if (g.st === 'rev' && v >= g.t1){ g.r++; if (g.r >= g.n) return true; g.st = 'q'; g.t0 = v; g.t1 = v + 16000; } return false; },
+  act(S, g, pid, a){ if (g.st !== 'q') return false; const x = g.ans[g.r][pid] || (g.ans[g.r][pid] = {}); if (a.a === 'yes' && x.y == null){ x.y = !!a.v; return true; } if (a.a === 'num' && x.n == null && LEV_R[+a.i]){ x.n = +a.i; return true; } return false; },
+  yes(g, r){ return Object.entries(g.ans[r]).filter(([, x]) => x.y).map(([p]) => p); },
+  result(S, g){ const raw = {}; pidsAll(S).forEach(p => raw[p] = 0); g.rounds.forEach((_, r) => { const k = this.yes(g, r).length; const ri = LEV_R.findIndex(R => k >= R[0] && k <= R[1]); Object.entries(g.ans[r]).forEach(([p, x]) => { if (x.n === ri) raw[p] += 100; }); }); return {raw}; },
+  pub(S, g){ const R = g.rounds[g.r]; const b = Object.assign(rPub(g), {q: R.q}); b.done = Object.entries(g.ans[g.r]).filter(([, x]) => x.y != null && x.n != null).map(([p]) => p); if (g.st === 'rev'){ b.yes = this.yes(g, g.r); b.ri = LEV_R.findIndex(Rr => b.yes.length >= Rr[0] && b.yes.length <= Rr[1]); } return b; },
+  me(S, g, pid){ return g.ans[g.r][pid] || {}; },
+  tv(P, gp){ if (gp.st === 'q') return `<div class="gq">${roundTag(gp)}<div class="tag">Levántate si…</div><h2 class="q big">…${esc(gp.q)}</h2>${barH(gp.t0, gp.t1)}${answeredRow(P, gp.done)}</div>`;
+    return `<div class="gq">${roundTag(gp)}<div class="tag">…${esc(gp.q)}</div><h2 class="q">${gp.yes.length ? `¡En pie! <b>${gp.yes.length}</b> lo han hecho` : 'Nadie lo ha hecho… o nadie lo confiesa'}</h2><div class="lev-l">${gp.yes.map(p => `<div class="lev-p">${avH(pOf(P, p), 'lg')}<b>${esc(pOf(P, p).name)}</b></div>`).join('')}</div></div>`; },
+  ph(P, gp, M, me){ if (gp.st === 'rev'){ const y = gp.yes.includes(me.pid); return `${y ? '<div class="hotme">¡DE PIE!<small>Tú también lo has hecho</small></div>' : ''}${phVerdict(M.n === gp.ri, M.n === gp.ri ? 'Has acertado cuántos eran' : `Eran ${gp.yes.length}`)}`; }
+    if (M.y == null) return `<p class="pq">Levántate si ${esc(gp.q)}</p><p class="muted center">Di la verdad: ¿lo has hecho?</p><div class="row2">${gbtn({a: 'yes', v: 1}, '<span>Sí 🙋</span>', 'ob', 'style="--oc:#2f8f5b"')}${gbtn({a: 'yes', v: 0}, '<span>No</span>', 'ob', 'style="--oc:#7d1820"')}</div>`;
+    if (M.n == null) return `<p class="pq">¿Cuántos se levantarán?</p><div class="pbtns">${LEV_R.map((R, i) => gbtn({a: 'num', i}, `<span>${R[2]}</span>`, 'ob', `style="--oc:${OPTC[i]}"`)).join('')}</div>`;
+    return waitPh('Respuesta enviada', 'Espera a la revelación'); },
+  bot(S, g, pid, v){ if (g.st !== 'q' || v - g.t0 < 1500 + Math.random() * 6000) return; const x = g.ans[g.r][pid] || {}; if (x.y == null) this.act(S, g, pid, {a: 'yes', v: Math.random() < .4}); else if (x.n == null) this.act(S, g, pid, {a: 'num', i: rnd(3)}); },
+});
+
+// ---------- Ponle título: una foto de la noche y los pies de foto más graciosos ----------
+{ const base = Object.assign({}, GAMES.respuesta); delete base.k;
+  def('titulo', Object.assign(base, {name: 'Ponle título', cat: 'Creatividad', icon: '🖼️', desc: 'Una foto de la noche en la tele. Escribe el pie de foto más gracioso y votad el mejor.', min: 3,
+    rules: ['La tele enseña una foto de esta noche.', 'Escribe en tu móvil el título o el pie de foto más gracioso.', 'Salen todos en la tele sin nombre: votad el mejor (el tuyo no vale).'], ri: ['🖼️', '✍️', '🗳️'], ctl: 'Escribir y votar',
+    init(S){ let fotos = []; try { fotos = (typeof FT !== 'undefined' ? FT.list : []).filter(f => f.room === S.room).map(f => ({ph: f.id})); } catch {} fotos = shuffle(fotos).slice(0, 2);
+      if (fotos.length < 2) shuffle(pidsAll(S)).slice(0, 2 - fotos.length).forEach(p => fotos.push({av: p}));
+      return {rounds: fotos.map(f => Object.assign(f, {q: 'Ponle título a esta foto'})), r: 0, n: fotos.length, st: 'wait', w: {}, order: [], i: 0, votes: {}, sc: {}}; },
+    step(S, g, v){ if (g.st === 'write' && (v >= g.t1 || (v - g.t0 > 4000 && allIn(S, g.w)))){ g.order = shuffle(Object.keys(g.w)); if (g.order.length < 2) return this.nextR(g, v); g.st = 'vote'; g.t0 = v; g.t1 = v + 30000; return false; }
+      return GAMES.respuesta.step.call(this, S, g, v); },
+    pub(S, g){ const b = GAMES.respuesta.pub.call(this, S, g); const R = g.rounds[g.r] || {}; b.ph = R.ph || null; b.av = R.av || null; b.q = R.q; return b; },
+    tv(P, gp){ let img = ''; if (gp.ph){ const rec = (typeof FT !== 'undefined' ? FT.list : []).find(f => f.id === gp.ph); if (rec) img = `<img src="${ftUrl(rec)}" alt="">`; } if (!img && gp.av){ const pl = pOf(P, gp.av); img = `<div class="tit-av">${avH(pl, 'xl')}<b>${esc(pl.name)}</b></div>`; }
+      const head = `<div class="rtag">Foto ${gp.r + 1} de ${gp.n}</div>`;
+      if (gp.st === 'write') return `<div class="tit">${head}<div class="tit-img">${img}</div><div class="tit-r"><h2 class="q">Ponle título</h2><p class="note">Escribidlo en el móvil</p>${barH(gp.t0, gp.t1)}${answeredRow(P, gp.done)}</div></div>`;
+      if (gp.st === 'vote') return `<div class="tit">${head}<div class="tit-img">${img}</div><div class="tit-r"><h2 class="q">¿Cuál es el mejor?</h2><div class="resp-list">${gp.opts.map((o, i) => `<div class="resp-it"><i>${i + 1}</i><span>${esc(o.t)}</span></div>`).join('')}</div>${barH(gp.t0, gp.t1)}</div></div>`;
+      const best = (gp.opts || []).slice().sort((a, b) => gp.res[b.id] - gp.res[a.id]); return `<div class="tit">${head}<div class="tit-img">${img}</div><div class="tit-r"><h2 class="q">El mejor título</h2><div class="resp-list">${best.slice(0, 6).map((o, i) => `<div class="resp-it ${i === 0 ? 'win' : ''}">${avH(pOf(P, o.id), 'sm')}<span>${esc(o.t)}</span><em>${gp.res[o.id]} votos</em></div>`).join('')}</div></div></div>`; },
+    ph(P, gp, M, me){ if (gp.st === 'write'){ if (M.sent) return waitPh('Enviado', '«' + esc(M.sent) + '»'); return `<p class="pq">Mira la foto en la tele y ponle título</p><textarea id="resp" class="field big" maxlength="90" rows="3" placeholder="Tu título o pie de foto"></textarea><button class="btn gold wide" data-resp="resp">Enviar</button>`; }
+      return GAMES.respuesta.ph.call(this, P, gp, M, me); },
+  })); }
+
+// ---------- Retrato y Dibújalo ----------
+const DRAW_ES = ['la siesta', 'un guiri en Benidorm', 'la tortilla de patatas', 'una abuela en el bingo', 'el chiringuito', 'la paella', 'las campanadas', 'el flamenco', 'un cuñado en Navidad', 'el gazpacho', 'los Reyes Magos',
+  'una verbena', 'el jamón', 'la lotería de Navidad', 'la Sagrada Familia', 'un botellón', 'el abanico', 'un torero', 'la Feria de Abril', 'un madrileño en la playa'];
+DRAW_WORDS.splice(0, DRAW_WORDS.length, ...DRAW_ES);
+GAMES.dibujo.name = 'Dibújalo';
+{ const base = Object.assign({}, GAMES.dibujo); delete base.k;
+  def('retrato', Object.assign(base, {name: 'Retrato', cat: 'Creatividad', icon: '🖌️', desc: 'Dibuja a alguien de la fiesta. Los demás gritan quién es.', min: 3,
+    rules: ['A quien le toca, el móvil le dice a quién tiene que dibujar.', 'La tele enseña el retrato en directo. ¡Gritad quién es!', 'Cuando alguien acierte, el que dibuja lo marca. Cuanto antes, más puntos para los dos.'], ri: ['🖌️', '📺', '🗣️'], ctl: 'Dibujar con el dedo',
+    init(S){ const all = pidsAll(S); const ps = shuffle(all.filter(p => !S.players[p].bot)); const drawers = (ps.length ? ps : shuffle(all)).slice(0, Math.min(4, all.length));
+      return {rounds: drawers.map(pid => { const t = pick(all.filter(p => p !== pid)); return {pid, w: S.players[t].name}; }), r: 0, n: drawers.length, st: 'wait', s: [], got: [], ms: 60000}; },
+    tv(P, gp){ return GAMES.dibujo.tv.call(this, P, gp).replace(/ dibuja · \d+ letras · ¡gritad!/, ' dibuja a alguien de la fiesta · ¡gritad quién es!').replace('Era: <b>', 'Era: <b>'); },
+  })); }
+Object.assign(NIGHT_PLAN, {'Primera parada': ['probable', 'caras', 'levanta'], 'Segunda parada': ['retrato', 'tabu', 'gcasino'], 'Tercera parada': ['titulo', 'dibujo', 'gbarra'], 'Cuarta parada': ['anfitrion', 'mayoria', 'gaguila']});
 
 // ================= RELIQUIAS Y MATERIAL PARA IMPRIMIR =================
 const SITE_URL = () => location.origin + location.pathname;
