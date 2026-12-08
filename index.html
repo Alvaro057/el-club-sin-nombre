@@ -4764,7 +4764,10 @@ function renderTV(E){
   const S = E.S; const P = Object.assign(pubView(S), {ts: Date.now()}); const v = vnow(S); VNOW = () => vnow(E.S);
   const key = P.phase + ':' + P.gi + ':' + (P.gp ? (P.gp.r ?? '') + (P.gp.st || '') : '');
   const html = tvTop(P) + `<div class="scr ph-${P.phase}">${tvScreen(P, v)}</div>`;
-  if (html !== TVS.lastHTML){ TVS.lastHTML = html; root.innerHTML = html; if (P.phase === 'lobby') fillQR(); if (TVS.lastKey !== key){ TVS.lastKey = key; const sc = $('.scr', root); if (sc) sc.classList.add('anim'); } }
+  // la cuenta atrás cambia cada segundo: se actualiza en su sitio, sin redibujar toda la pantalla (si no, las animaciones parpadean)
+  const norm = html.replace(/(<span class="cd" data-cd="\d+">)[^<]*(<\/span>)/g, '$1$2');
+  if (norm === TVS.lastNorm && html !== TVS.lastHTML){ TVS.lastHTML = html; root.querySelectorAll('[data-cd]').forEach(el => { const t = mmssC(+el.dataset.cd - P.vnow); if (el.textContent !== t) el.textContent = t; }); }
+  if (html !== TVS.lastHTML){ TVS.lastHTML = html; TVS.lastNorm = norm; root.innerHTML = html; if (P.phase === 'lobby') fillQR(); if (TVS.lastKey !== key){ TVS.lastKey = key; const sc = $('.scr', root); if (sc) sc.classList.add('anim'); } }
   if (TVS.lastPhase !== P.phase + P.gi){ TVS.lastPhase = P.phase + P.gi; onTVPhase(P); }
   if (P.phase === 'play' && P.gp && TVS.lastSub !== key){ TVS.lastSub = key; if (P.gp.st === 'rev'){ SFX.reveal(); if (GAMES[P.game.k].casino) setTimeout(() => SFX.chips(), 500); } else if (GAMES[P.game.k].casino && P.gp.st === 'play') SFX.cards(); }
   const ov = $('#pauseov'); ov.classList.toggle('on', !!P.paused && !P.inter);
