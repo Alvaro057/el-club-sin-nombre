@@ -7267,6 +7267,12 @@ const F_SPEECH = 20000;
       : `<div class="pc center"><div class="crownbig">🎙️</div><p class="big">Escucha a ${esc(s.who)}</p><p class="muted">Después votarás en secreto a quién quieres en la silla.</p></div>`; }
   return _nbS(P, me, v); }; }
 
+// ---------- el cuestionario de entrada: 10 preguntas rápidas, sin escribir ----------
+{ const keep = ['mar', 'cafe', 'hora', 'masc', 'herm', 'instr', 'hueso', 'tele', 'miedo', 'musica']; const sel = keep.map(k => QS.find(Q => Q.k === k)).filter(Boolean);
+  const trim = (k, labels) => { const Q = sel.find(x => x.k === k); if (Q) Q.o = Q.o.filter(o => labels.includes(o[0])); };
+  trim('miedo', ['Arañas', 'Alturas', 'Payasos', 'Hablar en público']); trim('musica', ['Reguetón', 'Pop', 'Rock', 'Flamenco o rumba']);
+  QS.splice(0, QS.length, ...sel); }
+
 // ================= RELIQUIAS Y MATERIAL PARA IMPRIMIR =================
 const SITE_URL = () => location.origin + location.pathname;
 // ---------- Ojo de Águila: el estudio del fundador ----------
