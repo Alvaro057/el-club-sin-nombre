@@ -1412,6 +1412,12 @@ body.v-ph .inb p{font-size:15px;line-height:1.4}body.v-ph .inb b{font-size:16px}
 .rqbt span{font-size:2.6vh;font-weight:600;color:#f3e6c4}.rqbt b{font-size:5vh}.rqf{font-size:2.6vh}.rqf b{font-size:3vh}
 body.v-ph .rk-mini{font-size:13.5px!important}
 .trk .race-f{gap:2.4vw;justify-content:center}.trk .race-f span{letter-spacing:.01em;text-transform:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:2.5vh;max-width:30vw}.trk .race-f .trk-fin{font-weight:700}
+/* fiesta: móvil y ascensos */
+.fmh{display:flex;gap:10px;margin:4px 0 12px}.fmh div{flex:1;border:1px solid rgba(212,175,106,.25);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;background:rgba(255,255,255,.03)}.fmh b{font-family:var(--disp);font-size:26px;color:var(--gold2);line-height:1}.fmh small{font-size:13px;color:var(--mute)}
+.fpause{text-align:center;padding:26px 16px}.fpause .fp-ic{font-size:40px}.fpause b{display:block;font-size:20px;margin:6px 0}.fpause p{font-size:16px}
+.rise{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vh;text-align:center;background:radial-gradient(circle at 50% 40%,#2a1d0e,#0b0806 70%)}.rise h1{font-family:var(--disp);font-size:7vh;color:var(--gold2);margin:0}.rise p{font-size:3vh;opacity:.8}.rise .rkick{font-size:2.4vh;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.rise-l{display:flex;flex-wrap:wrap;justify-content:center;gap:2vh 3vw;max-width:90vw}.ri{display:flex;align-items:center;gap:1.2vw;padding:1.4vh 2vw;border:1px solid rgba(212,175,106,.4);border-radius:2vh;background:rgba(212,175,106,.08)}.ri b{display:block;font-family:var(--disp);font-size:4vh}.ri span{font-size:2.6vh;color:var(--gold2)}.ri.new{animation:rqpop .6s ease-out;box-shadow:0 0 5vh rgba(233,196,106,.35)}
+.rise-top{display:flex;gap:5vw;align-items:flex-end}.rt{display:flex;flex-direction:column;align-items:center;gap:1vh}.rt em{font-style:normal;font-family:var(--disp);font-size:6vh;color:var(--gold2)}.rt b{font-family:var(--disp);font-size:4vh}.rt small{font-size:2.4vh;color:var(--mute)}.rise-4{font-size:2.8vh}
 </style></head><body><div id="app"></div><div id="toast"></div>
 <script>
 // =====================================================================
@@ -6311,8 +6317,8 @@ RANKS.splice(0, RANKS.length,
 PLACE_XP.splice(0, PLACE_XP.length, 150, 100, 75, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25);
 Object.assign(NIGHT_PLAN, {'Primera parada': ['emoji', 'caballos', 'mayoria'], 'Segunda parada': ['quien', 'respuesta', 'colores'], 'Tercera parada': ['dosverdades', 'apuesta', 'mimica'], 'Cuarta parada': ['precio', 'dibujo', 'simon']});
 const RACE_NIGHT = () => [{k: 'intro', n: 'La escena de introducción'}, {k: 'brief', n: 'Las reglas de la noche'},
-  {k: 'ops', n: 'La escalada', mins: 20}, {k: 'conv', n: 'Primera parada'}, {k: 'ops', n: 'La escalada', mins: 20}, {k: 'conv', n: 'Segunda parada'},
-  {k: 'ops', n: 'La escalada', mins: 20}, {k: 'conv', n: 'Tercera parada'}, {k: 'ops', n: 'La escalada', mins: 20}, {k: 'conv', n: 'Cuarta parada'}, {k: 'ops', n: 'La escalada', mins: 15, last: true}, {k: 'cere', n: 'La silla'}];
+  {k: 'ops', n: 'La escalada', mins: 12}, {k: 'conv', n: 'Primera parada'}, {k: 'ops', n: 'La escalada', mins: 12}, {k: 'conv', n: 'Segunda parada'},
+  {k: 'ops', n: 'La escalada', mins: 12}, {k: 'conv', n: 'Tercera parada'}, {k: 'ops', n: 'La escalada', mins: 12}, {k: 'conv', n: 'Cuarta parada', last: true}, {k: 'cere', n: 'La silla'}];
 
 // ---------- contenido de las aptitudes ----------
 const PREGUNTAS = ['Si pudieras borrar un invento de la humanidad, ¿cuál sería?', '¿Qué cosa completamente inútil se te da sorprendentemente bien?', 'Si fueras un villano, ¿cuál sería tu malvado plan?', 'Si tuvieras que vivir dentro de una película, ¿cuál escogerías y por qué?',
@@ -6572,7 +6578,7 @@ for (const k of ['danger', 'house', 'purga']){ const j = INTRO.findIndex(x => x.
 // orden de la clasificación = el mismo que decide la final (rango y luego XP) y progreso hacia la siguiente reliquia (sin cifras)
 const rSort = (a, b) => b.rank - a.rank || b.xp - a.xp;
 function rProg(m){ if (m.rank >= 4 || (m.gate && m.open)) return 1; const lo = RACE.xp[m.rank], hi = RACE.xp[m.rank + 1]; const fx = Math.max(0, Math.min(1, (m.xp - lo) / Math.max(1, hi - lo))); const fa = m.tot ? m.apt / m.tot : 0; return Math.min(.96, .5 * fa + .5 * fx); }
-const rLock = m => m.rank >= 4 ? '👁️' : m.gate && m.open ? '🔓' : m.cool ? '⏳' : '🔒';
+let rLock = m => m.rank >= 4 ? '👁️' : m.gate && m.open ? '🔓' : m.cool ? '⏳' : '🔒';
 const TVR = {pos: {}, mv: {}};
 function tvRaceH(P, V){ return tvTrackH(P, V); }
 function tvTrackH(P, V){ const R = P.race; const C = P.club; const all = R.members.slice().sort(rSort); const now = Date.now();
@@ -6580,7 +6586,7 @@ function tvTrackH(P, V){ const R = P.race; const C = P.club; const all = R.membe
   const rows = all.length > 7 ? Math.ceil(all.length / 2) : all.length;
   const steps = [0, 1, 2, 3, 4].map(r => { const n = all.filter(m => Math.min(4, m.rank) === r).length; return `<div class="trk-s ${n ? 'on' : ''}"><span>${r < 4 ? RANKS[r].ic : '👁️'}</span><b>${esc(r < 4 ? RANKS[r].n : 'El Círculo Interno')}</b><em>${n}</em></div>`; }).join('<i class="trk-ar">›</i>');
   const row = (m, i) => { const p = pOf(P, m.pid); const mv = TVR.mv[m.pid]; const r = Math.min(4, m.rank);
-    return `<div class="trk-r ${i < 3 ? 'top' : ''} ${m.cool ? 'cool' : ''}" data-pid="${m.pid}"><i class="trk-p">${i + 1}</i><span class="trk-mv ${mv && mv.until > now ? mv.d : ''}">${mv && mv.until > now ? (mv.d === 'up' ? '▲' : '▼') : ''}</span>${avH(p, 'md')}<div class="trk-m"><b>${esc(p.name)}</b><small>${r < 4 ? RANKS[r].ic : '👁️'} ${esc(r < 4 ? RANKS[r].n : 'El Círculo Interno')}${r < 4 ? ` · ${m.gate ? 'ante la reliquia' : `${m.apt}/${m.tot} aptitudes`}` : ''}</small><span class="trk-b"><i style="width:${Math.round(rProg(m) * 100)}%"></i></span></div><em class="trk-g">${rLock(m)}</em></div>`; };
+    return `<div class="trk-r ${i < 3 ? 'top' : ''} ${m.cool ? 'cool' : ''}" data-pid="${m.pid}"><i class="trk-p">${i + 1}</i><span class="trk-mv ${mv && mv.until > now ? mv.d : ''}">${mv && mv.until > now ? (mv.d === 'up' ? '▲' : '▼') : ''}</span>${avH(p, 'md')}<div class="trk-m"><b>${esc(p.name)}</b><small>${r < 4 ? RANKS[r].ic : '👁️'} ${esc(r < 4 ? RANKS[r].n : 'El Círculo Interno')}${r < 4 ? ` · ${m.tot ? (m.gate ? 'ante la reliquia' : `${m.apt}/${m.tot} aptitudes`) : `${m.apt} misiones`}` : ''}</small><span class="trk-b"><i style="width:${Math.round(rProg(m) * 100)}%"></i></span></div><em class="trk-g">${rLock(m)}</em></div>`; };
   return `<div class="race trk"><div class="race-h"><div><div class="rkick">La escalada · Clasificación</div><h1>¿Quién llegará más alto?</h1></div><div class="chub-cd"><small>${C.next ? 'Después: ' + esc(C.next) : ''}</small>${cdH(P, V.t1)}</div></div>
     <div class="trk-st">${steps}</div><div class="trk-l ${rows < all.length ? 'two' : ''}" style="--rows:${rows}">${all.map(row).join('')}</div>
     <div class="race-f"><span class="trk-fin"><i>🏆</i>Los 3 primeros van a la final</span>${((C.feed || []).slice(0, 2)).map(f => `<span><i>${f.ic}</i>${esc(String(f.t).replace(' a El ', ' al '))}</span>`).join('')}</div></div>`; }
@@ -6601,19 +6607,19 @@ function tvRaceH_old(P, V){ const R = P.race; const cols = [0, 1, 2, 3, 4];
   return `<div class="race"><div class="race-h"><div><div class="rkick">La escalada</div><h1>¿Quién llegará más alto?</h1></div><div class="chub-cd"><small>${C.next ? 'Después: ' + esc(C.next) : ''}</small>${cdH(P, V.t1)}</div></div>
     ${fin}<div class="race-t">${cols.map(lane).join('<div class="rl-arrow">›</div>')}</div><div class="race-f">${((C.feed || []).slice(0, 3)).map(f => `<span><i>${f.ic}</i>${esc(f.t)}</span>`).join('')}</div></div>`; }
 function tvRaceBrief(P, V){ return `<div class="ccall brief rbrief"><div class="rkick">Las reglas de la noche</div><h1>Sube lo más alto que puedas</h1>
-  <div class="rbr"><div><b>1</b><h3>3 aptitudes por rango</h3><p>Tu móvil te va dando las pruebas una a una: conocer gente, hacer fotos, manipular y observar.</p></div><div><b>2</b><h3>La reliquia</h3><p>Al final de cada rango hay una reliquia con candado. A cada uno le tocan en un orden distinto, y cada una se abre con las aptitudes hechas y la experiencia suficiente.</p></div><div><b>3</b><h3>La final</h3><p>Los tres más altos de la noche se juegan la silla. Y el club tendrá mucho que decir.</p></div></div>
+  <div class="rbr"><div><b>1</b><h3>Misiones por la casa</h3><p>Tu móvil te da misiones cortas, una tras otra: conocer gente, hacer fotos, manipular, brindar. Cada una suma experiencia.</p></div><div><b>2</b><h3>Paradas en la tele</h3><p>Cuando suene la campana, todos a la tele: minijuegos y una gran prueba. Al final de cada parada, el club anuncia quién ha subido de rango.</p></div><div><b>3</b><h3>La final</h3><p>Los tres más altos de la noche se juegan la silla. Y el club tendrá mucho que decir.</p></div></div>
   <p>La noche empieza en</p><div class="bigcd">${cdH(P, V.t1)}</div></div>`; }
 { const _tvR = tvClub; tvClub = function(P, v){ const C = P.club; const V = C && C.v; if (P.race && V){ if (V.k === 'ops') return tvRaceH(P, V); if (V.k === 'brief') return tvRaceBrief(P, V); } return _tvR(P, v); }; }
 // textos del móvil adaptados a la carrera
 { const _shR = sideH; sideH = function(P, me){ let h = _shR(P, me); if (!(me.club && me.club.race)) return h; return h.replace('<b>Encargo suelto</b><span>No forma parte del camino: solo suma experiencia</span>', '<b>📜 Encargos del Ojo</b><span>Suman XP para abrir el candado de la reliquia</span>').replace(/Misión secundaria · /g, ''); }; }
 { const _chR = clubH; clubH = function(P, me, tOn){ const h = _chR(P, me, tOn); if (!(me.club && me.club.race) || !P.race) return h; const R = P.race;
     const all = R.members.slice().sort(rSort);
-    const lb = `<div class="rlb"><div class="rlb-h">🏁 Clasificación de la noche</div>${all.map((m, i) => { const p = pOf(P, m.pid); return `<div class="rlb-r ${m.pid === me.pid ? 'me' : ''}"><i>${i + 1}</i>${avH(p, 'sm')}<b>${esc(p.name)}</b><small>${m.rank >= 4 ? '👁️ Círculo Interno' : `${RANKS[m.rank].ic} ${esc(RANKS[m.rank].n.replace(/^(El|La) /, ''))} · ${m.gate ? 'ante la reliquia' : m.apt + '/' + m.tot + ' aptitudes'}`}</small><span class="rlb-g"><span class="rlb-b"><i style="width:${Math.round(rProg(m) * 100)}%"></i></span><em>${rLock(m)}</em></span></div>`; }).join('')}<p class="rlb-n">Los 3 primeros van a la final.</p></div>`;
+    const lb = `<div class="rlb"><div class="rlb-h">🏁 Clasificación de la noche</div>${all.map((m, i) => { const p = pOf(P, m.pid); return `<div class="rlb-r ${m.pid === me.pid ? 'me' : ''}"><i>${i + 1}</i>${avH(p, 'sm')}<b>${esc(p.name)}</b><small>${m.rank >= 4 ? '👁️ Círculo Interno' : `${RANKS[m.rank].ic} ${esc(RANKS[m.rank].n.replace(/^(El|La) /, ''))} · ${m.tot ? (m.gate ? 'ante la reliquia' : m.apt + '/' + m.tot + ' aptitudes') : m.apt + ' misiones'}`}</small><span class="rlb-g"><span class="rlb-b"><i style="width:${Math.round(rProg(m) * 100)}%"></i></span><em>${rLock(m)}</em></span></div>`; }).join('')}<p class="rlb-n">Los 3 primeros van a la final.</p></div>`;
     return lb + h; }; }
 { const _nhR2 = nocheHead; nocheHead = function(me, P){ let h = _nhR2(me, P); const c = me.club; if (!(c && c.race) || !P.race) return h; const R = c.race;
     const pos = P.race.members.slice().sort(rSort).findIndex(m => m.pid === me.pid) + 1; const f = n => n.toLocaleString('es-ES');
     const pm = {rank: c.rank, xp: c.xp, apt: R.aptDone, tot: R.aptTot, gate: R.atGate, open: R.open}; const pct = Math.round(rProg(pm) * 100);
-    const nx = c.rank >= 4 ? '👁️ Estás en el Círculo Interno' : `${R.atGate && R.open ? '🔓' : '🔒'} ${(() => { const G = (c.path || []).find(N => N.gate && N.r === c.rank); return G && typeof rqName === 'function' ? rqName(G.gty) : 'Reliquia'; })()}<br>${f(c.xp)}/${f(R.req)} XP · ${R.aptDone}/${R.aptTot} aptitudes`;
+    const nx = c.rank >= 4 ? '👁️ Estás en el Círculo Interno' : `⬆ Siguiente: ${c.rank + 1 < 4 ? RANKS[c.rank + 1].n : 'El Círculo Interno'}<br>${f(c.xp)}/${f(R.req)} XP`;
     h = h.replace(/(<div class="hxp[^"]*"><i style="width:)\d+%/, `$1${pct}%`);
     return h.replace(/(<div class="nx[^"]*">)[^<]*/, `$1${nx}`).replace(/Siguiente: [^<]*/, nx).replace('</header>', `<div class="rpos">${pos ? `<b>${pos}º</b><small>de ${P.race.members.length}</small>` : ''}</div></header>`); }; }
 { const _cdR = codeH; codeH = function(P, me){ const h = _cdR(P, me); if (!(me.club && me.club.race)) return h; return h.replace(/Vale para todo: el de una persona \(3 cifras\), una tarjeta escondida \(PALABRA-00\) o el del libro de firmas de la Trastienda \(T0000\)\./, 'Escribe aquí el código de 3 cifras de la persona que tengas delante. Los códigos de cartas y reliquias se escriben en la propia prueba.'); }; }
@@ -6669,7 +6675,7 @@ function tvBlindH(P, V){ const nm = p => pOf(P, p); const fins = V.fin || [];
     return _ctsB(P); }; }
 
 // restos de la versión anterior: sin fichas en la cabecera y la barra de estado habla de aptitudes
-NOW_TXT.ops = ['🧗', 'La escalada', 'Completa tus aptitudes'];
+NOW_TXT.ops = ['🧗', 'Misiones', 'Haz todas las que puedas'];
 { const _nhX = nocheHead; nocheHead = function(me, P){ return _nhX(me, P).replace(/<(button|span) class="fch[^"]*"[^>]*>[\s\S]*?<\/\1>/, ''); }; }
 // sin redadas en la escalada (eran de la versión anterior)
 { const _roR = raidOk; raidOk = function(S){ return S.club && S.club.race ? false : _roR(S); }; }
@@ -6952,6 +6958,80 @@ function rqBarScreen(){ const P = PH.pub; const root = $('#rqroot'); if (!root) 
     <div class="rqfeed">${fd.slice(0, 4).map(f => `<div class="rqf ${f.ok ? 'ok' : 'ko'}">${glass(f.col)}<b>${esc(f.name)}</b><span>${f.ok ? 'Digno del fundador' : f.poison ? 'Veneno. El Ojo lo escupe' : 'Esto no lo bebería ni un aspirante'}</span></div>`).join('') || '<p class="rqempty">Nadie ha servido todavía su elixir</p>'}</div>
     ${fresh ? `<div class="rqpop ${last.ok ? 'ok' : 'ko'}">${glass(last.col)}<h1>${esc(last.name)}</h1><p>${last.ok ? '«Digno del fundador»' : last.poison ? '«¡Veneno!»' : '«Esto no lo bebería ni un aspirante»'}</p></div>` : ''}</div>`;
   try { if (fresh && RQV.fk !== last.at){ RQV.fk = last.at; last.ok ? SFX.reveal() : SFX.buzz && SFX.buzz(); } } catch {} }
+
+// ===== ¿Cuánto sabes de Álvaro? · quiz tipo Kahoot sobre el anfitrión =====
+// [pregunta, respuesta correcta, ...otras]  · tf = verdadero/falso (orden fijo)
+const QUIZ_ALVARO = [
+  {tf: true, q: 'Hizo beatbox con un famoso en un programa', a: true},
+  {tf: true, q: 'Tuvo que hacer un escape room como parte de una entrevista de trabajo', a: true},
+  {tf: true, q: 'Ganó 1.000 euros en un solo día', a: false},
+  {q: '¿Cuántos funkos oficiales tiene expuestos en su cuarto?', o: ['12', '7', '18', '25']},
+  {tf: true, q: 'Tuvo un gato llamado Pepo', a: false},
+  {q: '¿De cuántas formas distintas le llaman?', o: ['3', '1', '2', '5']},
+  {tf: true, q: 'El actor de su Joker favorito es Jack Nicholson', a: false},
+  {q: '¿Qué prefiere: IPv4 o IPv6?', o: ['IPv4', 'IPv6', 'Las dos por igual', 'No sabe lo que es']},
+  {tf: true, q: 'Estuvo 18 días en la India', a: false},
+  {q: '¿Cuánto ha visto de One Piece?', o: ['No se acuerda', 'Todo, va al día', 'Hasta Marineford', 'Ni un capítulo']},
+  {tf: true, q: 'Su artista favorito es Michael Jackson', a: true},
+  {tf: true, q: 'Una agencia de eventos le mandó por error a pinchar de DJ en un funeral', a: false},
+  {q: '¿Cuánto mide la ardilla Alvin, la que hace referencia a Álvaro?', o: ['Entre 19 y 24 cm', 'Entre 5 y 10 cm', 'Entre 30 y 40 cm', 'Medio metro']},
+];
+{ const base = Object.assign({}, GAMES.trivial); delete base.k;
+  def('anfitrion', Object.assign(base, {name: '¿Cuánto sabes de Álvaro?', cat: 'Conocimiento', icon: '❓', desc: 'Preguntas sobre el anfitrión. Acertar suma; acertar rápido suma más.',
+    rules: ['Lee la pregunta en la tele.', 'Pulsa la respuesta en tu móvil.', 'Cuanto antes aciertes, más puntos. El anfitrión no puntúa.'],
+    init(S){ const g = {}; rInit(g, QUIZ_ALVARO.map(t => { if (t.tf) return {q: t.q, o: ['Verdadero', 'Falso'], c: t.a ? 0 : 1}; const o = shuffle(t.o.slice()); return {q: t.q, o, c: o.indexOf(t.o[0])}; }), 12000, 4200); return g; },
+    result(S, g){ const r = GAMES.trivial.result(S, g); Object.keys(r.raw || {}).forEach(p => { if (S.players[p] && S.players[p].host) r.raw[p] = 0; }); return r; },
+  })); }
+if (typeof NIGHT_PLAN !== 'undefined' && NIGHT_PLAN['Primera parada']) NIGHT_PLAN['Primera parada'] = ['anfitrion', 'caballos', 'mayoria'];
+
+// ===================================================================================
+// LA NOCHE, VERSIÓN FIESTA
+// Misiones cortas por la casa (12 min) → parada en la tele (minijuegos + gran prueba)
+// → ascensos en escena. Cuatro veces. Sin candados: subes de rango con la experiencia.
+// ===================================================================================
+RACE.xp.splice(0, RACE.xp.length, 0, 400, 1000, 1800, 2800);
+const F_POOL = ['pregunta', 'adivina', 'gusto', 'fcon', 'fsigilo', 'fgrupo4', 'manip0', 'manip1', 'manip2', 'manip3', 'trio'];
+buildPath = function(S, pid){ const m = cm(S, pid); m.path = []; let seq = ['brindis'], last = '';
+  for (let k = 0; k < 5; k++){ let b = shuffle(F_POOL.slice()); if (b[0] === last) b.push(b.shift()); seq = seq.concat(b); last = b[b.length - 1]; }
+  seq.forEach(ty => m.path.push({r: 0, ty, gate: false, st: 'locked', mis: null})); m.node = -1; nextNode(S, pid); };
+// subir de rango: solo con la experiencia. El anuncio se guarda para los ascensos en escena
+checkRank = function(S, pid){ const m = cm(S, pid); if (!m) return; const X = S.club.cfg.xp; const before = m.rank;
+  while (m.rank < 4 && m.xp >= X[m.rank + 1]) m.rank++;
+  if (m.rank > before){ const R = m.rank < 4 ? RANKS[m.rank] : {n: 'El Círculo Interno', ic: '👁️'}; feed(S, `${S.players[pid].name} asciende a ${R.n}`, R.ic); flash(S, pid, `${R.ic} ¡Has subido! Ahora eres ${R.n}. El club lo anunciará en la próxima parada.`); }
+  if (typeof checkAch === 'function') checkAch(S, pid); };
+{ const _pvF = pubView; pubView = function(S){ const P = _pvF(S); const C = S.club; if (C && C.race && P.race) P.race.members.forEach(x => { const m = cm(S, x.pid); x.apt = m.path.filter(n => n.st === 'done').length; x.tot = 0; x.gate = false; x.open = false; }); return P; }; }
+rProg = function(m){ if (m.rank >= 4) return 1; const lo = RACE.xp[m.rank], hi = RACE.xp[m.rank + 1]; return Math.max(0, Math.min(.98, (m.xp - lo) / Math.max(1, hi - lo))); };
+rLock = m => m.rank >= 4 ? '👁️' : m.cool ? '⏳' : '';
+
+// ---------- ascensos en escena (al cerrar cada parada) ----------
+function fRisers(S){ return memberIds(S).filter(p => { const m = cm(S, p); return m.rank > (m.rankShown || 0); }).sort((a, b) => cm(S, a).rank - cm(S, b).rank); }
+{ const _nbF = nextBlock; nextBlock = function(S){ const C = S.club;
+    if (C && C.race && C.v && C.v.k === 'conv' && !C.v.riseDone){ const v = vnowC(S); const list = fRisers(S); const ci = C.dir.blocks.slice(0, C.dir.bi + 1).filter(b => b.k === 'conv').length;
+      const top = ci >= 3 && !C.dir.blocks[C.dir.bi].last ? raceTop(S).slice(0, 4) : null;
+      list.forEach(p => { cm(S, p).rankShown = cm(S, p).rank; });
+      if (list.length || top){ C.v = {k: 'rise', B: C.v.B, t0: v, t1: v + 5000 + list.length * 3600 + (top ? 9000 : 0), list: list.map(p => ({pid: p, r: cm(S, p).rank})), top, riseDone: true}; S.ends = C.v.t1; try { SFX.drum && SFX.drum(6); } catch {} return; } }
+    return _nbF(S); }; }
+{ const _ctF = clubTick; clubTick = function(S){ const C = S.club; if (C && C.on && C.v && C.v.k === 'rise' && !S.pause && vnowC(S) >= C.v.t1){ nextBlock(S); return true; } return _ctF(S); }; }
+{ const _cpF = clubPub; clubPub = function(S){ const pub = _cpF(S); const V = S.club && S.club.v; if (pub && V && V.k === 'rise') pub.v = {k: 'rise', t0: V.t0, t1: V.t1, list: V.list, top: V.top}; return pub; }; }
+function tvRiseH(P, V){ const el = Math.max(0, (vnowP(P) - V.t0) / 1000); const nShow = Math.min(V.list.length, Math.floor((el - 2.5) / 3.6) + 1);
+  const rn = r => r < 4 ? RANKS[r] : {n: 'El Círculo Interno', ic: '👁️'};
+  const showTop = V.top && el > 4 + V.list.length * 3.6;
+  if (showTop){ return `<div class="rise top"><div class="rkick">Si la noche acabara ahora…</div><h1>A la final irían</h1><div class="rise-top">${V.top.slice(0, 3).map((p, i) => { const pl = pOf(P, p); const m = (P.race.members.find(x => x.pid === p) || {}); return `<div class="rt"><em>${i + 1}</em>${avH(pl, 'xl')}<b>${esc(pl.name)}</b><small>${rn(m.rank || 0).ic} ${esc(rn(m.rank || 0).n)}</small></div>`; }).join('')}</div>${V.top[3] ? `<p class="rise-4">Pisándoles los talones: <b>${esc(pOf(P, V.top[3]).name)}</b></p>` : ''}</div>`; }
+  if (!V.list.length) return `<div class="rise"><div class="rkick">La Corporación ha deliberado</div><h1>Nadie sube esta vez</h1><p>El club espera más de vosotros en la próxima ronda.</p></div>`;
+  return `<div class="rise"><div class="rkick">La Corporación ha tomado una decisión</div><h1>${nShow > 0 ? 'Suben de rango' : 'Redoble…'}</h1><div class="rise-l">${V.list.slice(0, Math.max(0, nShow)).map((x, i) => { const pl = pOf(P, x.pid); const R = rn(x.r); return `<div class="ri ${i === nShow - 1 ? 'new' : ''}">${avH(pl, 'lg')}<div><b>${esc(pl.name)}</b><span>${R.ic} ${i === nShow - 1 ? 'nuevo rango: ' : ''}${esc(R.n)}</span></div></div>`; }).join('')}</div></div>`; }
+const vnowP = P => (typeof VNOW === 'function' ? VNOW() : Date.now());
+{ const _tvF = tvClub; tvClub = function(P, v){ const V = P.club && P.club.v; if (V && V.k === 'rise') return tvRiseH(P, V); return _tvF(P, v); }; }
+
+// ---------- el móvil: una misión tras otra (solo durante la escalada) ----------
+racePathH = function(P, me){ const c = me.club; const R = c.race; const al = alertsH(P, me);
+  if (!P.club.on) return al + `<div class="mis idle"><p>La noche empieza enseguida. Mientras tanto, enseña tu código y conoce a la gente.</p></div>`;
+  const k = P.club.v && P.club.v.k; const done = (c.path || []).filter(n => n.st === 'done').length;
+  const head = `<div class="fmh"><div><b>${done}</b><small>misiones hechas</small></div><div><b>${(me.club.xp || 0).toLocaleString('es-ES')}</b><small>XP</small></div></div>`;
+  let body;
+  if (k !== 'ops') body = `<div class="mis idle fpause"><div class="fp-ic">📺</div><b>Misiones en pausa</b><p>${k === 'conv' || k === 'call' || k === 'rise' ? 'Todos a la tele: es la hora de la parada.' : 'Mira la tele.'}</p></div>`;
+  else if (R && R.cool && !c.mis) body = `<div class="rcool"><b>⏳ Un momento</b><p>${esc(R.coolWhy || 'Has fallado.')}</p><div class="rc-t" data-left="${R.cool}"></div></div>`;
+  else body = c.mis ? misCard(P, me, c.mis, false) : `<div class="mis idle"><p>Preparando tu próxima misión…</p></div>`;
+  return `${al}${head}${body}${typeof bingoH === 'function' ? bingoH(P, me) : ''}`; };
 
 // ================= RELIQUIAS Y MATERIAL PARA IMPRIMIR =================
 const SITE_URL = () => location.origin + location.pathname;
