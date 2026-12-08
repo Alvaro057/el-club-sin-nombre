@@ -7432,6 +7432,15 @@ NOW_TXT.ops = ['🧗', 'Misiones', 'A por todas'];
 // el que va primero en la tele: aro dorado
 // polvo dorado de ambiente, solo en la tele
 setInterval(() => { if (/^#tv/.test(location.hash) && !$('#dust')){ const d = document.createElement('div'); d.id = 'dust'; document.body.appendChild(d); } }, 3000);
+// ---------- Música del juego: por defecto solo en la intro, la explicación y la ceremonia ----------
+// (el resto de la noche, silencio para que suene Spotify; efectos y voces siguen igual)
+const MUS = {ok: true, lv: .42};
+const musAllowed = P => { if (!P) return true; if (P.phase === 'lobby') return false; if (!P.club || !P.race || P.club.musAll) return true; if (P.phase === 'final') return true; if (P.phase !== 'club') return false; const k = P.club.v ? P.club.v.k : ''; return ['intro', 'brief', 'cere'].includes(k); };
+if (typeof bsoLevel === 'function'){ const _bl = bsoLevel; bsoLevel = function(l){ MUS.lv = l; _bl(MUS.ok ? l : .0001); }; }
+if (typeof renderTV === 'function'){ const _rtM = renderTV; renderTV = function(E){ _rtM(E); try { const P = Object.assign(pubView(E.S), {}); const ok = musAllowed(P); if (ok !== MUS.ok){ MUS.ok = ok; bsoLevel(MUS.lv); } } catch {} }; }
+{ const _hcM = hostCmd; hostCmd = function(S, op, a = {}){ if (op === 'musall'){ const C = S.club; if (!C) return false; C.musAll = !C.musAll; return true; } return _hcM(S, op, a); }; }
+{ const _cpM = clubPub; clubPub = function(S){ const p = _cpM(S); if (p && S.club) p.musAll = !!S.club.musAll; return p; }; }
+{ const _pmM = phMenu; phMenu = function(P){ let h = _pmM(P); if (!P.race) return h; const all = !!(P.club && P.club.musAll); return h.replace('<button class="btn wide ghost" data-hop="ncere">', `<button class="btn wide" data-hop="musall">🎵 Música del juego: ${all ? 'TODA LA NOCHE' : 'solo intro y ceremonia'}</button><button class="btn wide ghost" data-hop="ncere">`); }; }
 
 // ================= RELIQUIAS Y MATERIAL PARA IMPRIMIR =================
 const SITE_URL = () => location.origin + location.pathname;
