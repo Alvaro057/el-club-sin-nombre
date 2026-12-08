@@ -1418,6 +1418,13 @@ body.v-ph .rk-mini{font-size:13.5px!important}
 .rise{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vh;text-align:center;background:radial-gradient(circle at 50% 40%,#2a1d0e,#0b0806 70%)}.rise h1{font-family:var(--disp);font-size:7vh;color:var(--gold2);margin:0}.rise p{font-size:3vh;opacity:.8}.rise .rkick{font-size:2.4vh;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
 .rise-l{display:flex;flex-wrap:wrap;justify-content:center;gap:2vh 3vw;max-width:90vw}.ri{display:flex;align-items:center;gap:1.2vw;padding:1.4vh 2vw;border:1px solid rgba(212,175,106,.4);border-radius:2vh;background:rgba(212,175,106,.08)}.ri b{display:block;font-family:var(--disp);font-size:4vh}.ri span{font-size:2.6vh;color:var(--gold2)}.ri.new{animation:rqpop .6s ease-out;box-shadow:0 0 5vh rgba(233,196,106,.35)}
 .rise-top{display:flex;gap:5vw;align-items:flex-end}.rt{display:flex;flex-direction:column;align-items:center;gap:1vh}.rt em{font-style:normal;font-family:var(--disp);font-size:6vh;color:var(--gold2)}.rt b{font-family:var(--disp);font-size:4vh}.rt small{font-size:2.4vh;color:var(--mute)}.rise-4{font-size:2.8vh}
+/* grandes pruebas en la tele */
+@keyframes gwspin{from{transform:rotate(0deg)}to{transform:rotate(var(--to))}}
+.gcas{display:grid;grid-template-columns:1.4fr 1fr;gap:3vw;align-items:center;width:100%;height:100%;padding:2vh 3vw}.gcw{display:flex;flex-direction:column;align-items:center;gap:1.4vh}.rqwheel.big{width:min(58vh,44vw);height:min(58vh,44vw);margin-top:3vh}.gwrot{width:100%;height:100%}.gwrot svg{width:100%;height:100%}.gwrot .rqwh-r{transform:none}
+.gct{font-size:3.4vh}.gct b{color:var(--gold2)}.gcs{display:flex;flex-direction:column;gap:1vh}.gcs h3{font-family:var(--disp);font-size:3.4vh;color:var(--gold2);margin:0 0 1vh}.gcb{display:flex;align-items:center;gap:1vw;padding:1vh 1.2vw;border-radius:1.4vh;background:rgba(0,0,0,.35);border:1px solid rgba(201,164,92,.3);font-size:2.6vh}.gcb b{flex:1;font-family:var(--disp);font-size:3vh}.gcb em{font-style:normal;font-weight:700;color:var(--gold2)}.gcb.w em{color:#6fcf8e}.gcb.l em{color:#e07a6a}.gcb>em:first-child{min-width:3vw;color:var(--gold2)}
+.gbar{display:flex;flex-direction:column;align-items:center;gap:1.4vh;width:100%}.gbar .rqshelf{width:100%}.gbar-rev{display:flex;flex-direction:column;align-items:center;gap:2vh;width:100%}.gbr{display:flex;flex-wrap:wrap;justify-content:center;gap:2vh 2.4vw;max-width:94vw}.gbr .rqf{flex-direction:column;text-align:center;animation:rqpop .5s ease-out both;font-size:2.4vh}.gbr .rqcup{height:12vh}
+.gag{display:grid;grid-template-columns:auto 1fr;gap:4vw;align-items:center;height:100%;padding:2vh 4vw}.gag-img img{height:72vh;border-radius:1vh;border:.8vh solid #6b4f22;box-shadow:0 3vh 6vh rgba(0,0,0,.6)}.gag-r{display:flex;flex-direction:column;gap:2vh}.gag-l{display:flex;flex-direction:column;gap:1vh}.gag-bad{color:#e07a6a;font-weight:600;text-align:center}
+.gwrot .rqwh-p{display:none}.gwp{position:absolute;top:-4.4vh;left:50%;transform:translateX(-50%);font-size:5vh;color:#f3e6c4;text-shadow:0 .5vh 1vh rgba(0,0,0,.6)}.rqwheel.big{position:relative}
 </style></head><body><div id="app"></div><div id="toast"></div>
 <script>
 // =====================================================================
@@ -6318,7 +6325,7 @@ PLACE_XP.splice(0, PLACE_XP.length, 150, 100, 75, 25, 25, 25, 25, 25, 25, 25, 25
 Object.assign(NIGHT_PLAN, {'Primera parada': ['emoji', 'caballos', 'mayoria'], 'Segunda parada': ['quien', 'respuesta', 'colores'], 'Tercera parada': ['dosverdades', 'apuesta', 'mimica'], 'Cuarta parada': ['precio', 'dibujo', 'simon']});
 const RACE_NIGHT = () => [{k: 'intro', n: 'La escena de introducción'}, {k: 'brief', n: 'Las reglas de la noche'},
   {k: 'ops', n: 'La escalada', mins: 12}, {k: 'conv', n: 'Primera parada'}, {k: 'ops', n: 'La escalada', mins: 12}, {k: 'conv', n: 'Segunda parada'},
-  {k: 'ops', n: 'La escalada', mins: 12}, {k: 'conv', n: 'Tercera parada'}, {k: 'ops', n: 'La escalada', mins: 12}, {k: 'conv', n: 'Cuarta parada', last: true}, {k: 'cere', n: 'La silla'}];
+  {k: 'ops', n: 'La escalada', mins: 12}, {k: 'conv', n: 'Tercera parada'}, {k: 'ops', n: 'La escalada', mins: 12}, {k: 'conv', n: 'Cuarta parada', fin: true}, {k: 'cere', n: 'La silla'}];
 
 // ---------- contenido de las aptitudes ----------
 const PREGUNTAS = ['Si pudieras borrar un invento de la humanidad, ¿cuál sería?', '¿Qué cosa completamente inútil se te da sorprendentemente bien?', 'Si fueras un villano, ¿cuál sería tu malvado plan?', 'Si tuvieras que vivir dentro de una película, ¿cuál escogerías y por qué?',
@@ -6783,6 +6790,7 @@ function rqMigrate(S){ const C = S.club; if (!C || !C.race || C.rqMig) return fa
 { const _ctQ = clubTick; clubTick = function(S){ const ch = _ctQ(S); const mg = rqMigrate(S); return rqTick(S) || mg || ch; }; }
 
 // ---------- el elixir: recetas ----------
+const rqBotAll = () => RQ_BOT.concat(typeof RQ_ES !== 'undefined' ? RQ_ES : []);
 const RQ_BOT = [
   {id: 'G', sym: 'Α', n: 'Ginebra de Londres', col: '#d8e4e8', g: 'claro', c: ['algo transparente que viene de la ciudad de la niebla', 'el licor de los ingleses, claro como el agua']},
   {id: 'L', sym: 'Β', n: 'Licor de limón', col: '#f0d548', g: 'amarillo', c: ['lo que llora el limonero', 'algo amarillo y ácido']},
@@ -6828,7 +6836,7 @@ function rqRecipe(){ const need = shuffle(RQ_BOT).slice(0, 3); const rest = RQ_B
         if (d.length !== 3) return deny('Son tres cifras'); if (d === want){ feed(S, `${me.name} ha abierto la caja fuerte`, '🗄️'); misDone(S, pid, x); } else misFail(S, pid, x, 'La caja no se abre: combinación incorrecta'); return true; }
     }
     return false; }; }
-function rqMix(ids){ const cs = ids.map(i => (RQ_BOT.find(b => b.id === i) || {col: '#888888'}).col); let r = 0, g = 0, b = 0; cs.forEach(c => { r += parseInt(c.slice(1, 3), 16); g += parseInt(c.slice(3, 5), 16); b += parseInt(c.slice(5, 7), 16); });
+function rqMix(ids){ const cs = ids.map(i => (rqBotAll().find(b => b.id === i) || {col: '#888888'}).col); let r = 0, g = 0, b = 0; cs.forEach(c => { r += parseInt(c.slice(1, 3), 16); g += parseInt(c.slice(3, 5), 16); b += parseInt(c.slice(5, 7), 16); });
   const n = Math.max(1, cs.length); return '#' + [r, g, b].map(v => Math.round(v / n).toString(16).padStart(2, '0')).join(''); }
 
 // ---------- datos para móviles y pantallas ----------
@@ -6876,10 +6884,10 @@ if (typeof document !== 'undefined' && document.addEventListener) document.addEv
   if (t.dataset.rqamt){ PH.rqAmt = +t.dataset.rqamt; PH.lastHTML = ''; phRender(); return; }
   if (t.dataset.rqb){ const me = PH.me; const x = me && me.club && me.club.mis; const n = Math.min(x ? x.chips : 1, PH.rqAmt || 2); phSend({t: 'club', a: 'rqbet', o: t.dataset.rqb, n}); try { navigator.vibrate && navigator.vibrate(30); } catch {} return; }
   if (t.dataset.rqsel){ const i = t.dataset.rqsel; PH.rqSel = PH.rqSel || []; if (PH.rqSel.includes(i)) PH.rqSel = PH.rqSel.filter(k => k !== i); else if (PH.rqSel.length < 3) PH.rqSel.push(i); PH.lastHTML = ''; phRender(); return; }
-  if (t.dataset.rqshake){ if ((PH.rqSel || []).length === 3) rqShaker(PH.rqSel.slice()); } });
+  if (t.dataset.rqshake){ if ((PH.rqSel || []).length === 3){ const P = PH.pub; const inGame = P && P.phase === 'play' && P.game && P.game.k === 'gbarra'; rqShaker(PH.rqSel.slice(), inGame ? ids => phSend({t: 'g', a: 'serve', ids}) : null); } } });
 
 // ---- la coctelera: servir inclinando el móvil y agitar ----
-function rqShaker(ids){ const bots = ids.map(i => RQ_BOT.find(b => b.id === i)); const ov = document.createElement('div'); ov.id = 'rqov'; document.body.appendChild(ov);
+function rqShaker(ids, onServe){ const bots = ids.map(i => rqBotAll().find(b => b.id === i)); const ov = document.createElement('div'); ov.id = 'rqov'; document.body.appendChild(ov);
   const S = {i: 0, lvl: 0, layers: [], marks: [], stage: 'perm', tilt: 0, hold: false, shake: 0, lastA: null, over: false};
   let top = 0; bots.forEach((b, k) => { top += 22 + Math.random() * 8; S.marks.push(Math.min(92, Math.round(top))); });
   const ask = async () => { try { if (typeof DeviceOrientationEvent !== 'undefined' && DeviceOrientationEvent.requestPermission) await DeviceOrientationEvent.requestPermission(); } catch {}
@@ -6907,7 +6915,7 @@ function rqShaker(ids){ const bots = ids.map(i => RQ_BOT.find(b => b.id === i));
       if (tot < mk - 7){ toast('Aún falta: llega hasta la raya'); return; }
       S.layers.push({h: S.lvl, col: b.col}); S.lvl = 0; S.over = false; S.i++; if (S.i >= 3){ S.stage = 'shake'; } draw(); };
     if (g('rqtap')) g('rqtap').onclick = () => { S.shake = Math.min(100, S.shake + 7); try { navigator.vibrate && navigator.vibrate(12); } catch {} if (S.shake >= 100){ S.stage = 'serve'; } draw(); };
-    if (g('rqserve')) g('rqserve').onclick = () => { S.stage = 'done'; draw(); phSend({t: 'club', a: 'rqserve', ids}); setTimeout(close, 2200); };
+    if (g('rqserve')) g('rqserve').onclick = () => { S.stage = 'done'; draw(); if (onServe) onServe(ids); else phSend({t: 'club', a: 'rqserve', ids}); setTimeout(close, 2200); };
     if (g('rqx')) g('rqx').onclick = close; };
   const loop = () => { if (S.stage === 'pour'){ const rate = S.hold ? .55 : S.tilt > 35 ? Math.min(1.1, (S.tilt - 35) / 30) : 0;
       if (rate){ S.lvl += rate; const base = S.layers.reduce((a, l) => a + l.h, 0); if (base + S.lvl > S.marks[S.i] + 6){ S.lvl = 0; S.over = true; S.hold = false; try { navigator.vibrate && navigator.vibrate([80, 40, 80]); } catch {} draw(); } else { const svg = ov.querySelector('.rqglass'); if (svg) svg.outerHTML = glass(); const nb = ov.querySelector('#rqnext'); if (nb) nb.disabled = false; } } }
@@ -6982,7 +6990,7 @@ const QUIZ_ALVARO = [
     init(S){ const g = {}; rInit(g, QUIZ_ALVARO.map(t => { if (t.tf) return {q: t.q, o: ['Verdadero', 'Falso'], c: t.a ? 0 : 1}; const o = shuffle(t.o.slice()); return {q: t.q, o, c: o.indexOf(t.o[0])}; }), 12000, 4200); return g; },
     result(S, g){ const r = GAMES.trivial.result(S, g); Object.keys(r.raw || {}).forEach(p => { if (S.players[p] && S.players[p].host) r.raw[p] = 0; }); return r; },
   })); }
-if (typeof NIGHT_PLAN !== 'undefined' && NIGHT_PLAN['Primera parada']) NIGHT_PLAN['Primera parada'] = ['anfitrion', 'caballos', 'mayoria'];
+
 
 // ===================================================================================
 // LA NOCHE, VERSIÓN FIESTA
@@ -7007,7 +7015,7 @@ rLock = m => m.rank >= 4 ? '👁️' : m.cool ? '⏳' : '';
 function fRisers(S){ return memberIds(S).filter(p => { const m = cm(S, p); return m.rank > (m.rankShown || 0); }).sort((a, b) => cm(S, a).rank - cm(S, b).rank); }
 { const _nbF = nextBlock; nextBlock = function(S){ const C = S.club;
     if (C && C.race && C.v && C.v.k === 'conv' && !C.v.riseDone){ const v = vnowC(S); const list = fRisers(S); const ci = C.dir.blocks.slice(0, C.dir.bi + 1).filter(b => b.k === 'conv').length;
-      const top = ci >= 3 && !C.dir.blocks[C.dir.bi].last ? raceTop(S).slice(0, 4) : null;
+      const top = ci >= 3 && !C.dir.blocks[C.dir.bi].fin ? raceTop(S).slice(0, 4) : null;
       list.forEach(p => { cm(S, p).rankShown = cm(S, p).rank; });
       if (list.length || top){ C.v = {k: 'rise', B: C.v.B, t0: v, t1: v + 5000 + list.length * 3600 + (top ? 9000 : 0), list: list.map(p => ({pid: p, r: cm(S, p).rank})), top, riseDone: true}; S.ends = C.v.t1; try { SFX.drum && SFX.drum(6); } catch {} return; } }
     return _nbF(S); }; }
@@ -7032,6 +7040,103 @@ racePathH = function(P, me){ const c = me.club; const R = c.race; const al = ale
   else if (R && R.cool && !c.mis) body = `<div class="rcool"><b>⏳ Un momento</b><p>${esc(R.coolWhy || 'Has fallado.')}</p><div class="rc-t" data-left="${R.cool}"></div></div>`;
   else body = c.mis ? misCard(P, me, c.mis, false) : `<div class="mis idle"><p>Preparando tu próxima misión…</p></div>`;
   return `${al}${head}${body}${typeof bingoH === 'function' ? bingoH(P, me) : ''}`; };
+
+// ===================================================================================
+// LAS GRANDES PRUEBAS · todos a la vez en la tele
+// ===================================================================================
+// ---------- 🎰 La noche del casino ----------
+def('gcasino', {name: 'La noche del casino', cat: 'Gran prueba', icon: '🎰', desc: 'La ruleta en la tele y todos apostando desde el móvil.', min: 2,
+  rules: ['Empiezas con 10 fichas.', 'En cada tirada, apuesta desde el móvil: color, par o impar, mitad o docena.', 'Cinco tiradas. Quien acabe con más fichas, gana.'], ri: ['🪙', '🎡', '🏆'], ctl: 'Apostar en el móvil',
+  init(S){ const g = {n: 5, r: 0, st: 'wait', ch: {}, bets: {}, hist: [], res: null}; pidsAll(S).forEach(p => g.ch[p] = 10); return g; },
+  start(S, g, v){ this.bet(g, v); },
+  bet(g, v){ g.st = 'q'; g.t0 = v; g.t1 = v + 16000; g.bets = {}; },
+  step(S, g, v){
+    if (g.st === 'q' && (v >= g.t1 || (v - g.t0 > 3000 && allIn(S, g.bets)))){ g.st = 'spin'; g.res = rnd(37); g.t0 = v; g.t1 = v + 6500; return false; }
+    if (g.st === 'spin' && v >= g.t1){ Object.entries(g.bets).forEach(([p, b]) => { const n = g.res; b.win = n === 0 ? b.a : rqRWin(b.o, n) ? b.a * b.m : 0; g.ch[p] = (g.ch[p] || 0) + b.win; }); g.hist.unshift(g.res); g.st = 'rev'; g.t0 = v; g.t1 = v + 6500; return false; }
+    if (g.st === 'rev' && v >= g.t1){ g.r++; if (g.r >= g.n) return true; this.bet(g, v); } return false; },
+  act(S, g, pid, a){ if (a.a !== 'bet' || g.st !== 'q' || g.bets[pid]) return false; const c = g.ch[pid] != null ? g.ch[pid] : 10; if (c <= 0) return false; const B = RQ_RBETS.find(x => x[0] === a.o); if (!B) return false;
+    const amt = Math.max(1, Math.min(c, Math.floor(+a.n || 1))); g.ch[pid] = c - amt; g.bets[pid] = {o: a.o, a: amt, m: B[2]}; return true; },
+  result(S, g){ const raw = {}; pidsAll(S).forEach(p => raw[p] = g.ch[p] != null ? g.ch[p] : 10); return {raw}; },
+  pub(S, g){ return {st: g.st, r: g.r, n: g.n, t0: g.t0, t1: g.t1, res: g.st === 'q' ? null : g.res, hist: g.hist, done: Object.keys(g.bets), ch: g.ch,
+    bets: g.st === 'q' ? null : Object.entries(g.bets).map(([p, b]) => ({p, o: b.o, a: b.a, win: b.win}))}; },
+  me(S, g, pid){ return {ch: g.ch[pid] != null ? g.ch[pid] : 10, bet: g.bets[pid] || null}; },
+  tv(P, gp){ const idx = gp.res != null ? RQ_WORDER.indexOf(gp.res) : (gp.hist[0] != null ? RQ_WORDER.indexOf(gp.hist[0]) : 0); const fin = -idx * 360 / 37;
+    const el = Math.max(0, (vnowP(P) - gp.t0) / 1000); const spin = gp.st === 'spin';
+    const style = spin ? `--to:${fin - 360 * 6}deg;animation:gwspin 6s cubic-bezier(.15,.7,.2,1) both;animation-delay:-${el.toFixed(2)}s` : `transform:rotate(${fin}deg)`;
+    const col = n => n === 0 ? 'verde' : RQ_RED.includes(n) ? 'rojo' : 'negro';
+    const top = Object.entries(gp.ch || {}).sort((a, b) => b[1] - a[1]).slice(0, 6);
+    const side = gp.st === 'rev' && gp.bets ? `<div class="gcs"><h3>Esta tirada</h3>${gp.bets.sort((a, b) => b.win - a.win).slice(0, 8).map(b => `<div class="gcb ${b.win ? 'w' : 'l'}">${avH(pOf(P, b.p), 'sm')}<b>${esc(pOf(P, b.p).name)}</b><em>${b.win ? '+' + b.win : '−' + b.a}</em></div>`).join('')}</div>`
+      : `<div class="gcs"><h3>Los más ricos</h3>${top.map(([p, c], i) => `<div class="gcb">${avH(pOf(P, p), 'sm')}<b>${esc(pOf(P, p).name)}</b><em>${c} 🪙</em></div>`).join('')}</div>`;
+    return `<div class="gcas"><div class="gcw"><div class="rqwheel big"><div class="gwrot" style="${style}">${rqWheelSVG()}</div><div class="gwp">▼</div>${gp.st === 'rev' ? `<div class="rqnumbig ${col(gp.res)}">${gp.res}</div>` : ''}</div>
+      <div class="gct">${gp.st === 'q' ? `Tirada ${gp.r + 1} de ${gp.n} · <b>¡Hagan juego!</b>` : gp.st === 'spin' ? '<b>No va más</b>' : `Ha salido el <b>${gp.res}</b>`}</div>${gp.st === 'q' ? barH(gp.t0, gp.t1) + answeredRow(P, gp.done) : ''}
+      <div class="rqhist">${gp.hist.map(n => `<i class="${col(n)}">${n}</i>`).join('')}</div></div>${side}</div>`; },
+  ph(P, gp, M, me){ const c = M.ch; const head = `<div class="rqchips"><div><b>${c}</b><small>fichas</small></div></div>`;
+    if (gp.st === 'q'){ if (M.bet) return head + waitPh('Apuesta hecha', `${M.bet.a} a ${RQ_RBETS.find(b => b[0] === M.bet.o)[1]}. ¡Mira la ruleta!`); if (c <= 0) return head + waitPh('Sin fichas', 'Te has arruinado. Mira cómo pierden los demás.');
+      const amt = Math.min(c, PH.rqAmt || 2); const amts = [1, 2, 5].filter(n => n <= c).concat(c > 5 ? [c] : []);
+      return head + `<p class="pq">¿Cuánto apuestas?</p><div class="rqamt">${amts.map((n, i) => `<button class="${n === amt ? 'on' : ''}" data-rqamt="${n}">${i === amts.length - 1 && c > 5 ? 'Todo' : n}</button>`).join('')}</div><div class="rqopts">${RQ_RBETS.map(b => gbtn({a: 'bet', o: b[0], n: amt}, `${b[1]}<small>x${b[2]}</small>`, `rqo ${b[0]}`)).join('')}</div><p class="muted sm">Si sale el 0, recuperas lo apostado.</p>`; }
+    if (gp.st === 'spin') return head + waitPh('🎡 ¡La bola gira!', 'Mira la tele');
+    const b = (gp.bets || []).find(x => x.p === me.pid); return head + (b ? (gp.res === 0 ? waitPh('El cero', 'Recuperas tu apuesta') : b.win ? phVerdict(true, `+${b.win} fichas`) : phVerdict(false, `Pierdes ${b.a}`)) : waitPh(`Ha salido el ${gp.res}`, 'No apostaste'));
+  },
+  bot(S, g, pid, v){ if (g.st === 'q' && !g.bets[pid] && v - g.t0 > 2000 + Math.random() * 9000) this.act(S, g, pid, {a: 'bet', o: pick(RQ_RBETS)[0], n: 1 + rnd(3)}); },
+});
+
+// ---------- 🍸 La barra del fundador (con cosas de España) ----------
+const RQ_ES = [
+  {id: 'e1', sym: 'Α', n: 'Anís del Mono', col: '#e6e3d8', g: 'blanco', c: ['la botella con un mono que tu abuela saca en Navidad', 'lo que se rasca con una cuchara en los villancicos']},
+  {id: 'e2', sym: 'Β', n: 'Orujo de la abuela', col: '#efebe0', g: 'blanco', c: ['lo que te ofrecen en Galicia «para bajar la comida»', 'el chupito que quema la garganta del abuelo']},
+  {id: 'e3', sym: 'Γ', n: 'Horchata', col: '#efe4c8', g: 'blanco', c: ['lo que se toma en Valencia con fartons', 'algo blanquecino hecho con chufas']},
+  {id: 'e4', sym: 'Δ', n: 'Sangría de chiringuito', col: '#9b1b30', g: 'rojo', c: ['lo que piden los guiris en la playa, en jarra', 'el vino con trozos de fruta del verano']},
+  {id: 'e5', sym: 'Θ', n: 'Calimocho de las fiestas', col: '#4a1420', g: 'rojo', c: ['lo que se bebe en las fiestas del pueblo en vasos de plástico', 'vino con refresco de cola, sin complejos']},
+  {id: 'e6', sym: 'Λ', n: 'Gazpacho', col: '#c8452a', g: 'naranja', c: ['lo que tu madre tiene siempre en la nevera en verano', 'la sopa fría que no es sopa']},
+  {id: 'e7', sym: 'Σ', n: 'Cola Cao', col: '#6b3e1f', g: 'marron', c: ['lo que desayunabas de pequeño con grumos', 'el cacao de toda la vida']},
+  {id: 'e8', sym: 'Φ', n: 'Licor de bellota', col: '#7a4a20', g: 'marron', c: ['el chupito que sabe a lo que comen los cerdos ibéricos', 'el licor de Extremadura que casi sabe a jamón']},
+  {id: 'e9', sym: 'Ψ', n: 'Vermut de grifo', col: '#8e2b22', g: 'rojo', c: ['lo que se toma el domingo antes de comer, con aceitunas', 'la bebida de la hora del aperitivo de los abuelos']},
+  {id: 'e10', sym: 'Ω', n: 'Agua de Valencia', col: '#f2a33a', g: 'naranja', c: ['lo que es naranja pero lleva cava', 'el zumo de naranja que no es para niños']},
+];
+function rqRecipeEs(){ const need = shuffle(RQ_ES).slice(0, 3); const rest = RQ_ES.filter(b => !need.includes(b)); const twin = rest.filter(b => need.some(n => n.g === b.g)); const forbid = pick(twin.length ? twin : rest);
+  const c = need.map(b => pick(b.c)); const fc = pick(forbid.c); const de = x => /^el /.test(x) ? 'del ' + x.slice(3) : 'de ' + x;
+  return {need: need.map(b => b.id), forbid: forbid.id, txt: `Mi elixir lleva ${c[0]}, ${c[1]} y ${c[2]}. Y ni una gota ${de(fc)}.`}; }
+def('gbarra', {name: 'La barra del fundador', cat: 'Gran prueba', icon: '🍸', desc: 'Todos a la vez: descifra la receta, sirve inclinando el móvil y agita.', min: 2,
+  rules: ['Tu móvil te da una receta en acertijo.', 'En la tele están las botellas con su símbolo: elige las tres buenas.', 'Sírvelas inclinando el móvil y agítalo como una coctelera. ¡Cuidado con lo prohibido!'], ri: ['📜', '🍾', '🍸'], ctl: 'Elegir, servir y agitar',
+  init(S){ const g = {st: 'wait', rec: {}, sv: {}}; pidsAll(S).forEach(p => g.rec[p] = rqRecipeEs()); return g; },
+  start(S, g, v){ g.st = 'mix'; g.t0 = v; g.t1 = v + 100000; },
+  step(S, g, v){ if (g.st === 'mix' && (v >= g.t1 || (v - g.t0 > 5000 && allIn(S, g.sv)))){ g.st = 'rev'; g.t0 = v; g.t1 = v + 9000 + Object.keys(g.sv).length * 700; return false; } if (g.st === 'rev' && v >= g.t1) return true; return false; },
+  act(S, g, pid, a, v){ if (a.a !== 'serve' || g.st !== 'mix' || g.sv[pid]) return false; const R = g.rec[pid]; if (!R) return false; const ids = [].concat(a.ids || []).map(String).slice(0, 3);
+    const ok = ids.length === 3 && R.need.every(i => ids.includes(i)); g.sv[pid] = {ok, poison: ids.includes(R.forbid), col: rqMix(ids), ms: v - g.t0}; return true; },
+  result(S, g){ const raw = {}; pidsAll(S).forEach(p => { const x = g.sv[p]; raw[p] = !x ? 0 : x.ok ? speedPts(x.ms, 100000, 100, 100) : x.poison ? 1 : 20; }); return {raw}; },
+  pub(S, g){ return {st: g.st, t0: g.t0, t1: g.t1, done: Object.keys(g.sv), sv: g.st === 'rev' ? g.sv : null}; },
+  me(S, g, pid){ return {rec: g.rec[pid] ? g.rec[pid].txt : '', sent: g.sv[pid] || null}; },
+  tv(P, gp){ const glass = col => `<svg viewBox="0 0 60 80" class="rqcup"><path d="M6 6h48L32 40v26h12v6H16v-6h12V40z" fill="none" stroke="#e9c46a" stroke-width="2"/><path d="M10 10h40L30 34z" fill="${col}"/></svg>`;
+    if (gp.st === 'rev'){ const L = Object.entries(gp.sv || {}).sort((a, b) => (b[1].ok - a[1].ok) || (a[1].ms - b[1].ms)); return `<div class="gbar-rev"><h2 class="q">El Ojo cata los elixires</h2><div class="gbr">${L.map(([p, x], i) => `<div class="rqf ${x.ok ? 'ok' : 'ko'}" style="animation-delay:${i * .5}s">${glass(x.col)}<b>${esc(pOf(P, p).name)}</b><span>${x.ok ? 'Digno del fundador' : x.poison ? '¡Veneno!' : 'Ni un aspirante se lo bebería'}</span></div>`).join('') || '<p class="note">Nadie ha servido nada.</p>'}</div></div>`; }
+    const bottle = b => `<div class="rqbt"><svg viewBox="0 0 40 100"><path d="M16 4h8v22c8 6 12 14 12 24v44H4V50c0-10 4-18 12-24z" fill="${b.col}" stroke="rgba(255,255,255,.35)"/><rect x="7" y="56" width="26" height="22" rx="2" fill="#f3e6c4"/><text x="20" y="72" text-anchor="middle" font-size="15" fill="#2a1a0c" font-family="Georgia,serif">${b.sym}</text></svg><b>${b.sym}</b><span>${esc(b.n)}</span></div>`;
+    return `<div class="gbar"><h2 class="q">La barra del fundador</h2><div class="rqshelf">${RQ_ES.map(bottle).join('')}</div>${barH(gp.t0, gp.t1)}${answeredRow(P, gp.done)}</div>`; },
+  ph(P, gp, M, me){ if (gp.st === 'rev') return M.sent ? phVerdict(M.sent.ok, M.sent.ok ? '¡Digno del fundador!' : M.sent.poison ? 'Has echado lo prohibido' : 'No era ese elixir') : waitPh('Se acabó el tiempo', 'No serviste tu elixir');
+    if (M.sent) return waitPh('🍸 Elixir servido', 'El Ojo lo catará cuando todos terminen. Mira la tele.');
+    if (PH.rqMid !== 'g' + gp.t0){ PH.rqMid = 'g' + gp.t0; PH.rqSel = []; } const sel = PH.rqSel;
+    return `<div class="qcard rqrec"><small>La receta del fundador</small>«${esc(M.rec)}»</div><p class="muted sm">Mira en la tele qué botella lleva cada símbolo. Elige tres.</p><div class="rqbots">${RQ_ES.map(b => rqBotH(b, sel.includes(b.id))).join('')}</div><button class="btn gold wide" data-rqshake="1" ${sel.length === 3 ? '' : 'disabled'}>🍸 Coger la coctelera (${sel.length}/3)</button>`; },
+  bot(S, g, pid, v){ if (g.st === 'mix' && !g.sv[pid] && v - g.t0 > 15000 + Math.random() * 50000){ const R = g.rec[pid]; this.act(S, g, pid, {a: 'serve', ids: Math.random() < .6 ? R.need : shuffle(RQ_ES).slice(0, 3).map(b => b.id)}, v); } },
+});
+
+// ---------- 🦅 El Ojo de Águila: carrera por la casa ----------
+def('gaguila', {name: 'El Ojo de Águila', cat: 'Gran prueba', icon: '🦅', desc: 'Todos corren por la casa a buscar la copia exacta del retrato del fundador.', min: 2,
+  rules: ['La tele enseña el retrato del fundador.', 'Por la casa hay seis copias: solo una es exacta.', 'Escribe en el móvil el código de la buena. Si fallas, esperas 45 segundos.'], ri: ['🖼️', '🏃', '🔎'], ctl: 'Escribir el código',
+  init(S){ return {st: 'wait', found: [], lock: {}, bad: {}}; },
+  start(S, g, v){ g.st = 'hunt'; g.t0 = v; g.t1 = v + 240000; },
+  step(S, g, v){ if (g.st === 'hunt' && (v >= g.t1 || (g.found.length && g.found.length >= pidsOn(S).length))){ g.st = 'rev'; g.t0 = v; g.t1 = v + 9000; return false; } if (g.st === 'rev' && v >= g.t1) return true; return false; },
+  act(S, g, pid, a, v){ if (a.a !== 'code' || g.st !== 'hunt' || g.found.some(f => f.p === pid) || (g.lock[pid] || 0) > v) return false; const c = String(a.v || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+    if (!AGUILA.copies.includes(c)){ g.bad[pid] = 'Ese código no es de ninguna copia'; return true; }
+    if (c === AGUILA.ok){ g.found.push({p: pid, ms: v - g.t0}); g.bad[pid] = null; return true; } g.lock[pid] = v + 45000; g.bad[pid] = 'Esa copia no es exacta. Espera 45 segundos.'; return true; },
+  result(S, g){ const raw = {}; pidsAll(S).forEach(p => raw[p] = 0); g.found.forEach((f, i) => raw[f.p] = Math.max(60, 300 - i * 25)); return {raw}; },
+  pub(S, g){ return {st: g.st, t0: g.t0, t1: g.t1, found: g.found.map(f => f.p), done: g.found.map(f => f.p)}; },
+  me(S, g, pid){ return {found: g.found.findIndex(f => f.p === pid), lock: g.lock[pid] || 0, bad: g.bad[pid] || null}; },
+  tv(P, gp){ return `<div class="gag"><div class="gag-img"><img src="reliquia/fundador.jpg" alt="El fundador"></div><div class="gag-r"><h2 class="q">${gp.st === 'rev' ? 'Han encontrado la copia exacta' : '¡Buscad la copia exacta!'}</h2>${gp.st === 'hunt' ? `<p class="note">Por la casa hay seis copias del retrato. Solo una es idéntica a esta.</p>${barH(gp.t0, gp.t1)}` : ''}
+      <div class="gag-l">${gp.found.map((p, i) => `<div class="gcb ${i === 0 ? 'w' : ''}"><em>${i + 1}.º</em>${avH(pOf(P, p), 'sm')}<b>${esc(pOf(P, p).name)}</b></div>`).join('') || (gp.st === 'rev' ? '<p class="note">Nadie la ha encontrado.</p>' : '')}</div></div></div>`; },
+  ph(P, gp, M, me, v){ if (M.found >= 0) return phVerdict(true, `¡La has encontrado! Puesto ${M.found + 1}`); if (gp.st === 'rev') return waitPh('Se acabó', 'No encontraste la copia exacta');
+    const locked = M.lock > (v || 0); return `<p class="pq">Busca por la casa la copia idéntica al retrato de la tele</p>${M.bad ? `<p class="gag-bad">${esc(M.bad)}</p>` : ''}${locked ? `<div class="rcool"><b>⏳ Espera</b><div class="rc-t" data-left="${M.lock}"></div></div>` : `<input id="agc" class="field big" maxlength="3" placeholder="Código de la copia (ej. K4)" autocomplete="off" autocapitalize="characters"><button class="btn gold wide" data-agc="1">Comprobar</button>`}`; },
+  bot(S, g, pid, v){ if (g.st === 'hunt' && !g.found.some(f => f.p === pid) && (g.lock[pid] || 0) <= v && Math.random() < .004) this.act(S, g, pid, {a: 'code', v: Math.random() < .5 ? AGUILA.ok : pick(AGUILA.copies)}, v); },
+});
+if (typeof document !== 'undefined' && document.addEventListener) document.addEventListener('click', e => { if (!document.body.classList.contains('v-ph')) return; const t = e.target.closest && e.target.closest('[data-agc]'); if (!t) return; const i = document.getElementById('agc'); const val = i && i.value.trim(); if (!val) return toast('Escribe el código de la copia'); phSend({t: 'g', a: 'code', v: val}); PH.lastHTML = ''; });
+Object.assign(NIGHT_PLAN, {'Primera parada': ['caras', 'quien', 'caballos'], 'Segunda parada': ['respuesta', 'colores', 'gcasino'], 'Tercera parada': ['dosverdades', 'dibujo', 'gbarra'], 'Cuarta parada': ['anfitrion', 'mayoria', 'gaguila']});
 
 // ================= RELIQUIAS Y MATERIAL PARA IMPRIMIR =================
 const SITE_URL = () => location.origin + location.pathname;
