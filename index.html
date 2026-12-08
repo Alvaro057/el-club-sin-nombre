@@ -6579,7 +6579,7 @@ if (typeof document !== 'undefined' && document.addEventListener) document.addEv
 
 { const _nhC = nocheHead; nocheHead = function(me, P){ let h = _nhC(me, P); if (me.club && me.club.race) h = h.replace(/<button class="fch fbtn[^>]*>[\s\S]*?<\/button>/, '').replace(/Siguiente: la prueba[^<]*/, 'Siguiente: la reliquia'); return h; }; }
 // herramientas del anfitrión: material de la carrera
-{ const _taR = tvAdmision; tvAdmision = function(P){ const h = _taR(P); return h.replace(/(<div class="lob-tools[^"]*">)/, `$1<a class="tool" href="${location.pathname}#imprimir" target="_blank">🖨️ Material para imprimir</a><a class="tool" href="${location.pathname}#mesas?r=${encodeURIComponent(P.room || '')}${P.mode === 'local' ? '&m=local' : ''}" target="_blank">🎰 Pantalla del casino</a><a class="tool" href="${location.pathname}#barra?r=${encodeURIComponent(P.room || '')}${P.mode === 'local' ? '&m=local' : ''}" target="_blank">🍸 Pantalla de la barra</a><a class="tool" href="${location.pathname}#aguila" target="_blank">🦅 Retrato del fundador</a>`); }; }
+{ const _taR = tvAdmision; tvAdmision = function(P){ const h = _taR(P); return h.replace(/(<div class="lob-tools[^"]*">)/, `$1<a class="tool" href="${location.pathname}#imprimir" target="_blank">🖨️ Material para imprimir</a><a class="tool" href="${location.pathname}#aguila" target="_blank">🦅 Retrato del fundador</a>`); }; }
 
 // ================= LA TELE: el mapa de la carrera =================
 // intro: se mantienen las frases originales (ya tienen voz). Se quitan las dos que ya no encajan (rangos con Iniciado, papeles secretos, estancias y la purga).
