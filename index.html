@@ -1558,6 +1558,16 @@ body.v-ph .rk-mini{font-size:13.5px!important}
 .gq .spk .sp .av.md{width:4.6vh;height:4.6vh}
 .portero .track:has(.lane:nth-child(9)){gap:.35vh}.portero .track:has(.lane:nth-child(9)) .lane{height:3.4vh}.portero .track:has(.lane:nth-child(9)) .lane .av{width:3vh;height:3vh;font-size:1.6vh}
 .portero .door{padding:1vh 3vw}
+/* lista de quién bebe en el resultado: siempre dentro de la pantalla, bajo el ganador */
+.vino-end{left:3vw!important;right:auto;width:40vw;max-width:40vw!important;bottom:5vh;transform:none;animation:stamp3 .6s 1.8s cubic-bezier(.2,1.6,.4,1) both!important;box-sizing:border-box}
+@keyframes stamp3{0%{transform:scale(1.5) rotate(-3deg);opacity:0}100%{transform:none;opacity:1}}
+/* la clase de fase de la tele (.scr.ph-rank) chocaba con la pastilla de rango del móvil: fuera el óvalo */
+.scr.ph-rank{display:flex;align-items:center;justify-content:center;gap:0;margin:0;padding:1vh 4vw 4vh;border:0;border-radius:0;color:inherit}
+/* fila de «ya han respondido»: nunca más ancha que su hueco */
+.arow{flex-wrap:wrap;justify-content:center;max-width:100%}
+.arow .adot .av{width:min(3.8vw,5.6vh);height:min(3.8vw,5.6vh)}
+.gcw .arow .adot .av,.dibu .arow .adot .av,.ret-side .arow .adot .av{width:min(2.6vw,4.2vh);height:min(2.6vw,4.2vh);font-size:1.2vw!important}
+.gcw{max-height:calc(100vh - 12vh)}
 </style></head><body><div id="app"></div><div id="toast"></div>
 <script>
 // =====================================================================
