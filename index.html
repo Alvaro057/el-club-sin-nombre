@@ -1568,6 +1568,19 @@ body.v-ph .rk-mini{font-size:13.5px!important}
 .arow .adot .av{width:min(3.8vw,5.6vh);height:min(3.8vw,5.6vh)}
 .gcw .arow .adot .av,.dibu .arow .adot .av,.ret-side .arow .adot .av{width:min(2.6vw,4.2vh);height:min(2.6vw,4.2vh);font-size:1.2vw!important}
 .gcw{max-height:calc(100vh - 12vh)}
+/* resultado: varios ganadores empatados sin salirse de la pantalla */
+.winner{align-content:center;max-height:calc(100vh - 14vh)}
+.winner:has(.wp:nth-of-type(3)) .wp .av.xxl{width:13vh;height:13vh;font-size:6vh;box-shadow:0 0 0 .6vh var(--gold),0 0 5vh #d6a84e66}
+.winner:has(.wp:nth-of-type(3)) .wp b{font-size:2.4vw}
+.winner:has(.wp:nth-of-type(5)) .wp .av.xxl{width:9vh;height:9vh;font-size:4.4vh}
+.winner:has(.wp:nth-of-type(5)) .wp b{font-size:1.7vw}
+.winner:has(.wp:nth-of-type(5)){gap:1.2vh 1.4vw;max-width:44vw}
+/* si sale la lista de sorbos, el ganador sube para dejarle sitio */
+.scr:has(.vino-end) .winner{align-self:flex-start;margin-top:2vh;padding-bottom:30vh}
+.scr:has(.vino-end) .winner .wp .av.xxl{width:17vh;height:17vh;font-size:9vh}
+.scr:has(.vino-end) .winner:has(.wp:nth-of-type(3)) .wp .av.xxl{width:11vh;height:11vh;font-size:5vh}
+.scr:has(.vino-end) .winner:has(.wp:nth-of-type(5)) .wp .av.xxl{width:8vh;height:8vh;font-size:4vh}
+.vino-end{bottom:3vh}
 </style></head><body><div id="app"></div><div id="toast"></div>
 <script>
 // =====================================================================
