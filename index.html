@@ -7267,20 +7267,17 @@ const F_SPEECH = 20000;
       : `<div class="pc center"><div class="crownbig">🎙️</div><p class="big">Escucha a ${esc(s.who)}</p><p class="muted">Después votarás en secreto a quién quieres en la silla.</p></div>`; }
   return _nbS(P, me, v); }; }
 
-// ---------- el cuestionario de entrada: 10 preguntas random, de opciones y sin escribir ----------
-{ const R = [
-  {k: 'pina', q: '¿Piña en la pizza?', o: [['Sí, sin complejos', 'pone piña en la pizza'], ['Jamás', 'odia la piña en la pizza']]},
-  {k: 'tortilla', q: '¿Tortilla con o sin cebolla?', o: [['Con cebolla', 'quiere la tortilla con cebolla'], ['Sin cebolla', 'quiere la tortilla sin cebolla']]},
-  {k: 'zombi', q: 'En un apocalipsis zombi, tú…', o: [['Lidero el grupo', 'lideraría el grupo en un apocalipsis zombi'], ['Me escondo', 'se escondería en un apocalipsis zombi'], ['Soy el primero en caer', 'caería el primero en un apocalipsis zombi']]},
-  {k: 'karaoke', q: '¿Qué cantas en un karaoke?', o: [['Una de Camela', 'cantaría Camela en un karaoke'], ['Algo de los 2000', 'cantaría algo de los 2000 en un karaoke'], ['Un clásico en inglés', 'cantaría un clásico en inglés en un karaoke'], ['No canto ni loco', 'no cantaría en un karaoke ni loco']]},
-  {k: 'ducha', q: '¿Cantas en la ducha?', o: [['A pleno pulmón', 'canta a pleno pulmón en la ducha'], ['Tarareo', 'tararea en la ducha'], ['Nunca', 'nunca canta en la ducha']]},
-  {k: 'animal', q: 'Si fueras un animal, serías…', o: [['Un gato', 'si fuera un animal, sería un gato'], ['Un perro', 'si fuera un animal, sería un perro'], ['Un búho', 'si fuera un animal, sería un búho'], ['Un perezoso', 'si fuera un animal, sería un perezoso']]},
-  {k: 'despert', q: '¿Cuántas veces pospones el despertador?', o: [['Ninguna', 'nunca pospone el despertador'], ['Una o dos', 'pospone el despertador una o dos veces'], ['Más de tres', 'pospone el despertador más de tres veces']]},
-  {k: 'cumple', q: '¿Te gusta que te canten el cumpleaños feliz?', o: [['Me encanta', 'disfruta cuando le cantan el cumpleaños feliz'], ['Me da vergüenza', 'pasa vergüenza cuando le cantan el cumpleaños feliz']]},
-  {k: 'super', q: 'En la cola del súper, tú…', o: [['Elijo la más lenta', 'siempre elige la cola más lenta del súper'], ['Uso la caja automática', 'usa la caja automática del súper'], ['Me da igual', 'no se agobia en la cola del súper']]},
-  {k: 'audios', q: '¿Audios o mensajes?', o: [['Audios largos', 'manda audios largos'], ['Mensajes escritos', 'prefiere escribir mensajes'], ['Llamo directamente', 'prefiere llamar directamente']]},
-  ].map((Q, i) => Object.assign(Q, {n: i + 2}));
-  QS.splice(0, QS.length, ...R); Object.assign(QK, Object.fromEntries(R.map(Q => [Q.k, Q]))); }
+// ---------- el cuestionario de entrada: 10 preguntas normales al azar para cada uno (de un banco de 18) ----------
+{ const keys = ['mar', 'paises', 'herm', 'instr', 'masc', 'cafe', 'hora', 'comida', 'poder', 'cine', 'tele', 'hueso', 'millon', 'deporte', 'cocina', 'musica', 'miedo', 'mano'];
+  const trim = {comida: ['Pizza o pasta', 'Hamburguesa', 'Sushi o asiática', 'Cocina española'], poder: ['Volar', 'Ser invisible', 'Teletransporte', 'Leer mentes'], cine: ['Comedia', 'Terror', 'Acción', 'Romántica'],
+    millon: ['Viajar', 'Comprar una casa', 'Invertirlo', 'Montar un negocio'], musica: ['Reguetón', 'Pop', 'Rock', 'Flamenco o rumba'], miedo: ['Arañas', 'Alturas', 'Payasos', 'Hablar en público']};
+  const pool = keys.map(k => QK[k]).filter(Boolean); pool.forEach(Q => { if (trim[Q.k]) Q.o = Q.o.filter(o => trim[Q.k].includes(o[0])); });
+  QS.splice(0, QS.length, ...pool); }
+const Q_PER = 10;
+function qMine(pid){ let h = 2166136261; String(pid).split('').forEach(ch => { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; });
+  const rnd2 = () => { h ^= h << 13; h >>>= 0; h ^= h >> 17; h ^= h << 5; h >>>= 0; return h / 4294967296; };
+  const a = QS.slice(); for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(rnd2() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a.slice(0, Q_PER); }
+{ const _qzF = quizH; quizH = function(me){ const full = QS.slice(); QS.splice(0, QS.length, ...qMine(me.pid)); try { return _qzF(me); } finally { QS.splice(0, QS.length, ...full); } }; }
 
 // ================= RELIQUIAS Y MATERIAL PARA IMPRIMIR =================
 const SITE_URL = () => location.origin + location.pathname;
