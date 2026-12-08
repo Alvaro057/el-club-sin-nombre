@@ -7350,9 +7350,9 @@ function qMine(pid){ let h = 2166136261; String(pid).split('').forEach(ch => { h
 
 // ===================================================================================
 // 🍷 MODO VINO PARTY (modo principal): el que pierde bebe, el que gana manda beber.
-// Siempre sorbos. Máximo 3 sorbos por persona y parada. El anfitrión puede apagarlo (modo sin beber).
+// Siempre sorbos. Sin límite: si te toca, te tocó. El anfitrión puede apagarlo (modo sin beber).
 // ===================================================================================
-const SIP_CAP = 3;
+const SIP_CAP = Infinity; // sin límite: si te toca, te tocó
 const vinoOn = S => !!(S.club && S.club.race && !S.club.noVino);
 function sipLeft(S, pid){ const C = S.club; const m = cm(S, pid); if (!m) return 0; const bi = C.dir ? C.dir.bi : 0; if (!m.sipB || m.sipB.bi !== bi) m.sipB = {bi, n: 0}; return Math.max(0, SIP_CAP - m.sipB.n); }
 function sipGive(S, pid, n){ if (!vinoOn(S) || !S.players[pid]) return 0; const k = Math.min(n, sipLeft(S, pid)); if (!k) return 0; const m = cm(S, pid); m.sipB.n += k; m.sips = (m.sips || 0) + k;
