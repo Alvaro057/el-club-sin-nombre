@@ -1581,6 +1581,7 @@ body.v-ph .rk-mini{font-size:13.5px!important}
 .scr:has(.vino-end) .winner:has(.wp:nth-of-type(3)) .wp .av.xxl{width:11vh;height:11vh;font-size:5vh}
 .scr:has(.vino-end) .winner:has(.wp:nth-of-type(5)) .wp .av.xxl{width:8vh;height:8vh;font-size:4vh}
 .vino-end{bottom:3vh}
+.gcw .vino-r.big{font-size:1.5vw;white-space:nowrap;padding:.8vh 1.6vw;margin:.6vh 0}
 </style></head><body><div id="app"></div><div id="toast"></div>
 <script>
 // =====================================================================
@@ -7668,7 +7669,7 @@ Object.keys(SIP_ROUND).forEach(k => { const G = GAMES[k]; if (!G) return; const 
 { const _cmS = clubMe; clubMe = function(S, pid){ const M = _cmS(S, pid); const m = cm(S, pid); if (M && m){ M.sipEv = m.sipEv || null; M.sipDeal = (m.inbox || []).filter(i => i.k === 'sipgive').map(i => ({id: i.id, n: i.n, d: i.d})); } return M; }; }
 // tele: en la revelación de cada ronda, quién bebe; en el resultado del juego, la lista
 { const _ts = tvScreen; tvScreen = function(P, v){ let h = _ts(P, v); if (!vinoTV(P) || !P.club) return h;
-    if (P.phase === 'play' && P.gp && P.gp.st === 'rev' && (SIP_ROUND[P.game.k] || P.game.k === 'retrato') && P.club.sipLine && P.club.sipLine.key === P.game.k + ':' + (P.gp.r || 0)){ const L = P.club.sipLine;
+    if (P.phase === 'play' && P.gp && P.gp.st === 'rev' && (SIP_ROUND[P.game.k] || P.game.k === 'retrato') && P.club.sipLine && P.club.sipLine.key === P.game.k + ':' + sipKey(P.gp)){ const L = P.club.sipLine;
       h += (`<div class="vwrap"><p class="vino-r big fix">🍷 ${L.names.length ? (L.names.length <= 5 ? esc(L.names.join(', ')) + (L.names.length > 1 ? ' beben' : ' bebe') + (L.n > 1 ? ' ' + L.n + ' sorbos' : ' un sorbo') : esc(L.txt)) : '¡Esta ronda no bebe nadie!'}</p></div>`); }
     if (P.phase === 'res' && P.club.sipEnd && P.club.sipEnd.gi === P.gi){ const E = P.club.sipEnd;
       h += `<div class="vwrap"><div class="vino-end"><b>🍷 A beber</b><div>${E.names.map(x => `<span class="${x.k > 1 ? 'two' : ''}">${esc(x.n)}${x.k > 1 ? ' ×2' : ''}</span>`).join('')}</div>${E.win ? `<em>${esc(E.win)} reparte 2 sorbos</em>` : ''}</div></div>`; }
@@ -7713,6 +7714,42 @@ SIP_ROUND.portero = 1;
 { const _sot = sipOverlayTick; sipOverlayTick = function(){ const P = PH.pub; const gp = P && P.phase === 'play' && P.gp; const key = gp ? (gp.r ?? gp.gi ?? '') + ':' + gp.st : '';
     const el = $('#sipov'); if (el && el.classList.contains('on') && SIPO.shown && SIPO.shown[0] === 'd' && SIPO.gk && key && key !== SIPO.gk && gp.st !== 'rev'){ SIPO.seen = SIPO.cur; el.classList.remove('on'); el.innerHTML = ''; SIPO.shown = null; }
     const before = SIPO.shown; _sot(); if (SIPO.shown && SIPO.shown !== before) SIPO.gk = key; }; }
+
+// ===================================================================================
+// MÁS CASTIGOS DE BEBER DENTRO DE LOS MINIJUEGOS
+// ===================================================================================
+const sipKey = gp => gp.r ?? gp.t ?? 0;
+// ¿Quién es más probable?: además del más votado, bebe quien no votó como la mayoría
+{ const G = GAMES.probable; const _st = G.step; G.step = function(S, g, v){ const was = g.st, r0 = g.r; const res = _st.call(this, S, g, v);
+    if (vinoOn(S) && was === 'q' && g.st === 'rev'){ const c = this.cnt(g, r0); const m = Math.max(0, ...Object.values(c)); const top = Object.keys(c).filter(k => c[k] === m && m > 0);
+      const bad = Object.entries(g.ans[r0] || {}).filter(([p, t]) => !top.includes(t) && !top.includes(p)).map(([p]) => p); sipWhyDo(S, 'No has votado como la mayoría', () => bad.forEach(p => sipGive(S, p, 1))); } return res; }; }
+// Levántate si…: además de los de pie, bebe quien falla cuántos se levantan
+{ const G = GAMES.levanta; const _st = G.step; G.step = function(S, g, v){ const was = g.st, r0 = g.r; const res = _st.call(this, S, g, v);
+    if (vinoOn(S) && was === 'q' && g.st === 'rev'){ const k = this.yes(g, r0).length; const ri = LEV_R.findIndex(R => k >= R[0] && k <= R[1]); const bad = Object.entries(g.ans[r0] || {}).filter(([, x]) => x.n != null && x.n !== ri).map(([p]) => p);
+      sipWhyDo(S, 'Has fallado cuántos se levantaban', () => bad.forEach(p => sipGive(S, p, 1))); } return res; }; }
+// Casino: quien pierde la apuesta, bebe
+{ const G = GAMES.gcasino; const _st = G.step; G.step = function(S, g, v){ const was = g.st; const res = _st.call(this, S, g, v);
+    if (vinoOn(S) && was === 'spin' && g.st === 'rev' && g.res !== 0){ const L = Object.entries(g.bets).filter(([, b]) => !b.win).map(([p]) => p); sipWhyDo(S, 'Has perdido la apuesta', () => L.forEach(p => sipGive(S, p, 1))); } return res; }; }
+// Ojo de Águila: código equivocado, sorbo
+{ const G = GAMES.gaguila; const _ac = G.act; G.act = function(S, g, pid, a, v){ const was = g.bad[pid]; const r = _ac.call(this, S, g, pid, a, v);
+    if (r && vinoOn(S) && g.bad[pid] && g.bad[pid] !== was && !g.found.some(f => f.p === pid)) sipWhyDo(S, 'Esa copia no era la buena', () => sipGive(S, pid, 1)); return r; }; }
+// No digas la palabra: cada prohibida que se escapa, un sorbo; si nadie acierta nada, otro (al acabar el turno, para no cortar)
+SIP_ROUND.tabu = 1;
+{ const G = GAMES.tabu; const _st = G.step; G.step = function(S, g, v){ const was = g.st, t0 = g.t; const res = _st.call(this, S, g, v);
+    if (vinoOn(S) && was === 'q' && g.st === 'rev'){ const T = g.turns[t0]; const n = Math.min(3, (T.fouls || 0) + (T.hits.length ? 0 : 1));
+      if (n){ sipWhyDo(S, T.hits.length ? 'Se te han escapado palabras prohibidas' : 'Nadie ha acertado ninguna', () => sipGive(S, T.pid, n)); sipLine(S, 'tabu:' + t0, [T.pid], '', n); } else sipLine(S, 'tabu:' + t0, [], ''); } return res; }; }
+// Retrato: si nadie te saca el dibujo, bebes 2
+{ const G = GAMES.retrato; const _st = G.step; G.step = function(S, g, v){ const was = g.st, r0 = g.r; const res = _st.call(this, S, g, v);
+    if (vinoOn(S) && was === 'draw' && g.st === 'rev'){ const got = g.got[g.got.length - 1]; if (got && !(got.hits || []).length){ const dr = g.rounds[r0].pid; sipWhyDo(S, 'Nadie ha sacado tu retrato', () => sipGive(S, dr, 2)); const L = S.club.sipLine; if (L && L.key === 'retrato:' + r0){ L.names = [S.players[dr].name].concat(L.names); L.txt = 'Sin intentos y el artista, a beber'; } } } return res; }; }
+// Pon cara de…: quien no manda selfie, bebe
+{ const G = GAMES.caras; const _st = G.step; G.step = function(S, g, v){ const was = g.st, r0 = g.r; const res = _st.call(this, S, g, v);
+    if (vinoOn(S) && was === 'act' && g.st === 'q' && Object.keys(g.ph[r0] || {}).length >= 2){ const L = pidsOn(S).filter(p => !g.ph[r0][p]); sipWhyDo(S, 'No has mandado el selfie', () => L.forEach(p => sipGive(S, p, 1))); } return res; }; }
+// textos de la tele para los nuevos castigos
+{ const T = GAMES.probable.tv; GAMES.probable.tv = function(P, gp){ const h = T.call(this, P, gp); if (gp.st !== 'rev' || !vinoTV(P)) return h; return h.replace(/ un sorbo<\/p><\/div>$/, ' un sorbo · y quien no votó como la mayoría</p></div>'); }; }
+{ const T = GAMES.levanta.tv; GAMES.levanta.tv = function(P, gp){ const h = T.call(this, P, gp); if (gp.st !== 'rev' || !vinoTV(P)) return h; return h.replace('Los que están de pie, un sorbo', 'De pie, un sorbo · Fallar el número, otro'); }; }
+{ const T = GAMES.gcasino.tv; GAMES.gcasino.tv = function(P, gp){ const h = T.call(this, P, gp); if (gp.st !== 'rev' || !vinoTV(P)) return h; return h.replace('<p class="vino-r">🍷 Quien se arruine, un sorbo</p>', '<p class="vino-r big">🍷 Quien ha perdido la apuesta, un sorbo</p>'); }; }
+{ const T = GAMES.gaguila.tv; GAMES.gaguila.tv = function(P, gp){ const h = T.call(this, P, gp); if (gp.st !== 'hunt' || !vinoTV(P)) return h; return h + '<div class="vwrap"><p class="vino-r big fix">🍷 Código equivocado: un sorbo</p></div>'; }; }
+{ const T = GAMES.caras.tv; GAMES.caras.tv = function(P, gp){ const h = T.call(this, P, gp); if (gp.st !== 'act' || !vinoTV(P)) return h; return h + '<div class="vwrap"><p class="vino-r big fix">🍷 Quien no mande su selfie, un sorbo</p></div>'; }; }
 
 // =====================================================================
 // PULIDO VISUAL: icono de vino, plurales, clasificación a dos columnas,
