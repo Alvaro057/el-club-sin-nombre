@@ -1640,6 +1640,12 @@ body.salon-on #hostbar:hover{opacity:1;pointer-events:auto}
 #doorsov .dr-t{animation:drt 2.2s .5s ease both}
 #doorsov .dr-eye{animation:dreye 2.9s cubic-bezier(.3,0,.2,1) both}
 body.salon-on #arrive{display:none!important}
+/* sala de espera limpia */
+body.lobby-on #ojo,body.lobby-on #ojosub{display:none!important}
+.lobby.clean{align-items:center}
+.lobby.clean .lob-l{justify-content:center;gap:4vh}
+.lobby.clean .lob-r{justify-content:center;gap:4vh}
+.lobby.clean .join{margin-top:1vh}
 </style></head><body><div id="app"></div><div id="toast"></div>
 <script>
 // =====================================================================
@@ -7964,6 +7970,14 @@ const salInj = (P, me, h) => (me && me.host && P.phase === 'lobby' && !h.include
 { const _dS = directH; directH = function(P, me){ return salInj(P, me, _dS(P, me)); }; }
 // voz nueva
 if (typeof vzLines === 'function'){ const _vlS = vzLines; vzLines = function(){ const L = _vlS(); ['Bienvenidos.', 'Las puertas del club están abiertas.'].forEach(t => { if (!L.includes(t)) L.push(t); }); return L; }; }
+// sala de espera limpia: sin Ojo, sin carteles; solo el club, cómo entrar y quién ha llegado
+{ const _taL = tvAdmision; tvAdmision = function(P){ return _taL(P)
+    .replace(/<div class="rkick wait-k">[^<]*<\/div><p class="tagline">[^<]*<\/p>/, '')
+    .replace(/<div class="tonight">[\s\S]*?<\/p><\/div><\/div>/, '')
+    .replace(/<p class="hint">[^<]*<\/p>/, '')
+    .replace(/<div class="adm-fx">(<i><\/i>)*<\/div>/, '')
+    .replace('<div class="lobby adm adm2">', '<div class="lobby adm adm2 clean">'); }; }
+if (typeof renderTV === 'function'){ const _rtL = renderTV; renderTV = function(E){ _rtL(E); try { document.body.classList.toggle('lobby-on', E.S.phase === 'lobby'); } catch {} }; }
 
 // ================= RELIQUIAS Y MATERIAL PARA IMPRIMIR =================
 const SITE_URL = () => location.origin + location.pathname;
