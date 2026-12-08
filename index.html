@@ -1582,6 +1582,18 @@ body.v-ph .rk-mini{font-size:13.5px!important}
 .scr:has(.vino-end) .winner:has(.wp:nth-of-type(5)) .wp .av.xxl{width:8vh;height:8vh;font-size:4vh}
 .vino-end{bottom:3vh}
 .gcw .vino-r.big{font-size:1.5vw;white-space:nowrap;padding:.8vh 1.6vw;margin:.6vh 0}
+/* norma del club: siempre visible en la esquina de la tele */
+#normabox{position:fixed;right:1.6vw;bottom:2vh;z-index:40;max-width:24vw;display:flex;flex-direction:column;gap:.3vh;padding:1vh 1.2vw;border-radius:1.2vh;background:#1a0a0ee6;border:1px solid #8a3446;box-shadow:0 1vh 3vh #000a;font-size:1.05vw;color:#f6dde2;pointer-events:none}
+#normabox b{font-family:var(--disp);font-size:.95vw;color:#e6cd92;font-weight:700}#normabox span{font-weight:700;line-height:1.2}#normabox em{font-style:normal;font-size:.9vw;color:#e7a3ae}
+#normabox .ic{width:1.1em;height:1.1em}
+/* móvil: barra de la norma con botón de chivarse */
+#normabar{position:fixed;left:8px;right:8px;bottom:8px;z-index:900;display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:14px;background:#2a0d14f2;border:1px solid #8a3446;color:#f6dde2;font-size:13px;box-shadow:0 6px 20px #000a}
+#normabar span{flex:1;line-height:1.25}#normabar .btn.sm{padding:8px 10px;font-size:13px;white-space:nowrap;background:#7d1820;color:#fff;border:0;border-radius:10px}
+body.v-ph #root{padding-bottom:70px}
+body:has(.etabs2) #normabar{bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+body:has(.etabs2) #root{padding-bottom:140px}
+.scr.ph-rank .vino-r.big.fix{left:28vw;max-width:46vw;font-size:1.5vw;white-space:nowrap;padding:.8vh 1.6vw}
+#normabox.hide{opacity:0;transition:opacity .3s}
 </style></head><body><div id="app"></div><div id="toast"></div>
 <script>
 // =====================================================================
@@ -7750,6 +7762,92 @@ SIP_ROUND.tabu = 1;
 { const T = GAMES.gcasino.tv; GAMES.gcasino.tv = function(P, gp){ const h = T.call(this, P, gp); if (gp.st !== 'rev' || !vinoTV(P)) return h; return h.replace('<p class="vino-r">🍷 Quien se arruine, un sorbo</p>', '<p class="vino-r big">🍷 Quien ha perdido la apuesta, un sorbo</p>'); }; }
 { const T = GAMES.gaguila.tv; GAMES.gaguila.tv = function(P, gp){ const h = T.call(this, P, gp); if (gp.st !== 'hunt' || !vinoTV(P)) return h; return h + '<div class="vwrap"><p class="vino-r big fix">🍷 Código equivocado: un sorbo</p></div>'; }; }
 { const T = GAMES.caras.tv; GAMES.caras.tv = function(P, gp){ const h = T.call(this, P, gp); if (gp.st !== 'act' || !vinoTV(P)) return h; return h + '<div class="vwrap"><p class="vino-r big fix">🍷 Quien no mande su selfie, un sorbo</p></div>'; }; }
+
+// ===================================================================================
+// MOMENTOS DE BEBER FUERA DE LOS MINIJUEGOS: normas del club, el Ojo elige, duelos,
+// más brindis, subir y bajar en la clasificación y misiones de brindis.
+// ===================================================================================
+const NORMAS = ['Prohibido decir la palabra «beber»', 'Prohibido señalar con el dedo', 'Se bebe con la mano izquierda', 'Prohibido decir el nombre de nadie', 'Prohibido decir «sí» o «no»',
+  'Prohibido mirar el móvil mientras alguien te habla', 'Antes de beber, hay que decir «por el fundador»', 'Prohibido decir palabrotas', 'Prohibido cruzar los brazos', 'Prohibido reírse de los chistes del anfitrión… o bebes'];
+const OJO_ORDEN = [
+  {t: 'Bebe con quien tengas a tu derecha.', go: (S, p) => sipGive(S, p, 1)},
+  {t: 'Reparte tres sorbos.', go: (S, p) => sipDeal(S, p, 3, 'El Ojo te elige: reparte 3 sorbos.')},
+  {t: 'Cascada: empiezas tú y nadie para hasta que pare el de su izquierda.', go: (S, p) => sipGive(S, p, 1)},
+  {t: 'Bebe dos sorbos. El Ojo no da explicaciones.', go: (S, p) => sipGive(S, p, 2)},
+  {t: 'Todos beben menos tú.', go: (S, p) => pidsAll(S).filter(x => x !== p).forEach(x => sipGive(S, x, 1))},
+  {t: 'Tú y quien tengas enfrente bebéis juntos, mirándoos a los ojos.', go: (S, p) => sipGive(S, p, 1)},
+  {t: 'Tienes compañero de copa hasta la próxima parada: cuando uno bebe, bebe el otro.', buddy: true}];
+const BRINDIS_MAS = ['Beben los que lleven traje negro', 'Beben los que lleven pajarita', 'Beben los que no hayan hecho ninguna misión todavía', 'Beben los que estén de pie ahora mismo', 'Beben los que hayan mirado el móvil en el último minuto',
+  'Beben los que tengan pareja', 'Beben los que estén solteros', 'Beben los que lleven tacones', 'Beben los que hayan perdido el último minijuego', 'Beben los que vayan por delante en la clasificación'];
+BRINDIS_OJO.push(...BRINDIS_MAS);
+// ---------- normas del club: una por parada ----------
+{ const _nbN = nextBlock; nextBlock = function(S){ _nbN(S); const C = S.club; if (!C || !C.race || !vinoOn(S)) return; const B = C.dir.blocks[C.dir.bi]; if (!B || B.k !== 'conv') return;
+    C.nI = (C.nI || 0); const lst = C.nOrd || (C.nOrd = shuffle(NORMAS.slice())); const t = lst[C.nI++ % lst.length]; C.norma = t;
+    annc(S, {k: 'msg', ic: '📜', h: '📜 Nueva norma del club', p: t + '. Quien la rompa, bebe.', say: `Nueva norma del club. ${t}. Quien la rompa, bebe.`, ms: 9000}); feed(S, 'Nueva norma: ' + t.toLowerCase(), '📜'); }; }
+// chivarse: quien pilla a alguien rompiendo la norma, lo señala en el móvil (uno por minuto)
+{ const _caN = clubAct; clubAct = function(S, pid, a){ if (a && a.a === 'chiva'){ const C = S.club; const m = cm(S, pid); if (!vinoOn(S) || !C.norma || !S.players[a.to] || a.to === pid) return false; const now = NOW();
+      if ((m.chivT || 0) > now){ flash(S, pid, 'Espera un poco para volver a chivarte', false); return true; } m.chivT = now + 60000;
+      sipWhyDo(S, `${S.players[pid].name} te ha pillado: «${C.norma}»`, () => sipGive(S, a.to, 1)); flash(S, pid, `🚨 ${S.players[a.to].name} bebe`, true); feed(S, `${S.players[pid].name} pilla a ${S.players[a.to].name} saltándose la norma`, '🚨'); return true; }
+    if (a && a.a === 'duelo'){ const D = S.club.duel; if (!D || D.done || ![D.a, D.b].includes(pid)) return false; D.done = pid; sipWhyDo(S, 'Has perdido el duelo relámpago', () => sipGive(S, pid, 1)); const w = pid === D.a ? D.b : D.a;
+      feed(S, `${S.players[w].name} gana el duelo a ${S.players[pid].name}`, '⚔️'); flash(S, w, '⚔️ ¡Has ganado el duelo!', true); return true; }
+    return _caN(S, pid, a); }; }
+// ---------- compañeros de copa ----------
+{ const _sgB = sipGive; sipGive = function(S, pid, n, why){ const k = _sgB(S, pid, n, why); const B = S.club && S.club.buddy; if (k && B && !S.club._bud && S.club.dir && B.until > S.club.dir.bi){
+    const o = pid === B.a ? B.b : pid === B.b ? B.a : null; if (o && S.players[o]){ S.club._bud = true; try { sipWhyDo(S, `Tu compañero de copa, ${S.players[pid].name}, ha bebido`, () => _sgB(S, o, k)); } finally { S.club._bud = false; } } } return k; }; }
+// ---------- el Ojo elige: después de cada minijuego ----------
+{ const _corO = clubOnResult; clubOnResult = function(S){ _corO(S); const C = S.club; if (!vinoOn(S) || !C || !C.race) return; const ps = pidsOn(S); if (ps.length < 3) return;
+    // subir y bajar: quien baja puestos bebe; quien más sube reparte 1
+    try { const prev = S.prevRank || [], now = rankOrder(S); if (prev.length){ const mv = now.map((p, i) => ({p, d: prev.indexOf(p) >= 0 ? prev.indexOf(p) - i : 0})); const down = mv.filter(x => x.d < 0).map(x => x.p); const up = mv.slice().sort((a, b) => b.d - a.d)[0];
+        sipWhyDo(S, 'Has bajado en la clasificación', () => down.forEach(p => sipGive(S, p, 1))); if (up && up.d > 0) sipDeal(S, up.p, 1, 'Eres quien más ha subido: reparte 1 sorbo.');
+        C.rkMove = {gi: S.gi, down: down.map(p => S.players[p].name), up: up && up.d > 0 ? S.players[up.p].name : ''}; } } catch (e) { console.warn('rk vino', e); }
+    // el Ojo elige
+    const p = pick(ps); const O = C.ojoOrd && C.ojoOrd.length ? C.ojoOrd : (C.ojoOrd = shuffle(OJO_ORDEN.map((_, i) => i))); const o = OJO_ORDEN[O.shift()]; const nm = S.players[p].name;
+    let txt = o.t; if (o.buddy){ const b = pick(ps.filter(x => x !== p)); const bl = C.dir.blocks; let nx = bl.findIndex((x, i) => i > C.dir.bi && x.k === 'conv'); if (nx < 0) nx = bl.length; C.buddy = {a: p, b, until: nx + 1}; txt = `${nm} y ${S.players[b].name}: compañeros de copa hasta la próxima parada. Cuando uno bebe, bebe el otro.`; }
+    else sipWhyDo(S, 'El Ojo te ha elegido', () => o.go(S, p));
+    annc(S, {k: 'msg', ic: '👁️', h: `👁️ El Ojo elige a ${nm}`, p: txt, say: o.buddy ? `El Ojo elige. ${nm}. ${o.t}` : `El Ojo elige. ${nm}. ${o.t}`, ms: 8000}); }; }
+// ---------- durante las misiones: brindis cada 4 minutos y un duelo relámpago ----------
+{ const _ctD = clubTick; clubTick = function(S){ const ch = _ctD(S); const C = S.club; if (!vinoOn(S) || !C.v || C.v.k !== 'ops' || S.pause) return ch; const V = C.v; const v = vnowC(S); const f = (v - V.t0) / Math.max(1, V.t1 - V.t0);
+    V.brN = V.brN || 0; const marks = [.25, .58, .9];
+    if (V.brN < marks.length && f > marks[V.brN]){ V.brN++; const t = BRINDIS_OJO[(C.brI = (C.brI || 0) + 1) % BRINDIS_OJO.length]; annc(S, {k: 'msg', ic: '🍷', h: '🍷 Brindis del Ojo', p: t + '. Un sorbo.', say: `Brindis del Ojo. ${t}. Un sorbo.`}); feed(S, 'Brindis del Ojo: ' + t.toLowerCase(), '🍷'); return true; }
+    if (!V.duel && f > .42){ V.duel = true; const ps = shuffle(pidsOn(S)); if (ps.length >= 2){ const [a, b] = ps; C.duel = {a, b, until: NOW() + 180000, done: null}; const A = S.players[a].name, B = S.players[b].name;
+        annc(S, {k: 'msg', ic: '⚔️', h: '⚔️ Duelo relámpago', p: `${A} contra ${B}. Piedra, papel o tijera, delante de todos. Quien pierda, bebe.`, say: `Duelo relámpago. ${A}. Contra. ${B}. Piedra, papel o tijera, delante de todos. Quien pierda, bebe.`}); return true; } }
+    return ch; }; }
+// el brindis antiguo (uno a mitad) queda sustituido por estos tres
+{ const _ctX = clubTick; clubTick = function(S){ const C = S.club; if (C && C.v && C.v.k === 'ops') C.v.brOjo = true; return _ctX(S); }; }
+// ---------- misiones de brindis ----------
+const BRINDIS_MIS = [['Brindis de miradas', n => `Brinda con ${n} mirándoos a los ojos sin reír. Si alguien se ríe, bebe dos veces.`], ['Brindis con discurso', n => `Brinda con ${n} después de decir algo bonito de él o ella delante de alguien más.`],
+  ['Brindis entrelazado', n => `Brinda con ${n} con los brazos entrelazados, como en las bodas.`], ['Brindis secreto', n => `Brinda con ${n} sin que nadie más se dé cuenta.`], ['Brindis por el fundador', n => `Brinda con ${n} levantando la copa hacia el retrato del fundador.`]];
+F_POOL.push('brindis');
+{ const _rmB = raceMk; raceMk = function(S, pid, ty, gate){ const x = _rmB(S, pid, ty, gate); if (x && ty === 'brindis' && vinoOn(S)){ const m = cm(S, pid); m.brM = (m.brM || 0) + 1; if (m.brM > 1 && x.tg){ const [t, d] = pick(BRINDIS_MIS); const n = S.players[x.tg].name; x.t = t; x.d = d(n) + ` Cuando lo hayáis hecho, pulsa «Brindamos»: ${n} tendrá que confirmarlo. Bebéis los dos.`; x.vino = true; } } return x; }; }
+{ const _mdB = misDone; misDone = function(S, pid, mis, extra){ const r = _mdB(S, pid, mis, extra); if (mis && mis.ty === 'brindis' && mis.vino && vinoOn(S) && !mis.sipped){ mis.sipped = true; sipWhyDo(S, 'Misión de brindis', () => { sipGive(S, pid, 1); if (mis.tg && S.players[mis.tg]) sipGive(S, mis.tg, 1); }); } return r; }; }
+// ---------- lo que ven la tele y el móvil ----------
+{ const _cpN = clubPub; clubPub = function(S){ const p = _cpN(S); if (p && S.club){ p.norma = vinoOn(S) ? S.club.norma || null : null; p.rkMove = S.club.rkMove || null; const B = S.club.buddy; p.buddy = B && vinoOn(S) && B.until > S.club.dir.bi ? [S.players[B.a] && S.players[B.a].name, S.players[B.b] && S.players[B.b].name] : null; } return p; }; }
+{ const _cmN = clubMe; clubMe = function(S, pid){ const M = _cmN(S, pid); const D = S.club.duel; if (M){ M.duel = D && !D.done && NOW() < D.until && [D.a, D.b].includes(pid) ? {vs: S.players[pid === D.a ? D.b : D.a].name} : null; M.norma = vinoOn(S) ? S.club.norma || null : null; } return M; }; }
+{ const _ts2 = tvScreen; tvScreen = function(P, v){ let h = _ts2(P, v); if (!vinoTV(P) || !P.club) return h; const R = P.club.rkMove;
+    if (P.phase === 'rank' && R && R.gi === P.gi && (R.down.length || R.up)) h += `<div class="vwrap"><p class="vino-r big fix">🍷 ${R.down.length ? (R.down.length <= 4 ? esc(R.down.join(', ')) + (R.down.length > 1 ? ' bajan y beben' : ' baja y bebe') : 'Los que bajan, beben') : 'Nadie baja'}${R.up ? ` · ${esc(R.up)} sube y reparte 1` : ''}</p></div>`;
+    return h; }; }
+if (typeof renderTV === 'function'){ const _rtN = renderTV; renderTV = function(E){ _rtN(E); try { const P = pubView(E.S); let el = $('#normabox'); const C = P.club; const on = C && C.norma && vinoTV(P) && P.phase !== 'lobby';
+    if (!on){ if (el) el.remove(); return; } if (!el){ el = document.createElement('div'); el.id = 'normabox'; document.body.appendChild(el); }
+    const h = `<b>📜 Norma del club</b><span>${esc(C.norma)}</span>${C.buddy ? `<em>🥂 ${esc(C.buddy[0])} y ${esc(C.buddy[1])} beben juntos</em>` : ''}`; if (el.dataset.h !== h){ el.dataset.h = h; el.innerHTML = h; } const tr = $('#trov'); el.classList.toggle('hide', !!(tr && tr.classList.contains('on'))); } catch (e) {} }; }
+// móvil: barra de la norma (con botón para chivarse) y aviso del duelo
+{ const _sotN = sipOverlayTick; sipOverlayTick = function(){ const M = PH.me; const c = M && M.club; const P = PH.pub; let bar = $('#normabar');
+    const on = c && c.vino && c.norma && P && P.phase === 'club'; if (!on){ if (bar) bar.remove(); } else { if (!bar){ bar = document.createElement('div'); bar.id = 'normabar'; document.body.appendChild(bar);
+        bar.addEventListener('click', e => { if (e.target.closest('[data-chiv]')) normaPicker(); }); }
+      const h = `<span>📜 ${esc(c.norma)}</span><button class="btn sm" data-chiv="1">🚨 Chivarse</button>`; if (bar.dataset.h !== h){ bar.dataset.h = h; bar.innerHTML = h; } }
+    const el = $('#sipov'); if (SIPO.shown === 'n'){ if (!(P && P.phase === 'club') && el){ el.classList.remove('on'); el.innerHTML = ''; SIPO.shown = null; } return; }
+    const pend = c && ((c.sips || 0) > (SIPO.seen == null ? (c.sips || 0) : SIPO.seen) || (c.sipDeal || []).some(d => !SIPO.deal[d.id]));
+    const duelOn = c && c.duel && P && P.phase === 'club' && SIPO.duelHide !== c.duel.vs;
+    if (duelOn && !pend){ if (!el){ _sotN(); return; } const key = 'v' + c.duel.vs; if (SIPO.shown !== key){ SIPO.shown = key; el.innerHTML = `<div class="sipo deal"><div class="sipo-g">⚔️</div><h1>¡DUELO!</h1><div class="sipo-n">Contra ${esc(c.duel.vs)}</div><p>Piedra, papel o tijera delante de todos. Si pierdes, pulsa el botón y bebe.</p>${cxB({a: 'duelo'}, 'He perdido 🍷', 'btn gold wide huge')}<button class="lnk" data-duelno="1">Luego</button></div>`; el.classList.add('on');
+        el.querySelector('[data-duelno]').addEventListener('click', () => { SIPO.duelHide = c.duel.vs; el.classList.remove('on'); el.innerHTML = ''; SIPO.shown = null; }); try { navigator.vibrate && navigator.vibrate([120, 60, 120, 60, 120]); } catch {} } return; }
+    if (SIPO.shown && SIPO.shown[0] === 'v' && el){ el.classList.remove('on'); el.innerHTML = ''; SIPO.shown = null; }
+    _sotN(); }; }
+function normaPicker(){ const el = $('#sipov'); const P = PH.pub; const M = PH.me; if (!el || !P || !M) return; SIPO.shown = 'n';
+  el.innerHTML = `<div class="sipo deal"><div class="sipo-g">🚨</div><h1>¿A quién has pillado?</h1><p>${esc(M.club.norma || '')}</p><div class="pgrid sm">${(P.players || []).filter(p => p.pid !== M.pid).map(p => cxB({a: 'chiva', to: p.pid}, avH(p, 'md') + `<b>${esc(p.name)}</b>`, 'pp gb')).join('')}</div><button class="lnk" data-sipno="n">Cancelar</button></div>`; el.classList.add('on');
+  el.querySelectorAll('[data-cx]').forEach(b => b.addEventListener('click', () => setTimeout(() => { el.classList.remove('on'); el.innerHTML = ''; SIPO.shown = null; }, 50))); }
+// ---------- voces del narrador para todo esto (entran en «Preparar todas las voces») ----------
+if (typeof vzLines === 'function'){ const _vlN = vzLines; vzLines = function(){ const L = _vlN(); const add = t => { if (t && !L.includes(t)) L.push(t); };
+    ['Nueva norma del club.', 'Quien la rompa, bebe.', 'Brindis del Ojo.', 'Un sorbo.', 'El Ojo elige.', 'Duelo relámpago.', 'Contra.', 'Piedra, papel o tijera, delante de todos. Quien pierda, bebe.'].forEach(add);
+    NORMAS.forEach(t => add(t + '.')); BRINDIS_OJO.forEach(t => add(t + '.')); OJO_ORDEN.forEach(o => add(o.t)); return L; }; }
 
 // =====================================================================
 // PULIDO VISUAL: icono de vino, plurales, clasificación a dos columnas,
