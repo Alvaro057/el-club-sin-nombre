@@ -4802,7 +4802,7 @@ function tvClub(P, v){ const C = P.club; const V = C && C.v; if (!V) return '';
       if (s === 'awards'){ const a = V.aw; if (!a) return '<div class="gq"><h2 class="q">La ceremonia</h2></div>'; const p = pOf(P, a.pid); return `<div class="cere"><div class="rkick">La ceremonia · premio ${V.ai + 1} de ${V.an}</div><div class="award"><div class="aic">${a.ic}</div><h1>${esc(a.t)}</h1><p>${esc(a.s)}</p><div class="aw-p">${avH(p, 'xxl')}<b>${esc(p.name)}</b></div></div></div>`; }
       if (s === 'pvote') return `<div class="cere"><div class="rkick">El último secreto</div><div class="eye">🎩</div><h1 class="ct">¿Quién es el Presidente en la sombra?</h1><p class="note">Toda la noche ha movido los hilos desde dentro. Votad en el móvil.</p>${barH(V.t0, V.t1)}${answeredRow(Object.assign({}, P, {players: P.players.filter(p => C.members.some(m => m.pid === p.pid))}), V.pvoted)}</div>`;
       if (s === 'prev'){ const X = pOf(P, V.pres); return `<div class="cere presrev"><div class="rkick">El Presidente se revela</div>${avH(X, 'xxl')}<h1>${esc(X.name)}</h1><p>${V.pcaught ? 'El club le ha descubierto.' : 'Ha engañado a todo el club.'}</p><div class="mini">${Object.entries(V.ptally || {}).sort((a, b) => b[1] - a[1]).map(([p, n]) => chipH(pOf(P, p), `<em>${n}</em>`)).join('')}</div></div>`; }
-      if (s === 'fin' || s === 'vote') return `<div class="cere"><div class="rkick">Aspirantes al Círculo Interno</div><h1 class="ct">${s === 'fin' ? 'Solo uno cruzará la última puerta' : 'El club vota'}</h1><div class="fins">${V.fin.map(pid => { const p = pOf(P, pid); const m = C.members.find(x => x.pid === pid) || {rank: 0, prest: 0}; return `<div class="fin">${avH(p, 'xxl')}<b>${esc(p.name)}</b>${rankH(m.rank)}${stars(m.prest)}</div>`; }).join('')}</div>${s === 'vote' ? barH(V.t0, V.t1) + answeredRow(P, V.voted) : '<p class="note">Su camino esta noche les ha traído hasta aquí. Ahora decide el club.</p>'}</div>`;
+      if (s === 'fin' || s === 'vote') return `<div class="cere"><div class="rkick">Aspirantes al Círculo Interno</div><h1 class="ct">${s === 'fin' ? 'Solo uno cruzará la última puerta' : 'El club vota'}</h1><div class="fins">${V.fin.map(pid => { const p = pOf(P, pid); const m = C.members.find(x => x.pid === pid) || {rank: 0, prest: 0}; return `<div class="fin">${avH(p, 'xxl')}<b>${esc(p.name)}</b>${rankH(m.rank)}${stars(m.prest)}</div>`; }).join('')}</div>${s === 'vote' ? barH(V.t0, V.t1) + answeredRow(P, V.voted) : '<p class="note">Su camino esta noche los ha traído hasta aquí. Ahora decide el club.</p>'}</div>`;
       const W = V.win && pOf(P, V.win); return `<div class="cere crown"><div class="eye">👁️</div><div class="rkick">El Círculo Interno</div>${W ? `${avH(W, 'xxl')}<h1>${esc(W.name)}</h1><p>${V.hasPres ? 'El Presidente le abre la última puerta' : 'entra en las altas esferas del club'}</p>` : '<h1>Nadie ha llegado</h1>'}</div>`; }
   }
   return ''; }
@@ -5920,7 +5920,7 @@ if (typeof document !== 'undefined' && document.addEventListener) document.addEv
 const VZ = {cfg: null, keys: new Set(), urls: new Map(), db: null, busy: false, stop: false, ready: null, man: new Map(), manInfo: null};
 // voces publicadas junto a la web (carpeta voces/): suenan en cualquier navegador, sin clave ni preparación
 const VZ_MAN = (async () => { try { if (typeof location === 'undefined' || !/^https?:/.test(location.protocol)) return; const r = await fetch('voces/manifest.json', {cache: 'no-cache'}); if (!r.ok) return; const j = await r.json();
-  VZ.manInfo = {voice: j.voice || '', vname: j.vname || '', n: Object.keys(j.files || {}).length}; { const c = vzCfg(); if (!c.voice && j.voice){ c.voice = j.voice; c.vname = j.vname || ''; vzSave(); } } Object.entries(j.files || {}).forEach(([t, f]) => { const o = typeof f === 'string' ? {f, m: j.model || 'eleven_multilingual_v2', v: j.voice} : f; VZ.man.set(vzNorm(t), {u: 'voces/' + o.f, m: o.m, v: o.v || j.voice}); }); } catch {} })();
+  VZ.manInfo = {voice: j.voice || '', vname: j.vname || '', n: Object.keys(j.files || {}).length}; { const c = vzCfg(); if (!c.voice && j.voice){ c.voice = j.voice; c.vname = j.vname || ''; vzSave(); } } Object.entries(j.files || {}).forEach(([t, f]) => { const o = typeof f === 'string' ? {f, m: j.model || 'eleven_multilingual_v2', v: j.voice} : f; VZ.man.set(vzNorm(t), {u: 'voces/' + o.f, m: o.m, v: o.v || j.voice}); VZ.man.set('~' + vzNorm(t).toLowerCase(), VZ.man.get(vzNorm(t))); }); } catch {} })();
 const VZ_DEF = {on: null, key: '', voice: '', vname: '', model: 'eleven_v4', live: true, stab: .5, style: .35};
 function vzCfg(){ if (!VZ.cfg){ let c = {}; try { c = JSON.parse(localStorage.getItem('ccsn-voz') || '{}'); } catch {} VZ.cfg = Object.assign({}, VZ_DEF, c); if (!VZ.cfg.mig4){ VZ.cfg.mig4 = 1; VZ.cfg.model = 'eleven_v4'; VZ.cfg.stab = .5; try { localStorage.setItem('ccsn-voz', JSON.stringify(VZ.cfg)); } catch {} } } return VZ.cfg; }
 function vzSave(){ try { localStorage.setItem('ccsn-voz', JSON.stringify(VZ.cfg)); } catch {} }
@@ -5940,9 +5940,10 @@ async function vzFetch(text, c = vzCfg()){
 async function vzEnsure(part){ const k = vzKey(part); if (VZ.keys.has(k)) return true; const c = vzCfg(); if (!c.key || !c.voice || !navigator.onLine) return false;
   try { const b = await vzFetch(part); await vzPut(k, b); return true; } catch (e) { console.warn('ElevenLabs', e); return false; } }
 const vzActive = () => { const c = vzCfg(); const tv = typeof document !== 'undefined' && document.body && document.body.classList.contains('v-tv'); return tv && ((c.on && c.voice) || (VZ.man.size && c.on !== false)); };
-const vzFresh = p => { if (VZ.keys.has(vzKey(p))) return true; const m = VZ.man.get(vzNorm(p)); const c = vzCfg(); return !!m && m.m === c.model && (!c.voice || m.v === c.voice); };
-const vzHas = p => VZ.keys.has(vzKey(p)) || VZ.man.has(vzNorm(p));
-const vzUrl = async p => { if (VZ.keys.has(vzKey(p))) return vzGet(vzKey(p)); const m = VZ.man.get(vzNorm(p)); return m ? m.u : null; };
+const vzManG = p => VZ.man.get(vzNorm(p)) || VZ.man.get('~' + vzNorm(p).toLowerCase());
+const vzFresh = p => { if (VZ.keys.has(vzKey(p))) return true; const m = vzManG(p); const c = vzCfg(); return !!m && m.m === c.model && (!c.voice || m.v === c.voice); };
+const vzHas = p => VZ.keys.has(vzKey(p)) || !!vzManG(p);
+const vzUrl = async p => { if (VZ.keys.has(vzKey(p))) return vzGet(vzKey(p)); const m = vzManG(p); return m ? m.u : null; };
 // trocea una frase en los tramos grabados más largos posibles (mejor entonación)
 function vzSegs(text, ok = vzHas){ const full = vzNorm(text); if (ok(full)) return [full]; const parts = sayParts(text).map(vzNorm); const out = []; let i = 0;
   while (i < parts.length){ let j = parts.length, hit = null; for (; j > i; j--){ const seg = parts.slice(i, j).join(' '); if (ok(seg)){ hit = seg; break; } } if (!hit) return null; out.push(hit); i = j; } return out; }
@@ -6374,7 +6375,7 @@ function raceMk(S, pid, ty, gate){ const m = cm(S, pid); const nm = p => S.playe
     case 'fsigilo': { const t = pick(othersOnline(S, pid)); if (!t) return null; return Object.assign(tgOf(t), {need: 'photo', t: 'Foto sigilosa', d: `Hazle una foto a ${nm(t)} sin que se dé cuenta. Si te pilla, disimula.`}); }
     case 'fgrupo4': return Object.assign(base, {need: 'photo', poster: 0, t: 'Foto de grupo', d: `Reúne al menos a 4 personas para una foto ${pick(FGRUPO)}.`});
     case 'manip0': case 'manip1': case 'manip2': case 'manip3': { const t = pick(othersOnline(S, pid)); if (!t) return null; const w = pick(MAN[+ty.slice(-1)]);
-      return Object.assign(tgOf(t), {need: 'rclaim', task: w[0], done: w[1], t: ['Un pequeño favor', 'Las palabras exactas', 'Operación encubierta', 'Golpe maestro'][+ty.slice(-1)], d: `Consigue que ${nm(t)} ${w[0]}, sin que sospeche que es una misión. Cuando lo consigas, pulsa «¡Hecho!»: tendrá que confirmarlo.`, okTxt: '¡Hecho!'}); }
+      return Object.assign(tgOf(t), {need: 'rclaim', task: w[0], done: w[1], t: ['Un pequeño favor', 'Las palabras exactas', 'Operación encubierta', 'Golpe maestro'][+ty.slice(-1)], d: `Consigue que ${nm(t)} ${w[0]}, sin que sospeche que es un reto. Cuando lo consigas, pulsa «¡Hecho!»: tendrá que confirmarlo.`, okTxt: '¡Hecho!'}); }
     case 'carta0': case 'carta1': case 'carta2': case 'carta3': { const K = raceCards(S, pid); const v = +ty.slice(-1); const ex = RCARDS.find(c => c.code === K.ex);
       const want = [`la carta exacta: ${rcardName(ex)}`, `una carta de color ${K.col}`, `una carta de ${CARD_S.find(s => s[0] === K.suit)[1]} ${K.suit}`, `una carta con el número ${K.num === 'A' ? 'as' : K.num}`][v];
       return Object.assign(base, {need: 'rcard', cv: v, t: ['La carta exacta', 'El color', 'El palo', 'El número'][v], d: `Hay cartas escondidas por la casa. Encuentra ${want} y escribe el código que lleva impreso.`}); }
@@ -6600,7 +6601,7 @@ function tvRaceH_old(P, V){ const R = P.race; const cols = [0, 1, 2, 3, 4];
   return `<div class="race"><div class="race-h"><div><div class="rkick">La escalada</div><h1>¿Quién llegará más alto?</h1></div><div class="chub-cd"><small>${C.next ? 'Después: ' + esc(C.next) : ''}</small>${cdH(P, V.t1)}</div></div>
     ${fin}<div class="race-t">${cols.map(lane).join('<div class="rl-arrow">›</div>')}</div><div class="race-f">${((C.feed || []).slice(0, 3)).map(f => `<span><i>${f.ic}</i>${esc(f.t)}</span>`).join('')}</div></div>`; }
 function tvRaceBrief(P, V){ return `<div class="ccall brief rbrief"><div class="rkick">Las reglas de la noche</div><h1>Sube lo más alto que puedas</h1>
-  <div class="rbr"><div><b>1</b><h3>3 aptitudes por rango</h3><p>Tu móvil te va dando las pruebas una a una: conocer gente, fotos, manipular y observar.</p></div><div><b>2</b><h3>La reliquia</h3><p>Al final de cada rango hay una reliquia con candado, y a cada uno le tocan en un orden distinto. Se abre con las aptitudes hechas y la experiencia suficiente.</p></div><div><b>3</b><h3>La final</h3><p>Los tres más altos de la noche se juegan la silla. Y el club tendrá mucho que decir.</p></div></div>
+  <div class="rbr"><div><b>1</b><h3>3 aptitudes por rango</h3><p>Tu móvil te va dando las pruebas una a una: conocer gente, hacer fotos, manipular y observar.</p></div><div><b>2</b><h3>La reliquia</h3><p>Al final de cada rango hay una reliquia con candado. A cada uno le tocan en un orden distinto, y cada una se abre con las aptitudes hechas y la experiencia suficiente.</p></div><div><b>3</b><h3>La final</h3><p>Los tres más altos de la noche se juegan la silla. Y el club tendrá mucho que decir.</p></div></div>
   <p>La noche empieza en</p><div class="bigcd">${cdH(P, V.t1)}</div></div>`; }
 { const _tvR = tvClub; tvClub = function(P, v){ const C = P.club; const V = C && C.v; if (P.race && V){ if (V.k === 'ops') return tvRaceH(P, V); if (V.k === 'brief') return tvRaceBrief(P, V); } return _tvR(P, v); }; }
 // textos del móvil adaptados a la carrera
@@ -6615,7 +6616,7 @@ function tvRaceBrief(P, V){ return `<div class="ccall brief rbrief"><div class="
     const nx = c.rank >= 4 ? '👁️ Estás en el Círculo Interno' : `${R.atGate && R.open ? '🔓' : '🔒'} ${(() => { const G = (c.path || []).find(N => N.gate && N.r === c.rank); return G && typeof rqName === 'function' ? rqName(G.gty) : 'Reliquia'; })()}<br>${f(c.xp)}/${f(R.req)} XP · ${R.aptDone}/${R.aptTot} aptitudes`;
     h = h.replace(/(<div class="hxp[^"]*"><i style="width:)\d+%/, `$1${pct}%`);
     return h.replace(/(<div class="nx[^"]*">)[^<]*/, `$1${nx}`).replace(/Siguiente: [^<]*/, nx).replace('</header>', `<div class="rpos">${pos ? `<b>${pos}º</b><small>de ${P.race.members.length}</small>` : ''}</div></header>`); }; }
-{ const _cdR = codeH; codeH = function(P, me){ const h = _cdR(P, me); if (!(me.club && me.club.race)) return h; return h.replace(/Vale para todo: el de una persona \(3 cifras\), una tarjeta escondida \(PALABRA-00\) o el del libro de firmas de la Trastienda \(T0000\)\./, 'Escribe aquí el código de 3 cifras de la persona que tengas delante. Los códigos de cartas y reliquias se escriben en la propia misión.'); }; }
+{ const _cdR = codeH; codeH = function(P, me){ const h = _cdR(P, me); if (!(me.club && me.club.race)) return h; return h.replace(/Vale para todo: el de una persona \(3 cifras\), una tarjeta escondida \(PALABRA-00\) o el del libro de firmas de la Trastienda \(T0000\)\./, 'Escribe aquí el código de 3 cifras de la persona que tengas delante. Los códigos de cartas y reliquias se escriben en la propia prueba.'); }; }
 // menú del anfitrión: fuera los eventos que ya no existen
 { const _pmR = phMenu; phMenu = function(P){ let h = _pmR(P); if (!P.race) return h;
   h = h.replace(/<details class="hm-ev">[\s\S]*?<\/details>/, '').replace(/<button class="btn wide" data-hop="inter">[^<]*<\/button>/, '').replace(/<button class="btn wide gold" data-hop="quick">[^<]*<\/button>/, '').replace(/<button class="btn wide" data-hop="nconv">[^<]*<\/button>/, '')
@@ -6632,7 +6633,7 @@ const RACE_SAY = [[/^Abrid vuestro expediente\..*$/, 'Mirad la pantalla: estas s
     return [...new Set(L)]; }; }
 const RACE_TXT = [['Aspirantes al Círculo Interno', 'Aspirantes a la silla'], ['La ceremonia del Círculo Interno', 'La final: la silla'], ['Damas y caballeros. El Presidente abre la última puerta. ', ''], [/entra en el Círculo Interno\./g, 'se sienta en la silla.'], ['Los aspirantes al Círculo Interno son:', 'Los aspirantes a la silla son:'],
   ['Cada círculo es una misión. Haz la que está abierta y la siguiente se revela. Al completar un tramo, subes de rango: de El Desconocido al Círculo Interno.', 'Cada círculo es una aptitud. Al final de cada rango hay una reliquia con candado: se abre con las aptitudes hechas y la XP suficiente. Los tres más altos de la noche irán a la final.'],
-  ['Una corporación sin nombre. Cinco rangos. Un solo asiento en el Círculo Interno.', 'Una corporación sin nombre. Cinco rangos hasta el Círculo Interno. Una sola silla.'], ['Alguien en esta sala no es quien dice ser.', 'Solo uno se sentará en ella.'], ['entra en las altas esferas del club', 'se sienta en la silla de la Corporación'], ['Solo uno cruzará la última puerta', 'Solo uno se sentará en la silla'], ['Su camino esta noche les ha traído hasta aquí. Ahora decide el club.', 'Han llegado hasta la silla. Ahora decide el club.']];
+  ['Una corporación sin nombre. Cinco rangos. Un solo asiento en el Círculo Interno.', 'Una corporación sin nombre. Cinco rangos hasta el Círculo Interno. Una sola silla.'], ['Alguien en esta sala no es quien dice ser.', 'Solo uno se sentará en ella.'], ['entra en las altas esferas del club', 'se sienta en la silla de la Corporación'], ['Solo uno cruzará la última puerta', 'Solo uno se sentará en la silla'], ['Su camino esta noche los ha traído hasta aquí. Ahora decide el club.', 'Han llegado hasta la silla. Ahora decide el club.']];
 const raceTxt = h => { RACE_TXT.forEach(([a, b]) => { h = typeof a === 'string' ? h.split(a).join(b) : h.replace(a, b); }); return h; };
 { const _tvT = tvClub; tvClub = function(P, v){ const h = _tvT(P, v); return P.race ? raceTxt(h) : h; }; }
 { const _exT = expH; expH = function(P, me){ return raceTxt(_exT(P, me)); }; }
@@ -6689,6 +6690,13 @@ function raceLate(S){ const C = S.club; if (!C || !C.race || !C.dir || C.t0 == n
   if (h && late >= 15 && !(C.lateWarn >= late - 5)){ C.lateWarn = late; pushInbox(S, h, {k: 'late', t: `⏰ La noche va unos ${late} min tarde`, d: 'Puedes recuperarlo sin que se note: quita un minijuego de la próxima parada o acorta esta escalada.'}); } }; }
 { const _pvT = pubView; pubView = function(S){ const P = _pvT(S); if (S.club && S.club.race){ P.late = raceLate(S); P.cutN = (S.club.dir.blocks.slice(S.club.dir.bi + 1).find(b => b.k === 'conv') || {}).cut || 0; } return P; }; }
 { const _ibT = inboxH; inboxH = function(it){ if (it.k === 'late') return `<div class="inb k-rconf"><b>${esc(it.t)}</b><p>${esc(it.d)}</p><div class="row2"><button class="btn gold" data-hop="nless">➖ Un minijuego menos</button><button class="btn" data-hop="nmin5">⏱️ −5 min</button></div></div>`; return _ibT(it); }; }
+// nombres de los minijuegos en mayúscula solo al principio, como se escribe en español
+Object.entries({trivial: 'El gran trivial', mentiroso: 'La ruleta del mentiroso', mayoria: 'La mayoría manda', quien: '¿Quién sabe más de quién?', precio: 'El precio justo', reflejos: 'Reflejos de élite', ultimo: 'El último en pie',
+  ppt: 'Piedra, papel o tijera: el torneo', dibujo: 'Dibujo clandestino', caos: 'El caos final', mimica: 'Mímica secreta', tararea: 'Tararea y adivina', tabu: 'No digas la palabra', respuesta: 'La respuesta más ingeniosa',
+  dosverdades: 'Dos verdades y una mentira', patata: 'La patata caliente', refran: 'Termina el refrán', calculo: 'Cálculo relámpago', masalto: '¿Más o menos?', emoji: 'Cine en emojis', banderas: 'La vuelta al mundo',
+  colores: 'Colores tramposos', cuantos: '¿Cuántos había?', memoria: 'Memoria de élite', portero: 'Que no te pille el portero', caballos: 'La carrera de caballos', caras: 'Pon cara de…', reto: 'El reto del club',
+  duelo: 'Duelo de miradas', quiendijo: '¿Quién lo dijo?', subasta: 'La subasta del club', apuesta: 'La apuesta más loca', rasca: 'Rasca y gana', diez: 'Diez segundos exactos', toques: 'Dedos de fuego',
+  atrapa: 'Atrapa la ficha', simon: 'Simón dice', siguiente: 'El siguiente número', corre: 'Corre o muere', blackjack: 'Blackjack exprés', mayormenor: 'Mayor o menor'}).forEach(([k, n]) => { if (typeof GAMES !== 'undefined' && GAMES[k]) GAMES[k].name = n; });
 
 // ================= reliquias v2: Casino del Círculo, Elixir del fundador y Caja fuerte =================
 // Cada jugador hace Ojo de Águila, Casino y Elixir en un orden distinto (repartido por turnos);
@@ -6724,7 +6732,7 @@ function rqInit(S){ const C = S.club; if (C.rq) return C.rq;
     const C = S.club; const base = {id: C.nid++, ty, gate: true, cat: 'Reliquia', ic: RQ[ty].ic, xp: RACE.gate, tries: 0, at: NOW(), st: 'active', apt: null};
     if (ty === 'rcas') return Object.assign(base, {need: 'rqcas', chips: RQ_START, inside: false, failMin: 3, t: 'Reliquia: El Casino del Círculo', d: `Busca el casino y escribe su código para sentarte. Empiezas con ${RQ_START} fichas: llega a ${RQ_GOAL} jugando en la ruleta o en Mayor o menor. Si te quedas sin fichas, la banca gana y esperas 3 minutos.`});
     if (ty === 'coctel'){ const rec = rqRecipe(); rqInit(S).sec[pid] = rec; return Object.assign(base, {need: 'rqbar', inside: false, failMin: 3, rtxt: rec.txt, t: 'Reliquia: El elixir del fundador', d: 'Busca la barra del fundador y escribe su código. Descifra la receta, elige las tres botellas, sírvelas sin pasarte y agita la coctelera. Si el Ojo lo rechaza, esperas 3 minutos y te llega otra receta.'}); }
-    return Object.assign(base, {need: 'rqsafe', failMin: 2, t: 'Reliquia: La caja fuerte', d: 'La última puerta. La combinación son tus tres cifras de las reliquias, en este orden: Ojo de Águila, Casino y Elixir. Las tienes guardadas en «Para ti».'}); }; }
+    return Object.assign(base, {need: 'rqsafe', failMin: 2, t: 'Reliquia: La caja fuerte', d: 'La última puerta. La combinación está formada por tus tres cifras de las reliquias, en este orden: Ojo de Águila, Casino y Elixir. Las tienes guardadas en «Para ti».'}); }; }
 { const _mkQ = mkMission; mkMission = function(S, pid, ty, gate){ if (S.club && S.club.race && ['rcas', 'coctel', 'caja'].includes(ty)) return raceMk(S, pid, ty, gate); return _mkQ(S, pid, ty, gate); }; }
 
 // al superar una de las tres primeras reliquias, la cifra para la caja
@@ -6783,7 +6791,8 @@ const RQ_BOT = [
 ];
 function rqRecipe(){ const need = shuffle(RQ_BOT).slice(0, 3); const rest = RQ_BOT.filter(b => !need.includes(b));
   const twin = rest.filter(b => need.some(n => n.g === b.g)); const forbid = pick(twin.length ? twin : rest);
-  const c = need.map(b => pick(b.c)); const txt = `Mi elixir lleva ${c[0]}, ${c[1]} y ${c[2]}. Y ni una gota de ${pick(forbid.c)}.`;
+  const c = need.map(b => pick(b.c)); const fcs = forbid.c.filter(x => !/^unas /.test(x)); const fc = pick(fcs.length ? fcs : forbid.c); const de = x => /^el /.test(x) ? 'del ' + x.slice(3) : 'de ' + x;
+  const txt = `Mi elixir lleva ${c[0]}, ${c[1]} y ${c[2]}. Y ni una gota ${de(fc)}.`;
   return {need: need.map(b => b.id), forbid: forbid.id, txt}; }
 
 // ---------- acciones del móvil ----------
@@ -6796,7 +6805,7 @@ function rqRecipe(){ const need = shuffle(RQ_BOT).slice(0, 3); const rest = RQ_B
         if (!k) return deny('Ese código no abre ninguna sala');
         if (!x || x.st !== 'active' || x.ty !== k) return deny(`🔒 Acceso denegado. ${RQ[k].n} solo está abierto para quien tiene esa reliquia desbloqueada`);
         if (!gateOpen(S, m)) return deny(`🔒 Todavía no: te faltan ${gateReq(S, m) - m.xp} XP para esta reliquia`);
-        x.inside = true; flash(S, pid, k === 'rcas' ? '🎰 Bienvenido al Casino del Círculo. Elige mesa' : '🍸 La barra es tuya. Lee la receta y elige las botellas'); return true; }
+        x.inside = true; flash(S, pid, k === 'rcas' ? '🎰 Te damos la bienvenida al Casino del Círculo. Elige mesa' : '🍸 La barra es tuya. Lee la receta y elige las botellas'); return true; }
       case 'rqsit': { if (!x || x.need !== 'rqcas' || !x.inside) return false; const ti = +a.mesa; if (![0, 1].includes(ti)) return false; if (R.t.some(T => T.bets[pid] && T.bets[pid].win == null)) return deny('Espera a que termine tu apuesta'); R.seat[pid] = ti; return true; }
       case 'rqbet': { if (!x || x.need !== 'rqcas') return false; const ti = R.seat[pid]; const T = R.t[ti]; if (!T || T.st !== 'bet') return deny('Ahora no se aceptan apuestas');
         if (T.bets[pid]) return deny('Ya has apostado en esta mano'); const amt = Math.max(1, Math.min(x.chips, Math.floor(+a.n || 1)));
