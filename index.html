@@ -1553,6 +1553,11 @@ body.v-ph .rk-mini{font-size:13.5px!important}
 .rrows:has(.rrow:nth-child(11)){gap:.35vh}.rrows:has(.rrow:nth-child(11)) .rrow{padding:.15vw 1vw .15vw .3vw;font-size:1.1vw}.rrows:has(.rrow:nth-child(11)) .rrow .av{width:2vw;height:2vw;font-size:1vw}
 .rrows:has(.rrow:nth-child(11)) .rrow .pl{font-size:1.4vw}
 .vino-r.big.fix{bottom:3vh;font-size:2vw;padding:1vh 2vw}
+.dword.imp{background:#3a0f19;border:1px solid #b2465c;color:#fbe9ec;display:flex;flex-direction:column;align-items:center;gap:4px}.dword.imp b{font-size:26px}.dword.imp small{font-size:14px;opacity:.85}
+.imp-opts{display:flex;flex-wrap:wrap;gap:1vw;justify-content:center}.imp-opts span{font-size:2vw;padding:1vh 1.6vw;border-radius:999px;background:var(--coal2);border:1px solid var(--line)}
+.gq .spk .sp .av.md{width:4.6vh;height:4.6vh}
+.portero .track:has(.lane:nth-child(9)){gap:.35vh}.portero .track:has(.lane:nth-child(9)) .lane{height:3.4vh}.portero .track:has(.lane:nth-child(9)) .lane .av{width:3vh;height:3vh;font-size:1.6vh}
+.portero .door{padding:1vh 3vw}
 </style></head><body><div id="app"></div><div id="toast"></div>
 <script>
 // =====================================================================
@@ -7475,6 +7480,66 @@ if (typeof document !== 'undefined' && document.addEventListener) document.addEv
   }); }
 
 // ===================================================================================
+// 🤫 EL IMPOSTOR: todos saben la temática menos uno. Pistas en voz alta, votación y,
+// si lo pillan, una última oportunidad: adivinar la temática.
+// ===================================================================================
+const IMP_TEMAS = ['La playa', 'Navidad', 'Una boda', 'El gimnasio', 'Un aeropuerto', 'La Feria de Abril', 'Un hospital', 'El colegio', 'Una discoteca', 'Un supermercado', 'Las fiestas del pueblo', 'Un crucero',
+  'El fútbol', 'Ikea', 'Una despedida de soltero', 'Un concierto', 'La nieve', 'Un camping', 'La autoescuela', 'Una peluquería', 'El dentista', 'Un parque de atracciones', 'La Nochevieja', 'Un restaurante chino', 'El metro', 'Una piscina', 'Halloween', 'Un museo'];
+def('impostor', {name: 'El Impostor', cat: 'Social', icon: '🤫', desc: 'Todos sabéis la temática menos uno. Pistas en voz alta… y a cazarlo.', min: 4,
+  rules: ['Tu móvil te dice la temática. Uno de vosotros es el impostor: no la sabe.', 'Por turnos, cada uno dice EN VOZ ALTA una palabra sobre la temática. El impostor tendrá que disimular.', 'Votad quién es el impostor. Si lo pilláis, aún puede salvarse adivinando la temática.'], ri: ['🤫', '🗣️', '🕵️'], ctl: 'Hablar y votar',
+  init(S){ const T = shuffle(IMP_TEMAS); const ps = pidsAll(S); const R = [0, 1].map(i => { const imp = pick(ps); let order = shuffle(ps); if (order[0] === imp) order.push(order.shift()); const opts = shuffle([T[i], ...shuffle(T.slice(2).filter(x => x !== T[i])).slice(0, 3)]); return {tema: T[i], imp, order, opts}; });
+    return {R, r: 0, n: R.length, ci: 0, said: {}, vote: {}, ready: {}, st: 'wait', res: []}; },
+  start(S, g, v){ this.look(g, v); },
+  look(g, v){ g.st = 'look'; g.t0 = v; g.t1 = v + 9000; g.ci = 0; g.said = {}; g.vote = {}; g.ready = {}; g.guess = null; },
+  turn(g, v){ g.st = 'clue'; g.t0 = v; g.t1 = v + 9000; },
+  step(S, g, v){ const R = g.R[g.r];
+    if (g.st === 'look' && v >= g.t1){ this.turn(g, v); return false; }
+    if (g.st === 'clue' && (v >= g.t1 || g.said[R.order[g.ci]])){ g.ci++; if (g.ci >= R.order.length){ g.st = 'debate'; g.t0 = v; g.t1 = v + 30000; } else this.turn(g, v); return false; }
+    if (g.st === 'debate' && (v >= g.t1 || (v - g.t0 > 6000 && Object.keys(g.ready).length >= Math.ceil(pidsOn(S).length / 2)))){ g.st = 'vote'; g.t0 = v; g.t1 = v + 25000; return false; }
+    if (g.st === 'vote' && (v >= g.t1 || (v - g.t0 > 2000 && allIn(S, g.vote)))){ const c = {}; Object.values(g.vote).forEach(t => c[t] = (c[t] || 0) + 1); const m = Math.max(0, ...Object.values(c)); const top = Object.keys(c).filter(k => c[k] === m);
+      g.cnt = c; g.caught = top.length === 1 && top[0] === R.imp; if (g.caught){ g.st = 'guess'; g.t0 = v; g.t1 = v + 15000; } else this.rev(S, g, v); return false; }
+    if (g.st === 'guess' && (v >= g.t1 || g.guess != null)){ this.rev(S, g, v); return false; }
+    if (g.st === 'rev' && v >= g.t1){ g.r++; if (g.r >= g.n) return true; this.look(g, v); } return false; },
+  rev(S, g, v){ const R = g.R[g.r]; g.saved = g.caught && g.guess != null && R.opts[g.guess] === R.tema; g.st = 'rev'; g.t0 = v; g.t1 = v + 9000; g.res.push({imp: R.imp, caught: g.caught, saved: g.saved, vote: Object.assign({}, g.vote)}); },
+  act(S, g, pid, a){ const R = g.R[g.r];
+    if (a.a === 'said' && g.st === 'clue' && R.order[g.ci] === pid){ g.said[pid] = 1; return true; }
+    if (a.a === 'ready' && g.st === 'debate'){ g.ready[pid] = 1; return true; }
+    if (a.a === 'vote' && g.st === 'vote' && a.pid !== pid && S.players[a.pid] && g.vote[pid] == null){ g.vote[pid] = a.pid; return true; }
+    if (a.a === 'tema' && g.st === 'guess' && pid === R.imp && g.guess == null && R.opts[+a.i] != null){ g.guess = +a.i; return true; } return false; },
+  result(S, g){ const raw = {}; pidsAll(S).forEach(p => raw[p] = 0); g.res.forEach(x => { if (!x.caught || x.saved) raw[x.imp] += 300; Object.entries(x.vote).forEach(([p, t]) => { if (t === x.imp && p !== x.imp) raw[p] += 120; }); }); return {raw}; },
+  pub(S, g){ const R = g.R[g.r] || {}; const rv = g.st === 'rev'; return {st: g.st, t0: g.t0, t1: g.t1, r: g.r, n: g.n, order: R.order, ci: g.ci, done: Object.keys(g.st === 'debate' ? g.ready : g.vote), cnt: rv || g.st === 'guess' ? g.cnt : null,
+    imp: rv || g.st === 'guess' ? R.imp : null, caught: rv ? g.caught : null, saved: rv ? g.saved : null, tema: rv ? R.tema : null, opts: g.st === 'guess' || rv ? R.opts : null, guess: rv ? g.guess : null}; },
+  me(S, g, pid){ const R = g.R[g.r] || {}; return {imp: pid === R.imp, tema: pid === R.imp ? null : R.tema, vote: g.vote[pid] || null, ready: !!g.ready[pid]}; },
+  tv(P, gp){ const head = `<div class="rtag">Ronda ${gp.r + 1} de ${gp.n}</div>`; const row = (hl, cnt) => `<div class="spk">${gp.order.map((pid, i) => { const p = pOf(P, pid); return `<div class="sp ${i === hl ? 'now' : ''} ${hl != null && i < hl ? 'past' : ''} ${gp.imp === pid && gp.st === 'rev' ? 'inf' : ''}">${avH(p, i === hl ? 'xl' : 'md')}<b>${esc(p.name)}</b>${cnt ? `<em>${cnt[pid] || 0}</em>` : ''}</div>`; }).join('')}</div>`;
+    if (gp.st === 'look') return `<div class="gq">${head}<div class="easel">🤫</div><h2 class="q big">Mirad la temática en el móvil</h2><p class="note">En secreto. Uno de vosotros no la sabe: es el impostor.</p>${barH(gp.t0, gp.t1)}</div>`;
+    if (gp.st === 'clue'){ const p = pOf(P, gp.order[gp.ci]); return `<div class="gq">${head}<div class="tag">Pistas · ${gp.ci + 1} de ${gp.order.length}</div><h2 class="q">🗣️ ${esc(p.name)}, di una palabra</h2>${row(gp.ci)}${barH(gp.t0, gp.t1)}</div>`; }
+    if (gp.st === 'debate') return `<div class="gq">${head}<div class="tag">Debate</div><h2 class="q big">¿Quién no tenía ni idea?</h2><p class="shout">🗣️ Acusad, defendeos</p>${row(null)}${barH(gp.t0, gp.t1)}${answeredRow(P, gp.done)}</div>`;
+    if (gp.st === 'vote') return `<div class="gq">${head}<div class="tag">Votación secreta</div><h2 class="q big">¿Quién es el impostor?</h2>${row(null)}${barH(gp.t0, gp.t1)}${answeredRow(P, gp.done)}</div>`;
+    if (gp.st === 'guess'){ const I = pOf(P, gp.imp); return `<div class="gq">${head}<div class="spot"><div class="spot-p">${avH(I, 'xl')}<b>${esc(I.name)}</b></div></div><h2 class="q">¡Pillado! Última oportunidad…</h2><p class="note">Si adivina la temática, se salva.</p><div class="imp-opts">${gp.opts.map(o => `<span>${esc(o)}</span>`).join('')}</div>${barH(gp.t0, gp.t1)}</div>`; }
+    const I = pOf(P, gp.imp); return `<div class="gq">${head}<h2 class="q big">${gp.caught ? (gp.saved ? '¡Pillado… pero se ha salvado!' : '¡Pillado!') : 'El impostor se ha salido con la suya'}</h2><p class="msg">La temática era «${esc(gp.tema)}». El impostor era <b>${esc(I.name)}</b>.${gp.caught && gp.guess != null && !gp.saved ? ` Dijo «${esc(gp.opts[gp.guess])}».` : ''}</p>${row(null, gp.cnt)}</div>`; },
+  ph(P, gp, M, me){ const card = M.imp ? `<div class="dword imp">🤫 <b>Eres el impostor</b><small>No sabes la temática. Escucha y disimula.</small></div>` : `<div class="dword">La temática: <b>${esc(M.tema)}</b></div>`;
+    if (gp.st === 'rev') return gp.imp === me.pid ? phVerdict(!gp.caught || gp.saved, gp.caught ? (gp.saved ? '¡Te pillaron, pero acertaste la temática!' : 'Te han pillado') : '¡No te han pillado!') : phVerdict(M.vote === gp.imp, 'El impostor era ' + esc(pOf(P, gp.imp).name));
+    if (gp.st === 'look') return `${card}<p class="pnote center">Que no te vean la pantalla.</p>`;
+    if (gp.st === 'clue'){ const sp = gp.order[gp.ci]; if (sp === me.pid) return `${card}<div class="lookbig"><span>🗣️</span><b>¡Te toca!</b><small>Di UNA palabra en voz alta.</small></div>${gbtn({a: 'said'}, '<span>Ya la he dicho</span>', 'ob', 'style="--oc:#2f7a55"')}`;
+      return `${card}<div class="lookbig full"><span>👂</span><b>Escucha a ${esc(pOf(P, sp).name)}</b></div>`; }
+    if (gp.st === 'debate') return `${card}${M.ready ? waitPh('Listo para votar') : gbtn({a: 'ready'}, '<span>Ya sé quién es: a votar</span>', 'ob', 'style="--oc:#7d1820"')}`;
+    if (gp.st === 'vote'){ if (M.vote) return waitPh('Voto enviado'); return `<p class="pq">¿Quién es el impostor?</p><div class="pgrid">${P.players.filter(p => p.pid !== me.pid).map(p => gbtn({a: 'vote', pid: p.pid}, avH(p, 'lg') + `<b>${esc(p.name)}</b>`, 'pp')).join('')}</div>`; }
+    if (gp.st === 'guess'){ if (gp.imp !== me.pid) return waitPh('¡Pillado!', esc(pOf(P, gp.imp).name) + ' intenta adivinar la temática'); return `<div class="hotme">¡TE HAN PILLADO!<small>Adivina la temática y te salvas</small></div><div class="pbtns">${gp.opts.map((o, i) => gbtn({a: 'tema', i}, `<span>${esc(o)}</span>`, 'ob', `style="--oc:${OPTC[i]}"`)).join('')}</div>`; }
+    return ''; },
+  bot(S, g, pid, v){ const R = g.R[g.r]; if (!R) return; if (g.st === 'clue' && R.order[g.ci] === pid && v - g.t0 > 2500) this.act(S, g, pid, {a: 'said'});
+    if (g.st === 'debate' && v - g.t0 > 4000 && Math.random() < .2) this.act(S, g, pid, {a: 'ready'});
+    if (g.st === 'vote' && v - g.t0 > 1500 + Math.random() * 6000){ const o = pidsAll(S).filter(p => p !== pid); this.act(S, g, pid, {a: 'vote', pid: Math.random() < .45 ? (R.imp !== pid ? R.imp : pick(o)) : pick(o)}); }
+    if (g.st === 'guess' && pid === R.imp && v - g.t0 > 3000) this.act(S, g, pid, {a: 'tema', i: rnd(4)}); },
+});
+// Ponle título: al final de la noche, tres fotos una por una (primero los selfies y las fotos de misiones)
+{ const T0 = GAMES.titulo; T0.init = function(S){ let L = []; try { L = (typeof FT !== 'undefined' ? FT.list : []).filter(f => f.room === S.room); } catch {}
+    const sel = shuffle(L.filter(f => /^Cara/.test(f.mt || ''))), mis = shuffle(L.filter(f => !/^Cara/.test(f.mt || ''))); const pickF = []; while (pickF.length < 3 && (sel.length || mis.length)){ if (sel.length) pickF.push(sel.shift()); if (pickF.length < 3 && mis.length) pickF.push(mis.shift()); }
+    const fotos = pickF.map(f => ({ph: f.id})); if (fotos.length < 3) shuffle(pidsAll(S)).slice(0, 3 - fotos.length).forEach(p => fotos.push({av: p}));
+    return {rounds: fotos.map(f => Object.assign(f, {q: 'Ponle título a esta foto'})), r: 0, n: fotos.length, st: 'wait', w: {}, order: [], i: 0, votes: {}, sc: {}}; }; }
+Object.assign(NIGHT_PLAN, {'Primera parada': ['probable', 'levanta', 'gaguila'], 'Segunda parada': ['caras', 'tabu', 'gcasino'], 'Tercera parada': ['impostor', 'retrato', 'portero'], 'Cuarta parada': ['anfitrion', 'mayoria', 'titulo']});
+GAMES.portero.name = 'Que no te pille el portero'; GAMES.portero.cat = 'Gran prueba';
+
+// ===================================================================================
 // 🍷 MODO VINO PARTY (modo principal): el que pierde bebe, el que gana manda beber.
 // Siempre sorbos. Sin límite: si te toca, te tocó. El anfitrión puede apagarlo (modo sin beber).
 // ===================================================================================
@@ -7555,7 +7620,7 @@ const sipWhyDo = (S, why, fn) => { const o = S.club.sipWhy; S.club.sipWhy = why;
 { const _st = GAMES.gcasino.step; GAMES.gcasino.step = function(S, g, v){ return sipWhyDo(S, 'La banca gana', () => _st.call(this, S, g, v)); }; }
 { const _st = GAMES.gbarra.step; GAMES.gbarra.step = function(S, g, v){ return sipWhyDo(S, 'Has echado veneno', () => _st.call(this, S, g, v)); }; }
 // la línea de quién bebe, para que la tele la enseñe dentro del juego
-function sipLine(S, key, pids, txt){ S.club.sipLine = {key, names: pids.map(p => S.players[p] && S.players[p].name).filter(Boolean), txt}; }
+function sipLine(S, key, pids, txt, n){ S.club.sipLine = {key, n: n || 1, names: pids.map(p => S.players[p] && S.players[p].name).filter(Boolean), txt}; }
 // ronda a ronda: quien no puntúa en esa ronda, bebe
 const SIP_ROUND = {mayoria: 'Has votado distinto a la mayoría', anfitrion: 'Has fallado la pregunta sobre Álvaro', caras: 'Tu cara no ha convencido a nadie', titulo: 'Tu título no se ha llevado ni un voto'};
 Object.keys(SIP_ROUND).forEach(k => { const G = GAMES[k]; if (!G) return; const _st = G.step;
@@ -7580,8 +7645,8 @@ Object.keys(SIP_ROUND).forEach(k => { const G = GAMES[k]; if (!G) return; const 
 { const _cmS = clubMe; clubMe = function(S, pid){ const M = _cmS(S, pid); const m = cm(S, pid); if (M && m){ M.sipEv = m.sipEv || null; M.sipDeal = (m.inbox || []).filter(i => i.k === 'sipgive').map(i => ({id: i.id, n: i.n, d: i.d})); } return M; }; }
 // tele: en la revelación de cada ronda, quién bebe; en el resultado del juego, la lista
 { const _ts = tvScreen; tvScreen = function(P, v){ let h = _ts(P, v); if (!vinoTV(P) || !P.club) return h;
-    if (P.phase === 'play' && P.gp && P.gp.st === 'rev' && (SIP_ROUND[P.game.k] || P.game.k === 'retrato') && P.club.sipLine && P.club.sipLine.key === P.game.k + ':' + P.gp.r){ const L = P.club.sipLine;
-      h += (`<div class="vwrap"><p class="vino-r big fix">🍷 ${L.names.length ? (L.names.length <= 5 ? esc(L.names.join(', ')) + (L.names.length > 1 ? ' beben' : ' bebe') + ' un sorbo' : esc(L.txt)) : '¡Esta ronda no bebe nadie!'}</p></div>`); }
+    if (P.phase === 'play' && P.gp && P.gp.st === 'rev' && (SIP_ROUND[P.game.k] || P.game.k === 'retrato') && P.club.sipLine && P.club.sipLine.key === P.game.k + ':' + (P.gp.r || 0)){ const L = P.club.sipLine;
+      h += (`<div class="vwrap"><p class="vino-r big fix">🍷 ${L.names.length ? (L.names.length <= 5 ? esc(L.names.join(', ')) + (L.names.length > 1 ? ' beben' : ' bebe') + (L.n > 1 ? ' ' + L.n + ' sorbos' : ' un sorbo') : esc(L.txt)) : '¡Esta ronda no bebe nadie!'}</p></div>`); }
     if (P.phase === 'res' && P.club.sipEnd && P.club.sipEnd.gi === P.gi){ const E = P.club.sipEnd;
       h += `<div class="vwrap"><div class="vino-end"><b>🍷 A beber</b><div>${E.names.map(x => `<span class="${x.k > 1 ? 'two' : ''}">${esc(x.n)}${x.k > 1 ? ' ×2' : ''}</span>`).join('')}</div>${E.win ? `<em>${esc(E.win)} reparte 2 sorbos</em>` : ''}</div></div>`; }
     return h; }; }
@@ -7609,6 +7674,22 @@ if (typeof phRender === 'function'){ const _prS = phRender; phRender = function(
 { const _mdS = misDone; misDone = function(S, pid, mis, extra){ return sipWhyDo(S, S.players[pid] ? `${S.players[pid].name} te ha adivinado` : '', () => _mdS(S, pid, mis, extra)); }; }
 // con mucha gente, los avisos generales solo para lo que es de todos (brindis, bingo); lo personal va a pantalla completa en el móvil de cada uno
 { const _saP = sipAnn; sipAnn = function(S, title, lines){ if (!/Brindis|BINGO|Bingo/.test(title)) return; return _saP(S, title, lines); }; }
+// ---------- Ponle título: el título sin votos bebe ----------
+{ const G = GAMES.titulo; const _st = G.step; G.step = function(S, g, v){ const was = g.st, r0 = g.r; const r = _st.call(this, S, g, v);
+    if (vinoOn(S) && was === 'vote' && g.st === 'rev'){ const got = Object.values(g.votes || {}); const who = (g.order || []).filter(p => !got.includes(p) && S.players[p]); if (who.length < (g.order || []).length){ sipWhyDo(S, SIP_ROUND.titulo, () => who.forEach(p => sipGive(S, p, 1))); sipLine(S, 'titulo:' + r0, who, 'Títulos sin votos, un sorbo'); } } return r; }; }
+// ---------- El Impostor: si lo pillan bebe 2; si se escapa, beben los que votaron mal y él reparte 3 ----------
+SIP_ROUND.impostor = 1;
+{ const G = GAMES.impostor; const _rv = G.rev; G.rev = function(S, g, v){ _rv.call(this, S, g, v); if (!vinoOn(S)) return; const x = g.res[g.res.length - 1]; const imp = x.imp;
+    if (x.caught && !x.saved){ sipWhyDo(S, 'Te han pillado: eras el impostor', () => sipGive(S, imp, 2)); sipLine(S, 'impostor:' + g.r, [imp], '', 2); }
+    else { const bad = Object.entries(x.vote).filter(([p, t]) => t !== imp && p !== imp).map(([p]) => p); sipWhyDo(S, 'Votaste mal: el impostor se ha escapado', () => bad.forEach(p => sipGive(S, p, 1))); sipDeal(S, imp, 3, 'Te has salido con la tuya: reparte 3 sorbos.'); sipLine(S, 'impostor:' + g.r, bad, 'Los que votaron mal, un sorbo'); } }; }
+// ---------- El portero: a quien pilla, bebe (al final, para no cortar el juego) ----------
+SIP_ROUND.portero = 1;
+{ const G = GAMES.portero; const _st = G.step; G.step = function(S, g, v){ const was = g.st; const r = _st.call(this, S, g, v);
+    if (vinoOn(S) && was === 'q' && g.st === 'rev'){ const who = Object.keys(g.caught || {}).filter(p => g.caught[p] > 0 && S.players[p]); sipWhyDo(S, 'Te ha pillado el portero', () => who.forEach(p => sipGive(S, p, g.caught[p] >= 3 ? 2 : 1))); sipLine(S, 'portero:' + (g.r || 0), who, 'Los pillados por el portero, a beber'); } return r; }; }
+// el aviso del móvil se cierra solo si el juego pasa a la siguiente pregunta (para no tapar la ronda)
+{ const _sot = sipOverlayTick; sipOverlayTick = function(){ const P = PH.pub; const gp = P && P.phase === 'play' && P.gp; const key = gp ? (gp.r ?? gp.gi ?? '') + ':' + gp.st : '';
+    const el = $('#sipov'); if (el && el.classList.contains('on') && SIPO.shown && SIPO.shown[0] === 'd' && SIPO.gk && key && key !== SIPO.gk && gp.st !== 'rev'){ SIPO.seen = SIPO.cur; el.classList.remove('on'); el.innerHTML = ''; SIPO.shown = null; }
+    const before = SIPO.shown; _sot(); if (SIPO.shown && SIPO.shown !== before) SIPO.gk = key; }; }
 
 // =====================================================================
 // PULIDO VISUAL: icono de vino, plurales, clasificación a dos columnas,
