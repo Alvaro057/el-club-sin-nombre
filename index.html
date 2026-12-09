@@ -8224,7 +8224,7 @@ const EASY = ['brindis', 'pregunta', 'fcon', 'fcon', 'adivina'];
 // 7. rescate: quien lleva medio bloque sin completar nada recibe un encargo facilísimo
 { const _mdR = misDone; misDone = function(S, pid, mis, extra){ const m = cm(S, pid); if (m) m.lastDoneAt = vnowC(S); return _mdR(S, pid, mis, extra); }; }
 { const _ctR = clubTick; clubTick = function(S){ const ch = _ctR(S); const C = S.club; if (!C || !C.race || !C.v || C.v.k !== 'ops' || S.pause) return ch; const V = C.v; const v = vnowC(S); if (v - V.t0 < 6 * 60000 || V.rescued) return ch; V.rescued = true;
-    const on = pidsOn(S); memberIds(S).forEach(p => { const m = cm(S, p); if (!S.players[p] || !on.includes(p) || (m.side && m.side.cat === 'Rescate') || (m.lastDoneAt || 0) >= V.t0) return; const x = raceMk(S, p, 'brindis', false); if (!x) return;
+    const on = pidsOn(S); memberIds(S).forEach(p => { const m = cm(S, p); if (!S.players[p] || !on.includes(p) || (m.side && m.side.cat === 'Rescate') || (m.lastDoneAt || 0) >= V.t0) return; m._noReto = true; let x; try { x = raceMk(S, p, 'brindis', false); } finally { m._noReto = false; } if (!x || !x.tg) return;
       Object.assign(x, {t: 'Rescate del Ojo', ic: '🛟', cat: 'Rescate', xp: 150, d: `El Ojo te echa un cable: brinda con ${S.players[x.tg].name} ahora mismo. Cuando lo hayáis hecho, pulsa «Brindamos» y que lo confirme.`}); m.side = x; flash(S, p, '🛟 El Ojo te manda un encargo fácil', true); });
     return ch; }; }
 
@@ -8287,8 +8287,8 @@ const RETOS_YO = [
   ['🍷', 'El sumiller', 'Describe tu bebida a alguien como un experto pedante durante 20 segundos sin reírte.'],
   ['🎉', 'El animador', 'Consigue que al menos 4 personas griten «¡Por el club!» a la vez.']];
 const ACENTOS = ['argentino', 'andaluz', 'francés', 'mexicano', 'gallego', 'italiano', 'de pijo de Madrid'];
-{ const _rmT = raceMk; raceMk = function(S, pid, ty, gate){ const m = cm(S, pid); const pN = S.club && S.club.race ? paradaN(S) : 0; const p = pN <= 1 ? .18 : .08;
-    if (!gate && ty !== 'brindis' && (m.retos || 0) < 2 && Math.random() < p){ const x = _rmT(S, pid, 'fcon', gate); if (x){ m.retos = (m.retos || 0) + 1; m.retoUsed ||= []; const R = pick(RETOS_YO.filter(r => !m.retoUsed.includes(r[1]))) || pick(RETOS_YO); m.retoUsed.push(R[1]);
+{ const _rmT = raceMk; raceMk = function(S, pid, ty, gate){ const m = cm(S, pid); const pN = S.club && S.club.race ? paradaN(S) : 0; const p = pN <= 1 ? .30 : .19;
+    if (!gate && !m._noReto && (ty !== 'brindis' || (m.node || 0) > 0) && (m.retos || 0) < 3 && Math.random() < p){ const x = _rmT(S, pid, 'fcon', gate); if (x){ m.retos = (m.retos || 0) + 1; m.retoUsed ||= []; const R = pick(RETOS_YO.filter(r => !m.retoUsed.includes(r[1]))) || pick(RETOS_YO); m.retoUsed.push(R[1]);
         delete x.tg; return Object.assign(x, {need: 'reto', ic: R[0], cat: 'Reto', xp: 150, t: R[1], d: R[2].replace('ACENTO', pick(ACENTOS)) + ' Cuando lo hayas hecho, márcalo como cumplido.'}); } }
     return _rmT(S, pid, ty, gate); }; }
 { const _caT = clubAct; clubAct = function(S, pid, a){ if (a && a.a === 'retook'){ const m = cm(S, pid); const x = [activeMis(S, pid), m && m.side].find(y => y && y.id === +a.mid && y.st === 'active' && y.need === 'reto'); if (!x) return false;
