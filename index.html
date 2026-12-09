@@ -7286,14 +7286,16 @@ const QUIZ_ALVARO = [
 // Misiones cortas por la casa (12 min) → parada en la tele (minijuegos + gran prueba)
 // → ascensos en escena. Cuatro veces. Sin candados: subes de rango con la experiencia.
 // ===================================================================================
-RACE.xp.splice(0, RACE.xp.length, 0, 400, 1000, 1800, 2800);
+RACE.xp.splice(0, RACE.xp.length, 0, 400, 900, 1400, 1800);
 const F_POOL = ['pregunta', 'adivina', 'gusto', 'fcon', 'fsigilo', 'fgrupo4', 'manip0', 'manip1', 'manip2', 'manip3', 'trio'];
 buildPath = function(S, pid){ const m = cm(S, pid); m.path = []; let seq = ['brindis'], last = '';
   for (let k = 0; k < 5; k++){ let b = shuffle(F_POOL.slice()); if (b[0] === last) b.push(b.shift()); seq = seq.concat(b); last = b[b.length - 1]; }
   seq.forEach(ty => m.path.push({r: 0, ty, gate: false, st: 'locked', mis: null})); m.node = -1; nextNode(S, pid); };
 // subir de rango: solo con la experiencia. El anuncio se guarda para los ascensos en escena
+// al Círculo Interno solo llegan los 5 de arriba: así la cima nunca se llena
+const topCap = (S, pid) => { const ms = memberIds(S); if (ms.filter(p => cm(S, p).rank >= 4).length < 2) return true; if (ms.filter(p => cm(S, p).rank >= 4).length >= 5) return false; return ms.slice().sort((a, b) => cm(S, b).xp - cm(S, a).xp).slice(0, 4).includes(pid); };
 checkRank = function(S, pid){ const m = cm(S, pid); if (!m) return; const X = S.club.cfg.xp; const before = m.rank;
-  while (m.rank < 4 && m.xp >= X[m.rank + 1]) m.rank++;
+  while (m.rank < 4 && m.xp >= X[m.rank + 1] && (m.rank < 3 || topCap(S, pid))) m.rank++;
   if (m.rank > before){ const R = m.rank < 4 ? RANKS[m.rank] : {n: 'El Círculo Interno', ic: '👁️'}; feed(S, `${S.players[pid].name} asciende a ${R.n}`, R.ic); flash(S, pid, `${R.ic} ¡Has subido! Ahora eres ${R.n}. El club lo anunciará en la próxima parada.`); }
   if (typeof checkAch === 'function') checkAch(S, pid); };
 { const _pvF = pubView; pubView = function(S){ const P = _pvF(S); const C = S.club; if (C && C.race && P.race) P.race.members.forEach(x => { const m = cm(S, x.pid); x.apt = m.path.filter(n => n.st === 'done').length; x.tot = 0; x.gate = false; x.open = false; }); return P; }; }
@@ -8198,6 +8200,33 @@ function wrapTick(){ const M = PH.me; const c = M && M.club; const P = PH.pub; c
   const key = WRP.i + ':' + JSON.stringify(w); if (WRP.key === key) return; WRP.key = key;
   el.innerHTML = `<div class="wpc" style="--c1:${col[0]};--c2:${col[1]}"><div class="wp-dots">${cards.map((_, j) => `<i class="${j <= WRP.i ? 'on' : ''}"></i>`).join('')}</div><div class="wp-in">${h}</div><div class="wr-bg"><i></i><i></i><i></i></div></div>`; }
 if (typeof phRender === 'function'){ const _prW = phRender; phRender = function(){ const r = _prW.apply(this, arguments); try { wrapTick(); } catch (e) { console.warn(e); } return r; }; }
+
+// ===================================================================================
+// MISIONES AJUSTADAS: menos manipulaciones y tríos, fotos nuevas, más fáciles al final,
+// sin repetir pareja seguida y rescate para quien se queda atrás.
+// ===================================================================================
+// 1 y 3. el sorteo: 2 manipulaciones (de cualquiera de las 4 variantes), el retrato oficial como foto nueva
+F_POOL.splice(0, F_POOL.length, 'pregunta', 'adivina', 'gusto', 'fcon', 'fsigilo', 'fgrupo4', 'manip0', 'manip1', 'trio', 'brindis', 'fcon');
+FGRUPO.push('todos brindando, y que una de las cuatro personas sea alguien con quien aún no hayas hablado', 'brindando como en una boda de película');
+const EASY = ['brindis', 'pregunta', 'fcon', 'fcon'];
+{ const _rmM = raceMk; raceMk = function(S, pid, ty, gate){ const m = cm(S, pid); let t = ty;
+    if (!gate){ // 2. el trío sale la mitad de veces
+      if (t === 'trio' && Math.random() < .5) t = 'pregunta';
+      // 4. desde el tercer bloque de misiones, lo complicado se cambia a menudo por algo fácil
+      if (S.club && S.club.race && paradaN(S) >= 2 && ['fsigilo', 'fgrupo4', 'trio', 'manip0', 'manip1'].includes(t) && Math.random() < .6) t = pick(EASY);
+      if (/^manip[01]$/.test(t)) t = 'manip' + rnd(4);
+      if (t === 'fcon' && Math.random() < .5) t = 'fretrato'; }
+    const mk = tt => { if (tt === 'fretrato'){ const x = _rmM(S, pid, 'fcon', gate); if (x && x.tg){ x.t = 'El retrato oficial'; x.d = `Hazte una foto con ${S.players[x.tg].name} imitando los dos la pose del retrato del fundador. Seriedad absoluta.`; } return x; }
+      const x = _rmM(S, pid, tt, gate); if (x && tt === 'fsigilo') x.t = 'Paparazzi'; return x; };
+    // 5. nunca la misma persona dos veces seguidas
+    let x = mk(t); for (let i = 0; i < 4 && x && x.tg && x.tg === m.lastTg; i++){ x = mk(t); }
+    if (x && x.tg) m.lastTg = x.tg; return x; }; }
+// 7. rescate: quien lleva medio bloque sin completar nada recibe un encargo facilísimo
+{ const _mdR = misDone; misDone = function(S, pid, mis, extra){ const m = cm(S, pid); if (m) m.lastDoneAt = vnowC(S); return _mdR(S, pid, mis, extra); }; }
+{ const _ctR = clubTick; clubTick = function(S){ const ch = _ctR(S); const C = S.club; if (!C || !C.race || !C.v || C.v.k !== 'ops' || S.pause) return ch; const V = C.v; const v = vnowC(S); if (v - V.t0 < 6 * 60000 || V.rescued) return ch; V.rescued = true;
+    const on = pidsOn(S); memberIds(S).forEach(p => { const m = cm(S, p); if (!S.players[p] || !on.includes(p) || (m.side && m.side.cat === 'Rescate') || (m.lastDoneAt || 0) >= V.t0) return; const x = raceMk(S, p, 'brindis', false); if (!x) return;
+      Object.assign(x, {t: 'Rescate del Ojo', ic: '🛟', cat: 'Rescate', xp: 150, d: `El Ojo te echa un cable: brinda con ${S.players[x.tg].name} ahora mismo. Cuando lo hayáis hecho, pulsa «Brindamos» y que lo confirme.`}); m.side = x; flash(S, p, '🛟 El Ojo te manda un encargo fácil', true); });
+    return ch; }; }
 
 // ================= RELIQUIAS Y MATERIAL PARA IMPRIMIR =================
 const SITE_URL = () => location.origin + location.pathname;
