@@ -1646,6 +1646,19 @@ body.lobby-on #ojo,body.lobby-on #ojosub{display:none!important}
 .lobby.clean .lob-l{justify-content:center;gap:4vh}
 .lobby.clean .lob-r{justify-content:center;gap:4vh}
 .lobby.clean .join{margin-top:1vh}
+/* Busca tu pareja */
+.pj .q.big{font-size:4.2vw}
+.pj-cnt{font-size:2.2vw;color:var(--mute)}.pj-cnt b{font-family:var(--disp);font-size:4.4vw;color:var(--gold2);margin-right:.5vw}
+.pj-g{display:grid;grid-template-columns:repeat(4,1fr);gap:2vh 1.6vw;width:min(92vw,1500px)}
+.pj-p{display:flex;flex-direction:column;align-items:center;gap:.8vh;padding:1.6vh 1vw;border-radius:1.6vh;background:var(--coal2);border:1px solid #c9a45c66;animation:pop .5s cubic-bezier(.2,1.6,.4,1) both}
+.pj-p>.av{margin:0 -.6vw}.pj-p .av.lg{width:7vh;height:7vh;font-size:3.4vh;display:inline-flex}
+.pj-p{flex-direction:row;flex-wrap:wrap;justify-content:center}.pj-p b{flex-basis:100%;text-align:center;font-family:var(--disp);font-size:1.6vw;color:#f1e3bf}
+.pj-p.empty{border-style:dashed;border-color:#ffffff22;background:transparent;min-height:13vh;align-items:center}.pj-p.empty span{font-family:var(--disp);font-size:5vh;color:#ffffff33}
+.pj-p.first{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 0 4vh #c9a45c55}
+.pj-p.lost{opacity:.5;filter:grayscale(.7);border-color:#8a3446}
+.dword.pjw{display:flex;flex-direction:column;align-items:center;gap:2px}.dword.pjw small{font-size:13px;color:var(--mute);text-transform:uppercase;letter-spacing:.2em}.dword.pjw b{font-size:34px;font-family:var(--disp)}
+.pj-wait{text-align:center;color:var(--gold2);font-size:15px;margin:6px 0 10px}
+.pp.on{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}
 </style></head><body><div id="app"></div><div id="toast"></div>
 <script>
 // =====================================================================
@@ -7631,6 +7644,60 @@ Object.assign(NIGHT_PLAN, {'Primera parada': ['probable', 'levanta', 'gaguila'],
 GAMES.portero.name = 'Que no te pille el portero'; GAMES.portero.cat = 'Gran prueba';
 
 // ===================================================================================
+// 🧩 BUSCA TU PAREJA: cada móvil tiene media pareja famosa. Prohibido hablar: solo mímica.
+// Te emparejas cuando los dos os elegís en el móvil. Fallar bloquea 10 s.
+// ===================================================================================
+const PAREJAS = [
+  ['comida', 'Jamón', 'Melón'], ['comida', 'Sal', 'Pimienta'], ['comida', 'Pan', 'Tomate'], ['comida', 'Ketchup', 'Mostaza'], ['comida', 'Churros', 'Chocolate'], ['comida', 'Vino', 'Queso'],
+  ['pers', 'Mortadelo', 'Filemón'], ['pers', 'Zipi', 'Zape'], ['pers', 'Don Quijote', 'Sancho Panza'], ['pers', 'Romeo', 'Julieta'], ['pers', 'Batman', 'Robin'], ['pers', 'Caperucita', 'El lobo'], ['pers', 'Luffy', 'Zoro'],
+  ['cosa', 'Martillo', 'Clavo'], ['cosa', 'Calcetín', 'Zapato'], ['cosa', 'Cepillo de dientes', 'Pasta de dientes'], ['cosa', 'Cerradura', 'Llave'], ['cosa', 'Paraguas', 'Lluvia'],
+  ['ofi', 'Bombero', 'Fuego'], ['ofi', 'Futbolista', 'Balón'], ['ofi', 'Pirata', 'Loro'],
+  ['ani', 'Gato', 'Ratón'], ['ani', 'Perro', 'Hueso'], ['ani', 'Gallina', 'Huevo']];
+const TRIOS = [['Cerdito pequeño', 'Cerdito mediano', 'Cerdito mayor', 'Los tres cerditos'], ['Piedra', 'Papel', 'Tijera', 'Piedra, papel y tijera'], ['Melchor', 'Gaspar', 'Baltasar', 'Los Reyes Magos']];
+const PJ_LOCK = 10000, PJ_HUNT = 150000;
+function pjDeal(ps, used){ ps = shuffle(ps.slice()); const groups = []; const nT = ps.length % 2 ? 1 : 0; const nP = (ps.length - 3 * nT) / 2; const cnt = {};
+  const pool = shuffle(PAREJAS.filter(x => !used.includes(x[1]))); const chosen = [];
+  for (const x of pool){ if (chosen.length >= nP) break; if ((cnt[x[0]] || 0) >= 2) continue; cnt[x[0]] = (cnt[x[0]] || 0) + 1; chosen.push(x); }
+  for (const x of pool){ if (chosen.length >= nP) break; if (!chosen.includes(x)) chosen.push(x); }
+  chosen.forEach(x => groups.push({ps: [ps.shift(), ps.shift()], w: [x[1], x[2]], tt: `${x[1]} y ${x[0] === 'pers' ? x[2] : x[2].charAt(0).toLowerCase() + x[2].slice(1)}`}));
+  if (nT){ const T = pick(TRIOS); groups.push({ps: [ps.shift(), ps.shift(), ps.shift()], w: T.slice(0, 3), tt: T[3]}); }
+  return groups; }
+def('parejas', {name: 'Busca tu pareja', cat: 'Gran prueba', icon: '🧩', desc: 'Tienes media pareja famosa. Sin hablar, solo con mímica: encuentra a tu otra mitad.', min: 4,
+  rules: ['Tu móvil te dice qué eres: la mitad de una pareja famosa (jamón… y melón).', '¡PROHIBIDO HABLAR! Levántate y busca a tu otra mitad solo con mímica.', 'Cuando la encuentres, pulsa su cara en el móvil. Si os elegís los dos, ¡pareja! Si fallas, 10 segundos bloqueado.'], ri: ['🧩', '🤐', '👆'], ctl: 'Mímica y pulsar caras',
+  init(S){ const ps = pidsAll(S); const r1 = pjDeal(ps, []); const r2 = pjDeal(ps, r1.map(x => x.w[0])); return {R: [r1, r2], r: 0, n: 2, st: 'wait', pk: {}, lock: {}, done: [], miss: {}, res: []}; },
+  start(S, g, v){ this.look(g, v); },
+  look(g, v){ g.st = 'look'; g.t0 = v; g.t1 = v + 8000; g.pk = {}; g.lock = {}; g.done = []; g.miss = {}; },
+  grp(g, pid){ return g.R[g.r].find(x => x.ps.includes(pid)); },
+  step(S, g, v){ if (g.st === 'look' && v >= g.t1){ g.st = 'hunt'; g.t0 = v; g.t1 = v + PJ_HUNT; return false; }
+    if (g.st === 'hunt' && (v >= g.t1 || g.done.length >= g.R[g.r].length)){ g.st = 'rev'; g.t0 = v; g.t1 = v + 9000; g.res.push({r: g.r, done: g.done.slice()}); return false; }
+    if (g.st === 'rev' && v >= g.t1){ g.r++; if (g.r >= g.n) return true; this.look(g, v); } return false; },
+  act(S, g, pid, a, v){ if (g.st !== 'hunt' || a.a !== 'pick' || !S.players[a.pid] || a.pid === pid) return false; const G = this.grp(g, pid); if (!G || g.done.some(d => d.i === g.R[g.r].indexOf(G))) return false;
+    if ((g.lock[pid] || 0) > v) return false;
+    if (!G.ps.includes(a.pid)){ g.lock[pid] = v + PJ_LOCK; g.miss[pid] = (g.miss[pid] || 0) + 1; g.pk[pid] = null; this.onMiss && this.onMiss(S, g, pid); return true; }
+    g.pk[pid] = a.pid; const ok = G.ps.every(p => g.pk[p] && G.ps.includes(g.pk[p]));
+    if (ok) g.done.push({i: g.R[g.r].indexOf(G), ms: v - g.t0}); return true; },
+  result(S, g){ const raw = {}; pidsAll(S).forEach(p => raw[p] = 0); g.res.forEach(x => { x.done.forEach((d, k) => { const G = g.R[x.r][d.i]; G.ps.forEach(p => raw[p] += Math.max(60, 300 - k * 40)); }); }); return {raw}; },
+  pub(S, g){ const R = g.R[g.r] || []; const rv = g.st === 'rev'; return {st: g.st, t0: g.t0, t1: g.t1, r: g.r, n: g.n, tot: R.length,
+    done: g.done.map(d => ({ps: R[d.i].ps, tt: R[d.i].tt})), left: rv ? R.filter((G, i) => !g.done.some(d => d.i === i)).map(G => ({ps: G.ps, tt: G.tt})) : null, miss: Object.values(g.miss).reduce((a, b) => a + b, 0)}; },
+  me(S, g, pid){ const G = this.grp(g, pid) || {ps: [], w: []}; const i = G.ps.indexOf(pid); const mine = g.R[g.r] ? g.R[g.r].indexOf(G) : -1; const ok = g.done.some(d => d.i === mine);
+    return {w: G.w[i] || '', tt: ok || g.st === 'rev' ? G.tt : null, mates: ok || g.st === 'rev' ? G.ps.filter(p => p !== pid) : null, ok, pk: g.pk[pid] || null, lock: g.lock[pid] || 0}; },
+  tv(P, gp){ const head = `<div class="rtag">Ronda ${gp.r + 1} de ${gp.n}</div>`; const pr = x => `<div class="pj-p">${x.ps.map(p => avH(pOf(P, p), 'lg')).join('')}<b>${esc(x.tt)}</b></div>`;
+    if (gp.st === 'look') return `<div class="gq">${head}<div class="easel">🧩</div><h2 class="q big">Mirad en el móvil qué sois</h2><p class="note">En secreto. Sois la mitad de una pareja famosa.</p>${barH(gp.t0, gp.t1)}</div>`;
+    if (gp.st === 'hunt') return `<div class="gq pj">${head}<h2 class="q big">🤐 ¡Prohibido hablar! Solo mímica</h2><div class="pj-cnt"><b>${gp.done.length}</b> de ${gp.tot} parejas</div><div class="pj-g">${gp.done.map(pr).join('')}${Array.from({length: gp.tot - gp.done.length}, () => '<div class="pj-p empty"><span>?</span></div>').join('')}</div>${barH(gp.t0, gp.t1)}</div>`;
+    return `<div class="gq pj">${head}<h2 class="q">${gp.left && gp.left.length ? 'Se acabó el tiempo' : '¡Todas las parejas encontradas!'}</h2><div class="pj-g">${gp.done.map((x, i) => pr(x).replace('class="pj-p"', `class="pj-p ${i === 0 ? 'first' : ''}"`)).join('')}${(gp.left || []).map(x => pr(x).replace('class="pj-p"', 'class="pj-p lost"')).join('')}</div></div>`; },
+  ph(P, gp, M, me, v){ const card = `<div class="dword pjw"><small>Eres</small><b>${esc(M.w)}</b></div>`;
+    if (gp.st === 'look') return `${card}<p class="pnote center">Que no te vean la pantalla. Ahora tendrás que buscar a tu otra mitad <b>sin hablar</b>.</p>`;
+    if (gp.st === 'rev'){ const ms = (M.mates || []).map(p => esc(pOf(P, p).name)).join(' y '); return phVerdict(M.ok, M.ok ? `${esc(M.tt)} con ${ms}` : `Eras ${esc(M.w)}: te tocaba con ${ms}`); }
+    if (M.ok) return `<div class="hotme">¡PAREJA!<small>${esc(M.tt)}</small></div><p class="pnote center">Con ${(M.mates || []).map(p => esc(pOf(P, p).name)).join(' y ')}. Ayuda a los demás… sin hablar.</p>`;
+    if (M.lock && M.lock > (P.vnow || 0)) return `${card}<div class="lookbig full"><span>⛔</span><b>Esa no era tu pareja</b><small>Bloqueado unos segundos…</small></div>`;
+    const wait = M.pk ? `<p class="pj-wait">Has elegido a <b>${esc(pOf(P, M.pk).name)}</b>. Esperando a que te elija también…</p>` : '';
+    return `${card}<p class="pq center">🤐 Solo mímica. ¿Quién es tu otra mitad?</p>${wait}<div class="pgrid">${P.players.filter(p => p.pid !== me.pid && !gp.done.some(d => d.ps.includes(p.pid))).map(p => gbtn({a: 'pick', pid: p.pid}, avH(p, 'lg') + `<b>${esc(p.name)}</b>`, 'pp' + (M.pk === p.pid ? ' on' : ''))).join('')}</div>`; },
+  bot(S, g, pid, v){ if (g.st !== 'hunt' || Math.random() > .12) return; const G = this.grp(g, pid); if (!G || (g.lock[pid] || 0) > v) return; if (g.pk[pid] && G.ps.includes(g.pk[pid])) return;
+    const o = pidsAll(S).filter(p => p !== pid); this.act(S, g, pid, {a: 'pick', pid: Math.random() < .5 ? pick(G.ps.filter(p => p !== pid)) : pick(o)}, v); },
+});
+NIGHT_PLAN['Tercera parada'] = ['impostor', 'retrato', 'parejas'];
+
+// ===================================================================================
 // 🍷 MODO VINO PARTY (modo principal): el que pierde bebe, el que gana manda beber.
 // Siempre sorbos. Sin límite: si te toca, te tocó. El anfitrión puede apagarlo (modo sin beber).
 // ===================================================================================
@@ -7903,6 +7970,14 @@ function normaPicker(){ const el = $('#sipov'); const P = PH.pub; const M = PH.m
 if (typeof vzLines === 'function'){ const _vlN = vzLines; vzLines = function(){ const L = _vlN(); const add = t => { if (t && !L.includes(t)) L.push(t); };
     ['Nueva norma del club.', 'Quien la rompa, bebe.', 'Brindis del Ojo.', 'Un sorbo.', 'El Ojo elige.', 'Duelo relámpago.', 'Contra.', 'Piedra, papel o tijera, delante de todos. Quien pierda, bebe.'].forEach(add);
     NORMAS.forEach(t => add(t + '.')); BRINDIS_OJO.forEach(t => add(t + '.')); OJO_ORDEN.forEach(o => add(o.t)); return L; }; }
+// ---------- Busca tu pareja: fallar = sorbo; al acabar la ronda, los que no se han encontrado (o la última pareja) beben 2; la primera reparte ----------
+SIP_ROUND.parejas = 1;
+GAMES.parejas.onMiss = function(S, g, pid){ if (vinoOn(S)) sipWhyDo(S, 'Esa no era tu pareja', () => sipGive(S, pid, 1)); };
+{ const G = GAMES.parejas; const _st = G.step; G.step = function(S, g, v){ const was = g.st, r0 = g.r; const res = _st.call(this, S, g, v);
+    if (vinoOn(S) && was === 'hunt' && g.st === 'rev'){ const R = g.R[r0]; const left = R.filter((x, i) => !g.done.some(d => d.i === i)).flatMap(x => x.ps); let L = left, why = 'No has encontrado a tu pareja';
+      if (!left.length && g.done.length){ L = R[g.done[g.done.length - 1].i].ps; why = 'Habéis sido la última pareja'; }
+      sipWhyDo(S, why, () => L.forEach(p => sipGive(S, p, 2))); if (g.done.length && (left.length || g.done.length > 1)) R[g.done[0].i].ps.forEach(p => sipDeal(S, p, 1, 'Primera pareja en encontrarse: reparte 1 sorbo.'));
+      sipLine(S, 'parejas:' + r0, L, left.length ? 'Los que no se han encontrado, 2 sorbos' : 'La última pareja, 2 sorbos', 2); } return res; }; }
 
 // =====================================================================
 // PULIDO VISUAL: icono de vino, plurales, clasificación a dos columnas,
