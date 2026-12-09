@@ -8207,15 +8207,14 @@ if (typeof phRender === 'function'){ const _prW = phRender; phRender = function(
 // sin repetir pareja seguida y rescate para quien se queda atrás.
 // ===================================================================================
 // 1 y 3. el sorteo: 2 manipulaciones (de cualquiera de las 4 variantes), el retrato oficial como foto nueva
-F_POOL.splice(0, F_POOL.length, 'pregunta', 'adivina', 'gusto', 'fcon', 'fsigilo', 'fgrupo4', 'manip0', 'manip1', 'trio', 'brindis', 'fcon');
+F_POOL.splice(0, F_POOL.length, 'pregunta', 'adivina', 'gusto', 'fcon', 'fcon', 'fsigilo', 'fgrupo4', 'manip0', 'trio', 'brindis', 'pregunta');
 FGRUPO.push('todos brindando, y que una de las cuatro personas sea alguien con quien aún no hayas hablado', 'brindando como en una boda de película');
-const EASY = ['brindis', 'pregunta', 'fcon', 'fcon'];
+const EASY = ['brindis', 'pregunta', 'fcon', 'fcon', 'adivina'];
 { const _rmM = raceMk; raceMk = function(S, pid, ty, gate){ const m = cm(S, pid); let t = ty;
     if (!gate){ // 2. el trío sale la mitad de veces
-      if (t === 'trio' && Math.random() < .5) t = 'pregunta';
       // 4. desde el tercer bloque de misiones, lo complicado se cambia a menudo por algo fácil
       if (S.club && S.club.race && paradaN(S) >= 2 && ['fsigilo', 'fgrupo4', 'trio', 'manip0', 'manip1'].includes(t) && Math.random() < .6) t = pick(EASY);
-      if (/^manip[01]$/.test(t)) t = 'manip' + rnd(4);
+      if (/^manip\d$/.test(t)) t = 'manip' + rnd(4);
       if (t === 'fcon' && Math.random() < .5) t = 'fretrato'; }
     const mk = tt => { if (tt === 'fretrato'){ const x = _rmM(S, pid, 'fcon', gate); if (x && x.tg){ x.t = 'El retrato oficial'; x.d = `Hazte una foto con ${S.players[x.tg].name} imitando los dos la pose del retrato del fundador. Seriedad absoluta.`; } return x; }
       const x = _rmM(S, pid, tt, gate); if (x && tt === 'fsigilo') x.t = 'Paparazzi'; return x; };
@@ -8301,6 +8300,48 @@ const RETO_ASK = {};
     return h.replace(/<\/div>$/, ui + '</div>'); }; }
 if (typeof document !== 'undefined' && document.addEventListener) document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-reto1],[data-reto0]'); if (!b) return; const id = +(b.dataset.reto1 || b.dataset.reto0);
   if (b.dataset.reto1) RETO_ASK[id] = 1; else delete RETO_ASK[id]; PH.lastHTML = ''; try { phRender(); } catch {} });
+
+// ===================================================================================
+// FOTOS CON TEMÁTICA, ALMA GEMELA INDIVIDUAL Y MÁS BRINDIS
+// ===================================================================================
+const FOTO_PAR = {
+  'Foto de cine': ['recreando el póster de una película de terror', 'como la pareja protagonista de una comedia romántica', 'recreando la escena del barco de Titanic', 'como dos agentes secretos en el cartel de una película de acción', 'como en el cartel de una película del oeste', 'como los dos sospechosos de una película de misterio'],
+  'Foto musical': ['como la portada de un disco de los 80', 'como un dúo de reguetón en pleno videoclip', 'como dos cantantes de ópera en el agudo final', 'como una boy band posando para su primer disco', 'como si estuvierais en el escenario de Eurovisión'],
+  'Foto de museo': ['imitando un cuadro famoso', 'como dos estatuas griegas', 'como en un retrato antiguo de familia: muy serios', 'como una escultura moderna que nadie entiende'],
+  'Foto deportiva': ['celebrando el gol de la final del Mundial', 'como dos boxeadores en el cara a cara antes del combate', 'en lo alto del podio de unas olimpiadas', 'como dos tenistas dándose la mano tras la final'],
+  'Foto de revista': ['como en la portada de una revista de moda', 'como si desfilarais en una pasarela', 'como influencers en su primera foto juntos', 'como la portada de una revista de cotilleos'],
+  'Foto del club': ['jurando lealtad al club con la mano en el corazón', 'como si os acabaran de nombrar socios de honor', 'como dos conspiradores planeando algo contra el fundador', 'brindando con cara de millonarios'],
+  'Foto absurda': ['como si acabarais de ver un fantasma', 'como si os hubiera tocado la lotería', 'como dos turistas perdidos en la fiesta', 'como un matrimonio celebrando sus bodas de oro', 'como si fuerais los dos últimos supervivientes de un apocalipsis zombi']};
+const FOTO_GRUPO = {
+  'Foto de grupo de cine': ['como el cartel de una película de atracos', 'como el equipo de rescate de una película de catástrofes', 'como los vengadores antes de la batalla final', 'como el cartel de una serie de abogados'],
+  'Foto de grupo clásica': ['como la foto de clase del colegio', 'como una orla de graduación', 'como una familia real saludando desde el balcón', 'como un equipo de fútbol antes de la final'],
+  'Foto de grupo musical': ['como una banda de rock en su último concierto', 'como un coro de iglesia en pleno villancico', 'como un grupo de pop de los 90'],
+  'Foto de grupo absurda': ['como una secta muy sospechosa', 'como si estuvierais en un programa de citas', 'como un grupo de turistas siguiendo al guía', 'haciendo la ola como en un estadio', 'como el jurado de un concurso de talentos', 'como una banda criminal en su foto de ficha policial'],
+  'Foto de grupo del club': ['brindando por el fundador', 'todos brindando, y que una de las cuatro personas sea alguien con quien aún no hayas hablado', 'como la junta directiva del club en una reunión secreta']};
+const PAPARAZZI = ['riéndose a carcajadas', 'bebiendo', 'bailando', 'mirando el móvil', 'en plena conversación con otra persona', 'con una pose épica sin saberlo', 'comiendo algo', 'contando una historia con las manos'];
+BRINDIS_MIS.push(
+  ['Brindis en otro idioma', n => `Brinda con ${n} diciendo «salud» en tres idiomas distintos.`],
+  ['Brindis de película', n => `Brinda con ${n} como en una película: con frase dramática incluida.`],
+  ['Brindis por el futuro', n => `Brinda con ${n} por algo que vaya a pasarle este año a cualquiera de los dos.`],
+  ['Brindis de los recuerdos', n => `Brinda con ${n} por el mejor recuerdo que tengáis juntos (o invéntalo).`],
+  ['Brindis silencioso', n => `Brinda con ${n} sin decir ni una palabra: solo con gestos.`],
+  ['Brindis a tres', n => `Brinda con ${n} y con una tercera persona que ninguno de los dos conozca bien.`],
+  ['Brindis de cumplidos', n => `Antes de brindar, dile a ${n} un cumplido sincero, y que ${n} te devuelva otro.`],
+  ['Brindis de los secretos', n => `Brinda con ${n} contándoos algo que nadie más de la fiesta sepa de vosotros.`],
+  ['Brindis de abuelos', n => `Brinda con ${n} como dos abuelos en la boda de su nieto: con discurso emocionado.`],
+  ['Brindis por los ausentes', n => `Brinda con ${n} por alguien que no ha podido venir esta noche.`],
+  ['Brindis de la suerte', n => `Brinda con ${n} cruzando los dedos y pidiendo un deseo en voz alta.`],
+  ['Brindis olímpico', n => `Brinda con ${n} como si acabarais de ganar una medalla de oro.`],
+  ['Brindis de detectives', n => `Brinda con ${n} y adivinad cada uno algo del otro antes de beber.`],
+  ['Brindis de bienvenida al club', n => `Brinda con ${n} dándole la bienvenida al club como si fuera su primer día.`],
+  ['Brindis del Ojo', n => `Brinda con ${n} levantando la copa y diciendo los dos a la vez: «El Ojo lo ve todo».`]);
+{ const _rmF = raceMk; raceMk = function(S, pid, ty, gate){ const x = _rmF(S, pid, ty, gate); if (!x || x.need === 'reto' || x.t === 'El retrato oficial') return x; const nm = p => S.players[p].name;
+    try {
+      if (x.ty === 'fcon' && x.tg){ const T = pick(Object.keys(FOTO_PAR)); x.t = T; x.d = `Hazte una foto con ${nm(x.tg)} ${pick(FOTO_PAR[T])}.`; }
+      else if (x.ty === 'fgrupo4'){ const T = pick(Object.keys(FOTO_GRUPO)); x.t = T; x.d = `Reúne al menos a 4 personas para una foto ${pick(FOTO_GRUPO[T])}.`; }
+      else if (x.ty === 'fsigilo' && x.tg){ x.t = 'Paparazzi'; x.d = `Hazle una foto a ${nm(x.tg)} ${pick(PAPARAZZI)}, sin que se dé cuenta. Si te pilla, disimula.`; }
+      else if (x.need === 'code2' && x.n === 3){ x.n = 1; x.t = 'Alma gemela'; x.d = x.d.replace('Encuentra a 3 personas que', 'Encuentra a una persona que').replace('Registra el código de encuentro de las tres.', 'Cuando la encuentres, registra su código de encuentro.'); }
+    } catch (e) { console.warn('fotos', e); } return x; }; }
 
 // ================= RELIQUIAS Y MATERIAL PARA IMPRIMIR =================
 const SITE_URL = () => location.origin + location.pathname;
