@@ -1710,6 +1710,7 @@ body.lobby-on #ojo,body.lobby-on #ojosub{display:none!important}
 .wrap{display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;padding:0!important}
 .wrap .wr-in{margin:auto 0!important}
 body.wrap-on #ojo,body.wrap-on #ojosub,body.wrap-on #normabox{display:none!important}
+.reto-ok{display:flex;flex-direction:column;gap:8px;text-align:center;padding:10px;border-radius:12px;background:#c9a45c14;border:1px solid #c9a45c55;margin-top:8px}.reto-ok p{margin:0;font-size:14px}
 </style></head><body><div id="app"></div><div id="toast"></div>
 <script>
 // =====================================================================
@@ -8227,6 +8228,36 @@ const EASY = ['brindis', 'pregunta', 'fcon', 'fcon'];
     const on = pidsOn(S); memberIds(S).forEach(p => { const m = cm(S, p); if (!S.players[p] || !on.includes(p) || (m.side && m.side.cat === 'Rescate') || (m.lastDoneAt || 0) >= V.t0) return; const x = raceMk(S, p, 'brindis', false); if (!x) return;
       Object.assign(x, {t: 'Rescate del Ojo', ic: '🛟', cat: 'Rescate', xp: 150, d: `El Ojo te echa un cable: brinda con ${S.players[x.tg].name} ahora mismo. Cuando lo hayáis hecho, pulsa «Brindamos» y que lo confirme.`}); m.side = x; flash(S, p, '🛟 El Ojo te manda un encargo fácil', true); });
     return ch; }; }
+
+// ===================================================================================
+// 💪 RETOS_YO: misiones de hacer algo delante de la gente. Sin verificador: se confirma dos veces.
+// ===================================================================================
+const RETOS_YO = [
+  ['💃', 'El bailarín', 'Baila 15 segundos delante de al menos 4 personas. Con ganas.'],
+  ['🎙️', 'El presentador', 'Presenta a alguien de la fiesta como si fuera la gran estrella de un programa de televisión. Delante de otros, claro.'],
+  ['🥂', 'El brindis épico', 'Haz un brindis de 30 segundos delante de al menos 3 personas, como si fuera una boda.'],
+  ['🗿', 'La estatua', 'Quédate inmóvil en una pose ridícula hasta que alguien se ría (mínimo 30 segundos).'],
+  ['🇬🇧', 'Speak English', 'Habla solo en inglés durante 3 minutos. Si se te escapa una palabra en español, empiezas de nuevo.'],
+  ['🗣️', 'El acento', 'Habla con acento ACENTO durante 3 minutos, con todo el que te cruces.'],
+  ['🤵', 'El mayordomo', 'Durante 3 minutos, trata de «usted» a todo el mundo y ofrécete a servir copas.'],
+  ['🙊', 'Sin decir «yo»', 'Mantén una conversación de 2 minutos con alguien sin decir «yo» ni una sola vez.'],
+  ['😂', 'El cazador de risas', 'Haz reír a 3 personas distintas. Como sea.'],
+  ['🤝', 'El relaciones públicas', 'Consigue que dos personas que apenas se conocen brinden entre ellas.'],
+  ['🎤', 'El karaoke', 'Canta el estribillo de una canción conocida delante de 3 personas hasta que alguien la adivine.']];
+const ACENTOS = ['argentino', 'andaluz', 'francés', 'mexicano', 'gallego', 'italiano', 'de pijo de Madrid'];
+{ const _rmT = raceMk; raceMk = function(S, pid, ty, gate){ const m = cm(S, pid); const pN = S.club && S.club.race ? paradaN(S) : 0; const p = pN <= 1 ? .18 : .08;
+    if (!gate && ty !== 'brindis' && (m.retos || 0) < 2 && Math.random() < p){ const x = _rmT(S, pid, 'fcon', gate); if (x){ m.retos = (m.retos || 0) + 1; m.retoUsed ||= []; const R = pick(RETOS_YO.filter(r => !m.retoUsed.includes(r[1]))) || pick(RETOS_YO); m.retoUsed.push(R[1]);
+        delete x.tg; return Object.assign(x, {need: 'reto', ic: R[0], cat: 'Reto', xp: 150, t: R[1], d: R[2].replace('ACENTO', pick(ACENTOS)) + ' Cuando lo hayas hecho, márcalo como cumplido.'}); } }
+    return _rmT(S, pid, ty, gate); }; }
+{ const _caT = clubAct; clubAct = function(S, pid, a){ if (a && a.a === 'retook'){ const m = cm(S, pid); const x = [activeMis(S, pid), m && m.side].find(y => y && y.id === +a.mid && y.st === 'active' && y.need === 'reto'); if (!x) return false;
+      feed(S, `${S.players[pid].name} ha cumplido el reto: ${x.t}`, x.ic); misDone(S, pid, x); return true; } return _caT(S, pid, a); }; }
+const RETO_ASK = {};
+{ const _mcT = misCard; misCard = function(P, me, x, side){ const h = _mcT(P, me, x, side); if (!x || x.need !== 'reto') return h;
+    const ui = RETO_ASK[x.id] ? `<div class="reto-ok"><p>¿Seguro que lo has hecho de verdad? El Ojo confía en ti.</p>${cxB({a: 'retook', mid: x.id}, 'Sí, lo he hecho', 'btn gold wide')}<button class="lnk" data-reto0="${x.id}">Todavía no</button></div>`
+      : `<button class="btn gold wide" data-reto1="${x.id}">¡Reto cumplido!</button>`;
+    return h.replace(/<\/div>$/, ui + '</div>'); }; }
+if (typeof document !== 'undefined' && document.addEventListener) document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-reto1],[data-reto0]'); if (!b) return; const id = +(b.dataset.reto1 || b.dataset.reto0);
+  if (b.dataset.reto1) RETO_ASK[id] = 1; else delete RETO_ASK[id]; PH.lastHTML = ''; try { phRender(); } catch {} });
 
 // ================= RELIQUIAS Y MATERIAL PARA IMPRIMIR =================
 const SITE_URL = () => location.origin + location.pathname;
