@@ -8350,6 +8350,14 @@ BRINDIS_MIS.push(
 { const _mdE = misDone; misDone = function(S, pid, mis, extra){ const r = _mdE(S, pid, mis, extra); try { if (mis && mis.team && mis.tg && S.players[mis.tg] && !mis.teamPaid){ mis.teamPaid = true;
       giveXP(S, mis.tg, mis.xp || RACE.apt, `Misión en equipo con ${S.players[pid].name}`); flash(S, mis.tg, `🤝 ¡Misión en equipo cumplida con ${S.players[pid].name}! +${mis.xp || RACE.apt} XP`, true);
       feed(S, `${S.players[pid].name} y ${S.players[mis.tg].name} completan una misión en equipo`, '🤝'); } } catch (e) { console.warn('equipo', e); } return r; }; }
+// ---------- repaso de misiones ----------
+// manipulaciones fuera: nada de enseñar la galería, abrazos forzados ni compartir copa; y textos sin restos antiguos
+MAN.forEach((L, i) => { MAN[i] = L.filter(w => !/última foto de su galería|abrazo de oso|a probar su bebida/.test(w[0])); });
+MAN.forEach(L => L.forEach(w => { w[1] = w[1].replace('Bailó con su cazador', 'Bailó unos segundos').replace('Brindó por su cazador', 'Brindó delante de todos').replace('Cantó con su cazador', 'Cantó una canción'); }));
+PAPARAZZI[PAPARAZZI.indexOf('bebiendo')] = 'brindando';
+{ const i = BRINDIS_MIS.findIndex(b => b[0] === 'Brindis por los ausentes'); if (i >= 0) BRINDIS_MIS[i] = ['Brindis del reencuentro', n => `Brinda con ${n} por la próxima vez que os juntéis todos.`]; }
+// menos peso de los brindis: las misiones fáciles del final ya no son brindis
+EASY.splice(0, EASY.length, 'pregunta', 'fcon', 'fcon', 'adivina');
 
 // ================= RELIQUIAS Y MATERIAL PARA IMPRIMIR =================
 const SITE_URL = () => location.origin + location.pathname;
