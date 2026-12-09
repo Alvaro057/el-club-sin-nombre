@@ -8233,17 +8233,60 @@ const EASY = ['brindis', 'pregunta', 'fcon', 'fcon'];
 // 💪 RETOS_YO: misiones de hacer algo delante de la gente. Sin verificador: se confirma dos veces.
 // ===================================================================================
 const RETOS_YO = [
+  // hacer el ridículo con estilo
   ['💃', 'El bailarín', 'Baila 15 segundos delante de al menos 4 personas. Con ganas.'],
   ['🎙️', 'El presentador', 'Presenta a alguien de la fiesta como si fuera la gran estrella de un programa de televisión. Delante de otros, claro.'],
   ['🥂', 'El brindis épico', 'Haz un brindis de 30 segundos delante de al menos 3 personas, como si fuera una boda.'],
   ['🗿', 'La estatua', 'Quédate inmóvil en una pose ridícula hasta que alguien se ría (mínimo 30 segundos).'],
+  ['🎤', 'El karaoke', 'Canta el estribillo de una canción conocida delante de 3 personas hasta que alguien la adivine.'],
+  ['🕺', 'El paso prohibido', 'Enseña a 2 personas un paso de baile inventado por ti y bailadlo los tres a la vez.'],
+  ['🎭', 'El telediario', 'Narra lo que está pasando en la fiesta durante 30 segundos como si fueras un presentador del telediario.'],
+  ['🦆', 'El documental', 'Describe a alguien de la fiesta durante 30 segundos como si fuera un animal en un documental de naturaleza.'],
+  ['👑', 'La realeza', 'Saluda a 4 personas como si fueras de la realeza: reverencia incluida.'],
+  ['🎬', 'La escena de película', 'Recrea con otra persona una escena famosa de película delante de alguien que tenga que adivinarla.'],
+  ['📣', 'El anuncio', 'Inventa y representa delante de 3 personas un anuncio de teletienda de un objeto que tengas cerca.'],
+  ['🧙', 'El adivino', 'Lee la mano a alguien y predícele su futuro con todo detalle y total seriedad.'],
+  ['🤖', 'El robot', 'Muévete y habla como un robot durante 1 minuto, delante de quien sea.'],
+  ['🐓', 'El despertador', 'Imita el animal que te diga otra persona, delante de al menos 3 personas.'],
+  ['🎻', 'La orquesta invisible', 'Toca un instrumento imaginario durante 20 segundos, con cara de virtuoso, delante de alguien.'],
+  // reglas que aguantar
   ['🇬🇧', 'Speak English', 'Habla solo en inglés durante 3 minutos. Si se te escapa una palabra en español, empiezas de nuevo.'],
   ['🗣️', 'El acento', 'Habla con acento ACENTO durante 3 minutos, con todo el que te cruces.'],
   ['🤵', 'El mayordomo', 'Durante 3 minutos, trata de «usted» a todo el mundo y ofrécete a servir copas.'],
   ['🙊', 'Sin decir «yo»', 'Mantén una conversación de 2 minutos con alguien sin decir «yo» ni una sola vez.'],
+  ['🎵', 'Todo cantado', 'Durante 2 minutos, todo lo que digas tiene que ser cantando.'],
+  ['❓', 'Solo preguntas', 'Mantén una conversación de 2 minutos respondiendo únicamente con preguntas.'],
+  ['🐢', 'A cámara lenta', 'Durante 1 minuto, haz todo a cámara lenta: andar, hablar y beber.'],
+  ['🧐', 'El poeta', 'Durante 2 minutos, todo lo que digas tiene que rimar. Si no rima, vuelta a empezar.'],
+  ['📢', 'El susurro', 'Durante 3 minutos, habla solo susurrando, aunque te pidan que hables más alto.'],
+  ['🎩', 'El caballero', 'Durante 3 minutos, cada vez que alguien diga tu nombre, haz una reverencia.'],
+  ['🔤', 'Palabras largas', 'Durante 2 minutos, no puedes usar palabras de menos de 4 letras. Suerte.'],
+  ['🤐', 'El mimo', 'Durante 2 minutos no puedes hablar: comunícate solo con gestos, aunque te pregunten.'],
+  ['👉', 'El tercera persona', 'Durante 3 minutos, habla de ti mismo en tercera persona, como si fueras un futbolista.'],
+  // sociales
   ['😂', 'El cazador de risas', 'Haz reír a 3 personas distintas. Como sea.'],
   ['🤝', 'El relaciones públicas', 'Consigue que dos personas que apenas se conocen brinden entre ellas.'],
-  ['🎤', 'El karaoke', 'Canta el estribillo de una canción conocida delante de 3 personas hasta que alguien la adivine.']];
+  ['🫶', 'Los cumplidos', 'Haz un cumplido sincero a 3 personas distintas en menos de 2 minutos.'],
+  ['📸', 'La sonrisa', 'Consigue que 4 personas sonrían a la vez para una foto imaginaria. Di «patata» al final.'],
+  ['🧩', 'El detective', 'Descubre algo de alguien que nadie más en la fiesta sepa.'],
+  ['🎂', 'El cumpleaños falso', 'Convence a 2 personas de que hoy es tu cumpleaños, hasta que te feliciten.'],
+  ['🗺️', 'El viajero', 'Cuenta a alguien con todo detalle un viaje que nunca has hecho, sin que te pille.'],
+  ['🍽️', 'El crítico', 'Haz una crítica gastronómica muy seria de algo de comer que haya en la fiesta, delante de 2 personas.'],
+  ['👋', 'El saludo secreto', 'Invéntate un saludo secreto con alguien y enseñádselo a una tercera persona.'],
+  ['🏆', 'Los premios', 'Entrega un premio inventado a alguien, con discurso incluido, delante de al menos 2 personas.'],
+  ['🎯', 'El entrevistador', 'Entrevista a alguien como si fuera famoso durante 1 minuto, con micrófono imaginario.'],
+  ['💌', 'La carta de amor', 'Recita una declaración de amor exagerada a un objeto de la fiesta delante de 2 personas.'],
+  ['🧑‍🍳', 'El chef', 'Explica a alguien tu receta estrella como si fuera un programa de cocina, con gestos.'],
+  ['🕵️', 'El espía', 'Sigue a alguien durante 1 minuto sin que se dé cuenta. Si te pilla, empieza con otra persona.'],
+  ['🥸', 'El imitador', 'Imita a alguien de la fiesta delante de otros hasta que adivinen quién es.'],
+  ['🎲', 'El juego de manos', 'Enseña a alguien un truco, un juego de manos o un chiste que no conociera.'],
+  ['🌟', 'El fan', 'Pide un autógrafo a alguien de la fiesta como si fuera tu ídolo. Con nervios incluidos.'],
+  ['📖', 'El cuentacuentos', 'Cuenta a 2 personas una historia inventada en la que salgan los dos.'],
+  // con el club
+  ['👁️', 'El devoto', 'Explica a alguien por qué el fundador del club es la persona más importante de la historia.'],
+  ['🗝️', 'El reclutador', 'Intenta convencer a alguien de que se una a tu «grupo secreto» dentro del club.'],
+  ['🍷', 'El sumiller', 'Describe tu bebida a alguien como un experto pedante durante 20 segundos sin reírte.'],
+  ['🎉', 'El animador', 'Consigue que al menos 4 personas griten «¡Por el club!» a la vez.']];
 const ACENTOS = ['argentino', 'andaluz', 'francés', 'mexicano', 'gallego', 'italiano', 'de pijo de Madrid'];
 { const _rmT = raceMk; raceMk = function(S, pid, ty, gate){ const m = cm(S, pid); const pN = S.club && S.club.race ? paradaN(S) : 0; const p = pN <= 1 ? .18 : .08;
     if (!gate && ty !== 'brindis' && (m.retos || 0) < 2 && Math.random() < p){ const x = _rmT(S, pid, 'fcon', gate); if (x){ m.retos = (m.retos || 0) + 1; m.retoUsed ||= []; const R = pick(RETOS_YO.filter(r => !m.retoUsed.includes(r[1]))) || pick(RETOS_YO); m.retoUsed.push(R[1]);
