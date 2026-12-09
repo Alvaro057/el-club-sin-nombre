@@ -8342,6 +8342,14 @@ BRINDIS_MIS.push(
       else if (x.ty === 'fsigilo' && x.tg){ x.t = 'Paparazzi'; x.d = `Hazle una foto a ${nm(x.tg)} ${pick(PAPARAZZI)}, sin que se dé cuenta. Si te pilla, disimula.`; }
       else if (x.need === 'code2' && x.n === 3){ x.n = 1; x.t = 'Alma gemela'; x.d = x.d.replace('Encuentra a 3 personas que', 'Encuentra a una persona que').replace('Registra el código de encuentro de las tres.', 'Cuando la encuentres, registra su código de encuentro.'); }
     } catch (e) { console.warn('fotos', e); } return x; }; }
+// ---------- fotos en equipo: la foto con otra persona es de los dos, y los dos ganan ----------
+{ const _rmE = raceMk; raceMk = function(S, pid, ty, gate){ const x = _rmE(S, pid, ty, gate); if (!x || x.need !== 'photo' || x.ty !== 'fcon' || !x.tg || !S.players[x.tg]) return x;
+    const me = S.players[pid].name, o = S.players[x.tg].name; x.team = true; x.cat = 'Misión en equipo'; x.ic = '🤝';
+    x.d += ` Es una misión en equipo: ${o} también la recibe y, cuando la subas, los dos ganáis la experiencia.`;
+    flash(S, x.tg, `🤝 Misión en equipo con ${me}: «${x.t}». Buscaos y haced la foto juntos.`, true); return x; }; }
+{ const _mdE = misDone; misDone = function(S, pid, mis, extra){ const r = _mdE(S, pid, mis, extra); try { if (mis && mis.team && mis.tg && S.players[mis.tg] && !mis.teamPaid){ mis.teamPaid = true;
+      giveXP(S, mis.tg, mis.xp || RACE.apt, `Misión en equipo con ${S.players[pid].name}`); flash(S, mis.tg, `🤝 ¡Misión en equipo cumplida con ${S.players[pid].name}! +${mis.xp || RACE.apt} XP`, true);
+      feed(S, `${S.players[pid].name} y ${S.players[mis.tg].name} completan una misión en equipo`, '🤝'); } } catch (e) { console.warn('equipo', e); } return r; }; }
 
 // ================= RELIQUIAS Y MATERIAL PARA IMPRIMIR =================
 const SITE_URL = () => location.origin + location.pathname;
