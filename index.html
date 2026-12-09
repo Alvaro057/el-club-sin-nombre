@@ -1659,6 +1659,57 @@ body.lobby-on #ojo,body.lobby-on #ojosub{display:none!important}
 .dword.pjw{display:flex;flex-direction:column;align-items:center;gap:2px}.dword.pjw small{font-size:13px;color:var(--mute);text-transform:uppercase;letter-spacing:.2em}.dword.pjw b{font-size:34px;font-family:var(--disp)}
 .pj-wait{text-align:center;color:var(--gold2);font-size:15px;margin:6px 0 10px}
 .pp.on{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}
+/* ===== El resumen de la noche (tele) ===== */
+@property --nv{syntax:'<integer>';inherits:false;initial-value:0}
+.wrap{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(ellipse at 30% 20%,var(--c2) 0,var(--c1) 55%,#050404 120%);transition:background .8s}
+.wr-bg{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.wr-bg i{position:absolute;border-radius:50%;filter:blur(2px);opacity:.35;background:radial-gradient(circle,var(--c2),transparent 70%)}
+.wr-bg i:nth-child(1){width:60vh;height:60vh;left:-10vh;bottom:-20vh;animation:wrf 9s ease-in-out infinite alternate}
+.wr-bg i:nth-child(2){width:40vh;height:40vh;right:6vw;top:-8vh;animation:wrf 7s ease-in-out infinite alternate-reverse}
+.wr-bg i:nth-child(3){width:24vh;height:24vh;right:24vw;bottom:8vh;border:2px solid #ffffff30;background:none;animation:wrf 11s linear infinite alternate}
+@keyframes wrf{to{transform:translate(6vw,-4vh) scale(1.15)}}
+.wr-dots{position:absolute;top:3vh;left:6vw;right:6vw;display:flex;gap:.6vw;z-index:2}
+.wr-dots i{flex:1;height:.6vh;border-radius:9px;background:#ffffff30;overflow:hidden;position:relative}
+.wr-dots i.done{background:#fffffff0}.wr-dots i.now::after{content:"";position:absolute;inset:0;background:#fff;transform-origin:left;animation:wrbar 6.5s linear both}
+@keyframes wrbar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.wr-in{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center;gap:2.4vh;max-width:84vw}
+.wr-in>*{animation:wrin .8s cubic-bezier(.2,1,.3,1) both}.wr-in>*:nth-child(2){animation-delay:.25s}.wr-in>*:nth-child(3){animation-delay:.6s}.wr-in>*:nth-child(4){animation-delay:1s}
+@keyframes wrin{from{opacity:0;transform:translateY(5vh) scale(.96)}to{opacity:1;transform:none}}
+.wr-k{font-family:var(--disp);font-size:4.4vh;color:#fff;opacity:.9;letter-spacing:.02em}
+.wr-num{display:flex;align-items:baseline;gap:1.4vw;line-height:.9}
+.wr-num span{font-family:var(--disp);font-weight:800;font-size:26vh;color:#fff;--nv:0;counter-reset:nv var(--nv);animation:wrcount 1.6s .5s cubic-bezier(.2,.8,.2,1) forwards;text-shadow:0 1vh 6vh #0006}
+.wr-num span::after{content:counter(nv)}
+@keyframes wrcount{to{--nv:var(--n)}}
+.wr-num em{font-style:normal;font-family:var(--disp);font-size:6vh;color:#fff;opacity:.85}
+.wr-sub{font-size:3vh;color:#ffffffd0;max-width:60vw;margin:0}
+.wr-who{display:flex;flex-direction:column;align-items:center;gap:2vh}.wr-who .av.xxl{width:30vh;height:30vh;font-size:14vh;box-shadow:0 0 0 1vh #fff,0 3vh 8vh #0008}
+.wr-who b{font-family:var(--disp);font-size:9vh;color:#fff;line-height:1}
+.wr-who.sm b{font-size:6vh}
+.wr-who.pair{flex-direction:row;gap:0}.wr-who.pair .av.xxl{width:26vh;height:26vh;margin:0 -2vh}
+.wr-tt{font-family:var(--disp);font-size:7vh;color:#fff;margin:0}
+.wr-face img{height:52vh;border:1.4vh solid #fff;border-radius:1vh;transform:rotate(-3deg);box-shadow:0 4vh 10vh #000a}
+.wr-ph{display:grid;grid-template-columns:repeat(7,1fr);gap:1.2vw;width:86vw}
+.wr-ph div{animation:wrph .7s calc(var(--j) * .18s) cubic-bezier(.2,1.4,.4,1) both}.wr-ph div:nth-child(odd){transform:rotate(-3deg)}.wr-ph div:nth-child(even){transform:rotate(2.5deg)}
+.wr-ph img{width:100%;aspect-ratio:3/4;object-fit:cover;border:.6vh solid #fff;border-radius:.6vh;box-shadow:0 1.4vh 3vh #0009}
+@keyframes wrph{from{opacity:0;transform:translateY(-30vh) rotate(-20deg)}}
+.wr-intro small{font-size:2.6vh;letter-spacing:.5em;text-transform:uppercase;color:#ffffffb0}
+.wr-intro h1{font-family:var(--disp);font-size:16vh;line-height:.95;margin:1vh 0;color:#fff}
+.wr-intro p{font-size:3vh;color:#ffffffc0;margin:0}
+.wr-seal{width:16vh;height:16vh;color:#fff;margin:0 auto 2vh}.wr-seal svg{width:100%;height:100%}
+.wr-intro{display:flex;flex-direction:column;align-items:center}
+/* ===== Tu noche (móvil) ===== */
+#wrapov{position:fixed;inset:0;z-index:9500}
+.wpc{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 30% 15%,var(--c2) 0,var(--c1) 60%,#050404 130%);overflow:hidden;color:#fff;text-align:center}
+.wp-dots{position:absolute;top:14px;left:14px;right:14px;display:flex;gap:4px;z-index:2}.wp-dots i{flex:1;height:4px;border-radius:4px;background:#ffffff40}.wp-dots i.on{background:#fff}
+.wp-in{position:relative;z-index:1;padding:30px 26px;display:flex;flex-direction:column;align-items:center;gap:6px;animation:wrin .6s cubic-bezier(.2,1,.3,1) both}
+.wp-in small{font-size:15px;letter-spacing:.08em;opacity:.85}.wp-in h1{font-family:var(--disp);font-size:46px;line-height:1;margin:8px 0}.wp-in .wpr{font-size:40px}
+.wpn{font-family:var(--disp);font-weight:800;font-size:120px;line-height:1;text-shadow:0 8px 30px #0006}
+.wp-in b{font-family:var(--disp);font-size:26px}.wp-in p{font-size:16px;opacity:.9;margin:10px 0 0;max-width:300px}
+.wp-in .btn{margin-top:22px;background:#ffffff20;color:#fff;border:1px solid #ffffff60}
+#wrapbt{position:fixed;right:12px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:950;padding:12px 16px;border-radius:999px;border:1px solid #c9a45c;background:linear-gradient(90deg,#6b3fb3,#c2364d);color:#fff;font-weight:800;font-size:15px;box-shadow:0 6px 20px #000a}
+.wrap{display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;padding:0!important}
+.wrap .wr-in{margin:auto 0!important}
+body.wrap-on #ojo,body.wrap-on #ojosub,body.wrap-on #normabox{display:none!important}
 </style></head><body><div id="app"></div><div id="toast"></div>
 <script>
 // =====================================================================
@@ -7591,7 +7642,7 @@ const IMP_TEMAS = ['La playa', 'Navidad', 'Una boda', 'El gimnasio', 'Un aeropue
   'El fútbol', 'Ikea', 'Una despedida de soltero', 'Un concierto', 'La nieve', 'Un camping', 'La autoescuela', 'Una peluquería', 'El dentista', 'Un parque de atracciones', 'La Nochevieja', 'Un restaurante chino', 'El metro', 'Una piscina', 'Halloween', 'Un museo'];
 def('impostor', {name: 'El Impostor', cat: 'Social', icon: '🤫', desc: 'Todos sabéis la temática menos uno. Pistas en voz alta… y a cazarlo.', min: 4,
   rules: ['Tu móvil te dice la temática. Uno de vosotros es el impostor: no la sabe.', 'Por turnos, cada uno dice EN VOZ ALTA una palabra sobre la temática. El impostor tendrá que disimular.', 'Votad quién es el impostor. Si lo pilláis, aún puede salvarse adivinando la temática.'], ri: ['🤫', '🗣️', '🕵️'], ctl: 'Hablar y votar',
-  init(S){ const T = shuffle(IMP_TEMAS); const ps = pidsAll(S); const R = [0, 1].map(i => { const imp = pick(ps); let order = shuffle(ps); if (order[0] === imp) order.push(order.shift()); const opts = shuffle([T[i], ...shuffle(T.slice(2).filter(x => x !== T[i])).slice(0, 3)]); return {tema: T[i], imp, order, opts}; });
+  init(S){ const T = shuffle(IMP_TEMAS); const ps = pidsAll(S); const R = [0].map(i => { const imp = pick(ps); let order = shuffle(ps); if (order[0] === imp) order.push(order.shift()); const opts = shuffle([T[i], ...shuffle(T.slice(2).filter(x => x !== T[i])).slice(0, 3)]); return {tema: T[i], imp, order, opts}; });
     return {R, r: 0, n: R.length, ci: 0, said: {}, vote: {}, ready: {}, st: 'wait', res: []}; },
   start(S, g, v){ this.look(g, v); },
   look(g, v){ g.st = 'look'; g.t0 = v; g.t1 = v + 9000; g.ci = 0; g.said = {}; g.vote = {}; g.ready = {}; g.guess = null; },
@@ -8053,6 +8104,100 @@ if (typeof vzLines === 'function'){ const _vlS = vzLines; vzLines = function(){ 
     .replace(/<div class="adm-fx">(<i><\/i>)*<\/div>/, '')
     .replace('<div class="lobby adm adm2">', '<div class="lobby adm adm2 clean">'); }; }
 if (typeof renderTV === 'function'){ const _rtL = renderTV; renderTV = function(E){ _rtL(E); try { document.body.classList.toggle('lobby-on', E.S.phase === 'lobby'); } catch {} }; }
+
+// ===================================================================================
+// EL RESUMEN DE LA NOCHE (estilo «wrapped»): antes de la ceremonia, la tele repasa la
+// noche con datos y fotos; cada móvil enseña «Tu noche». Y el vino va subiendo por paradas.
+// ===================================================================================
+const paradaN = S => { const C = S.club; if (!C || !C.dir) return 0; return C.dir.blocks.slice(0, C.dir.bi + 1).filter(b => b.k === 'conv').length; };
+const stOf = S => S.club.st || (S.club.st = {chiv: {}, prob: {}, faces: [], imp: [], pairs: [], duel: {}, ojo: {}});
+// ---------- 1. el vino va subiendo ----------
+// primera parada: solo minijuegos y norma (sin el Ojo elige, ni subir/bajar, ni duelos; un brindis)
+{ const _corW = clubOnResult; clubOnResult = function(S){ if (S.club && S.club.race && paradaN(S) <= 1 && vinoOn(S)){ const pr = S.prevRank; S.prevRank = null; const hA = annc; annc = (S2, a) => { if (a && a.ic === '👁️') return; return hA(S2, a); }; try { _corW(S); } finally { annc = hA; S.prevRank = pr; } return; } return _corW(S); }; }
+{ const _ctW = clubTick; clubTick = function(S){ const C = S.club; if (C && C.v && C.v.k === 'ops' && vinoOn(S) && paradaN(S) === 0){ C.v.duel = true; if ((C.v.brN || 0) === 0) C.v.brN = 1; else if (C.v.brN === 2) C.v.brN = 3; } return _ctW(S); }; }
+// cuarta parada: sorbos dobles
+{ const _sgW = sipGive; sipGive = function(S, pid, n, why){ const dbl = S.club && S.club._dbl; return _sgW(S, pid, dbl ? n * 2 : n, why); }; }
+{ const _nbW = nextBlock; nextBlock = function(S){ _nbW(S); const C = S.club; if (!C || !C.race || !vinoOn(S)) return; const B = C.dir.blocks[C.dir.bi]; if (B && B.k === 'conv' && paradaN(S) === 4 && !C.dblAnn){ C.dblAnn = true;
+    annc(S, {k: 'msg', ic: '🍷', h: '🍷🍷 Última ronda: sorbos dobles', p: 'Al final de cada minijuego, y cuando el Ojo elige, los sorbos cuentan doble.', say: 'Última ronda. A partir de ahora, sorbos dobles.', ms: 9000}); } }; }
+// los sorbos dobles son para los grandes momentos de la cuarta parada: el final de cada minijuego (y lo que reparte el ganador) y el Ojo elige
+{ const _corD = clubOnResult; clubOnResult = function(S){ const on = S.club && S.club.race && paradaN(S) >= 4; if (on) S.club._dbl = true; try { return _corD(S); } finally { if (on) S.club._dbl = false; } }; }
+{ const _caD = clubAct; clubAct = function(S, pid, a){ const on = a && a.a === 'sipto' && S.club && S.club.race && paradaN(S) >= 4; if (on) S.club._dbl = true; try { return _caD(S, pid, a); } finally { if (on) S.club._dbl = false; } }; }
+// ---------- estadísticas para el resumen ----------
+{ const _caW = clubAct; clubAct = function(S, pid, a){ const r = _caW(S, pid, a); try { if (r && a && a.a === 'chiva' && S.players[a.to]){ const st = stOf(S); st.chiv[a.to] = (st.chiv[a.to] || 0) + 1; } if (r && a && a.a === 'duelo'){ const D = S.club.duel; if (D){ const w = D.done === D.a ? D.b : D.a; const st = stOf(S); st.duel[w] = (st.duel[w] || 0) + 1; } } } catch {} return r; }; }
+{ const G = GAMES.probable; const _st = G.step; G.step = function(S, g, v){ const was = g.st, r0 = g.r; const res = _st.call(this, S, g, v); if (S.club && was === 'q' && g.st === 'rev'){ const c = this.cnt(g, r0); const st = stOf(S); Object.entries(c).forEach(([p, n]) => st.prob[p] = (st.prob[p] || 0) + n); } return res; }; }
+{ const G = GAMES.caras; const _st = G.step; G.step = function(S, g, v){ const was = g.st, r0 = g.r; const res = _st.call(this, S, g, v); if (S.club && was === 'q' && g.st === 'rev'){ const c = this.cnt(g, r0); const st = stOf(S); Object.entries(g.ph[r0] || {}).forEach(([p, fid]) => st.faces.push({pid: p, fid, v: c[p] || 0, q: g.rounds[r0].q})); } return res; }; }
+{ const G = GAMES.impostor; const _rv = G.rev; G.rev = function(S, g, v){ _rv.call(this, S, g, v); if (S.club){ const x = g.res[g.res.length - 1]; stOf(S).imp.push({pid: x.imp, ok: !x.caught || x.saved}); } }; }
+{ const G = GAMES.parejas; const _st = G.step; G.step = function(S, g, v){ const was = g.st, r0 = g.r; const res = _st.call(this, S, g, v); if (S.club && was === 'hunt' && g.st === 'rev' && g.done.length){ const d = g.done[0]; const R = g.R[r0][d.i]; stOf(S).pairs.push({ps: R.ps, tt: R.tt, ms: d.ms}); } return res; }; }
+const topOf = (obj, S) => { const e = Object.entries(obj || {}).filter(([p, n]) => n > 0 && S.players[p]).sort((a, b) => b[1] - a[1]); return e.length ? {pid: e[0][0], n: e[0][1]} : null; };
+// ---------- 2. el resumen en la tele ----------
+const WR_MS = 6500;
+function wrapSlides(S){ const ms = memberIds(S); const st = stOf(S); const sl = []; const sips = Object.fromEntries(ms.map(p => [p, cm(S, p).sips || 0])); const tot = Object.values(sips).reduce((a, b) => a + b, 0);
+  const misN = p => ((cm(S, p).path || []).filter(N => N.st === 'done').length); const mis = Object.fromEntries(ms.map(p => [p, misN(p)])); const totM = Object.values(mis).reduce((a, b) => a + b, 0);
+  sl.push({k: 'intro'});
+  if (vinoOn(S) && tot) sl.push({k: 'num', c: 'wine', kick: 'Entre todos, esta noche', n: tot, u: 'sorbos', sub: `Una media de ${Math.round(tot / Math.max(1, ms.length))} por cabeza. El Ojo está orgulloso.`});
+  const sd = topOf(sips, S); if (vinoOn(S) && sd) sl.push({k: 'who', c: 'ruby', kick: 'El más sediento', pid: sd.pid, n: sd.n, u: 'sorbos', sub: 'Nadie le ha visto la copa vacía.'});
+  if (totM) sl.push({k: 'num', c: 'emerald', kick: 'Misiones completadas', n: totM, u: 'misiones', sub: 'Encuentros, brindis, secretos y alguna que otra manipulación.'});
+  const tm = topOf(mis, S); if (tm && tm.n > 1) sl.push({k: 'who', c: 'emerald', kick: 'El más trabajador', pid: tm.pid, n: tm.n, u: 'misiones', sub: 'Si había algo que hacer, lo ha hecho.'});
+  const f = st.faces.slice().sort((a, b) => b.v - a.v)[0]; if (f && f.v > 0) sl.push({k: 'face', c: 'violet', kick: 'La cara de la noche', pid: f.pid, fid: f.fid, n: f.v, sub: 'Cara ' + (/^el /i.test(f.q) ? 'del ' + f.q.slice(3) : 'de ' + f.q)});
+  const pb = topOf(st.prob, S); if (pb) sl.push({k: 'who', c: 'navy', kick: 'El más señalado', pid: pb.pid, n: pb.n, u: 'votos', sub: 'En «¿Quién es más probable…?» todos pensaban en esta persona.'});
+  const ch = topOf(st.chiv, S); if (ch) sl.push({k: 'who', c: 'ruby', kick: 'El más pillado', pid: ch.pid, n: ch.n, u: ch.n === 1 ? 'norma rota' : 'normas rotas', sub: 'Las normas del club, para esta persona, eran sugerencias.'});
+  const im = st.imp.find(x => x.ok); if (im) sl.push({k: 'who', c: 'navy', kick: 'El mejor mentiroso', pid: im.pid, sub: 'Fue el impostor… y nadie lo pilló.'}); else if (st.imp[0]) sl.push({k: 'who', c: 'navy', kick: 'Cazado', pid: st.imp[0].pid, sub: 'Era el impostor. Mintió fatal.'});
+  const pr = st.pairs.slice().sort((a, b) => a.ms - b.ms)[0]; if (pr) sl.push({k: 'pair', c: 'gold', kick: 'La pareja más rápida', ps: pr.ps, tt: pr.tt, n: Math.round(pr.ms / 1000), u: 'segundos'});
+  const du = topOf(st.duel, S); if (du && du.n > 1) sl.push({k: 'who', c: 'gold', kick: 'Invicto en los duelos', pid: du.pid, n: du.n, u: 'duelos ganados', sub: 'Piedra, papel o tijera: el arte de la guerra.'});
+  let ph = []; try { ph = (typeof FT !== 'undefined' ? FT.list : []).filter(x => x.room === S.room).map(x => x.id).slice(-14); } catch {} if (ph.length >= 3) sl.push({k: 'photos', c: 'gold', kick: 'Así fue la noche', ph});
+  sl.push({k: 'outro'}); return sl; }
+function wrapMe(S, pid){ const ms = memberIds(S); const m = cm(S, pid); const st = stOf(S); const sips = ms.map(p => cm(S, p).sips || 0).sort((a, b) => b - a); const misN = p => ((cm(S, p).path || []).filter(N => N.st === 'done').length);
+  return {name: S.players[pid].name, sips: m.sips || 0, sipPos: sips.indexOf(m.sips || 0) + 1, n: ms.length, mis: misN(pid), prob: st.prob[pid] || 0, chiv: st.chiv[pid] || 0, duel: st.duel[pid] || 0, rank: RANKS[m.rank] ? RANKS[m.rank].n : '', vino: vinoOn(S),
+    face: (st.faces.filter(x => x.pid === pid).sort((a, b) => b.v - a.v)[0] || {}).v || 0}; }
+{ const _csW = cereStart; cereStart = function(S, B){ const C = S.club; if (C && C.race && !C.wrapDone){ C.wrapDone = true; const v = vnowC(S); const sl = wrapSlides(S); C.wrapMe = Object.fromEntries(memberIds(S).map(p => [p, wrapMe(S, p)]));
+      C.v = {k: 'wrap', B, t0: v, t1: v + sl.length * WR_MS + 1000, sl}; S.phase = 'club'; S.ends = C.v.t1; return; }
+    const r = _csW(S, B); try { const V = C.v; if (V && V.awards){ const st = stOf(S); const add = (ic, t, s, pid) => { if (pid && S.players[pid] && !V.awards.some(a => a.t === t)) V.awards.push({ic, t, s, pid}); };
+        const ch = topOf(st.chiv, S); if (ch) add('🚨', 'El más pillado', 'Más veces saltándose la norma', ch.pid);
+        const f = st.faces.slice().sort((a, b) => b.v - a.v)[0]; if (f && f.v) add('📸', 'La cara de la noche', 'El selfie más votado', f.pid);
+        const im = st.imp.find(x => x.ok); if (im) add('🤫', 'El impostor perfecto', 'Mintió y nadie lo pilló', im.pid);
+        const pb = topOf(st.prob, S); if (pb) add('👉', 'El más señalado', 'El favorito de «¿Quién es más probable?»', pb.pid); V.an = V.awards.length; } } catch (e) { console.warn('premios', e); } return r; }; }
+{ const _ctW2 = clubTick; clubTick = function(S){ const C = S.club; if (C && C.on && C.v && C.v.k === 'wrap' && !S.pause){ if (vnowC(S) >= C.v.t1){ cereStart(S, C.v.B); return true; } return false; } return _ctW2(S); }; }
+{ const _cpW = clubPub; clubPub = function(S){ const p = _cpW(S); const V = S.club && S.club.v; if (p && V && V.k === 'wrap') p.v = {k: 'wrap', t0: V.t0, t1: V.t1, sl: V.sl}; return p; }; }
+{ const _cmW = clubMe; clubMe = function(S, pid){ const M = _cmW(S, pid); if (M && S.club && S.club.wrapMe) M.wrapMe = S.club.wrapMe[pid] || null; return M; }; }
+const WR_COL = {wine: ['#4a0d1c', '#9b2340'], ruby: ['#3d0a14', '#c2364d'], emerald: ['#06281f', '#1f8a64'], violet: ['#1d0f33', '#6b3fb3'], navy: ['#0a1530', '#2f5fb3'], gold: ['#2a1f08', '#c9a45c']};
+function tvWrapH(P, V){ const el = Math.max(0, vnowP(P) - V.t0); const i = Math.min(V.sl.length - 1, Math.floor(el / WR_MS)); const s = V.sl[i]; const col = WR_COL[s.c] || WR_COL.gold;
+  const dots = `<div class="wr-dots">${V.sl.map((_, j) => `<i class="${j < i ? 'done' : j === i ? 'now' : ''}"></i>`).join('')}</div>`; const num = (n, u) => `<div class="wr-num" style="--n:${n}"><span></span><em>${esc(u || '')}</em></div>`;
+  const img = fid => { const rec = (typeof FT !== 'undefined' ? FT.list : []).find(f => f.id === fid); return rec ? `<img src="${ftUrl(rec)}" alt="">` : ''; };
+  let body = '';
+  if (s.k === 'intro') body = `<div class="wr-intro"><div class="wr-seal">${sealSVG()}</div><small>El club sin nombre presenta</small><h1>Tu noche<br>en el club</h1><p>Lo que ha pasado esta noche, en cifras.</p></div>`;
+  else if (s.k === 'outro') body = `<div class="wr-intro"><small>Y ahora…</small><h1>La ceremonia</h1><p>Solo uno se sentará en la silla.</p></div>`;
+  else if (s.k === 'num') body = `<div class="wr-k">${esc(s.kick)}</div>${num(s.n, s.u)}<p class="wr-sub">${esc(s.sub)}</p>`;
+  else if (s.k === 'who'){ const p = pOf(P, s.pid); body = `<div class="wr-k">${esc(s.kick)}</div><div class="wr-who">${avH(p, 'xxl')}<b>${esc(p.name)}</b></div>${s.n != null ? num(s.n, s.u) : ''}<p class="wr-sub">${esc(s.sub)}</p>`; }
+  else if (s.k === 'face'){ const p = pOf(P, s.pid); body = `<div class="wr-k">${esc(s.kick)}</div><div class="wr-face">${img(s.fid) || avH(p, 'xxl')}</div><div class="wr-who sm"><b>${esc(p.name)}</b></div><p class="wr-sub">${esc(s.sub)} · ${s.n} voto${s.n > 1 ? 's' : ''}</p>`; }
+  else if (s.k === 'pair') body = `<div class="wr-k">${esc(s.kick)}</div><div class="wr-who pair">${s.ps.map(p => avH(pOf(P, p), 'xxl')).join('')}</div><h2 class="wr-tt">${esc(s.tt)}</h2>${num(s.n, s.u)}`;
+  else if (s.k === 'photos') body = `<div class="wr-k">${esc(s.kick)}</div><div class="wr-ph">${s.ph.map((f, j) => `<div style="--j:${j}">${img(f)}</div>`).join('')}</div>`;
+  return `<div class="wrap wr-${s.k}" style="--c1:${col[0]};--c2:${col[1]}"><div class="wr-bg"><i></i><i></i><i></i></div>${dots}<div class="wr-in" data-i="${i}">${body}</div></div>`; }
+{ const _tcW = tvClub; tvClub = function(P, ...a){ const V = P.club && P.club.v; if (V && V.k === 'wrap') return tvWrapH(P, V); return _tcW(P, ...a); }; }
+// música y voz al empezar el resumen
+if (typeof renderTV === 'function'){ const _rtW = renderTV; renderTV = function(E){ _rtW(E); try { const V = E.S.club && E.S.club.v; const on = !!(V && V.k === 'wrap'); document.body.classList.toggle('wrap-on', on); if (on && !TVS.wrapOn){ TVS.wrapOn = true; MUS.ok = true; bsoLevel(.55); say('Antes de la ceremonia, repasemos la noche.'); } if (!on) TVS.wrapOn = false; } catch {} }; }
+{ const _maW = musAllowed; musAllowed = P => (P && P.club && P.club.v && P.club.v.k === 'wrap') || _maW(P); }
+if (typeof vzLines === 'function'){ const _vlW = vzLines; vzLines = function(){ const L = _vlW(); ['Antes de la ceremonia, repasemos la noche.', 'Última ronda.', 'A partir de ahora, sorbos dobles.'].forEach(t => { if (!L.includes(t)) L.push(t); }); return L; }; }
+// ---------- 5. «Tu noche» en el móvil ----------
+const WRP = {i: 0, open: false, seen: false};
+function wrapCards(w){ const c = [];
+  c.push(['gold', `<small>El club sin nombre</small><h1>Tu noche,<br>${esc(w.name)}</h1><p>Toca para seguir</p>`]);
+  if (w.vino) c.push(['wine', `<small>Esta noche has bebido</small><div class="wpn">${w.sips}</div><b>sorbos</b><p>${w.sipPos === 1 ? '¡Nadie ha bebido más que tú!' : `Puesto ${w.sipPos} de ${w.n} en la tabla de sedientos`}</p>`]);
+  c.push(['emerald', `<small>Misiones completadas</small><div class="wpn">${w.mis}</div><b>${w.mis === 1 ? 'misión' : 'misiones'}</b><p>${w.mis >= 5 ? 'Una máquina.' : w.mis >= 2 ? 'Nada mal.' : 'La próxima vez, más.'}</p>`]);
+  if (w.prob) c.push(['navy', `<small>Te han señalado</small><div class="wpn">${w.prob}</div><b>veces</b><p>en «¿Quién es más probable…?». Algo habrás hecho.</p>`]);
+  if (w.face) c.push(['violet', `<small>Tu mejor cara</small><div class="wpn">${w.face}</div><b>votos</b><p>en «Pon cara de…».</p>`]);
+  if (w.chiv) c.push(['ruby', `<small>Te han pillado saltándote la norma</small><div class="wpn">${w.chiv}</div><b>${w.chiv === 1 ? 'vez' : 'veces'}</b><p>Las normas no son lo tuyo.</p>`]);
+  if (w.duel) c.push(['gold', `<small>Duelos ganados</small><div class="wpn">${w.duel}</div><b>${w.duel === 1 ? 'duelo' : 'duelos'}</b><p>Piedra, papel o tijera: tu terreno.</p>`]);
+  c.push(['gold', `<small>Terminas la noche como</small><h1 class="wpr">${esc(w.rank)}</h1><p>Haz captura y compártelo</p><button class="btn wide" data-wrx="1">Cerrar</button>`]);
+  return c; }
+function wrapTick(){ const M = PH.me; const c = M && M.club; const P = PH.pub; const w = c && c.wrapMe; let el = $('#wrapov'), bt = $('#wrapbt');
+  if (!w){ if (el) el.remove(); if (bt) bt.remove(); return; }
+  const live = P && P.club && P.club.v && P.club.v.k === 'wrap'; if (live && typeof SIPO !== 'undefined'){ SIPO.seen = c.sips || 0; const so = $('#sipov'); if (so && SIPO.shown && SIPO.shown[0] === 'd'){ so.classList.remove('on'); so.innerHTML = ''; SIPO.shown = null; } } if (live && !WRP.seen){ WRP.seen = true; WRP.open = true; WRP.i = 0; }
+  if (!WRP.open){ if (el) el.remove(); if (!bt){ bt = document.createElement('button'); bt.id = 'wrapbt'; bt.innerHTML = '🎁 Tu noche'; bt.onclick = () => { WRP.open = true; WRP.i = 0; wrapTick(); }; document.body.appendChild(bt); } return; }
+  if (bt) bt.remove(); const cards = wrapCards(w); WRP.i = Math.min(WRP.i, cards.length - 1); const [k, h] = cards[WRP.i]; const col = WR_COL[k];
+  if (!el){ el = document.createElement('div'); el.id = 'wrapov'; document.body.appendChild(el); el.addEventListener('click', e => { if (e.target.closest('[data-wrx]')){ WRP.open = false; wrapTick(); return; } WRP.i++; if (WRP.i >= wrapCards(w).length){ WRP.open = false; } WRP.key = null; wrapTick(); }); }
+  const key = WRP.i + ':' + JSON.stringify(w); if (WRP.key === key) return; WRP.key = key;
+  el.innerHTML = `<div class="wpc" style="--c1:${col[0]};--c2:${col[1]}"><div class="wp-dots">${cards.map((_, j) => `<i class="${j <= WRP.i ? 'on' : ''}"></i>`).join('')}</div><div class="wp-in">${h}</div><div class="wr-bg"><i></i><i></i><i></i></div></div>`; }
+if (typeof phRender === 'function'){ const _prW = phRender; phRender = function(){ const r = _prW.apply(this, arguments); try { wrapTick(); } catch (e) { console.warn(e); } return r; }; }
 
 // ================= RELIQUIAS Y MATERIAL PARA IMPRIMIR =================
 const SITE_URL = () => location.origin + location.pathname;
