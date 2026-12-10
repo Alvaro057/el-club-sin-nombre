@@ -1742,6 +1742,22 @@ body.wrap-on #ojo,body.wrap-on #ojosub,body.wrap-on #normabox{display:none!impor
 #shopfab{position:fixed;right:12px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:950;padding:12px 18px;border-radius:999px;border:0;background:#c9a45c;color:#1a140c;font-weight:800;font-size:15px;box-shadow:0 6px 20px #000a}
 #shopov{background:#0b0907!important;z-index:9600}
 .shop-cat{grid-auto-rows:1fr;align-content:stretch}.shi{padding:2.4vh 1.4vw}.shi b{font-size:3.4vh}.shi small{font-size:2.1vh}
+/* ===== carteles para la casa ===== */
+.psheet.sign{padding:10mm;background:#f4ecd8}
+.sg-fr{height:100%;border:2.2mm solid #1a140c;outline:.6mm solid #b08a3e;outline-offset:-5mm;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#f8f1df,#efe3c4)}
+.sg-in{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6mm;padding:14mm;color:#1a140c;font-family:Georgia,'Times New Roman',serif}
+.sg-seal{width:48mm;height:48mm;color:#8a6a33}.sg-seal svg{width:100%;height:100%}
+.sg-k{font-family:Georgia,serif;font-size:13pt;letter-spacing:.45em;text-transform:uppercase;color:#8a6a33}
+.sg-in h1{font-size:54pt;line-height:1;margin:0;font-weight:700;color:#1a140c}
+.sg-in p{font-size:18pt;margin:0;line-height:1.35}.sg-in .sg-s{font-size:14pt;color:#4a3c28;max-width:140mm}
+.sg-in small{font-size:12pt;letter-spacing:.3em;color:#8a6a33}
+.sg-qr{width:80mm;height:80mm;background:#fff;padding:4mm;border:.6mm solid #1a140c}.sg-qr svg{width:100%;height:100%}
+.sg-code{font-size:16pt}.sg-code b{font-size:24pt;letter-spacing:.15em}
+.sg-big{font-size:60pt}
+.sg-paste{width:90mm;height:90mm;border:1mm dashed #8a6a33;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:15pt;color:#8a6a33}.sg-paste small{font-size:10pt;letter-spacing:0;margin-top:3mm}
+.sign.photo .sg-in h1{font-size:44pt}.sg-hole{width:150mm;height:150mm;border:1.4mm solid #b08a3e;outline:.5mm solid #1a140c;outline-offset:3mm;display:flex;align-items:center;justify-content:center;background:#fff8}.sg-hole span{font-size:14pt;letter-spacing:.3em;text-transform:uppercase;color:#b08a3e}
+.sg-pic{border:4mm solid #8a6a33;outline:.8mm solid #c9a45c;outline-offset:-2mm;width:140mm}.sg-pic img{display:block;width:100%}
+.props{display:grid;grid-template-columns:1fr 1fr;gap:10mm}.prop{display:flex;flex-direction:column;align-items:center;gap:3mm;border:.3mm dashed #999;padding:6mm}.prop-s{width:80mm;height:55mm;display:flex;align-items:center;justify-content:center}.prop-s svg{max-width:100%;max-height:100%}.prop small{font-size:10pt;color:#666}
 </style></head><body><div id="app"></div><div id="toast"></div>
 <script>
 // =====================================================================
@@ -8464,6 +8480,32 @@ function shopPh(){ const P = PH.pub; const M = PH.me; const sh = P && P.club && 
     if (d.shback){ if (SHP.o != null && it && it.opt && (!it.to || SHP.to)) SHP.o = null; else if (SHP.to) SHP.to = null; else SHP.k = null; shopPh(); return; }
     if (d.shbuy){ phSend({t: 'club', a: 'shop', code: SHP.code, k: SHP.k, to: SHP.to, o: SHP.o}); SHP.open = false; SHP.k = null; shopPh(); } }; }
 if (typeof phRender === 'function'){ const _prT = phRender; phRender = function(){ const r = _prT.apply(this, arguments); try { shopPh(); } catch (e) { console.warn('tienda', e); } return r; }; }
+
+// ===================================================================================
+// 🖨️ IMPRIMIBLES DE LA FIESTA (#imprimir): carteles para la casa, photocall y las 6 copias
+// ===================================================================================
+bootPrint = function(){ document.body.className = 'v-print'; const base = location.origin + location.pathname; const join = base + '#p?r=' + FIESTA_ROOM; const seal = sealSVG();
+  const sign = (cls, inner) => `<section class="psheet sign ${cls}"><div class="sg-fr"><div class="sg-in">${inner}</div></div></section>`;
+  const prop = (k, svg) => `<div class="prop"><div class="prop-s">${svg}</div><small>${k}</small></div>`;
+  const PROPS = [
+    ['Bigote', '<svg viewBox="0 0 200 70"><path d="M100 30c-10-22-40-30-62-14-14 10-18 30-34 30 18 18 52 16 70 0 12-10 18-12 26-12s14 2 26 12c18 16 52 18 70 0-16 0-20-20-34-30-22-16-52-8-62 14z" fill="#1a140c"/></svg>'],
+    ['Monóculo', '<svg viewBox="0 0 120 160"><circle cx="60" cy="55" r="44" fill="none" stroke="#b08a3e" stroke-width="10"/><circle cx="60" cy="55" r="38" fill="#ffffff22"/><path d="M60 100c0 20 10 30 30 50" fill="none" stroke="#b08a3e" stroke-width="4"/></svg>'],
+    ['Sombrero de copa', '<svg viewBox="0 0 200 170"><rect x="50" y="10" width="100" height="120" rx="6" fill="#1a140c"/><rect x="50" y="100" width="100" height="16" fill="#8a1c2c"/><ellipse cx="100" cy="134" rx="96" ry="22" fill="#1a140c"/></svg>'],
+    ['Pajarita', '<svg viewBox="0 0 200 100"><path d="M100 50L10 10v80zM100 50l90-40v80z" fill="#8a1c2c"/><rect x="86" y="36" width="28" height="28" rx="6" fill="#5e1220"/></svg>'],
+    ['Labios', '<svg viewBox="0 0 200 100"><path d="M10 50c30-40 60-40 90-24 30-16 60-16 90 24-30 40-150 40-180 0z" fill="#b3202e"/><path d="M10 50c60 8 120 8 180 0" stroke="#5e1220" stroke-width="5" fill="none"/></svg>'],
+    ['Corona del club', '<svg viewBox="0 0 200 130"><path d="M20 110L10 30l50 40 40-60 40 60 50-40-10 80z" fill="#c9a45c" stroke="#8a6a33" stroke-width="4"/><circle cx="100" cy="72" r="12" fill="#8a1c2c"/></svg>']];
+  $('#app').innerHTML = `<div class="prt-bar no-print"><b>Imprimibles de la fiesta</b><span>A4, a color, con «Gráficos de fondo» activado. Cada cartel es una página.</span><button class="btn gold" onclick="window.print()">🖨️ Imprimir</button></div>
+  ${sign('entry', `<div class="sg-seal">${seal}</div><div class="sg-k">Acceso solo para socios</div><h1>El club<br>sin nombre</h1><div class="sg-qr">${qrSvg(join)}</div><p>Escanea con el móvil para entrar</p><div class="sg-code">Código de sala: <b>${FIESTA_ROOM}</b></div><small>12 · XII · 2026</small>`)}
+  ${sign('', `<div class="sg-seal">${seal}</div><div class="sg-k">Cocina</div><h1>La Tienda<br>del Club</h1><p>Abierta durante las misiones.</p><p class="sg-s">Mira el código en la pantalla, pulsa <b>🛒 Tienda</b> en tu móvil y paga con tus fichas.</p>`)}
+  ${sign('', `<div class="sg-seal">${seal}</div><div class="sg-k">Desde 1926</div><h1>La barra<br>del fundador</h1><p>Sírvase con elegancia.</p>`)}
+  ${sign('water', `<div class="sg-big"><svg viewBox="0 0 60 80" width="60" height="80"><path d="M30 4C30 4 6 36 6 52a24 24 0 0 0 48 0C54 36 30 4 30 4z" fill="none" stroke="#8a6a33" stroke-width="4"/></svg></div><h1>El agua también<br>es elegante</h1><p>Bebe agua entre sorbo y sorbo.<br>El Ojo lo agradece.</p>`)}
+  ${sign('', `<div class="sg-seal">${seal}</div><div class="sg-k">Privado</div><h1>Despacho<br>del fundador</h1><p>Se ruega no molestar.<br>El fundador está reflexionando.</p>`)}
+  ${sign('music', `<div class="sg-big">🎵</div><div class="sg-k">La música la ponéis vosotros</div><h1>Pon tu canción</h1><div class="sg-paste">Pega aquí el QR de la Jam<br><small>Spotify → Jam → Invitar → QR</small></div><p>Escanéalo con tu móvil y añade canciones a la cola.</p>`)}
+  ${sign('photo', `<div class="sg-k">Photocall</div><h1>El club sin nombre</h1><div class="sg-hole"><span>Poneos aquí</span></div><p class="sg-s">12 · XII · 2026 · Fotos para las misiones del club</p>`)}
+  <section class="psheet"><h2 class="sh-t">Accesorios del photocall <small>Recórtalos y pégalos en un palito (de brocheta o un lápiz)</small></h2><div class="props">${PROPS.map(([k, s]) => prop(k, s)).join('')}</div></section>
+  ${sign('portrait', `<div class="sg-k">Nuestro fundador</div><div class="sg-pic"><img src="reliquia/fundador.jpg" alt=""></div><h1>El fundador</h1><p>Madrid, 1926</p>`)}
+  ${Object.keys(AG_DIFF).map(code => `<section class="psheet one"><div class="agcopy v"><img src="reliquia/copia-${code}.jpg" alt=""><div class="agc-code">${code}</div></div></section>`).join('')}
+  <section class="psheet no-print"><h2 class="sh-t">Chuleta (no imprimir)</h2><p>Las 6 copias del retrato son para el Ojo de Águila (primera parada): escóndelas por la casa antes de que llegue la gente. La buena es la <b>${AGUILA.ok}</b>. Diferencias: K4 pañuelo del bolsillo azul · M7 sin la corona del cuadro · T9 corbata verde · X5 sin el broche de la solapa · Z3 le falta un botón del chaleco.</p><p>El cartel del fundador (el original) va a la entrada, lejos de las copias.</p></section>`; };
 
 // ================= RELIQUIAS Y MATERIAL PARA IMPRIMIR =================
 const SITE_URL = () => location.origin + location.pathname;
