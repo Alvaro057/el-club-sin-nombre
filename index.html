@@ -8484,7 +8484,7 @@ if (typeof phRender === 'function'){ const _prT = phRender; phRender = function(
 // ===================================================================================
 // 🖨️ IMPRIMIBLES DE LA FIESTA (#imprimir): carteles para la casa, photocall y las 6 copias
 // ===================================================================================
-bootPrint = function(){ document.body.className = 'v-print'; const base = location.origin + location.pathname; const join = base + '#p?r=' + FIESTA_ROOM; const seal = sealSVG();
+bootPrint = async function(){ document.body.className = 'v-print'; try { await loadQR(); } catch {} const base = location.origin + location.pathname; const join = base + '#p?r=' + FIESTA_ROOM; const seal = sealSVG();
   const sign = (cls, inner) => `<section class="psheet sign ${cls}"><div class="sg-fr"><div class="sg-in">${inner}</div></div></section>`;
   const prop = (k, svg) => `<div class="prop"><div class="prop-s">${svg}</div><small>${k}</small></div>`;
   const PROPS = [
