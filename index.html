@@ -1838,6 +1838,26 @@ body.wrap-on #ojo,body.wrap-on #ojosub,body.wrap-on #normabox{display:none!impor
 .ccall.brief.rbrief:has(.rclub) h1{font-size:6.6vh;margin:0 0 1.4vh}.ccall.brief.rbrief:has(.rclub) .bigcd{font-size:9vh}.ccall.brief.rbrief:has(.rclub) .rbr>div{padding:1.6vh 1.2vw}.ccall.brief.rbrief:has(.rclub) .rclub{margin-top:1.4vh}
 .ccall.brief.rbrief:has(.rclub){justify-content:flex-start;padding-top:4vh}.ccall.brief.rbrief:has(.rclub) h1{font-size:5.8vh}.ccall.brief.rbrief:has(.rclub) .bigcd{font-size:7.5vh;line-height:1}.ccall.brief.rbrief:has(.rclub) .rbr p{font-size:1.9vh}.ccall.brief.rbrief:has(.rclub) .rclub span{font-size:1.8vh}
 .ccall:has(.callx) .bell{transform:scale(.7);margin:-2vh 0}.ccall:has(.callx) h1{font-size:8vh}.ccall:has(.callx) .bigcd{font-size:11vh;line-height:1}.ccall:has(.callx) .callx{margin-top:2vh}
+/* ===== Ojo de Águila digital ===== */
+.agx{display:flex;flex-direction:column;align-items:center;gap:1.6vh;width:100%}
+.agx-k{font-size:2vh;letter-spacing:.3em;text-transform:uppercase;color:#c9a45c}
+.agx-one{position:relative;border:.9vh solid #b8913f;box-shadow:0 2vh 5vh #000c;background:#000;line-height:0}
+.agx-one img{display:block;height:58vh;width:auto}.agx.look .agx-one img{height:60vh}
+.agx-one.sm img{height:48vh}.agx-one.sm small{position:absolute;left:0;right:0;bottom:-4vh;text-align:center;font-size:2vh;color:#bba77a;line-height:1}
+.agx-row{display:flex;gap:3vw;align-items:flex-start;justify-content:center;width:100%}
+.agx-r{flex:1;max-width:46vw;display:flex;flex-direction:column;gap:1.4vh}
+.agx-c{font-size:2.6vh;color:#f1e3bf;margin:0}
+.agx-l{display:grid;grid-template-columns:1fr 1fr;gap:.8vh 1vw}.agx-l .gcb span{margin-left:auto;font-size:1.9vh;color:#bba77a}
+.agx-cmp{display:flex;gap:2.4vw;align-items:flex-start;justify-content:center;width:100%}.agx-cmp figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:1vh}
+.agx-cmp figcaption{font-size:2.2vh;color:#e6cd92}.agx-cmp .agx-one img{height:52vh}.agx-cmp .agx-r{max-width:30vw}.agx-cmp .agx-l{grid-template-columns:1fr}
+.agx-ring{position:absolute;aspect-ratio:1;transform:translate(-50%,-50%);border:.6vh solid #ff3b5c;border-radius:50%;box-shadow:0 0 0 .3vh #0008,0 0 3vh #ff3b5c;animation:agxring 1.2s ease-out both}
+@keyframes agxring{from{opacity:0;transform:translate(-50%,-50%) scale(2.2)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+.agx-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+.agx-t{padding:0;border:3px solid #b8913f;border-radius:6px;background:#000;line-height:0;overflow:hidden;aspect-ratio:.8}
+.agx-t img{width:100%;height:100%;object-fit:cover}.agx-t.tap{outline:3px solid #fff}
+.agx-grid.locked{opacity:.35;filter:grayscale(.6)}
+.agx-pre{position:absolute;width:1px;height:1px;overflow:hidden;opacity:0}
+.agx-r .tbar{width:100%;max-width:100%;margin:0;box-sizing:border-box}
 </style></head><body><div id="app"></div><div id="toast"></div>
 <script>
 // =====================================================================
@@ -7030,7 +7050,7 @@ function tvRaceH_old(P, V){ const R = P.race; const cols = [0, 1, 2, 3, 4];
   return `<div class="race"><div class="race-h"><div><div class="rkick">La escalada</div><h1>¿Quién llegará más alto?</h1></div><div class="chub-cd"><small>${C.next ? 'Después: ' + esc(C.next) : ''}</small>${cdH(P, V.t1)}</div></div>
     ${fin}<div class="race-t">${cols.map(lane).join('<div class="rl-arrow">›</div>')}</div><div class="race-f">${((C.feed || []).slice(0, 3)).map(f => `<span><i>${f.ic}</i>${esc(f.t)}</span>`).join('')}</div></div>`; }
 function tvRaceBrief(P, V){ return `<div class="ccall brief rbrief"><div class="rkick">Las reglas de la noche</div><h1>Sube lo más alto que puedas</h1>
-  <div class="rbr"><div><b>1</b><h3>Misiones por la casa</h3><p>Tu móvil te da misiones cortas, una tras otra: conocer gente, hacer fotos, manipular, brindar. Cada una suma experiencia.</p></div><div><b>2</b><h3>Eventos en la tele</h3><p>Cuando suene la campana, todos a la tele: minijuegos y una gran prueba. Al final de cada evento, el club anuncia quién ha subido de rango.</p></div><div><b>3</b><h3>La final</h3><p>Los tres más altos de la noche se juegan la silla. Y el club tendrá mucho que decir.</p></div></div>
+  <div class="rbr"><div><b>1</b><h3>Misiones por la casa</h3><p>Tu móvil te da misiones cortas, una tras otra: conocer gente, hacer fotos, retos, brindar. Cada una suma experiencia.</p></div><div><b>2</b><h3>Eventos en la tele</h3><p>Cuando suene la campana, todos a la tele: minijuegos y una gran prueba. Al final de cada evento, el club anuncia quién ha subido de rango.</p></div><div><b>3</b><h3>La final</h3><p>Los tres más altos de la noche se juegan la silla. Y el club tendrá mucho que decir.</p></div></div>
   <p>La noche empieza en</p><div class="bigcd">${cdH(P, V.t1)}</div></div>`; }
 { const _tvR = tvClub; tvClub = function(P, v){ const C = P.club; const V = C && C.v; if (P.race && V){ if (V.k === 'ops') return tvRaceH(P, V); if (V.k === 'brief') return tvRaceBrief(P, V); } return _tvR(P, v); }; }
 // textos del móvil adaptados a la carrera
@@ -8272,7 +8292,7 @@ function wrapSlides(S){ const ms = memberIds(S); const st = stOf(S); const sl = 
   sl.push({k: 'intro'});
   if (vinoOn(S) && tot) sl.push({k: 'num', c: 'wine', kick: 'Entre todos, esta noche', n: tot, u: 'sorbos', sub: `Una media de ${Math.round(tot / Math.max(1, ms.length))} por cabeza. El Ojo está orgulloso.`});
   const sd = topOf(sips, S); if (vinoOn(S) && sd) sl.push({k: 'who', c: 'ruby', kick: 'El más sediento', pid: sd.pid, n: sd.n, u: 'sorbos', sub: 'Nadie le ha visto la copa vacía.'});
-  if (totM) sl.push({k: 'num', c: 'emerald', kick: 'Misiones completadas', n: totM, u: 'misiones', sub: 'Encuentros, brindis, secretos y alguna que otra manipulación.'});
+  if (totM) sl.push({k: 'num', c: 'emerald', kick: 'Misiones completadas', n: totM, u: 'misiones', sub: 'Encuentros, brindis, fotos y algún que otro duelo.'});
   const tm = topOf(mis, S); if (tm && tm.n > 1) sl.push({k: 'who', c: 'emerald', kick: 'El más trabajador', pid: tm.pid, n: tm.n, u: 'misiones', sub: 'Si había algo que hacer, lo ha hecho.'});
   const f = st.faces.slice().sort((a, b) => b.v - a.v)[0]; if (f && f.v > 0) sl.push({k: 'face', c: 'violet', kick: 'La cara de la noche', pid: f.pid, fid: f.fid, n: f.v, sub: 'Cara ' + (/^el /i.test(f.q) ? 'del ' + f.q.slice(3) : 'de ' + f.q)});
   const pb = topOf(st.prob, S); if (pb) sl.push({k: 'who', c: 'navy', kick: 'El más señalado', pid: pb.pid, n: pb.n, u: 'votos', sub: 'En «¿Quién es más probable…?» todos pensaban en esta persona.'});
@@ -8340,14 +8360,14 @@ if (typeof phRender === 'function'){ const _prW = phRender; phRender = function(
 // sin repetir pareja seguida y rescate para quien se queda atrás.
 // ===================================================================================
 // 1 y 3. el sorteo: 2 manipulaciones (de cualquiera de las 4 variantes), el retrato oficial como foto nueva
-F_POOL.splice(0, F_POOL.length, 'pregunta', 'adivina', 'gusto', 'fcon', 'fcon', 'fsigilo', 'fgrupo4', 'manip0', 'trio', 'brindis', 'pregunta');
+F_POOL.splice(0, F_POOL.length, 'pregunta', 'adivina', 'gusto', 'fcon', 'fcon', 'fsigilo', 'fgrupo4', 'brindis', 'trio', 'brindis', 'pregunta'); // sin manipulaciones
 FGRUPO.push('todos brindando, y que una de las cuatro personas sea alguien con quien aún no hayas hablado', 'brindando como en una boda de película');
 const EASY = ['brindis', 'pregunta', 'fcon', 'fcon', 'adivina'];
 { const _rmM = raceMk; raceMk = function(S, pid, ty, gate){ const m = cm(S, pid); let t = ty;
     if (!gate){ // 2. el trío sale la mitad de veces
       // 4. desde el tercer bloque de misiones, lo complicado se cambia a menudo por algo fácil
       if (S.club && S.club.race && paradaN(S) >= 2 && ['fsigilo', 'fgrupo4', 'trio', 'manip0', 'manip1'].includes(t) && Math.random() < .6) t = pick(EASY);
-      if (/^manip\d$/.test(t)) t = 'manip' + rnd(4);
+      if (/^manip\d$/.test(t)) t = pick(EASY);
       if (t === 'fcon' && Math.random() < .5) t = 'fretrato'; }
     const mk = tt => { if (tt === 'fretrato'){ const x = _rmM(S, pid, 'fcon', gate); if (x && x.tg){ x.t = 'El retrato oficial'; x.d = `Hazte una foto con ${S.players[x.tg].name} imitando los dos la pose del retrato del fundador. Seriedad absoluta.`; } return x; }
       const x = _rmM(S, pid, tt, gate); if (x && tt === 'fsigilo') x.t = 'Paparazzi'; return x; };
@@ -8586,17 +8606,15 @@ bootPrint = async function(){ document.body.className = 'v-print'; try { await l
   ${sign('', `<div class="sg-seal">${seal}</div><div class="sg-k">Cocina</div><h1>La Tienda<br>del Club</h1><p>Abierta durante las misiones.</p><p class="sg-s">Mira el código en la pantalla, pulsa <b>🛒 Tienda</b> en tu móvil y paga con tus fichas.</p>`)}
   ${sign('', `<div class="sg-seal">${seal}</div><div class="sg-k">Desde 1926</div><h1>La barra<br>del fundador</h1><p>Sírvase con elegancia.</p>`)}
   ${sign('water', `<div class="sg-big"><svg viewBox="0 0 60 80" width="60" height="80"><path d="M30 4C30 4 6 36 6 52a24 24 0 0 0 48 0C54 36 30 4 30 4z" fill="none" stroke="#8a6a33" stroke-width="4"/></svg></div><h1>El agua también<br>es elegante</h1><p>Bebe agua entre sorbo y sorbo.<br>El Ojo lo agradece.</p>`)}
-  ${sign('', `<div class="sg-seal">${seal}</div><div class="sg-k">Blackjack · Tragaperras · Apuestas</div><h1>El Gran<br>Casino</h1><p>Abierto durante las misiones.</p><p class="sg-s">Mira el código en sus pantallas, pulsa <b>🎰 Casino</b> en tu móvil y juega con tus fichas.</p>`)}
   ${sign('music', `<div class="sg-big">🎵</div><div class="sg-k">La música se gana</div><h1>¿Quieres poner<br>tu canción?</h1><p>Compra el <b>Acceso a la Jam</b> en la Tienda del Club (2 fichas) y te llegará el enlace al móvil.</p>`)}
   ${sign('', `<div class="sg-seal">${seal}</div><div class="sg-k">Salón</div><h1>La Mesa<br>de la Baraja</h1><p><b>Duelo a la carta alta:</b> cada uno saca una carta, la más alta gana y quien pierde bebe. A veces te llegará como misión.</p><p class="sg-s"><b>Mayor o menor:</b> saca una carta y adivina si la siguiente es mayor o menor. Si fallas, bebes.</p>`)}
   ${sign('photo', `<div class="sg-k">Photocall</div><h1>El club sin nombre</h1><div class="sg-hole"><span>Poneos aquí</span></div><p class="sg-s">12 · XII · 2026 · Fotos para las misiones del club</p>`)}
   <section class="psheet"><h2 class="sh-t">Accesorios del photocall <small>Recórtalos y pégalos en un palito (de brocheta o un lápiz)</small></h2><div class="props">${PROPS.map(([k, s]) => prop(k, s)).join('')}</div></section>
   ${sign('portrait', `<div class="sg-k">Nuestro fundador</div><div class="sg-pic"><img src="reliquia/fundador.jpg" alt=""></div><h1>El fundador</h1><p>Madrid, 1926</p>`)}
-  ${Object.keys(AG_DIFF).map(code => `<section class="psheet one"><div class="agcopy v"><img src="reliquia/copia-${code}.jpg" alt=""><div class="agc-code">${code}</div></div></section>`).join('')}
-  <section class="psheet no-print"><h2 class="sh-t">Chuleta (no imprimir)</h2><p>Las 6 copias del retrato son para el Ojo de Águila (primer evento): escóndelas por la casa antes de que llegue la gente. La buena es la <b>${AGUILA.ok}</b>. Diferencias: K4 pañuelo del bolsillo azul · M7 sin la corona del cuadro · T9 corbata verde · X5 sin el broche de la solapa · Z3 le falta un botón del chaleco.</p><p>El cartel del fundador (el original) va a la entrada, lejos de las copias.</p><p><b>Pantallas:</b> Tienda (cocina): <code>${base}#tienda?r=${FIESTA_ROOM}</code> · Casino (abre desde la segunda ronda de misiones) pantalla 1 (blackjack): <code>${base}#grancasino?r=${FIESTA_ROOM}&s=1</code> · Casino pantalla 2 (tragaperras y apuestas): <code>${base}#grancasino?r=${FIESTA_ROOM}&s=2</code></p><p><b>Para comprar:</b> una baraja.</p></section>`; };
+  <section class="psheet no-print"><h2 class="sh-t">Chuleta (no imprimir)</h2><p>El Ojo de Águila ya es digital: no hay que esconder nada.</p><p><b>Pantallas:</b> Tienda (cocina): <code>${base}#tienda?r=${FIESTA_ROOM}</code></code></p><p><b>Para comprar:</b> una baraja.</p></section>`; };
 
 // el expediente de la tele: lo que hay además de misiones y eventos
-{ const _tbW = tvRaceBrief; tvRaceBrief = function(P, V){ const h = _tbW(P, V); const x = `<div class="rclub"><span><b>Normas del club</b> Una por evento. Si pillas a alguien, chívate desde el móvil.</span><span><b>Retos</b> A veces el móvil te reta: bailar, acentos… Cumple y suma.</span><span><b>La Tienda</b> En la cocina. Gasta tus fichas: haz beber a alguien, escudos, la Jam…</span><span><b>El Gran Casino</b> En la habitación, a partir del primer evento. Blackjack, tragaperras y apuestas.</span></div>`;
+{ const _tbW = tvRaceBrief; tvRaceBrief = function(P, V){ const h = _tbW(P, V); const x = `<div class="rclub"><span><b>Normas del club</b> Una por evento. Si pillas a alguien, chívate desde el móvil.</span><span><b>Retos</b> A veces el móvil te reta: bailar, acentos… Cumple y suma.</span><span><b>La Tienda</b> En la cocina. Gasta tus fichas: haz beber a alguien, escudos, la Jam…</span></div>`;
   return h.replace(/(<p class="vino-r"|<p>La noche empieza en<\/p>)/, x + '$1'); }; }
 // al abrir la primera ronda de misiones, el narrador recuerda la tienda
 { const _nbS = nextBlock; nextBlock = function(S){ _nbS(S); const C = S.club; if (!C || !C.race || C._shopSaid || !C.v || C.v.k !== 'ops') return; C._shopSaid = true;
@@ -8605,7 +8623,7 @@ bootPrint = async function(){ document.body.className = 'v-print'; try { await l
 // pista del Ojo de Águila: la tele la enseña y el narrador la dice una vez
 const AG_HINT = 'Una pista. Las copias falsas tienen un solo detalle cambiado. Mirad bien la ropa del fundador, y la corona del cuadro.';
 if (typeof renderTV === 'function'){ const _rtA = renderTV; renderTV = function(E){ _rtA(E); try { const g = E.S.g; if (E.S.phase === 'play' && g && g.k === 'gaguila' && g.hint && !g._hs){ g._hs = true; if (!g.found.length && typeof say === 'function') say(AG_HINT); } } catch {} }; }
-if (typeof vzLines === 'function'){ const _vlW = vzLines; vzLines = function(){ const L = _vlW(); [AG_HINT, 'La Tienda del Club está abierta, en la cocina. Gastad vuestras fichas con cabeza.'].forEach(t => { if (!L.includes(t)) L.push(t); }); return L; }; }
+if (typeof vzLines === 'function'){ const _vlW = vzLines; vzLines = function(){ const L = _vlW(); ['La Tienda del Club está abierta, en la cocina. Gastad vuestras fichas con cabeza.'].forEach(t => { if (!L.includes(t)) L.push(t); }); return L; }; }
 // misión de foto atascada: a los 3 minutos se puede cambiar una vez
 const FSW_MS = 180000;
 { const _rmT = raceMk; raceMk = function(S, pid, ty, gate){ const x = _rmT(S, pid, ty, gate); if (x && !x.at) x.at = vnow(S); return x; }; }
@@ -8732,200 +8750,8 @@ if (typeof vzLines === 'function'){ const _vlB = vzLines; vzLines = function(){ 
 const CALLV = {k: null};
 if (typeof renderTV === 'function'){ const _rtC2 = renderTV; renderTV = function(E){ _rtC2(E); try { const P = pubView(E.S); const X = P.club && P.club.callx; if (!X || CALLV.k === X.bi || (!X.norma && !X.dst)) return; CALLV.k = X.bi;
     const t = (X.norma ? `Nueva norma del club. ${X.norma}. Quien la rompa, bebe. ` : '') + (X.dst ? `Carta del destino. ${X.dst.n}. ${X.dst.t}${X.dst.x}` : ''); setTimeout(() => { try { say(t); } catch {} }, 2500); } catch {} }; }
-
-// ===================================================================================
-// 🎰 EL GRAN CASINO DEL FUNDADOR (habitación, dos pantallas)
-//   pantalla 1 (#grancasino?r=..&s=1): mesa de blackjack, hasta 4 jugadores
-//   pantalla 2 (#grancasino?r=..&s=2): tragaperras con bote y apuestas de la noche
-// Se juega desde el móvil con fichas. Para entrar hay que estar en la habitación y
-// escribir el código de la pantalla (vale para toda la ronda de misiones).
-// Abre solo durante las misiones; en los eventos cierra y devuelve lo apostado en la mesa.
-// ===================================================================================
-const GC_SYM = ['7', '👁️', '👑', '🗝️', '🍷'], GC_W = [2, 2, 3, 4, 4];
-const GC_TRIPLE = {'7': 'bote', '👁️': 12, '👑': 7, '🗝️': 5, '🍷': 'beber'};
-const GC_BETMAX = 5, GC_SPINS = 25, GC_BOTE0 = 15;
-const gcOpen = S => typeof shopOpen === 'function' && shopOpen(S) && paradaN(S) >= 1;
-const gcCode = (S, off = 0) => { const m = Math.floor(NOW() / 60000) - off; let h = 2166136261; ('cas:' + S.room + ':' + m).split('').forEach(ch => { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; }); return String(1000 + h % 9000); };
-function gcS(S){ const C = S.club; return C.gc || (C.gc = {bj: {st: 'idle', seats: [], dl: [], t1: 0, n: 0}, bote: GC_BOTE0, slog: [], bets: [], mk: [], log: [], snap: null, lastPar: null}); }
-const gcIn = (S, pid) => { const m = cm(S, pid); return !!(m && S.club.dir && m.casIn === S.club.dir.bi && gcOpen(S)); };
-const gcLog = (S, ic, t) => { const G = gcS(S); G.log = [{ic, t, at: NOW()}].concat(G.log).slice(0, 7); };
-const gcName = (S, p) => (S.players[p] || {}).name || '—';
-// ---------- cartas ----------
-const gcCard = () => ({r: 1 + Math.floor(Math.random() * 13), s: Math.floor(Math.random() * 4)});
-function gcTot(h){ let t = 0, a = 0; h.forEach(c => { const v = c.r === 1 ? 11 : Math.min(10, c.r); t += v; if (c.r === 1) a++; }); while (t > 21 && a){ t -= 10; a--; } return t; }
-const gcBJ = h => h.length === 2 && gcTot(h) === 21;
-// ---------- blackjack ----------
-function gcBjTick(S, v){ const B = gcS(S).bj; let ch = false;
-  if (!gcOpen(S)){ if (B.st !== 'idle'){ B.seats.forEach(x => { if (x.bet && (B.st === 'bet' || B.st === 'play')) addFichas(S, x.pid, x.bet); }); B.seats = []; B.dl = []; B.st = 'idle'; ch = true; } return ch; }
-  B.seats = B.seats.filter(x => S.players[x.pid]);
-  if (B.st === 'idle' && B.seats.length){ B.st = 'bet'; B.t1 = v + 15000; return true; }
-  if (B.st === 'bet' && (v >= B.t1 || (B.seats.length && B.seats.every(x => x.bet > 0)))){
-    B.seats.forEach(x => { if (!x.bet) x.miss = (x.miss || 0) + 1; }); B.seats = B.seats.filter(x => x.bet > 0 || x.miss < 2);
-    const on = B.seats.filter(x => x.bet > 0); if (!on.length){ B.st = B.seats.length ? 'bet' : 'idle'; B.t1 = v + 15000; return true; }
-    B.n++; B.dl = [gcCard(), gcCard()]; on.forEach(x => { x.miss = 0; x.h = [gcCard(), gcCard()]; x.st = gcBJ(x.h) ? 'bj' : 'play'; x.res = null; });
-    B.seats.filter(x => !x.bet).forEach(x => { x.h = []; x.st = 'out'; x.res = null; });
-    B.st = 'play'; B.t1 = v + 25000; return true; }
-  if (B.st === 'play' && (v >= B.t1 || B.seats.every(x => x.st !== 'play'))){
-    B.seats.forEach(x => { if (x.st === 'play') x.st = 'stand'; });
-    const live = B.seats.some(x => x.st === 'stand'); if (live) while (gcTot(B.dl) < 17) B.dl.push(gcCard());
-    const d = gcTot(B.dl), dbj = gcBJ(B.dl);
-    B.seats.forEach(x => { if (!x.bet) return; const t = gcTot(x.h); let w = 0, r;
-      if (x.st === 'bust'){ r = 'Te pasas'; }
-      else if (x.st === 'bj'){ if (dbj){ w = x.bet; r = 'Empate'; } else { w = x.bet + Math.ceil(x.bet * 1.5); r = '¡Blackjack!'; } }
-      else if (dbj){ r = 'Blackjack de la banca'; }
-      else if (d > 21 || t > d){ w = x.bet * 2; r = d > 21 ? 'La banca se pasa' : 'Ganas'; }
-      else if (t === d){ w = x.bet; r = 'Empate'; }
-      else r = 'Gana la banca';
-      if (w) addFichas(S, x.pid, w); x.res = {t: r, net: w - x.bet};
-      if (w > x.bet){ flash(S, x.pid, `🃏 ${r} · +${w - x.bet} fichas`, true); if (w - x.bet >= 5) gcLog(S, '🃏', `${gcName(S, x.pid)} gana ${w - x.bet} fichas en el blackjack`); }
-      else if (!w && typeof sipGive === 'function') sipWhyDo(S, 'Has perdido en el blackjack', () => sipGive(S, x.pid, 1)); });
-    B.st = 'show'; B.t1 = v + 7000; return true; }
-  if (B.st === 'show' && v >= B.t1){ B.dl = []; B.seats.forEach(x => { x.h = []; x.bet = 0; x.st = 'wait'; x.res = null; }); B.st = B.seats.length ? 'bet' : 'idle'; B.t1 = v + 15000; return true; }
-  return ch; }
-// ---------- tragaperras ----------
-function gcReel(){ const T = GC_W.reduce((a, b) => a + b, 0); let r = Math.random() * T; for (let i = 0; i < GC_SYM.length; i++){ r -= GC_W[i]; if (r < 0) return GC_SYM[i]; } return GC_SYM[4]; }
-function gcSpin(S, pid){ const G = gcS(S); const m = cm(S, pid); const P = S.players[pid]; const bi = S.club.dir.bi;
-  if ((P.fichas || 0) < 1){ flash(S, pid, 'No te quedan fichas para tirar', false); return true; }
-  if ((m.gcSpinAt || 0) > NOW() - 2500) return false; m.gcSpinN = m.gcSpinBi === bi ? (m.gcSpinN || 0) : 0; m.gcSpinBi = bi;
-  if (m.gcSpinN >= GC_SPINS){ flash(S, pid, `Ya has tirado ${GC_SPINS} veces en esta ronda. La máquina descansa.`, false); return true; }
-  m.gcSpinAt = NOW(); m.gcSpinN++; addFichas(S, pid, -1); G.bote = Math.min(80, G.bote + 1);
-  const R = [gcReel(), gcReel(), gcReel()]; let win = 0, txt = 'Nada esta vez';
-  if (R[0] === R[1] && R[1] === R[2]){ const p = GC_TRIPLE[R[0]];
-    if (p === 'bote'){ win = G.bote; G.bote = GC_BOTE0; txt = `¡¡BOTE!! ${win} fichas`; gcLog(S, '💰', `¡${P.name} se lleva el bote de la tragaperras: ${win} fichas!`); annc(S, {k: 'msg', ic: '🎰', h: `¡${P.name} se lleva el bote!`, p: `${win} fichas en la tragaperras del Gran Casino.`, say: `Atención. ${P.name} acaba de llevarse el bote de la tragaperras.`, ms: 8000}); feed(S, `${P.name} se lleva el bote del casino (${win} fichas)`, '🎰'); }
-    else if (p === 'beber'){ txt = '¡Tres copas! Bebes 2'; sipWhyDo(S, 'Tres copas en la tragaperras', () => sipGive(S, pid, 2)); gcLog(S, '🍷', `${P.name} saca tres copas y bebe`); }
-    else { win = p; txt = `¡Tres iguales! +${p} fichas`; gcLog(S, R[0], `${P.name} gana ${p} fichas en la tragaperras`); } }
-  else if (R[0] === R[1] || R[1] === R[2]){ win = 2; txt = 'Pareja: +2 fichas'; }
-  if (win) addFichas(S, pid, win);
-  m.gcLast = {r: R, t: txt, w: win, at: NOW()}; G.slog = [{p: P.name, r: R, w: win}].concat(G.slog).slice(0, 6); return true; }
-// ---------- apuestas de la noche ----------
-const gcOdd = p => Math.max(1.3, Math.min(20, Math.round(8.8 / Math.max(.01, p)) / 10));
-const gcProb = (ids, wf) => { const w = ids.map(wf); const T = w.reduce((a, b) => a + b, 0) || 1; return ids.map((id, i) => ({id, p: w[i] / T})); };
-function gcMarkets(S){ const C = S.club; const G = gcS(S); const bi = C.dir.bi; const ms = memberIds(S); const B = C.dir.blocks.slice(bi + 1).find(b => b.k === 'conv'); const out = [];
-  if (B){ const g = ((typeof NIGHT_PLAN !== 'undefined' && NIGHT_PLAN[B.n]) || [])[0]; const par = B.n.toLowerCase();
-    if (g && GAMES[g]) out.push({id: 'w' + bi, k: 'win', g, t: `¿Quién gana «${GAMES[g].name}»?`, s: `Primer juego del ${par}`, o: gcProb(ms, p => 1 + 2 * (S.players[p].wins || 0)).map(x => ({id: x.id, n: gcName(S, x.id), o: gcOdd(x.p)}))});
-    out.push({id: 's' + bi, k: 'sip', par: B.n, t: `¿Quién beberá más en el ${par}?`, s: 'Cuenta todo lo que beba durante el evento', o: gcProb(ms, p => 4 + (cm(S, p).sips || 0)).map(x => ({id: x.id, n: gcName(S, x.id), o: gcOdd(x.p)}))});
-    const tot = ms.reduce((a, p) => a + (cm(S, p).sips || 0), 0); const done = Math.max(1, C.dir.blocks.slice(0, bi + 1).filter(b => b.k === 'conv').length);
-    const line = G.lastPar != null ? G.lastPar + .5 : Math.max(10, Math.round(tot / done)) + .5;
-    out.push({id: 'o' + bi, k: 'ou', par: B.n, line, t: `Sorbos en el ${par}: ¿más o menos de ${Math.floor(line)}?`, s: 'Entre todos los jugadores', o: [{id: 'mas', n: `Más de ${Math.floor(line)}`, o: 1.8}, {id: 'menos', n: `${Math.floor(line)} o menos`, o: 1.8}]}); }
-  const xs = ms.map(p => cm(S, p).xp || 0), mx = Math.max(0, ...xs);
-  out.push({id: 'c' + bi, k: 'silla', t: '¿Quién se sentará en la silla?', s: 'Apuesta larga: se paga en la ceremonia', o: gcProb(ms, p => Math.exp(((cm(S, p).xp || 0) - mx) / 450)).map(x => ({id: x.id, n: gcName(S, x.id), o: gcOdd(x.p)}))});
-  out.forEach(M => M.o.sort((a, b) => a.o - b.o)); G.mk = out; }
-function gcPay(S, b, won){ if (b.st !== 'open') return; b.st = won ? 'won' : 'lost'; const M = b.t;
-  if (won){ const w = Math.floor(b.n * b.o); addFichas(S, b.pid, w); flash(S, b.pid, `💰 ¡Apuesta ganada! «${M}» · +${w} fichas`, true); if (w >= 8) gcLog(S, '💰', `${gcName(S, b.pid)} gana ${w} fichas apostando`); if (w >= 12) feed(S, `${gcName(S, b.pid)} gana ${w} fichas en las apuestas del casino`, '💰'); }
-  else flash(S, b.pid, `Apuesta perdida: «${M}»`, false); }
-function gcResolve(S, k, fn){ gcS(S).bets.filter(b => b.st === 'open' && b.k === k).forEach(b => { const r = fn(b); if (r != null) gcPay(S, b, r); }); }
-// al entrar en una ronda de misiones: nuevas apuestas. Al empezar un evento: foto de los sorbos. Al acabarla: se pagan.
-{ const _nbG = nextBlock; nextBlock = function(S){ const C = S.club; const was = C && C.dir && C.dir.blocks[C.dir.bi]; _nbG(S); if (!C || !C.race || !C.dir) return; const B = C.dir.blocks[C.dir.bi]; const G = gcS(S);
-    if (was && was.k === 'conv' && G.snap && G.snap.par === was.n){ const ms = memberIds(S); const d = {}; ms.forEach(p => d[p] = (cm(S, p).sips || 0) - (G.snap.s[p] || 0)); const tot = Object.values(d).reduce((a, b) => a + b, 0); const mx = Math.max(0, ...Object.values(d)); G.lastPar = tot;
-      gcResolve(S, 'sip', b => b.par === was.n ? (mx > 0 && d[b.opt] === mx) : null); gcResolve(S, 'ou', b => b.par === was.n ? (b.opt === 'mas' ? tot > b.line : tot < b.line) : null); G.snap = null; }
-    if (B && B.k === 'conv'){ const s = {}; memberIds(S).forEach(p => s[p] = cm(S, p).sips || 0); G.snap = {par: B.n, s}; }
-    if (B && B.k === 'ops') gcMarkets(S); }; }
-{ const _corG = clubOnResult; clubOnResult = function(S){ const r = _corG(S); try { const R = S.gres; if (S.club && S.club.race && R && R.k){ const W = R.winners || (R.rows || []).filter(x => x.place === 1).map(x => x.pid); gcResolve(S, 'win', b => b.g === R.k ? W.includes(b.opt) : null); } } catch (e) { console.warn('apuestas', e); } return r; }; }
-{ const _crG = crown; crown = function(S, V){ const r = _crG(S, V); try { if (V && V.win) gcResolve(S, 'silla', b => b.opt === V.win); } catch {} return r; }; }
-// ---------- acciones del móvil ----------
-{ const _caG = clubAct; clubAct = function(S, pid, a){ if (!a || a.a !== 'gc') return _caG(S, pid, a); const C = S.club; const m = cm(S, pid); const P = S.players[pid]; if (!C || !C.race || !m || !P) return false; const G = gcS(S); const v = vnowC(S);
-    if (!gcOpen(S)){ flash(S, pid, 'El casino está cerrado: abre durante las misiones', false); return true; }
-    if (a.o === 'in'){ if (![gcCode(S), gcCode(S, 1)].includes(String(a.code))){ flash(S, pid, 'Código incorrecto: míralo en las pantallas del casino', false); return true; } m.casIn = C.dir.bi; flash(S, pid, '🎰 Bienvenido al Gran Casino', true); return true; }
-    if (!gcIn(S, pid)){ flash(S, pid, 'Primero escribe el código del casino', false); return true; }
-    const B = G.bj; const seat = B.seats.find(x => x.pid === pid);
-    switch (a.o){
-      case 'sit': if (seat) return false; if (B.seats.length >= 4){ flash(S, pid, 'La mesa está llena: espera a que se levante alguien', false); return true; } B.seats.push({pid, bet: 0, h: [], st: 'wait', miss: 0}); if (B.st === 'idle'){ B.st = 'bet'; B.t1 = v + 15000; } return true;
-      case 'leave': if (!seat) return false; if (B.st === 'play' && seat.bet && seat.st === 'play'){ flash(S, pid, 'Termina la mano antes de levantarte', false); return true; } if (B.st === 'bet' && seat.bet) addFichas(S, pid, seat.bet); B.seats = B.seats.filter(x => x !== seat); return true;
-      case 'bet': { const n = Math.max(1, Math.min(GC_BETMAX, +a.n || 0)); if (!seat || B.st !== 'bet' || seat.bet) return false; if ((P.fichas || 0) < n){ flash(S, pid, 'No tienes tantas fichas', false); return true; } addFichas(S, pid, -n); seat.bet = n; return true; }
-      case 'hit': if (!seat || B.st !== 'play' || seat.st !== 'play') return false; seat.h.push(gcCard()); { const t = gcTot(seat.h); if (t > 21) seat.st = 'bust'; else if (t === 21) seat.st = 'stand'; } return true;
-      case 'stand': if (!seat || B.st !== 'play' || seat.st !== 'play') return false; seat.st = 'stand'; return true;
-      case 'spin': return gcSpin(S, pid);
-      case 'apuesta': { const M = G.mk.find(x => x.id === a.mk); const O = M && M.o.find(x => x.id === a.opt); const n = Math.max(1, Math.min(GC_BETMAX, +a.n || 0)); if (!M || !O) return false;
-        if (G.bets.some(b => b.pid === pid && b.mk === M.id)){ flash(S, pid, 'Ya has apostado en este mercado esta ronda', false); return true; }
-        if ((P.fichas || 0) < n){ flash(S, pid, 'No tienes tantas fichas', false); return true; }
-        addFichas(S, pid, -n); G.bets.push({pid, mk: M.id, k: M.k, g: M.g, par: M.par, line: M.line, opt: O.id, on: O.n, n, o: O.o, t: M.t, st: 'open'}); flash(S, pid, `🎟️ Apuesta hecha: ${O.n} a ${O.o} · ${n} ficha${n > 1 ? 's' : ''}`, true);
-        if (n * O.o >= 15) gcLog(S, '🎟️', `${P.name} apuesta fuerte: ${O.n} (${M.t})`); return true; } }
-    return false; }; }
-{ const _ctG = clubTick; clubTick = function(S){ let ch = _ctG(S); try { if (S.club && S.club.race && S.club.dir) ch = gcBjTick(S, vnowC(S)) || ch; } catch (e) { console.warn('blackjack', e); } return ch; }; }
-// ---------- lo que se publica ----------
-{ const _cpG = clubPub; clubPub = function(S){ const p = _cpG(S); if (p && S.club && S.club.race && S.club.dir){ const G = gcS(S); const B = G.bj;
-      p.gc = {open: gcOpen(S), pre: paradaN(S) < 1, code: gcCode(S), bote: G.bote, slog: G.slog, log: G.log, mk: G.mk, t1: S.club.v && S.club.v.k === 'ops' ? S.club.v.t1 : 0,
-        bj: {st: B.st, t1: B.t1, n: B.n, dl: B.st === 'play' ? [B.dl[0], null] : B.dl, dt: B.st === 'show' ? gcTot(B.dl) : null, seats: B.seats.map(x => ({pid: x.pid, bet: x.bet, h: x.h, t: x.h.length ? gcTot(x.h) : 0, st: x.st, res: x.res}))},
-        bets: G.bets.filter(b => b.st === 'open').length}; } return p; }; }
-{ const _cmG = clubMe; clubMe = function(S, pid){ const M = _cmG(S, pid); const m = cm(S, pid); if (M && m && S.club && S.club.race){ const G = gcS(S);
-      M.gcMe = {in: gcIn(S, pid), f: (S.players[pid] && S.players[pid].fichas) || 0, last: m.gcLast || null, spins: m.gcSpinBi === (S.club.dir || {}).bi ? (m.gcSpinN || 0) : 0, bets: G.bets.filter(b => b.pid === pid).slice(-8).reverse().map(b => ({t: b.t, on: b.on, n: b.n, o: b.o, st: b.st, mk: b.mk}))}; } return M; }; }
-
-// ===================================================================================
-// LAS DOS PANTALLAS DE LA HABITACIÓN
-// ===================================================================================
-const GC_SUITS = ['♠', '♥', '♦', '♣'], GC_RNK = r => r === 1 ? 'A' : r === 11 ? 'J' : r === 12 ? 'Q' : r === 13 ? 'K' : String(r);
-const gcCardH = c => c ? `<div class="gcard ${c.s === 1 || c.s === 2 ? 'red' : ''}"><b>${GC_RNK(c.r)}</b><i>${GC_SUITS[c.s]}</i></div>` : '<div class="gcard back"></div>';
-const gcCd = t1 => `<span class="cd" data-cd="${t1}"></span>`;
-const GCV = {key: '', s: 1, say: ''};
-function gcSay(t){ if (GCV.say === t) return; GCV.say = t; try { if (!window.speechSynthesis) return; const u = new SpeechSynthesisUtterance(t); u.lang = 'es-ES'; u.rate = .95; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch {} }
-function gcClosedH(P, G){ return `<div class="gcx-closed"><div>${logoH('big')}</div><h1>El Gran Casino</h1>${P && P.club && P.club.gc && P.club.gc.pre ? '<p>Abrimos después del primer evento.</p><small>De momento: misiones por la casa.</small>' : '<p>Cerrado mientras hay evento. Todos al salón.</p><small>Abrimos en la próxima ronda de misiones.</small>'}</div>`; }
-function gcScreen(){ const P = PH.pub; const root = $('#rqroot'); if (!root) return; const G = P && P.club && P.club.gc; const key = JSON.stringify(G || 0) + GCV.s; if (key === GCV.key){ gcTickCd(); return; } GCV.key = key;
-  if (!G || !G.open){ root.innerHTML = `<div class="gcx">${gcClosedH(P, G)}</div>`; return; }
-  const head = `<header class="gcx-h"><div class="gcx-brand">${logoH('mini')}<b>El Gran Casino</b></div><div class="gcx-code"><small>Código para entrar</small><b>${esc(G.code)}</b><span>Escríbelo en tu móvil: botón 🎰 Casino</span></div></header>`;
-  if (GCV.s === 1){ const B = G.bj; const seats = [0, 1, 2, 3].map(i => { const x = B.seats[i]; if (!x) return `<div class="gseat empty"><span>Asiento libre</span><small>Siéntate desde el móvil</small></div>`; const p = pOf(P, x.pid);
-      return `<div class="gseat ${x.st} ${x.res ? (x.res.net > 0 ? 'won' : x.res.net < 0 ? 'lost' : 'push') : ''}"><div class="gs-h">${avH(p, 'sm')}<b>${esc(p.name)}</b>${x.bet ? `<em>${x.bet} 🪙</em>` : ''}</div><div class="gs-c">${x.h.map(gcCardH).join('')}</div><div class="gs-f">${x.res ? `<b>${esc(x.res.t)}</b>${x.res.net > 0 ? ` +${x.res.net}` : ''}` : x.h.length ? `<b>${x.t}</b>${x.st === 'bust' ? ' · se pasa' : x.st === 'stand' ? ' · se planta' : x.st === 'bj' ? ' · ¡blackjack!' : ''}` : B.st === 'bet' ? (x.bet ? 'Apuesta hecha' : 'Apostando…') : 'Esperando'}</div></div>`; }).join('');
-    const msg = B.st === 'idle' ? 'Mesa abierta: siéntate desde el móvil' : B.st === 'bet' ? `Hagan sus apuestas · ${gcCd(B.t1)}` : B.st === 'play' ? `¿Carta o te plantas? · ${gcCd(B.t1)}` : B.dt > 21 ? 'La banca se pasa' : `La banca tiene ${B.dt}`;
-    if (B.st === 'bet') gcSay('Hagan sus apuestas.'); else if (B.st === 'play') gcSay('Cartas en la mesa.'); else if (B.st === 'show') gcSay(B.dt > 21 ? 'La banca se pasa.' : `La banca tiene ${B.dt}.`);
-    root.innerHTML = `<div class="gcx bj">${head}<div class="felt"><div class="dealer"><small>La banca</small><div class="gs-c">${(B.dl || []).map(gcCardH).join('') || '<div class="gcard ghost"></div><div class="gcard ghost"></div>'}</div></div><div class="bj-msg">${msg}</div><div class="bj-rule">Blackjack paga 3 a 2 · La banca se planta en 17 · Si pierdes, un sorbo</div><div class="seats">${seats}</div></div>${G.log.length ? `<div class="gcx-tick">${G.log.slice(0, 3).map(l => `<span>${l.ic} ${esc(l.t)}</span>`).join('')}</div>` : ''}</div>`; }
-  else { const last = G.slog[0]; const reels = last ? last.r : ['7', '7', '7'];
-    const mk = G.mk.map(M => `<div class="gmk"><div class="gmk-h"><b>${esc(M.t)}</b><small>${esc(M.s)}</small></div><div class="gmk-o">${M.o.slice(0, M.k === 'ou' ? 2 : 6).map(o => `<span><i>${esc(o.n)}</i><em>${o.o.toFixed(1)}</em></span>`).join('')}</div></div>`).join('');
-    root.innerHTML = `<div class="gcx sl">${head}<div class="sl-c"><div class="slot"><div class="sl-bote"><small>Bote</small><b>${G.bote}</b><span>fichas</span></div><div class="reels">${reels.map(r => `<div class="reel"><b>${r}</b></div>`).join('')}</div><div class="sl-who">${last ? `${esc(last.p)} · ${last.w ? '+' + last.w + ' fichas' : 'nada'}` : 'Tira desde el móvil: 1 ficha'}</div>
-      <div class="sl-pay"><span>7 7 7 → el bote</span><span>👁️ ×3 → 12</span><span>👑 ×3 → 7</span><span>🗝️ ×3 → 5</span><span>🍷 ×3 → bebes 2</span><span>Pareja seguida → 2</span></div></div>
-      <div class="book"><h2>Apuestas de la noche</h2>${mk || '<p class="muted">Las apuestas abren en la próxima ronda.</p>'}</div></div>${G.log.length ? `<div class="gcx-tick">${G.log.slice(0, 3).map(l => `<span>${l.ic} ${esc(l.t)}</span>`).join('')}</div>` : ''}</div>`;
-    if (last && GCV.spinK !== JSON.stringify(last)){ GCV.spinK = JSON.stringify(last); root.querySelectorAll('.reel').forEach((el, i) => { el.classList.remove('roll'); void el.offsetWidth; el.style.animationDelay = (i * .15) + 's'; el.classList.add('roll'); }); try { SFX.chips && SFX.chips(); } catch {} } }
-  gcTickCd(); }
-function gcTickCd(){ document.querySelectorAll('#rqroot [data-cd]').forEach(el => { const s = Math.max(0, Math.ceil((+el.dataset.cd - (typeof VNOW === 'function' ? VNOW() : Date.now())) / 1000)); el.textContent = s + ' s'; }); }
-async function gcBoot(ctx, p){ GCV.s = p && p.get('s') === '2' ? 2 : 1; document.body.className = 'v-rq rq-gcx';
-  $('#app').innerHTML = `<div id="rqroot"></div><div id="rqstart"><div>${logoH('big')}<h2>El Gran Casino · ${GCV.s === 1 ? 'Mesa de blackjack' : 'Tragaperras y apuestas'}</h2><button class="btn gold huge" id="rqgo2">Abrir el casino</button><p>Deja esta pantalla en la habitación.</p></div></div>`;
-  $('#rqgo2').onclick = () => { $('#rqstart').remove(); try { document.documentElement.requestFullscreen().catch(() => {}); } catch {} try { navigator.wakeLock && navigator.wakeLock.request('screen').catch(() => {}); } catch {} };
-  await connectHub(ctx); PH.ctx = ctx; const ch = HUB.room(roomPub(ctx.room)); await ch.ready(); VNOW = phV;
-  ch.onKey('pub', v => { if (!v) return; PH.pub = v; gcScreen(); }); setInterval(gcScreen, 1000); gcScreen(); }
-
-// ===================================================================================
-// EL MÓVIL: botón 🎰 Casino y panel con tres pestañas
-// ===================================================================================
-const GCP = {open: false, tab: 'bj', n: 1, mk: null, opt: null};
-function gcPh(){ const P = PH.pub; const M = PH.me; const G = P && P.club && P.club.gc; const me = M && M.club && M.club.gcMe; let el = $('#gcov');
-  const bar = $('#normabar'); if (bar){ const has = bar.querySelector('[data-gcbtn]'); if (G && G.open && !has){ const b = document.createElement('button'); b.className = 'btn sm shopb gcb'; b.dataset.gcbtn = '1'; b.textContent = '🎰 Casino'; b.onclick = () => { GCP.open = true; gcPh(); }; bar.appendChild(b); } if ((!G || !G.open) && has) has.remove(); }
-  let fab = $('#gcfab'); const want = G && G.open && !bar && !GCP.open && P.phase === 'club'; if (want && !fab){ fab = document.createElement('button'); fab.id = 'gcfab'; fab.textContent = '🎰 Casino'; fab.onclick = () => { GCP.open = true; gcPh(); }; document.body.appendChild(fab); } if (!want && fab) fab.remove();
-  if (!GCP.open || !G || !G.open || !me){ if (el) el.remove(); if (G && !G.open) GCP.open = false; return; }
-  if (!el){ el = document.createElement('div'); el.id = 'gcov'; document.body.appendChild(el); el.onclick = gcClick; }
-  let h = `<div class="sh-h"><b>🎰 El Gran Casino</b><span>${me.f} 🪙</span><button class="lnk" data-gx="1">Cerrar</button></div>`;
-  if (!me.in){ h += `<div class="sh-step"><p>Estás en la puerta del casino. Escribe el código que se ve en sus pantallas.</p><input id="gccode" class="field big" inputmode="numeric" maxlength="4" placeholder="Código" autocomplete="off"><button class="btn gold wide" data-gin="1">Entrar</button></div>`; }
-  else { const tabs = [['bj', '🃏 Blackjack'], ['sl', '🎰 Tragaperras'], ['ap', '🎟️ Apuestas']]; h += `<div class="gtabs">${tabs.map(([k, t]) => `<button class="${GCP.tab === k ? 'on' : ''}" data-gt="${k}">${t}</button>`).join('')}</div>`;
-    if (GCP.tab === 'bj'){ const B = G.bj; const x = B.seats.find(s => s.pid === M.pid);
-      if (!x) h += `<div class="sh-step"><p>Mesa de blackjack: ${B.seats.length}/4 asientos ocupados. Apuestas de 1 a ${GC_BETMAX} fichas.</p>${B.seats.length < 4 ? `<button class="btn gold wide" data-go="sit">Sentarme a la mesa</button>` : '<p class="muted">La mesa está llena.</p>'}</div>`;
-      else { const dl = (B.dl || []).map(gcCardH).join(''); h += `<div class="gph-dl"><small>La banca</small><div class="gs-c">${dl}</div></div><div class="gph-me"><small>Tu mano${x.bet ? ` · ${x.bet} 🪙` : ''}</small><div class="gs-c">${x.h.map(gcCardH).join('') || '<span class="muted">—</span>'}</div>${x.h.length ? `<b class="gph-t">${x.t}</b>` : ''}</div>`;
-        if (B.st === 'bet' && !x.bet) h += `<p class="center">¿Cuánto apuestas?</p><div class="gbets">${[1, 2, 3, 4, 5].map(n => `<button class="btn ${n === 1 ? 'gold' : ''}" data-gbet="${n}" ${me.f < n ? 'disabled' : ''}>${n}</button>`).join('')}</div>`;
-        else if (B.st === 'bet') h += '<p class="center muted">Apuesta hecha. Esperando al resto…</p>';
-        else if (B.st === 'play' && x.st === 'play') h += `<div class="row2"><button class="btn gold" data-go="hit">Carta</button><button class="btn" data-go="stand">Me planto</button></div>`;
-        else if (x.res) h += `<p class="center gph-res ${x.res.net > 0 ? 'ok' : x.res.net < 0 ? 'ko' : ''}"><b>${esc(x.res.t)}</b>${x.res.net > 0 ? ` · +${x.res.net} 🪙` : x.res.net < 0 ? ' · y un sorbo 🍷' : ''}</p>`;
-        else h += '<p class="center muted">Esperando a la banca…</p>';
-        h += `<button class="lnk" data-go="leave">Levantarme de la mesa</button>`; } }
-    if (GCP.tab === 'sl'){ const L = me.last; h += `<div class="gph-slot"><div class="reels sm">${(L ? L.r : ['?', '?', '?']).map(r => `<div class="reel"><b>${r}</b></div>`).join('')}</div><p class="center">${L ? esc(L.t) : `Bote: ${G.bote} fichas`}</p><button class="btn gold huge wide" data-go="spin" ${me.f < 1 ? 'disabled' : ''}>Tirar · 1 🪙</button><p class="muted sm center">Tiradas esta ronda: ${me.spins}/${GC_SPINS} · Bote: ${G.bote}</p></div>`; }
-    if (GCP.tab === 'ap'){ const done = new Set(me.bets.filter(b => b.st === 'open').map(b => b.mk));
-      if (GCP.mk){ const Mk = G.mk.find(m => m.id === GCP.mk); if (!Mk){ GCP.mk = null; } else { const O = GCP.opt && Mk.o.find(o => o.id === GCP.opt);
-        h += `<p class="gph-q"><b>${esc(Mk.t)}</b></p>`;
-        if (!O) h += `<div class="gopts">${Mk.o.map(o => `<button class="btn" data-gopt="${esc(o.id)}"><span>${esc(o.n)}</span><em>${o.o.toFixed(1)}</em></button>`).join('')}</div>`;
-        else h += `<p class="center">Apuestas por <b>${esc(O.n)}</b> a <b>${O.o.toFixed(1)}</b></p><div class="gbets">${[1, 2, 3, 4, 5].map(n => `<button class="btn ${GCP.n === n ? 'gold' : ''}" data-gn="${n}">${n}</button>`).join('')}</div><p class="center muted">Si aciertas cobras ${Math.floor(GCP.n * O.o)} fichas</p><button class="btn gold wide" data-gap="1" ${me.f < GCP.n ? 'disabled' : ''}>Apostar ${GCP.n} ficha${GCP.n > 1 ? "s" : ""}</button>`;
-        h += `<button class="lnk" data-gback="1">← Volver</button>`; } }
-      if (!GCP.mk){ h += G.mk.map(Mk => `<button class="gmk-b" data-gmk="${Mk.id}" ${done.has(Mk.id) ? 'disabled' : ''}><b>${esc(Mk.t)}</b><small>${done.has(Mk.id) ? 'Ya has apostado aquí' : esc(Mk.s)}</small></button>`).join('') || '<p class="muted">Todavía no hay apuestas abiertas.</p>';
-        if (me.bets.length) h += `<div class="gmy"><small>Tus apuestas</small>${me.bets.map(b => `<p class="${b.st}">${b.st === 'won' ? '✅' : b.st === 'lost' ? '❌' : '⏳'} ${esc(b.on)} · ${b.n} a ${b.o.toFixed(1)}<span>${esc(b.t)}</span></p>`).join('')}</div>`; } } }
-  h = `<div class="sh-in">${h}</div>`; if (el._h !== h){ el._h = h; el.innerHTML = h; } }
-function gcClick(e){ const t = e.target.closest('button'); if (!t || t.disabled) return; const d = t.dataset; const send = o => phSend(Object.assign({t: 'club', a: 'gc'}, o));
-  if (d.gx){ GCP.open = false; gcPh(); return; }
-  if (d.gin){ const c = ($('#gccode').value || '').trim(); if (!/^\d{4}$/.test(c)){ toast('Escribe las 4 cifras'); return; } send({o: 'in', code: c}); return; }
-  if (d.gt){ GCP.tab = d.gt; GCP.mk = null; GCP.opt = null; gcPh(); return; }
-  if (d.go){ send({o: d.go}); return; } if (d.gbet){ send({o: 'bet', n: +d.gbet}); return; }
-  if (d.gmk){ GCP.mk = d.gmk; GCP.opt = null; GCP.n = 1; gcPh(); return; } if (d.gopt){ GCP.opt = d.gopt; gcPh(); return; } if (d.gn){ GCP.n = +d.gn; gcPh(); return; }
-  if (d.gback){ if (GCP.opt) GCP.opt = null; else GCP.mk = null; gcPh(); return; }
-  if (d.gap){ send({o: 'apuesta', mk: GCP.mk, opt: GCP.opt, n: GCP.n}); GCP.mk = null; GCP.opt = null; gcPh(); } }
-if (typeof phRender === 'function'){ const _prG = phRender; phRender = function(){ const r = _prG.apply(this, arguments); try { gcPh(); } catch (e) { console.warn('casino', e); } return r; }; }
-
-// el casino abre en la segunda ronda de misiones, con anuncio
-{ const _nbO = nextBlock; nextBlock = function(S){ _nbO(S); const C = S.club; if (!C || !C.race || C._casSaid || !C.v || C.v.k !== 'ops' || paradaN(S) < 1) return; C._casSaid = true;
-  annc(S, {k: 'msg', ic: '🎰', h: 'Abre el Gran Casino', p: 'En la habitación: blackjack, tragaperras y apuestas sobre la noche. Mirad el código de sus pantallas y entrad desde el móvil.', say: 'Señoras y señores. Abre el Gran Casino, en la habitación. Hagan juego.', ms: 9000}); }; }
-if (typeof vzLines === 'function'){ const _vlO = vzLines; vzLines = function(){ const L = _vlO(); sayParts('Señoras y señores. Abre el Gran Casino, en la habitación. Hagan juego.').forEach(t => { if (!L.includes(t)) L.push(t); }); return L; }; }
+// sin manipulaciones: cualquier misión de manipulación que aparezca se cambia por otra
+{ const _rmX = raceMk; raceMk = function(S, pid, ty, gate){ if (/^manip\d$/.test(ty)) ty = pick(['brindis', 'pregunta', 'fcon', 'adivina']); return _rmX(S, pid, ty, gate); }; }
 
 // ===================================================================================
 // 🛒 LA TIENDA AMPLIADA: tres niveles de precio
@@ -9015,6 +8841,58 @@ if (typeof vzLines === 'function'){ const _vlN2 = vzLines; vzLines = function(){
 { const _ss = shopScreen; shopScreen = function(){ _ss(); const cat = document.querySelector('.shop-cat'); if (!cat || cat.dataset.tiers) return; cat.dataset.tiers = 1;
     cat.innerHTML = SHOP_TIERS.map((t, i) => `<div class="shop-tier"><h3>${t}</h3><div class="shop-tg">${SHOP.filter(x => x.tier === i).map(it => `<div class="shi"><span class="shi-ic">${it.ic}</span><div><b>${esc(it.t)}</b><small>${esc(it.d)}</small></div><em>${it.c} 🪙</em></div>`).join('')}</div></div>`).join(''); }; }
 
+// ===================================================================================
+// 🦅 EL OJO DE ÁGUILA, versión digital: «¿Cuál es distinta?»
+// Tres retratos del club, tres rondas. Cada móvil enseña seis copias (en su propio
+// orden): una tiene un detalle cambiado. El primero que la toca, más puntos.
+// Fallar: un sorbo y 5 segundos sin poder tocar. No encontrarla: un sorbo.
+// ===================================================================================
+const AGX = [
+  {k: 'dama', n: 'La Dama', d: 'Las plumas y la rosa del tocado eran verdes.', c: [79.8, 14.6, 13]},
+  {k: 'caballero', n: 'El Caballero', d: 'La corbata era azul.', c: [45.8, 47, 10]},
+  {k: 'heredero', n: 'El Heredero', d: 'La camisa no tenía manchas de sangre.', c: [63.5, 46.3, 7]}];
+const AGX_LOOK = 6000, AGX_HUNT = 45000, AGX_REV = 8000, AGX_LOCK = 5000, AGX_N = 6;
+const agxImg = (k, b) => `retratos/${k}${b ? '-b' : ''}.jpg`;
+def('gaguila', {name: 'El Ojo de Águila', cat: 'Gran prueba', icon: '🦅', desc: 'Seis copias de un retrato del club en tu móvil. Una tiene un detalle cambiado: encuéntrala antes que nadie.', min: 2,
+  rules: ['La tele presenta un retrato del club. Son tres rondas.', 'Tu móvil enseña seis copias: una tiene un detalle cambiado.', 'Toca la distinta lo antes posible. Si fallas, bebes y esperas 5 segundos.'], ri: ['🖼️', '🔎', '👆'], ctl: 'Tocar la copia distinta',
+  init(S){ return {st: 'wait', r: 0, n: AGX.length, found: [], lock: {}, odd: {}, tot: {}, miss: {}}; },
+  start(S, g, v){ this.look(S, g, v); },
+  look(S, g, v){ g.st = 'look'; g.t0 = v; g.t1 = v + AGX_LOOK; g.found = []; g.lock = {}; g.miss = {}; g.odd = {}; pidsAll(S).forEach(p => g.odd[p] = Math.floor(Math.random() * AGX_N)); },
+  step(S, g, v){
+    if (g.st === 'look' && v >= g.t1){ g.st = 'hunt'; g.t0 = v; g.t1 = v + AGX_HUNT; return false; }
+    if (g.st === 'hunt' && (v >= g.t1 || g.found.length >= pidsOn(S).length)){ g.st = 'rev'; g.t0 = v; g.t1 = v + AGX_REV;
+      const lost = pidsOn(S).filter(p => !g.found.some(f => f.p === p));
+      if (lost.length && typeof vinoOn === 'function' && vinoOn(S)){ sipWhyDo(S, 'No has encontrado la copia distinta', () => lost.forEach(p => sipGive(S, p, 1))); sipLine(S, 'gaguila:' + g.r, lost, 'Sin encontrarla, un sorbo'); }
+      return false; }
+    if (g.st === 'rev' && v >= g.t1){ g.r++; if (g.r >= g.n) return true; this.look(S, g, v); return false; }
+    return false; },
+  act(S, g, pid, a, v){ if (a.a !== 'agx' || g.st !== 'hunt' || g.found.some(f => f.p === pid) || (g.lock[pid] || 0) > v) return false; const i = +a.i;
+    if (!(i >= 0 && i < AGX_N)) return false;
+    if (i === g.odd[pid]){ const pos = g.found.length; const pts = Math.max(30, 100 - pos * 6); g.found.push({p: pid, ms: v - g.t0}); g.tot[pid] = (g.tot[pid] || 0) + pts; return true; }
+    g.lock[pid] = v + AGX_LOCK; g.miss[pid] = (g.miss[pid] || 0) + 1;
+    if (typeof vinoOn === 'function' && vinoOn(S)) sipWhyDo(S, 'Esa copia era igual que las demás', () => sipGive(S, pid, 1)); return true; },
+  result(S, g){ const raw = {}; pidsAll(S).forEach(p => raw[p] = g.tot[p] || 0); return {raw}; },
+  pub(S, g){ const R = AGX[Math.min(g.r, g.n - 1)]; return {st: g.st, r: g.r, n: g.n, t0: g.t0, t1: g.t1, R, found: g.found.map(f => ({p: f.p, ms: f.ms})), done: g.found.map(f => f.p)}; },
+  me(S, g, pid){ return {odd: g.odd[pid], fi: g.found.findIndex(f => f.p === pid), lock: g.lock[pid] || 0, tot: g.tot[pid] || 0}; },
+  tv(P, gp){ const R = gp.R; const head = `<div class="agx-k">Ronda ${gp.r + 1} de ${gp.n}</div>`;
+    if (gp.st === 'look') return `<div class="agx look">${head}<h2 class="q">${esc(R.n)}</h2><div class="agx-one"><img src="${agxImg(R.k)}" alt=""></div><p class="note">Fíjate bien. En tu móvil saldrán seis copias: una tiene un detalle cambiado.</p></div>`;
+    const list = `<div class="agx-l">${gp.found.slice(0, 16).map((f, i) => `<div class="gcb ${i === 0 ? 'w' : ''}"><em>${i + 1}.º</em>${avH(pOf(P, f.p), 'sm')}<b>${esc(pOf(P, f.p).name)}</b><span>${(f.ms / 1000).toFixed(1)} s</span></div>`).join('') || `<p class="note">${gp.st === 'rev' ? 'Nadie la ha encontrado.' : 'Todavía nadie…'}</p>`}</div>`;
+    if (gp.st === 'hunt') return `<div class="agx hunt">${head}<h2 class="q">¿Cuál es distinta?</h2><div class="agx-row"><div class="agx-one sm"><img src="${agxImg(R.k)}" alt=""><small>${esc(R.n)}</small></div><div class="agx-r"><p class="note">Mirad vuestro móvil y tocad la copia distinta.</p>${barH(gp.t0, gp.t1)}<p class="agx-c">${gp.found.length} de ${P.players.length} la han encontrado</p>${list}</div></div></div>`;
+    const [x, y, r] = R.c; const ring = `<i class="agx-ring" style="left:${x}%;top:${y}%;width:${r * 2}%"></i>`;
+    return `<div class="agx rev">${head}<h2 class="q">${esc(R.d)}</h2><div class="agx-cmp"><figure><div class="agx-one"><img src="${agxImg(R.k)}" alt="">${ring}</div><figcaption>El original</figcaption></figure><figure><div class="agx-one"><img src="${agxImg(R.k, 1)}" alt="">${ring}</div><figcaption>La copia distinta</figcaption></figure><div class="agx-r">${list}</div></div></div>`; },
+  ph(P, gp, M, me, v){ const R = gp.R;
+    if (gp.st === 'look') return `<p class="pq">Ronda ${gp.r + 1}: ${esc(R.n)}</p><p class="center muted">Mira la tele. Ahora vienen las seis copias.</p><div class="agx-pre" aria-hidden="true"><img src="${agxImg(R.k)}" alt=""><img src="${agxImg(R.k, 1)}" alt=""></div>`;
+    if (gp.st === 'rev') return M.fi >= 0 ? phVerdict(true, `La encontraste: puesto ${M.fi + 1}`) : phVerdict(false, 'Esta vez se te escapó. ' + R.d);
+    if (M.fi >= 0) return phVerdict(true, `¡Encontrada! Puesto ${M.fi + 1}. Espera al resto.`);
+    const locked = M.lock > (v || 0);
+    return `<p class="pq">¿Cuál es distinta?</p><div class="agx-grid ${locked ? 'locked' : ''}">${Array.from({length: AGX_N}, (_, i) => `<button class="agx-t" data-agx="${i}" ${locked ? 'disabled' : ''}><img src="${agxImg(R.k, i === M.odd)}" alt=""></button>`).join('')}</div>${locked ? `<div class="rcool"><b>🍷 Fallo: espera</b><div class="rc-t" data-left="${M.lock}"></div></div>` : ''}`; },
+  bot(S, g, pid, v){ if (g.st === 'hunt' && !g.found.some(f => f.p === pid) && (g.lock[pid] || 0) <= v && Math.random() < .03) this.act(S, g, pid, {a: 'agx', i: Math.random() < .6 ? g.odd[pid] : Math.floor(Math.random() * AGX_N)}, v); },
+});
+if (typeof document !== 'undefined' && document.addEventListener) document.addEventListener('click', e => { if (!document.body.classList.contains('v-ph')) return; const t = e.target.closest && e.target.closest('[data-agx]'); if (!t || t.disabled) return;
+  phSend({t: 'g', a: 'agx', i: +t.dataset.agx}); t.classList.add('tap'); PH.lastHTML = ''; });
+// las imágenes se descargan antes de empezar (en las reglas del juego)
+if (typeof document !== 'undefined'){ let pre = false; setInterval(() => { try { const P = PH && PH.pub; if (pre || !P || !P.game || P.game.k !== 'gaguila') return; pre = true; AGX.forEach(R => [0, 1].forEach(b => { const i = new Image(); i.src = agxImg(R.k, b); })); } catch {} }, 2000); }
+
 // ================= arranque =================
 let HUB = null, E = null;
 async function connectHub(ctx){ HUB = new Hub(ctx.mode, ctx.cfg); await HUB.init(); return HUB; }
@@ -9100,7 +8978,6 @@ window.addEventListener('DOMContentLoaded', async () => {
     if (view === 'tv'){ const ctx = ctxFromURL(p); if (ctx) return await bootTV(ctx); }
     if (view === 'firmas'){ const ctx = ctxFromURL(p); if (ctx) return await bootBook(ctx); }
     if (view === 'casino'){ const ctx = ctxFromURL(p); if (ctx) return await bootCasino(ctx, p); }
-    if (view === 'grancasino'){ const ctx = ctxFromURL(p); if (ctx) return await gcBoot(ctx, p); }
     if (view === 'tienda'){ const ctx = ctxFromURL(p); if (ctx) return await shopBoot(ctx); }
     if (view === 'mesas' || view === 'barra'){ const ctx = ctxFromURL(p); if (ctx) return await rqBootScreen(ctx, view === 'mesas' ? 'casino' : 'barra'); }
     if (view === 'aguila') return bootAguila();
