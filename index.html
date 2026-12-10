@@ -1758,6 +1758,17 @@ body.wrap-on #ojo,body.wrap-on #ojosub,body.wrap-on #normabox{display:none!impor
 .sign.photo .sg-in h1{font-size:44pt}.sg-hole{width:150mm;height:150mm;border:1.4mm solid #b08a3e;outline:.5mm solid #1a140c;outline-offset:3mm;display:flex;align-items:center;justify-content:center;background:#fff8}.sg-hole span{font-size:14pt;letter-spacing:.3em;text-transform:uppercase;color:#b08a3e}
 .sg-pic{border:4mm solid #8a6a33;outline:.8mm solid #c9a45c;outline-offset:-2mm;width:140mm}.sg-pic img{display:block;width:100%}
 .props{display:grid;grid-template-columns:1fr 1fr;gap:10mm}.prop{display:flex;flex-direction:column;align-items:center;gap:3mm;border:.3mm dashed #999;padding:6mm}.prop-s{width:80mm;height:55mm;display:flex;align-items:center;justify-content:center}.prop-s svg{max-width:100%;max-height:100%}.prop small{font-size:10pt;color:#666}
+
+#normabox.slim{top:1.5vh;bottom:auto;left:14vw;right:auto;max-width:27vw;flex-direction:row;align-items:baseline;gap:.6vw;padding:.55vh .9vw;border-radius:99px;background:#1a0a0ecc;box-shadow:none;font-size:.85vw;white-space:nowrap}
+#normabox.slim b{font-size:.8vw;flex:none}#normabox.slim span{overflow:hidden;text-overflow:ellipsis;font-weight:600}#normabox.slim em{display:none}
+
+.ttop .tc{transition:opacity .4s}body.ojo-on .ttop .tc{opacity:0}
+
+.rclub{display:flex;gap:1.6vw;justify-content:center;margin:2.4vh auto 0;max-width:86vw}
+.rclub span{flex:1;padding:1.3vh 1.2vw;border-radius:1.2vh;background:#ffffff0a;border:1px solid #c9a45c40;font-size:1.05vw;line-height:1.35;color:#e8dcc4;text-align:left}
+.rclub b{display:block;font-family:var(--disp);color:#e6cd92;font-size:1.2vw;margin-bottom:.4vh}
+
+.rbrief:has(.rclub) h1{font-size:7.5vh;margin-bottom:2vh}.rbrief:has(.rclub) .bigcd{font-size:11vh}.rbrief:has(.rclub) .rbr p{font-size:1.05vw}
 </style></head><body><div id="app"></div><div id="toast"></div>
 <script>
 // =====================================================================
@@ -6088,9 +6099,9 @@ function infBoxIntr(P){ const I = P.intr; if (!I || (!I.ag && !I.ven)) return ''
 { const _ib = infBox; infBox = function(P){ return infBoxIntr(P) || _ib(P); }; }
 // el Ojo aparece cuando habla
 function ojoShow(text){ if (typeof document === 'undefined' || !document.body || !document.body.classList.contains('v-tv')) return; const P = window.__E && __E.pubV; if (P && ((P.club && P.club.v && P.club.v.k === 'intro') || ['play', 'count', 'rules', 'intro', 'wheel'].includes(P.phase))) return; const ann = !!$('#trov.on');
-  let el = $('#ojo'); if (!el){ el = document.createElement('div'); el.id = 'ojo'; document.body.appendChild(el); } el.innerHTML = OJO_SVG; el.classList.add('on'); clearTimeout(el._t); const ms = Math.max(3500, (typeof estSpeak === 'function' ? estSpeak(text) / .86 : text.length * 70) + 1200);
+  let el = $('#ojo'); if (!el){ el = document.createElement('div'); el.id = 'ojo'; document.body.appendChild(el); } el.innerHTML = OJO_SVG; el.classList.add('on'); document.body.classList.add('ojo-on'); clearTimeout(el._t); const ms = Math.max(3500, (typeof estSpeak === 'function' ? estSpeak(text) / .86 : text.length * 70) + 1200);
   let sb = $('#ojosub'); if (!sb){ sb = document.createElement('div'); sb.id = 'ojosub'; document.body.appendChild(sb); } clearTimeout(sb._t); const voiced = typeof vzActive === 'function' && vzActive() && typeof voiceOn !== 'undefined' && voiceOn; if (ann || voiced){ sb.classList.remove('on'); } else { sb.innerHTML = `<p>${esc(text)}</p>`; sb.classList.add('on'); sb._t = setTimeout(() => sb.classList.remove('on'), ms); }
-  el._t = setTimeout(() => el.classList.remove('on'), ms); }
+  el._t = setTimeout(() => { el.classList.remove('on'); document.body.classList.remove('ojo-on'); }, ms); }
 { const _say2 = say; say = function(text, onend, opts){ try { ojoShow(String(text || '')); } catch {} return _say2(text, onend, opts); }; }
 { const _it4 = interTick; interTick = function(P){ _it4(P); if (P && P.wh && P.wh.id !== TVS.whId){ TVS.whId = P.wh.id; if (Date.now() - (P.wh.at || 0) < 20000){ try { MUSIC.duck && MUSIC.duck(true, true); setTimeout(() => MUSIC.duck(false), 6000); } catch {} say(P.wh.t, null, {rate: .82, pitch: .6}); } } }; }
 
@@ -7462,14 +7473,14 @@ def('gaguila', {name: 'El Ojo de Águila', cat: 'Gran prueba', icon: '🦅', des
   rules: ['La tele enseña el retrato del fundador.', 'Por la casa hay seis copias: solo una es exacta.', 'Escribe en el móvil el código de la buena. Si fallas, esperas 45 segundos.'], ri: ['🖼️', '🏃', '🔎'], ctl: 'Escribir el código',
   init(S){ return {st: 'wait', found: [], lock: {}, bad: {}}; },
   start(S, g, v){ g.st = 'hunt'; g.t0 = v; g.t1 = v + 240000; },
-  step(S, g, v){ if (g.st === 'hunt' && (v >= g.t1 || (g.found.length && g.found.length >= pidsOn(S).length))){ g.st = 'rev'; g.t0 = v; g.t1 = v + 9000; return false; } if (g.st === 'rev' && v >= g.t1) return true; return false; },
+  step(S, g, v){ if (g.st === 'hunt' && !g.hint && v - g.t0 > 100000){ g.hint = true; } if (g.st === 'hunt' && (v >= g.t1 || (g.found.length && g.found.length >= pidsOn(S).length))){ g.st = 'rev'; g.t0 = v; g.t1 = v + 9000; return false; } if (g.st === 'rev' && v >= g.t1) return true; return false; },
   act(S, g, pid, a, v){ if (a.a !== 'code' || g.st !== 'hunt' || g.found.some(f => f.p === pid) || (g.lock[pid] || 0) > v) return false; const c = String(a.v || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
     if (!AGUILA.copies.includes(c)){ g.bad[pid] = 'Ese código no es de ninguna copia'; return true; }
     if (c === AGUILA.ok){ g.found.push({p: pid, ms: v - g.t0}); g.bad[pid] = null; return true; } g.lock[pid] = v + 45000; g.bad[pid] = 'Esa copia no es exacta. Espera 45 segundos.'; return true; },
   result(S, g){ const raw = {}; pidsAll(S).forEach(p => raw[p] = 0); g.found.forEach((f, i) => raw[f.p] = Math.max(60, 300 - i * 25)); return {raw}; },
-  pub(S, g){ return {st: g.st, t0: g.t0, t1: g.t1, found: g.found.map(f => f.p), done: g.found.map(f => f.p)}; },
+  pub(S, g){ return {st: g.st, hint: !!g.hint, t0: g.t0, t1: g.t1, found: g.found.map(f => f.p), done: g.found.map(f => f.p)}; },
   me(S, g, pid){ return {found: g.found.findIndex(f => f.p === pid), lock: g.lock[pid] || 0, bad: g.bad[pid] || null}; },
-  tv(P, gp){ return `<div class="gag"><div class="gag-img"><img src="reliquia/fundador.jpg" alt="El fundador"></div><div class="gag-r"><h2 class="q">${gp.st === 'rev' ? 'Han encontrado la copia exacta' : '¡Buscad la copia exacta!'}</h2>${gp.st === 'hunt' ? `<p class="note">Por la casa hay seis copias del retrato. Solo una es idéntica a esta.</p>${barH(gp.t0, gp.t1)}` : ''}
+  tv(P, gp){ return `<div class="gag"><div class="gag-img"><img src="reliquia/fundador.jpg" alt="El fundador"></div><div class="gag-r"><h2 class="q">${gp.st === 'rev' ? 'Han encontrado la copia exacta' : '¡Buscad la copia exacta!'}</h2>${gp.st === 'hunt' ? `<p class="note">Por la casa hay seis copias del retrato. Solo una es idéntica a esta.</p>${gp.hint ? '<p class="note gag-hint">🦅 Pista: el detalle cambiado está en el pañuelo, la corbata, el broche, los botones o la corona del cuadro.</p>' : ''}${barH(gp.t0, gp.t1)}` : ''}
       <div class="gag-l">${gp.found.map((p, i) => `<div class="gcb ${i === 0 ? 'w' : ''}"><em>${i + 1}.º</em>${avH(pOf(P, p), 'sm')}<b>${esc(pOf(P, p).name)}</b></div>`).join('') || (gp.st === 'rev' ? '<p class="note">Nadie la ha encontrado.</p>' : '')}</div></div></div>`; },
   ph(P, gp, M, me, v){ if (M.found >= 0) return phVerdict(true, `¡La has encontrado! Puesto ${M.found + 1}`); if (gp.st === 'rev') return waitPh('Se acabó', 'No encontraste la copia exacta');
     const locked = M.lock > (v || 0); return `<p class="pq">Busca por la casa la copia idéntica al retrato de la tele</p>${M.bad ? `<p class="gag-bad">${esc(M.bad)}</p>` : ''}${locked ? `<div class="rcool"><b>⏳ Espera</b><div class="rc-t" data-left="${M.lock}"></div></div>` : `<input id="agc" class="field big" maxlength="3" placeholder="Código de la copia (ej. K4)" autocomplete="off" autocapitalize="characters"><button class="btn gold wide" data-agc="1">Comprobar</button>`}`; },
@@ -7553,7 +7564,7 @@ const DRAW_ES = ['la siesta', 'un guiri en Benidorm', 'la tortilla de patatas', 
 DRAW_WORDS.splice(0, DRAW_WORDS.length, ...DRAW_ES);
 GAMES.dibujo.name = 'Dibújalo';
 { const base = Object.assign({}, GAMES.dibujo); delete base.k;
-  def('retrato', Object.assign(base, {name: 'Retrato', cat: 'Creatividad', icon: '🖌️', desc: 'Dibuja a alguien de la fiesta. Los demás gritan quién es.', min: 3,
+  def('retrato', Object.assign(base, {name: 'Retrato', cat: 'Creatividad', icon: '🖌️', desc: 'Uno dibuja a alguien de la fiesta y los demás pulsan en el móvil quién es.', min: 3,
     rules: ['A quien le toca, el móvil le dice a quién tiene que dibujar.', 'La tele enseña el retrato en directo. ¡Gritad quién es!', 'Cuando alguien acierte, el que dibuja lo marca. Cuanto antes, más puntos para los dos.'], ri: ['🖌️', '📺', '🗣️'], ctl: 'Dibujar con el dedo',
     init(S){ const all = pidsAll(S); const ps = shuffle(all.filter(p => !S.players[p].bot)); const drawers = (ps.length ? ps : shuffle(all)).slice(0, Math.min(4, all.length));
       return {rounds: drawers.map(pid => { const t = pick(all.filter(p => p !== pid)); return {pid, w: S.players[t].name}; }), r: 0, n: drawers.length, st: 'wait', s: [], got: [], ms: 60000}; },
@@ -7769,7 +7780,7 @@ def('parejas', {name: 'Busca tu pareja', cat: 'Gran prueba', icon: '🧩', desc:
   start(S, g, v){ this.look(g, v); },
   look(g, v){ g.st = 'look'; g.t0 = v; g.t1 = v + 8000; g.pk = {}; g.lock = {}; g.done = []; g.miss = {}; },
   grp(g, pid){ return g.R[g.r].find(x => x.ps.includes(pid)); },
-  step(S, g, v){ if (g.st === 'look' && v >= g.t1){ g.st = 'hunt'; g.t0 = v; g.t1 = v + PJ_HUNT; return false; }
+  step(S, g, v){ if (g.st === 'look' && v >= g.t1){ g.st = 'hunt'; g.t0 = v; g.t1 = v + PJ_HUNT + (g.r ? 0 : 15000); return false; }
     if (g.st === 'hunt' && (v >= g.t1 || g.done.length >= g.R[g.r].length)){ g.st = 'rev'; g.t0 = v; g.t1 = v + 9000; g.res.push({r: g.r, done: g.done.slice()}); return false; }
     if (g.st === 'rev' && v >= g.t1){ g.r++; if (g.r >= g.n) return true; this.look(g, v); } return false; },
   act(S, g, pid, a, v){ if (g.st !== 'hunt' || a.a !== 'pick' || !S.players[a.pid] || a.pid === pid) return false; const G = this.grp(g, pid); if (!G || g.done.some(d => d.i === g.R[g.r].indexOf(G))) return false;
@@ -7893,19 +7904,23 @@ Object.keys(SIP_ROUND).forEach(k => { const G = GAMES[k]; if (!G) return; const 
 { const _cor2 = clubOnResult; clubOnResult = function(S){ const R = S.gres; const live = vinoOn(S) && R && R.rows;
     if (!live) return _cor2(S);
     const hold = S.club.noVino; S.club.noVino = true; _cor2(S); S.club.noVino = hold; // el reparto antiguo queda sustituido por este
-    const placed = R.rows.filter(x => x.place).sort((a, b) => a.place - b.place), zeros = R.rows.filter(x => !x.place && x.raw === 0);
-    const all = placed.concat(zeros); if (all.length < 2) return; const sorted = placed; const n = all.length;
-    const maxP = placed.length ? Math.max(...placed.map(x => x.place)) : 0; const isLast = x => zeros.length ? !x.place : x.place === maxP;
-    const cutI = Math.ceil(n / 2); const cutPlace = all[cutI] && all[cutI].place; const bottom = all.filter((x, i) => x.place !== 1 && (i >= cutI || (cutPlace && x.place === cutPlace) || isLast(x)));
+    const placed = R.rows.filter(x => x.place).sort((a, b) => a.place - b.place), sorted = placed;
+    const all = R.rows.filter(x => S.players[x.pid]).slice().sort((a, b) => (b.raw || 0) - (a.raw || 0)); const n = all.length; if (n < 2) return;
+    const sc = all.map(x => x.raw || 0), top = sc[0], med = sc[Math.floor((n - 1) / 2)], cap = Math.floor(n / 2);
+    // solo bebe quien queda claramente por debajo (menos que la mediana), como mucho la mitad; si nadie puntúa, nadie bebe
+    let bottom = top > 0 ? all.filter(x => (x.raw || 0) < med) : [];
+    if (bottom.length > cap){ const lim = bottom[bottom.length - cap].raw || 0; bottom = bottom.filter(x => (x.raw || 0) < lim); }
+    const minR = bottom.length ? Math.min(...bottom.map(x => x.raw || 0)) : null; const lastN = bottom.filter(x => (x.raw || 0) === minR).length;
+    const isLast = x => minR != null && (x.raw || 0) === minR && lastN <= 3;
     sipWhyDo(S, `Has quedado abajo en ${R.name}`, () => bottom.forEach(x => sipGive(S, x.pid, isLast(x) ? 2 : 1, isLast(x) ? `Último en ${R.name}` : null)));
-    const win = sorted.find(x => x.place === 1); if (win) sipDeal(S, win.pid, 2, `Has ganado ${R.name}: elige a quién le toca beber.`);
-    S.club.sipEnd = {gi: S.gi, names: bottom.map(x => ({n: S.players[x.pid].name, k: isLast(x) ? 2 : 1})), win: win ? S.players[win.pid].name : ''}; }; }
+    const win = top > 0 ? sorted.find(x => x.place === 1) : null; if (win) sipDeal(S, win.pid, 2, `Has ganado ${R.name}: elige a quién le toca beber.`);
+    S.club.sipEnd = (!bottom.length && !win) ? null : {gi: S.gi, names: bottom.map(x => ({n: S.players[x.pid].name, k: isLast(x) ? 2 : 1})), win: win ? S.players[win.pid].name : ''}; }; }
 { const _cpS = clubPub; clubPub = function(S){ const p = _cpS(S); if (p && S.club){ p.sipLine = S.club.sipLine || null; p.sipEnd = S.club.sipEnd || null; } return p; }; }
 { const _cmS = clubMe; clubMe = function(S, pid){ const M = _cmS(S, pid); const m = cm(S, pid); if (M && m){ M.sipEv = m.sipEv || null; M.sipDeal = (m.inbox || []).filter(i => i.k === 'sipgive').map(i => ({id: i.id, n: i.n, d: i.d})); } return M; }; }
 // tele: en la revelación de cada ronda, quién bebe; en el resultado del juego, la lista
 { const _ts = tvScreen; tvScreen = function(P, v){ let h = _ts(P, v); if (!vinoTV(P) || !P.club) return h;
     if (P.phase === 'play' && P.gp && P.gp.st === 'rev' && (SIP_ROUND[P.game.k] || P.game.k === 'retrato') && P.club.sipLine && P.club.sipLine.key === P.game.k + ':' + sipKey(P.gp)){ const L = P.club.sipLine;
-      h += (`<div class="vwrap"><p class="vino-r big fix">🍷 ${L.names.length ? (L.names.length <= 5 ? esc(L.names.join(', ')) + (L.names.length > 1 ? ' beben' : ' bebe') + (L.n > 1 ? ' ' + L.n + ' sorbos' : ' un sorbo') : esc(L.txt)) : '¡Esta ronda no bebe nadie!'}</p></div>`); }
+      h += (`<div class="vwrap"><p class="vino-r big fix">🍷 ${L.art ? esc(L.art) + ' (nadie lo ha sacado) bebe 2' + (L.names.length ? ' · ' + (L.names.length <= 4 ? esc(L.names.join(', ')) : L.names.length + ' más') + ' sin intentos, uno' : '') : L.names.length ? (L.names.length <= 5 ? esc(L.names.join(', ')) + (L.names.length > 1 ? ' beben' : ' bebe') + (L.n > 1 ? ' ' + L.n + ' sorbos' : ' un sorbo') : esc(L.txt)) : '¡Esta ronda no bebe nadie!'}</p></div>`); }
     if (P.phase === 'res' && P.club.sipEnd && P.club.sipEnd.gi === P.gi){ const E = P.club.sipEnd;
       h += `<div class="vwrap"><div class="vino-end"><b>🍷 A beber</b><div>${E.names.map(x => `<span class="${x.k > 1 ? 'two' : ''}">${esc(x.n)}${x.k > 1 ? ' ×2' : ''}</span>`).join('')}</div>${E.win ? `<em>${esc(E.win)} reparte 2 sorbos</em>` : ''}</div></div>`; }
     return h; }; }
@@ -7975,7 +7990,7 @@ SIP_ROUND.tabu = 1;
       if (n){ sipWhyDo(S, T.hits.length ? 'Se te han escapado palabras prohibidas' : 'Nadie ha acertado ninguna', () => sipGive(S, T.pid, n)); sipLine(S, 'tabu:' + t0, [T.pid], '', n); } else sipLine(S, 'tabu:' + t0, [], ''); } return res; }; }
 // Retrato: si nadie te saca el dibujo, bebes 2
 { const G = GAMES.retrato; const _st = G.step; G.step = function(S, g, v){ const was = g.st, r0 = g.r; const res = _st.call(this, S, g, v);
-    if (vinoOn(S) && was === 'draw' && g.st === 'rev'){ const got = g.got[g.got.length - 1]; if (got && !(got.hits || []).length){ const dr = g.rounds[r0].pid; sipWhyDo(S, 'Nadie ha sacado tu retrato', () => sipGive(S, dr, 2)); const L = S.club.sipLine; if (L && L.key === 'retrato:' + r0){ L.names = [S.players[dr].name].concat(L.names); L.txt = 'Sin intentos y el artista, a beber'; } } } return res; }; }
+    if (vinoOn(S) && was === 'draw' && g.st === 'rev'){ const got = g.got[g.got.length - 1]; if (got && !(got.hits || []).length){ const dr = g.rounds[r0].pid; sipWhyDo(S, 'Nadie ha sacado tu retrato', () => sipGive(S, dr, 2)); const L = S.club.sipLine; if (L && L.key === 'retrato:' + r0){ L.art = S.players[dr].name; } } } return res; }; }
 // Pon cara de…: quien no manda selfie, bebe
 { const G = GAMES.caras; const _st = G.step; G.step = function(S, g, v){ const was = g.st, r0 = g.r; const res = _st.call(this, S, g, v);
     if (vinoOn(S) && was === 'act' && g.st === 'q' && Object.keys(g.ph[r0] || {}).length >= 2){ const L = pidsOn(S).filter(p => !g.ph[r0][p]); sipWhyDo(S, 'No has mandado el selfie', () => L.forEach(p => sipGive(S, p, 1))); } return res; }; }
@@ -8006,7 +8021,7 @@ BRINDIS_OJO.push(...BRINDIS_MAS);
 // ---------- normas del club: una por parada ----------
 { const _nbN = nextBlock; nextBlock = function(S){ _nbN(S); const C = S.club; if (!C || !C.race || !vinoOn(S)) return; const B = C.dir.blocks[C.dir.bi]; if (!B || B.k !== 'conv') return;
     C.nI = (C.nI || 0); const lst = C.nOrd || (C.nOrd = shuffle(NORMAS.slice())); const t = lst[C.nI++ % lst.length]; C.norma = t;
-    annc(S, {k: 'msg', ic: '📜', h: '📜 Nueva norma del club', p: t + '. Quien la rompa, bebe.', say: `Nueva norma del club. ${t}. Quien la rompa, bebe.`, ms: 9000}); feed(S, 'Nueva norma: ' + t.toLowerCase(), '📜'); }; }
+    annc(S, {k: 'msg', ic: '📜', h: '📜 Nueva norma del club', p: t + '. Quien la rompa, bebe.', say: `Nueva norma del club. ${t}. Quien la rompa, bebe.`, ms: 9000}); { const Q = S.club.ann, a = Q.pop(); let i = 0; try { if (typeof TVS !== 'undefined' && TVS.annShow && Q[0] && Q[0].id === TVS.annShow.id) i = 1; } catch {} Q.splice(i, 0, a); } feed(S, 'Nueva norma: ' + t.toLowerCase(), '📜'); }; }
 // chivarse: quien pilla a alguien rompiendo la norma, lo señala en el móvil (uno por minuto)
 { const _caN = clubAct; clubAct = function(S, pid, a){ if (a && a.a === 'chiva'){ const C = S.club; const m = cm(S, pid); if (!vinoOn(S) || !C.norma || !S.players[a.to] || a.to === pid) return false; const now = NOW();
       if ((m.chivT || 0) > now){ flash(S, pid, 'Espera un poco para volver a chivarte', false); return true; } m.chivT = now + 60000;
@@ -8051,7 +8066,7 @@ F_POOL.push('brindis');
     return h; }; }
 if (typeof renderTV === 'function'){ const _rtN = renderTV; renderTV = function(E){ _rtN(E); try { const P = pubView(E.S); let el = $('#normabox'); const C = P.club; const on = C && C.norma && vinoTV(P) && P.phase !== 'lobby';
     if (!on){ if (el) el.remove(); return; } if (!el){ el = document.createElement('div'); el.id = 'normabox'; document.body.appendChild(el); }
-    const h = `<b>📜 Norma del club</b><span>${esc(C.norma)}</span>${C.buddy ? `<em>🥂 ${esc(C.buddy[0])} y ${esc(C.buddy[1])} beben juntos</em>` : ''}`; if (el.dataset.h !== h){ el.dataset.h = h; el.innerHTML = h; } const tr = $('#trov'); el.classList.toggle('hide', !!(tr && tr.classList.contains('on'))); } catch (e) {} }; }
+    const h = `<b>📜 Norma del club</b><span>${esc(C.norma)}</span>${C.buddy ? `<em>🥂 ${esc(C.buddy[0])} y ${esc(C.buddy[1])} beben juntos</em>` : ''}`; if (el.dataset.h !== h){ el.dataset.h = h; el.innerHTML = h; } const tr = $('#trov'); el.classList.toggle('hide', !!(tr && tr.classList.contains('on'))); el.classList.add('slim'); } catch (e) {} }; }
 // móvil: barra de la norma (con botón para chivarse) y aviso del duelo
 { const _sotN = sipOverlayTick; sipOverlayTick = function(){ const M = PH.me; const c = M && M.club; const P = PH.pub; let bar = $('#normabar');
     const on = c && c.vino && c.norma && P && P.phase === 'club'; if (!on){ if (bar) bar.remove(); } else { if (!bar){ bar = document.createElement('div'); bar.id = 'normabar'; document.body.appendChild(bar);
@@ -8462,6 +8477,7 @@ const SHP = {open: false, step: 0, code: '', k: null, to: null};
 function shopPh(){ const P = PH.pub; const M = PH.me; const sh = P && P.club && P.club.shop; const mine = M && M.club && M.club.shopMe; let el = $('#shopov');
   const bar = $('#normabar'); if (bar){ const has = bar.querySelector('[data-shopbtn]'); if (sh && sh.open && !has){ const b = document.createElement('button'); b.className = 'btn sm shopb'; b.dataset.shopbtn = '1'; b.textContent = '🛒 Tienda'; b.onclick = () => { SHP.open = true; SHP.step = 0; SHP.k = null; SHP.to = null; SHP.o = null; shopPh(); }; bar.appendChild(b); } if ((!sh || !sh.open) && has) has.remove(); }
   let fab = $('#shopfab'); const wantFab = sh && sh.open && !bar && !SHP.open && P.phase === 'club'; if (wantFab && !fab){ fab = document.createElement('button'); fab.id = 'shopfab'; fab.textContent = '🛒 Tienda'; fab.onclick = () => { SHP.open = true; SHP.step = 0; SHP.k = null; SHP.to = null; SHP.o = null; shopPh(); }; document.body.appendChild(fab); } if (!wantFab && fab) fab.remove();
+  { const lb = '🛒 Tienda' + (mine ? ` · ${mine.f} 🪙` : ''); const b1 = $('#normabar [data-shopbtn]'); if (b1 && b1.textContent !== lb) b1.textContent = lb; const f1 = $('#shopfab'); if (f1 && f1.textContent !== lb) f1.textContent = lb; }
   if (!SHP.open || !sh || !sh.open || !mine){ if (el) el.remove(); if (sh && !sh.open) SHP.open = false; return; }
   if (!el){ el = document.createElement('div'); el.id = 'shopov'; document.body.appendChild(el); }
   const it = SHOP.find(x => x.k === SHP.k); const head = `<div class="sh-h"><b>🛒 La Tienda del Club</b><span>${mine.f} 🪙</span><button class="lnk" data-shx="1">Cerrar</button></div>${mine.sh ? `<p class="sh-st">🛡️ Tienes ${mine.sh} escudo${mine.sh > 1 ? 's' : ''}</p>` : ''}${mine.rb ? `<p class="sh-st">🔄 Rebote preparado → ${esc(mine.rb)}</p>` : ''}`;
@@ -8506,6 +8522,30 @@ bootPrint = async function(){ document.body.className = 'v-print'; try { await l
   ${sign('portrait', `<div class="sg-k">Nuestro fundador</div><div class="sg-pic"><img src="reliquia/fundador.jpg" alt=""></div><h1>El fundador</h1><p>Madrid, 1926</p>`)}
   ${Object.keys(AG_DIFF).map(code => `<section class="psheet one"><div class="agcopy v"><img src="reliquia/copia-${code}.jpg" alt=""><div class="agc-code">${code}</div></div></section>`).join('')}
   <section class="psheet no-print"><h2 class="sh-t">Chuleta (no imprimir)</h2><p>Las 6 copias del retrato son para el Ojo de Águila (primera parada): escóndelas por la casa antes de que llegue la gente. La buena es la <b>${AGUILA.ok}</b>. Diferencias: K4 pañuelo del bolsillo azul · M7 sin la corona del cuadro · T9 corbata verde · X5 sin el broche de la solapa · Z3 le falta un botón del chaleco.</p><p>El cartel del fundador (el original) va a la entrada, lejos de las copias.</p></section>`; };
+
+// el expediente de la tele: lo que hay además de misiones y paradas
+{ const _tbW = tvRaceBrief; tvRaceBrief = function(P, V){ const h = _tbW(P, V); const x = `<div class="rclub"><span><b>Normas del club</b> Una por parada. Si pillas a alguien, chívate desde el móvil.</span><span><b>Retos</b> A veces el móvil te reta: bailar, acentos… Cumple y suma.</span><span><b>La Tienda</b> En la cocina. Gasta tus fichas: haz beber a alguien, escudos, dedicatorias…</span></div>`;
+  return h.replace(/(<p class="vino-r"|<p>La noche empieza en<\/p>)/, x + '$1'); }; }
+// al abrir la primera ronda de misiones, el narrador recuerda la tienda
+{ const _nbS = nextBlock; nextBlock = function(S){ _nbS(S); const C = S.club; if (!C || !C.race || C._shopSaid || !C.v || C.v.k !== 'ops') return; C._shopSaid = true;
+  annc(S, {k: 'msg', ic: '🛒', h: 'La Tienda del Club está abierta', p: 'En la cocina. Mirad el código de la pantalla y pagad con vuestras fichas desde el móvil.', say: 'La Tienda del Club está abierta, en la cocina. Gastad vuestras fichas con cabeza.', ms: 8000}); }; }
+
+// pista del Ojo de Águila: la tele la enseña y el narrador la dice una vez
+const AG_HINT = 'Una pista. Las copias falsas tienen un solo detalle cambiado. Mirad bien la ropa del fundador, y la corona del cuadro.';
+if (typeof renderTV === 'function'){ const _rtA = renderTV; renderTV = function(E){ _rtA(E); try { const g = E.S.g; if (E.S.phase === 'play' && g && g.k === 'gaguila' && g.hint && !g._hs){ g._hs = true; if (!g.found.length && typeof say === 'function') say(AG_HINT); } } catch {} }; }
+if (typeof vzLines === 'function'){ const _vlW = vzLines; vzLines = function(){ const L = _vlW(); [AG_HINT, 'La Tienda del Club está abierta, en la cocina. Gastad vuestras fichas con cabeza.'].forEach(t => { if (!L.includes(t)) L.push(t); }); return L; }; }
+// misión de foto atascada: a los 3 minutos se puede cambiar una vez
+const FSW_MS = 180000;
+{ const _rmT = raceMk; raceMk = function(S, pid, ty, gate){ const x = _rmT(S, pid, ty, gate); if (x && !x.at) x.at = vnow(S); return x; }; }
+{ const _caF = clubAct; clubAct = function(S, pid, a){ if (a && a.a === 'fswap' && S.club && S.club.race){ const m = cm(S, pid); if (!m) return false; const x = activeMis(S, pid); const N = m.path[m.node];
+      if (!x || x.id !== +a.mid || x.need !== 'photo' || x.fsw || !N || N.mis !== x || x.st !== 'active') return false;
+      if (vnow(S) - (x.at || 0) < FSW_MS){ flash(S, pid, 'Inténtalo un poco más: podrás cambiarla a los 3 minutos', false); return true; }
+      let nx = null; for (const t of shuffle(['pregunta', 'adivina', 'fcon'])){ nx = raceMk(S, pid, t, false); if (nx && nx.tg !== x.tg) break; }
+      if (!nx){ flash(S, pid, 'Ahora no hay otra misión disponible', false); return true; } nx.fsw = true; N.mis = nx; flash(S, pid, '↻ Misión cambiada'); return true; }
+    return _caF(S, pid, a); }; }
+{ const _rcF = raceMisCard; raceMisCard = function(P, me, x, side){ let h = _rcF(P, me, x, side); if (!x || side || x.need !== 'photo' || x.fsw || !x.at) return h;
+    const left = FSW_MS - (vnowP(P) - x.at); const b = left <= 0 ? cxB({a: 'fswap', mid: x.id}, '↻ No hay manera: cambiar de misión (1 vez)', 'lnk') : `<p class="muted sm">Si no lo consigues, podrás cambiarla en ${Math.ceil(left / 60000)} min.</p>`;
+    return h.replace(/<\/div>\s*$/, b + '</div>'); }; }
 
 // ================= RELIQUIAS Y MATERIAL PARA IMPRIMIR =================
 const SITE_URL = () => location.origin + location.pathname;
