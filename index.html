@@ -8848,11 +8848,11 @@ if (typeof vzLines === 'function'){ const _vlN2 = vzLines; vzLines = function(){
 // Fallar: un sorbo y 5 segundos sin poder tocar. No encontrarla: un sorbo.
 // ===================================================================================
 const AGX = [
-  {k: 'dama', n: 'La Dama', d: 'Las plumas y la rosa del tocado eran verdes.', c: [79.8, 14.6, 13]},
   {k: 'caballero', n: 'El Caballero', d: 'La corbata era azul.', c: [45.8, 47, 10]},
+  {k: 'dama', n: 'La Dama', d: 'Su copa tenía agua en vez de vino.', c: [11.4, 59.9, 7]},
   {k: 'heredero', n: 'El Heredero', d: 'La camisa no tenía manchas de sangre.', c: [63.5, 46.3, 7]}];
 const AGX_LOOK = 6000, AGX_HUNT = 45000, AGX_REV = 8000, AGX_LOCK = 5000, AGX_N = 6;
-const agxImg = (k, b) => `retratos/${k}${b ? '-b' : ''}.jpg`;
+const agxImg = (k, b) => `retratos/${k}${b ? "-b" : ""}.jpg?v=2`;
 def('gaguila', {name: 'El Ojo de Águila', cat: 'Gran prueba', icon: '🦅', desc: 'Seis copias de un retrato del club en tu móvil. Una tiene un detalle cambiado: encuéntrala antes que nadie.', min: 2,
   rules: ['La tele presenta un retrato del club. Son tres rondas.', 'Tu móvil enseña seis copias: una tiene un detalle cambiado.', 'Toca la distinta lo antes posible. Si fallas, bebes y esperas 5 segundos.'], ri: ['🖼️', '🔎', '👆'], ctl: 'Tocar la copia distinta',
   init(S){ return {st: 'wait', r: 0, n: AGX.length, found: [], lock: {}, odd: {}, tot: {}, miss: {}}; },
