@@ -6437,14 +6437,14 @@ function vozOverlay(){ const el = ovEl(); const c = vzCfg(); vzDB().then(() => d
       <label class="vz-ck"><input type="checkbox" id="vzon" ${c.on || (c.on == null && VZ.man.size) ? 'checked' : ''}> Usar esta voz en la tele</label>
       <label class="vz-ck"><input type="checkbox" id="vzmix" ${c.mix ? 'checked' : ''}> Si una frase no está grabada, que la lea la voz del navegador (si no, se queda en silencio y solo se ve en la tele)</label>
       <label class="vz-ck"><input type="checkbox" id="vzlive" ${c.live ? 'checked' : ''}> Generar en el momento las frases que falten (gasta créditos durante la fiesta)</label>
-      <div class="vz-st" id="vzst"><b>${have} de ${all.length}</b> frases preparadas${chars ? ` · faltan unos ${chars.toLocaleString('es-ES')} caracteres` : ' · todo listo'}<span id="vzsub"></span></div>
+      <div class="vz-st" id="vzst"><b>${have} de ${all.length}</b> frases preeventos${chars ? ` · faltan unos ${chars.toLocaleString('es-ES')} caracteres` : ' · todo listo'}<span id="vzsub"></span></div>
       <div class="vz-prog" id="vzprog"></div><p class="vz-msg" id="vzmsg">${esc(msg)}</p>
       <div class="co-b"><button class="btn" data-vz="test">Probar la voz</button><button class="btn gold" data-vz="prep">${VZ.busy ? 'Parar' : 'Preparar todas las voces'}</button></div>
       <div class="co-b small"><button class="lnk" data-vz="export">Descargar copia de las voces</button><label class="lnk">Cargar copia<input type="file" id="vzimp" accept=".json" hidden></label><button class="lnk" data-vz="clear">Borrar las voces guardadas</button><button class="btn" data-vz="close">Cerrar</button></div></div>`;
     if (c.key) vzSub().then(s => { const x = $('#vzsub'); if (x) x.textContent = ` · te quedan ${(s.character_limit - s.character_count).toLocaleString('es-ES')} créditos este mes`; }).catch(e => { const x = $('#vzsub'); if (x) x.textContent = ' · ' + e.message; });
     $('#vzimp').onchange = async e => { const f = e.target.files[0]; if (!f) return; try { const n = await vzImport(f); draw(`Cargadas ${n} frases.`); } catch { draw('Ese archivo no es una copia de las voces.'); } }; };
   const read = () => { c.key = $('#vzk').value.trim(); const v = $('#vzv').value.trim(); if (v !== c.voice){ c.voice = v; c.vname = ''; } c.stab = +$('#vzs').value; if ($('#vzm')) c.model = $('#vzm').value; c.style = +$('#vzy').value; c.on = $('#vzon').checked; c.live = $('#vzlive').checked; c.mix = !!($('#vzmix') && $('#vzmix').checked); vzSave(); };
-  el.onchange = e => { if (e.target.id === 'vzg'){ const names = e.target.value.split(/[\n,]+/).map(x => x.trim()).filter(Boolean); __E.host('guests', {names}); try { localStorage.setItem('ccsn-guests', JSON.stringify(names)); } catch {} setTimeout(() => { const all = vzLines(); const have = all.filter(vzFresh).length; const st = $('#vzst'); if (st) st.innerHTML = `<b>${have} de ${all.length}</b> frases preparadas`; const m = $('#vzmsg'); if (m) m.textContent = `Lista guardada: ${names.length} invitados.`; }, 50); return; } if (e.target.id !== 'vzimp') read(); };
+  el.onchange = e => { if (e.target.id === 'vzg'){ const names = e.target.value.split(/[\n,]+/).map(x => x.trim()).filter(Boolean); __E.host('guests', {names}); try { localStorage.setItem('ccsn-guests', JSON.stringify(names)); } catch {} setTimeout(() => { const all = vzLines(); const have = all.filter(vzFresh).length; const st = $('#vzst'); if (st) st.innerHTML = `<b>${have} de ${all.length}</b> frases preeventos`; const m = $('#vzmsg'); if (m) m.textContent = `Lista guardada: ${names.length} invitados.`; }, 50); return; } if (e.target.id !== 'vzimp') read(); };
   el.onclick = async e => { const t = e.target.closest('[data-vz],[data-vzpick]'); if (!t) return; read(); const msg = m => { const x = $('#vzmsg'); if (x) x.textContent = m; };
     if (t.dataset.vzpick){ c.voice = t.dataset.vzpick; c.vname = t.dataset.vzn; c.on = true; vzSave(); return draw('Voz elegida. Pulsa «Probar la voz».'); }
     const k = t.dataset.vz;
@@ -6455,7 +6455,7 @@ function vozOverlay(){ const el = ovEl(); const c = vzCfg(); vzDB().then(() => d
     if (k === 'test'){ msg('Generando una prueba…'); try { const b = await vzFetch('Bienvenidos al Club Sin Nombre. Esta noche, nadie sale siendo quien entró.'); const a = new Audio(URL.createObjectURL(b)); a.play(); msg('Así suena. Si te gusta, prepara todas las voces.'); } catch (er) { msg('No se pudo: ' + er.message); } return; }
     if (k === 'prep'){ if (VZ.busy){ VZ.stop = true; return; } t.textContent = 'Parar';
       const r = await vzPrepare((d, n, f, er) => { const p = $('#vzprog'); if (p) p.innerHTML = `<i style="width:${Math.round(d / n * 100)}%"></i>`; msg(`Preparando ${d} de ${n}${f ? ` · ${f} con error: ${er}` : ''}`); });
-      return draw(r.fail ? `Terminado con ${r.fail} errores: ${r.err}` : VZ.stop ? 'Parado. Puedes seguir cuando quieras: lo hecho queda guardado.' : 'Todas las voces están preparadas.'); }
+      return draw(r.fail ? `Terminado con ${r.fail} errores: ${r.err}` : VZ.stop ? 'Parado. Puedes seguir cuando quieras: lo hecho queda guardado.' : 'Todas las voces están preeventos.'); }
     if (k === 'export'){ msg('Preparando la copia…'); const n = await vzExport(); return msg(`Copia descargada (${n} frases).`); }
     if (k === 'clear'){ if (!t.dataset.sure){ t.dataset.sure = '1'; t.textContent = 'Pulsa otra vez para borrarlas: tendrías que volver a generarlas'; return; } await vzClear(); return draw('Voces borradas.'); } };
   draw(); }
@@ -6730,10 +6730,10 @@ RANKS.splice(0, RANKS.length,
   {n: 'El Círculo Interno', ic: '👁️', gate: ''},
   {n: 'El Elegido', ic: '👑', gate: ''});
 PLACE_XP.splice(0, PLACE_XP.length, 150, 100, 75, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25);
-Object.assign(NIGHT_PLAN, {'Primera parada': ['emoji', 'caballos', 'mayoria'], 'Segunda parada': ['quien', 'respuesta', 'colores'], 'Tercera parada': ['dosverdades', 'apuesta', 'mimica'], 'Cuarta parada': ['precio', 'dibujo', 'simon']});
+Object.assign(NIGHT_PLAN, {'Primer evento': ['emoji', 'caballos', 'mayoria'], 'Segundo evento': ['quien', 'respuesta', 'colores'], 'Tercer evento': ['dosverdades', 'apuesta', 'mimica'], 'Cuarto evento': ['precio', 'dibujo', 'simon']});
 const RACE_NIGHT = () => [{k: 'intro', n: 'La escena de introducción'}, {k: 'brief', n: 'Las reglas de la noche'},
-  {k: 'ops', n: 'La escalada', mins: 12}, {k: 'conv', n: 'Primera parada'}, {k: 'ops', n: 'La escalada', mins: 12}, {k: 'conv', n: 'Segunda parada'},
-  {k: 'ops', n: 'La escalada', mins: 12}, {k: 'conv', n: 'Tercera parada'}, {k: 'ops', n: 'La escalada', mins: 12}, {k: 'conv', n: 'Cuarta parada', fin: true}, {k: 'cere', n: 'La silla'}];
+  {k: 'ops', n: 'La escalada', mins: 12}, {k: 'conv', n: 'Primer evento'}, {k: 'ops', n: 'La escalada', mins: 12}, {k: 'conv', n: 'Segundo evento'},
+  {k: 'ops', n: 'La escalada', mins: 12}, {k: 'conv', n: 'Tercer evento'}, {k: 'ops', n: 'La escalada', mins: 12}, {k: 'conv', n: 'Cuarto evento', fin: true}, {k: 'cere', n: 'La silla'}];
 
 // ---------- contenido de las aptitudes ----------
 const PREGUNTAS = ['Si pudieras borrar un invento de la humanidad, ¿cuál sería?', '¿Qué cosa completamente inútil se te da sorprendentemente bien?', 'Si fueras un villano, ¿cuál sería tu malvado plan?', 'Si tuvieras que vivir dentro de una película, ¿cuál escogerías y por qué?',
@@ -7022,7 +7022,7 @@ function tvRaceH_old(P, V){ const R = P.race; const cols = [0, 1, 2, 3, 4];
   return `<div class="race"><div class="race-h"><div><div class="rkick">La escalada</div><h1>¿Quién llegará más alto?</h1></div><div class="chub-cd"><small>${C.next ? 'Después: ' + esc(C.next) : ''}</small>${cdH(P, V.t1)}</div></div>
     ${fin}<div class="race-t">${cols.map(lane).join('<div class="rl-arrow">›</div>')}</div><div class="race-f">${((C.feed || []).slice(0, 3)).map(f => `<span><i>${f.ic}</i>${esc(f.t)}</span>`).join('')}</div></div>`; }
 function tvRaceBrief(P, V){ return `<div class="ccall brief rbrief"><div class="rkick">Las reglas de la noche</div><h1>Sube lo más alto que puedas</h1>
-  <div class="rbr"><div><b>1</b><h3>Misiones por la casa</h3><p>Tu móvil te da misiones cortas, una tras otra: conocer gente, hacer fotos, manipular, brindar. Cada una suma experiencia.</p></div><div><b>2</b><h3>Paradas en la tele</h3><p>Cuando suene la campana, todos a la tele: minijuegos y una gran prueba. Al final de cada parada, el club anuncia quién ha subido de rango.</p></div><div><b>3</b><h3>La final</h3><p>Los tres más altos de la noche se juegan la silla. Y el club tendrá mucho que decir.</p></div></div>
+  <div class="rbr"><div><b>1</b><h3>Misiones por la casa</h3><p>Tu móvil te da misiones cortas, una tras otra: conocer gente, hacer fotos, manipular, brindar. Cada una suma experiencia.</p></div><div><b>2</b><h3>Eventos en la tele</h3><p>Cuando suene la campana, todos a la tele: minijuegos y una gran prueba. Al final de cada evento, el club anuncia quién ha subido de rango.</p></div><div><b>3</b><h3>La final</h3><p>Los tres más altos de la noche se juegan la silla. Y el club tendrá mucho que decir.</p></div></div>
   <p>La noche empieza en</p><div class="bigcd">${cdH(P, V.t1)}</div></div>`; }
 { const _tvR = tvClub; tvClub = function(P, v){ const C = P.club; const V = C && C.v; if (P.race && V){ if (V.k === 'ops') return tvRaceH(P, V); if (V.k === 'brief') return tvRaceBrief(P, V); } return _tvR(P, v); }; }
 // textos del móvil adaptados a la carrera
@@ -7042,7 +7042,7 @@ function tvRaceBrief(P, V){ return `<div class="ccall brief rbrief"><div class="
 { const _pmR = phMenu; phMenu = function(P){ let h = _pmR(P); if (!P.race) return h;
   h = h.replace(/<details class="hm-ev">[\s\S]*?<\/details>/, '').replace(/<button class="btn wide" data-hop="inter">[^<]*<\/button>/, '').replace(/<button class="btn wide gold" data-hop="quick">[^<]*<\/button>/, '').replace(/<button class="btn wide" data-hop="nconv">[^<]*<\/button>/, '')
     .replace('>Saltar esta prueba<', '>Saltar este minijuego<').replace('⏭ Siguiente momento de la noche', '⏭ Terminar ya este momento')
-    .replace('<button class="btn wide ghost" data-hop="ncere">', `<div class="hm-time">${P.late > 0 ? `<p class="hm-late">⏰ Vas unos ${P.late} min tarde</p>` : ''}<button class="btn wide" data-hop="nmin5">⏱️ −5 min a esta escalada</button><button class="btn wide" data-hop="nless">➖ Un minijuego menos en la próxima parada${P.cutN ? ` (ya quitados: ${P.cutN})` : ''}</button></div><button class="btn wide ghost" data-hop="ncere">`);
+    .replace('<button class="btn wide ghost" data-hop="ncere">', `<div class="hm-time">${P.late > 0 ? `<p class="hm-late">⏰ Vas unos ${P.late} min tarde</p>` : ''}<button class="btn wide" data-hop="nmin5">⏱️ −5 min a esta escalada</button><button class="btn wide" data-hop="nless">➖ Un minijuego menos en el próximo evento${P.cutN ? ` (ya quitados: ${P.cutN})` : ''}</button></div><button class="btn wide ghost" data-hop="ncere">`);
   return h; }; }
 // lo que dice el Ojo, adaptado a la carrera
 const RACE_SAY = [[/^Abrid vuestro expediente\..*$/, 'Mirad la pantalla: estas son las reglas de la noche. Que gane quien lo merezca.'], [/Los aspirantes al Círculo Interno son:/, 'Los aspirantes a la silla son:'], [/entra en el Círculo Interno\. Bienvenido al poder\./, 'se sienta en la silla. Bienvenido al poder.'], [/Damas y caballeros\. El Presidente abre la última puerta\. /, '']];
@@ -7096,7 +7096,7 @@ NOW_TXT.ops = ['🧗', 'Misiones', 'Haz todas las que puedas'];
 { const _roR = raidOk; raidOk = function(S){ return S.club && S.club.race ? false : _roR(S); }; }
 
 // ---------- control del tiempo para el anfitrión ----------
-// horario previsto: intro+reglas ~6 min, cada parada ~17 min, cada escalada sus minutos
+// horario previsto: intro+reglas ~6 min, cada evento ~17 min, cada escalada sus minutos
 function raceLate(S){ const C = S.club; if (!C || !C.race || !C.dir || C.t0 == null) return 0; const D = C.dir; let exp = 6;
   for (let i = 0; i < D.bi; i++){ const b = D.blocks[i]; if (b.k === 'ops') exp += b.mins || 20; else if (b.k === 'conv') exp += b.cut ? 17 - 5 * b.cut : 17; }
   return Math.round((vnow(S) - C.t0) / 60000 - exp); }
@@ -7108,7 +7108,7 @@ function raceLate(S){ const C = S.club; if (!C || !C.race || !C.dir || C.t0 == n
 { const _csT = convStart; convStart = function(S, B){ _csT(S, B); if (B && B.cut && S.plan && S.plan.length > 1) S.plan = S.plan.slice(0, Math.max(1, S.plan.length - B.cut)); }; }
 { const _nbT = nextBlock; nextBlock = function(S){ const C = S.club; if (C && C.race && C.t0 == null && C.v && C.v.k === 'intro') C.t0 = C.v.t0 || vnow(S); _nbT(S);
   if (!C || !C.race || !C.v || C.v.k !== 'ops') return; const late = raceLate(S); const h = pidsAll(S).find(p => S.players[p].host);
-  if (h && late >= 15 && !(C.lateWarn >= late - 5)){ C.lateWarn = late; pushInbox(S, h, {k: 'late', t: `⏰ La noche va unos ${late} min tarde`, d: 'Puedes recuperarlo sin que se note: quita un minijuego de la próxima parada o acorta esta escalada.'}); } }; }
+  if (h && late >= 15 && !(C.lateWarn >= late - 5)){ C.lateWarn = late; pushInbox(S, h, {k: 'late', t: `⏰ La noche va unos ${late} min tarde`, d: 'Puedes recuperarlo sin que se note: quita un minijuego de el próximo evento o acorta esta escalada.'}); } }; }
 { const _pvT = pubView; pubView = function(S){ const P = _pvT(S); if (S.club && S.club.race){ P.late = raceLate(S); P.cutN = (S.club.dir.blocks.slice(S.club.dir.bi + 1).find(b => b.k === 'conv') || {}).cut || 0; } return P; }; }
 { const _ibT = inboxH; inboxH = function(it){ if (it.k === 'late') return `<div class="inb k-rconf"><b>${esc(it.t)}</b><p>${esc(it.d)}</p><div class="row2"><button class="btn gold" data-hop="nless">➖ Un minijuego menos</button><button class="btn" data-hop="nmin5">⏱️ −5 min</button></div></div>`; return _ibT(it); }; }
 // nombres de los minijuegos en mayúscula solo al principio, como se escribe en español
@@ -7416,13 +7416,13 @@ buildPath = function(S, pid){ const m = cm(S, pid); m.path = []; let seq = ['bri
 const topCap = (S, pid) => { const ms = memberIds(S); if (ms.filter(p => cm(S, p).rank >= 4).length < 2) return true; if (ms.filter(p => cm(S, p).rank >= 4).length >= 5) return false; return ms.slice().sort((a, b) => cm(S, b).xp - cm(S, a).xp).slice(0, 4).includes(pid); };
 checkRank = function(S, pid){ const m = cm(S, pid); if (!m) return; const X = S.club.cfg.xp; const before = m.rank;
   while (m.rank < 4 && m.xp >= X[m.rank + 1] && (m.rank < 3 || topCap(S, pid))) m.rank++;
-  if (m.rank > before){ const R = m.rank < 4 ? RANKS[m.rank] : {n: 'El Círculo Interno', ic: '👁️'}; feed(S, `${S.players[pid].name} asciende a ${R.n}`, R.ic); flash(S, pid, `${R.ic} ¡Has subido! Ahora eres ${R.n}. El club lo anunciará en la próxima parada.`); }
+  if (m.rank > before){ const R = m.rank < 4 ? RANKS[m.rank] : {n: 'El Círculo Interno', ic: '👁️'}; feed(S, `${S.players[pid].name} asciende a ${R.n}`, R.ic); flash(S, pid, `${R.ic} ¡Has subido! Ahora eres ${R.n}. El club lo anunciará en el próximo evento.`); }
   if (typeof checkAch === 'function') checkAch(S, pid); };
 { const _pvF = pubView; pubView = function(S){ const P = _pvF(S); const C = S.club; if (C && C.race && P.race) P.race.members.forEach(x => { const m = cm(S, x.pid); x.apt = m.path.filter(n => n.st === 'done').length; x.tot = 0; x.gate = false; x.open = false; }); return P; }; }
 rProg = function(m){ if (m.rank >= 4) return 1; const lo = RACE.xp[m.rank], hi = RACE.xp[m.rank + 1]; return Math.max(0, Math.min(.98, (m.xp - lo) / Math.max(1, hi - lo))); };
 rLock = m => m.rank >= 4 ? '👁️' : m.cool ? '⏳' : '';
 
-// ---------- ascensos en escena (al cerrar cada parada) ----------
+// ---------- ascensos en escena (al cerrar cada evento) ----------
 function fRisers(S){ return memberIds(S).filter(p => { const m = cm(S, p); return m.rank > (m.rankShown || 0); }).sort((a, b) => cm(S, a).rank - cm(S, b).rank); }
 { const _nbF = nextBlock; nextBlock = function(S){ const C = S.club;
     if (C && C.race && C.v && C.v.k === 'conv' && !C.v.riseDone){ const v = vnowC(S); const list = fRisers(S); const ci = C.dir.blocks.slice(0, C.dir.bi + 1).filter(b => b.k === 'conv').length;
@@ -7448,7 +7448,7 @@ racePathH = function(P, me){ const c = me.club; const R = c.race; const al = ale
   const head = `<div class="fmh"><div><b>${done}</b><small>${done === 1 ? 'misión hecha' : 'misiones hechas'}</small></div><div><b>${(me.club.xp || 0).toLocaleString('es-ES')}</b><small>XP</small></div></div>`;
   let body;
   if (c.speech) body = c.speech.me ? `<div class="mis idle fpause"><div class="fp-ic">🎙️</div><b>¡Tu discurso!</b><p>Tienes 20 segundos para convencer al club. ¡Habla en voz alta!</p></div>` : `<div class="mis idle fpause"><div class="fp-ic">🎙️</div><b>Escucha a ${esc(c.speech.who)}</b><p>Después votarás a quién quieres en la silla.</p></div>`;
-  else if (k !== 'ops') body = `<div class="mis idle fpause"><div class="fp-ic">📺</div><b>Misiones en pausa</b><p>${k === 'conv' || k === 'call' || k === 'rise' ? 'Todos a la tele: es la hora de la parada.' : 'Mira la tele.'}</p></div>`;
+  else if (k !== 'ops') body = `<div class="mis idle fpause"><div class="fp-ic">📺</div><b>Misiones en pausa</b><p>${k === 'conv' || k === 'call' || k === 'rise' ? 'Todos a la tele: es la hora de el evento.' : 'Mira la tele.'}</p></div>`;
   else if (R && R.cool && !c.mis) body = `<div class="rcool"><b>⏳ Un momento</b><p>${esc(R.coolWhy || 'Has fallado.')}</p><div class="rc-t" data-left="${R.cool}"></div></div>`;
   else body = c.mis ? misCard(P, me, c.mis, false) : `<div class="mis idle"><p>Preparando tu próxima misión…</p></div>`;
   return `${al}${head}${body}${typeof bingoH === 'function' ? bingoH(P, me) : ''}`; };
@@ -7548,7 +7548,7 @@ def('gaguila', {name: 'El Ojo de Águila', cat: 'Gran prueba', icon: '🦅', des
   bot(S, g, pid, v){ if (g.st === 'hunt' && !g.found.some(f => f.p === pid) && (g.lock[pid] || 0) <= v && Math.random() < .004) this.act(S, g, pid, {a: 'code', v: Math.random() < .5 ? AGUILA.ok : pick(AGUILA.copies)}, v); },
 });
 if (typeof document !== 'undefined' && document.addEventListener) document.addEventListener('click', e => { if (!document.body.classList.contains('v-ph')) return; const t = e.target.closest && e.target.closest('[data-agc]'); if (!t) return; const i = document.getElementById('agc'); const val = i && i.value.trim(); if (!val) return toast('Escribe el código de la copia'); phSend({t: 'g', a: 'code', v: val}); PH.lastHTML = ''; });
-Object.assign(NIGHT_PLAN, {'Primera parada': ['caras', 'quien', 'caballos'], 'Segunda parada': ['respuesta', 'colores', 'gcasino'], 'Tercera parada': ['dosverdades', 'dibujo', 'gbarra'], 'Cuarta parada': ['anfitrion', 'mayoria', 'gaguila']});
+Object.assign(NIGHT_PLAN, {'Primer evento': ['caras', 'quien', 'caballos'], 'Segundo evento': ['respuesta', 'colores', 'gcasino'], 'Tercer evento': ['dosverdades', 'dibujo', 'gbarra'], 'Cuarto evento': ['anfitrion', 'mayoria', 'gaguila']});
 
 // ===================================================================================
 // MINIJUEGOS DE RISA
@@ -7576,7 +7576,7 @@ const PROBABLE = ['acabe la noche sin zapatos', 'se case con un millonario', 'll
 
 // ---------- Levántate si… ----------
 const LEVANTA = ['alguna vez te has colado en una fiesta sin invitación', 'has llorado con un anuncio de la tele', 'has fingido estar enfermo para no ir a trabajar o a clase', 'has mandado un mensaje a la persona equivocada',
-  'te has dormido en el autobús o el metro y te has pasado de parada', 'has cantado a pleno pulmón en la ducha esta semana', 'has mentido sobre tu edad', 'has cotilleado el perfil de tu ex en redes',
+  'te has dormido en el autobús o el metro y te has pasado de evento', 'has cantado a pleno pulmón en la ducha esta semana', 'has mentido sobre tu edad', 'has cotilleado el perfil de tu ex en redes',
   'has ido a una boda sin conocer bien a los novios', 'has bailado encima de una mesa', 'te has caído en público y has hecho como si nada', 'has regalado algo que te habían regalado a ti',
   'te has hecho el dormido para no fregar', 'has saludado a alguien que no te saludaba a ti'];
 const LEV_R = [[0, 2, '0 – 2'], [3, 5, '3 – 5'], [6, 8, '6 – 8'], [9, 99, '9 o más']];
@@ -7631,7 +7631,7 @@ GAMES.dibujo.name = 'Dibújalo';
       return {rounds: drawers.map(pid => { const t = pick(all.filter(p => p !== pid)); return {pid, w: S.players[t].name}; }), r: 0, n: drawers.length, st: 'wait', s: [], got: [], ms: 60000}; },
     tv(P, gp){ return GAMES.dibujo.tv.call(this, P, gp).replace(/ dibuja · \d+ letras · ¡gritad!/, ' dibuja a alguien de la fiesta · ¡gritad quién es!').replace('Era: <b>', 'Era: <b>'); },
   })); }
-Object.assign(NIGHT_PLAN, {'Primera parada': ['probable', 'caras', 'levanta'], 'Segunda parada': ['retrato', 'tabu', 'gcasino'], 'Tercera parada': ['titulo', 'dibujo', 'gbarra'], 'Cuarta parada': ['anfitrion', 'mayoria', 'gaguila']});
+Object.assign(NIGHT_PLAN, {'Primer evento': ['probable', 'caras', 'levanta'], 'Segundo evento': ['retrato', 'tabu', 'gcasino'], 'Tercer evento': ['titulo', 'dibujo', 'gbarra'], 'Cuarto evento': ['anfitrion', 'mayoria', 'gaguila']});
 
 // ===================================================================================
 // 🎱 EL BINGO CLANDESTINO · de fondo toda la noche
@@ -7813,7 +7813,7 @@ def('impostor', {name: 'El Impostor', cat: 'Social', icon: '🤫', desc: 'Todos 
     const sel = shuffle(L.filter(f => /^Cara/.test(f.mt || ''))), mis = shuffle(L.filter(f => !/^Cara/.test(f.mt || ''))); const pickF = []; while (pickF.length < 3 && (sel.length || mis.length)){ if (sel.length) pickF.push(sel.shift()); if (pickF.length < 3 && mis.length) pickF.push(mis.shift()); }
     const fotos = pickF.map(f => ({ph: f.id})); if (fotos.length < 3) shuffle(pidsAll(S)).slice(0, 3 - fotos.length).forEach(p => fotos.push({av: p}));
     return {rounds: fotos.map(f => Object.assign(f, {q: 'Ponle título a esta foto'})), r: 0, n: fotos.length, st: 'wait', w: {}, order: [], i: 0, votes: {}, sc: {}}; }; }
-Object.assign(NIGHT_PLAN, {'Primera parada': ['probable', 'levanta', 'gaguila'], 'Segunda parada': ['caras', 'tabu', 'gcasino'], 'Tercera parada': ['impostor', 'retrato', 'portero'], 'Cuarta parada': ['anfitrion', 'mayoria', 'titulo']});
+Object.assign(NIGHT_PLAN, {'Primer evento': ['probable', 'levanta', 'gaguila'], 'Segundo evento': ['caras', 'tabu', 'gcasino'], 'Tercer evento': ['impostor', 'retrato', 'portero'], 'Cuarto evento': ['anfitrion', 'mayoria', 'titulo']});
 GAMES.portero.name = 'Que no te pille el portero'; GAMES.portero.cat = 'Gran prueba';
 
 // ===================================================================================
@@ -7868,7 +7868,7 @@ def('parejas', {name: 'Busca tu pareja', cat: 'Gran prueba', icon: '🧩', desc:
   bot(S, g, pid, v){ if (g.st !== 'hunt' || Math.random() > .12) return; const G = this.grp(g, pid); if (!G || (g.lock[pid] || 0) > v) return; if (g.pk[pid] && G.ps.includes(g.pk[pid])) return;
     const o = pidsAll(S).filter(p => p !== pid); this.act(S, g, pid, {a: 'pick', pid: Math.random() < .5 ? pick(G.ps.filter(p => p !== pid)) : pick(o)}, v); },
 });
-NIGHT_PLAN['Tercera parada'] = ['impostor', 'retrato', 'parejas'];
+NIGHT_PLAN['Tercer evento'] = ['impostor', 'retrato', 'parejas'];
 
 // ===================================================================================
 // 🍷 MODO VINO PARTY (modo principal): el que pierde bebe, el que gana manda beber.
@@ -8076,11 +8076,11 @@ const OJO_ORDEN = [
   {t: 'Bebe dos sorbos. El Ojo no da explicaciones.', go: (S, p) => sipGive(S, p, 2)},
   {t: 'Todos beben menos tú.', go: (S, p) => pidsAll(S).filter(x => x !== p).forEach(x => sipGive(S, x, 1))},
   {t: 'Tú y quien tengas enfrente bebéis juntos, mirándoos a los ojos.', go: (S, p) => sipGive(S, p, 1)},
-  {t: 'Tienes compañero de copa hasta la próxima parada: cuando uno bebe, bebe el otro.', buddy: true}];
+  {t: 'Tienes compañero de copa hasta el próximo evento: cuando uno bebe, bebe el otro.', buddy: true}];
 const BRINDIS_MAS = ['Beben los que lleven traje negro', 'Beben los que lleven pajarita', 'Beben los que no hayan hecho ninguna misión todavía', 'Beben los que estén de pie ahora mismo', 'Beben los que hayan mirado el móvil en el último minuto',
   'Beben los que tengan pareja', 'Beben los que estén solteros', 'Beben los que lleven tacones', 'Beben los que hayan perdido el último minijuego', 'Beben los que vayan por delante en la clasificación'];
 BRINDIS_OJO.push(...BRINDIS_MAS);
-// ---------- normas del club: una por parada ----------
+// ---------- normas del club: una por evento ----------
 { const _nbN = nextBlock; nextBlock = function(S){ _nbN(S); const C = S.club; if (!C || !C.race || !vinoOn(S)) return; const B = C.dir.blocks[C.dir.bi]; if (!B || B.k !== 'conv') return;
     C.nI = (C.nI || 0); const lst = C.nOrd || (C.nOrd = shuffle(NORMAS.slice())); const t = lst[C.nI++ % lst.length]; C.norma = t;
     annc(S, {k: 'msg', ic: '📜', h: '📜 Nueva norma del club', p: t + '. Quien la rompa, bebe.', say: `Nueva norma del club. ${t}. Quien la rompa, bebe.`, ms: 9000}); { const Q = S.club.ann, a = Q.pop(); let i = 0; try { if (typeof TVS !== 'undefined' && TVS.annShow && Q[0] && Q[0].id === TVS.annShow.id) i = 1; } catch {} Q.splice(i, 0, a); } feed(S, 'Nueva norma: ' + t.toLowerCase(), '📜'); }; }
@@ -8102,7 +8102,7 @@ BRINDIS_OJO.push(...BRINDIS_MAS);
         C.rkMove = {gi: S.gi, down: down.map(p => S.players[p].name), up: up && up.d > 0 ? S.players[up.p].name : ''}; } } catch (e) { console.warn('rk vino', e); }
     // el Ojo elige
     const p = pick(ps); const O = C.ojoOrd && C.ojoOrd.length ? C.ojoOrd : (C.ojoOrd = shuffle(OJO_ORDEN.map((_, i) => i))); const o = OJO_ORDEN[O.shift()]; const nm = S.players[p].name;
-    let txt = o.t; if (o.buddy){ const b = pick(ps.filter(x => x !== p)); const bl = C.dir.blocks; let nx = bl.findIndex((x, i) => i > C.dir.bi && x.k === 'conv'); if (nx < 0) nx = bl.length; C.buddy = {a: p, b, until: nx + 1}; txt = `${nm} y ${S.players[b].name}: compañeros de copa hasta la próxima parada. Cuando uno bebe, bebe el otro.`; }
+    let txt = o.t; if (o.buddy){ const b = pick(ps.filter(x => x !== p)); const bl = C.dir.blocks; let nx = bl.findIndex((x, i) => i > C.dir.bi && x.k === 'conv'); if (nx < 0) nx = bl.length; C.buddy = {a: p, b, until: nx + 1}; txt = `${nm} y ${S.players[b].name}: compañeros de copa hasta el próximo evento. Cuando uno bebe, bebe el otro.`; }
     else sipWhyDo(S, 'El Ojo te ha elegido', () => o.go(S, p));
     annc(S, {k: 'msg', ic: '👁️', h: `👁️ El Ojo elige a ${nm}`, p: txt, say: o.buddy ? `El Ojo elige. ${nm}. ${o.t}` : `El Ojo elige. ${nm}. ${o.t}`, ms: 8000}); }; }
 // ---------- durante las misiones: brindis cada 4 minutos y un duelo relámpago ----------
@@ -8234,20 +8234,20 @@ if (typeof renderTV === 'function'){ const _rtL = renderTV; renderTV = function(
 
 // ===================================================================================
 // EL RESUMEN DE LA NOCHE (estilo «wrapped»): antes de la ceremonia, la tele repasa la
-// noche con datos y fotos; cada móvil enseña «Tu noche». Y el vino va subiendo por paradas.
+// noche con datos y fotos; cada móvil enseña «Tu noche». Y el vino va subiendo por eventos.
 // ===================================================================================
 const NPARADAS = 5;
 const paradaN = S => { const C = S.club; if (!C || !C.dir) return 0; return C.dir.blocks.slice(0, C.dir.bi + 1).filter(b => b.k === 'conv').length; };
 const stOf = S => S.club.st || (S.club.st = {chiv: {}, prob: {}, faces: [], imp: [], pairs: [], duel: {}, ojo: {}});
 // ---------- 1. el vino va subiendo ----------
-// primera parada: solo minijuegos y norma (sin el Ojo elige, ni subir/bajar, ni duelos; un brindis)
+// primer evento: solo minijuegos y norma (sin el Ojo elige, ni subir/bajar, ni duelos; un brindis)
 { const _corW = clubOnResult; clubOnResult = function(S){ if (S.club && S.club.race && paradaN(S) <= 1 && vinoOn(S)){ const pr = S.prevRank; S.prevRank = null; const hA = annc; annc = (S2, a) => { if (a && a.ic === '👁️') return; return hA(S2, a); }; try { _corW(S); } finally { annc = hA; S.prevRank = pr; } return; } return _corW(S); }; }
 { const _ctW = clubTick; clubTick = function(S){ const C = S.club; if (C && C.v && C.v.k === 'ops' && vinoOn(S) && paradaN(S) === 0){ C.v.duel = true; if ((C.v.brN || 0) === 0) C.v.brN = 1; else if (C.v.brN === 2) C.v.brN = 3; } return _ctW(S); }; }
-// cuarta parada: sorbos dobles
+// cuarto evento: sorbos dobles
 { const _sgW = sipGive; sipGive = function(S, pid, n, why){ const dbl = S.club && S.club._dbl; return _sgW(S, pid, dbl ? n * 2 : n, why); }; }
 { const _nbW = nextBlock; nextBlock = function(S){ _nbW(S); const C = S.club; if (!C || !C.race || !vinoOn(S)) return; const B = C.dir.blocks[C.dir.bi]; if (B && B.k === 'conv' && paradaN(S) === NPARADAS && !C.dblAnn){ C.dblAnn = true;
     annc(S, {k: 'msg', ic: '🍷', h: '🍷🍷 Última ronda: sorbos dobles', p: 'Al final de cada minijuego, y cuando el Ojo elige, los sorbos cuentan doble.', say: 'Última ronda. A partir de ahora, sorbos dobles.', ms: 9000}); } }; }
-// los sorbos dobles son para los grandes momentos de la cuarta parada: el final de cada minijuego (y lo que reparte el ganador) y el Ojo elige
+// los sorbos dobles son para los grandes momentos de la cuarto evento: el final de cada minijuego (y lo que reparte el ganador) y el Ojo elige
 { const _corD = clubOnResult; clubOnResult = function(S){ const on = S.club && S.club.race && paradaN(S) >= NPARADAS; if (on) S.club._dbl = true; try { return _corD(S); } finally { if (on) S.club._dbl = false; } }; }
 { const _caD = clubAct; clubAct = function(S, pid, a){ const on = a && a.a === 'sipto' && S.club && S.club.race && paradaN(S) >= NPARADAS; if (on) S.club._dbl = true; try { return _caD(S, pid, a); } finally { if (on) S.club._dbl = false; } }; }
 // ---------- estadísticas para el resumen ----------
@@ -8587,10 +8587,10 @@ bootPrint = async function(){ document.body.className = 'v-print'; try { await l
   <section class="psheet"><h2 class="sh-t">Accesorios del photocall <small>Recórtalos y pégalos en un palito (de brocheta o un lápiz)</small></h2><div class="props">${PROPS.map(([k, s]) => prop(k, s)).join('')}</div></section>
   ${sign('portrait', `<div class="sg-k">Nuestro fundador</div><div class="sg-pic"><img src="reliquia/fundador.jpg" alt=""></div><h1>El fundador</h1><p>Madrid, 1926</p>`)}
   ${Object.keys(AG_DIFF).map(code => `<section class="psheet one"><div class="agcopy v"><img src="reliquia/copia-${code}.jpg" alt=""><div class="agc-code">${code}</div></div></section>`).join('')}
-  <section class="psheet no-print"><h2 class="sh-t">Chuleta (no imprimir)</h2><p>Las 6 copias del retrato son para el Ojo de Águila (primera parada): escóndelas por la casa antes de que llegue la gente. La buena es la <b>${AGUILA.ok}</b>. Diferencias: K4 pañuelo del bolsillo azul · M7 sin la corona del cuadro · T9 corbata verde · X5 sin el broche de la solapa · Z3 le falta un botón del chaleco.</p><p>El cartel del fundador (el original) va a la entrada, lejos de las copias.</p><p><b>Pantallas:</b> Tienda (cocina): <code>${base}#tienda?r=${FIESTA_ROOM}</code> · Casino pantalla 1 (blackjack): <code>${base}#grancasino?r=${FIESTA_ROOM}&s=1</code> · Casino pantalla 2 (tragaperras y apuestas): <code>${base}#grancasino?r=${FIESTA_ROOM}&s=2</code></p><p><b>Para comprar:</b> una baraja, pósits y un rotulador (muro), 3 vasos y algo para tapar los ojos (cata).</p></section>`; };
+  <section class="psheet no-print"><h2 class="sh-t">Chuleta (no imprimir)</h2><p>Las 6 copias del retrato son para el Ojo de Águila (primer evento): escóndelas por la casa antes de que llegue la gente. La buena es la <b>${AGUILA.ok}</b>. Diferencias: K4 pañuelo del bolsillo azul · M7 sin la corona del cuadro · T9 corbata verde · X5 sin el broche de la solapa · Z3 le falta un botón del chaleco.</p><p>El cartel del fundador (el original) va a la entrada, lejos de las copias.</p><p><b>Pantallas:</b> Tienda (cocina): <code>${base}#tienda?r=${FIESTA_ROOM}</code> · Casino pantalla 1 (blackjack): <code>${base}#grancasino?r=${FIESTA_ROOM}&s=1</code> · Casino pantalla 2 (tragaperras y apuestas): <code>${base}#grancasino?r=${FIESTA_ROOM}&s=2</code></p><p><b>Para comprar:</b> una baraja, pósits y un rotulador (muro), 3 vasos y algo para tapar los ojos (cata).</p></section>`; };
 
-// el expediente de la tele: lo que hay además de misiones y paradas
-{ const _tbW = tvRaceBrief; tvRaceBrief = function(P, V){ const h = _tbW(P, V); const x = `<div class="rclub"><span><b>Normas del club</b> Una por parada. Si pillas a alguien, chívate desde el móvil.</span><span><b>Retos</b> A veces el móvil te reta: bailar, acentos… Cumple y suma.</span><span><b>La Tienda</b> En la cocina. Gasta tus fichas: haz beber a alguien, escudos, la Jam…</span><span><b>El Gran Casino</b> En la habitación. Blackjack, tragaperras y apuestas sobre la noche.</span></div>`;
+// el expediente de la tele: lo que hay además de misiones y eventos
+{ const _tbW = tvRaceBrief; tvRaceBrief = function(P, V){ const h = _tbW(P, V); const x = `<div class="rclub"><span><b>Normas del club</b> Una por evento. Si pillas a alguien, chívate desde el móvil.</span><span><b>Retos</b> A veces el móvil te reta: bailar, acentos… Cumple y suma.</span><span><b>La Tienda</b> En la cocina. Gasta tus fichas: haz beber a alguien, escudos, la Jam…</span><span><b>El Gran Casino</b> En la habitación. Blackjack, tragaperras y apuestas sobre la noche.</span></div>`;
   return h.replace(/(<p class="vino-r"|<p>La noche empieza en<\/p>)/, x + '$1'); }; }
 // al abrir la primera ronda de misiones, el narrador recuerda la tienda
 { const _nbS = nextBlock; nextBlock = function(S){ _nbS(S); const C = S.club; if (!C || !C.race || C._shopSaid || !C.v || C.v.k !== 'ops') return; C._shopSaid = true;
@@ -8689,25 +8689,25 @@ function bootExpedientes(){ document.body.className = 'v-exp';
     <div class="exp-door"><h3>🚪 Registro electrónico · puerta del despacho</h3>${CAM_DOOR.map(d => `<div class="dl"><b>${d[0]}</b><span>${d[1]}</span></div>`).join('')}<p class="muted">La caja se abre desde dentro del despacho. El despacho no tiene cámara.</p></div></div></div>`; }
 
 // ===================================================================================
-// LA NOCHE LARGA: cinco paradas y rondas de misiones de 14 minutos.
-// La cuarta es «la parada de los secretos»; la quinta es la final de siempre.
+// LA NOCHE LARGA: cinco eventos y rondas de misiones de 14 minutos.
+// La cuarta es «el evento de los secretos»; la quinta es la final de siempre.
 // ===================================================================================
 const OPS_MIN = 14;
-NIGHT_PLAN['Cuarta parada'] = ['dosverdades', 'caballos', 'respuesta'];
-NIGHT_PLAN['Quinta parada'] = ['anfitrion', 'mayoria', 'titulo'];
+NIGHT_PLAN['Cuarto evento'] = ['dosverdades', 'caballos', 'respuesta'];
+NIGHT_PLAN['Quinto evento'] = ['anfitrion', 'mayoria', 'titulo'];
 const RACE_NIGHT5 = () => [{k: 'intro', n: 'La escena de introducción'}, {k: 'brief', n: 'Las reglas de la noche'},
-  {k: 'ops', n: 'La escalada', mins: OPS_MIN}, {k: 'conv', n: 'Primera parada'}, {k: 'ops', n: 'La escalada', mins: OPS_MIN}, {k: 'conv', n: 'Segunda parada'},
-  {k: 'ops', n: 'La escalada', mins: OPS_MIN}, {k: 'conv', n: 'Tercera parada'}, {k: 'ops', n: 'La escalada', mins: OPS_MIN}, {k: 'conv', n: 'Cuarta parada'},
-  {k: 'ops', n: 'La escalada', mins: OPS_MIN}, {k: 'conv', n: 'Quinta parada', fin: true}, {k: 'cere', n: 'La silla'}];
+  {k: 'ops', n: 'La escalada', mins: OPS_MIN}, {k: 'conv', n: 'Primer evento'}, {k: 'ops', n: 'La escalada', mins: OPS_MIN}, {k: 'conv', n: 'Segundo evento'},
+  {k: 'ops', n: 'La escalada', mins: OPS_MIN}, {k: 'conv', n: 'Tercer evento'}, {k: 'ops', n: 'La escalada', mins: OPS_MIN}, {k: 'conv', n: 'Cuarto evento'},
+  {k: 'ops', n: 'La escalada', mins: OPS_MIN}, {k: 'conv', n: 'Quinto evento', fin: true}, {k: 'cere', n: 'La silla'}];
 { const _nsN = nocheStart; nocheStart = function(S, ...a){ const r = _nsN(S, ...a); const C = S.club; if (C && C.race && C.dir) C.dir.blocks = RACE_NIGHT5(); return r; }; }
 
 // ===================================================================================
-// 🃏 LA MESA DE LA BARAJA: misión «duelo a la carta alta» y la carta del destino en cada parada
+// 🃏 LA MESA DE LA BARAJA: misión «duelo a la carta alta» y la carta del destino en cada evento
 // ===================================================================================
 { const _rmB = raceMk; raceMk = function(S, pid, ty, gate){ const x = _rmB(S, pid, ty, gate); if (ty !== 'brindis' || gate || Math.random() > .45) return x; if (!x || !x.tg) return x; const n = S.players[x.tg].name;
     return Object.assign(x, {t: 'Duelo a la carta alta', d: `Reta a ${n} en la Mesa de la Baraja: cada uno saca una carta y la más alta gana. Quien pierda, bebe. Cuando lo hayáis jugado, pulsa «Duelo jugado»: ${n} tendrá que confirmarlo.`, okTxt: 'Duelo jugado', task: 'jugar a la carta alta', baraja: true,
       cqT: '🃏 {n} dice que habéis jugado a la carta alta', cqD: '¿Es verdad que habéis jugado el duelo en la Mesa de la Baraja?'}); }; }
-const DESTINO = {'♥': ['Corazones', 'Brindis general: todo el club bebe un sorbo ahora.'], '♦': ['Diamantes', 'En esta parada, el ganador de cada juego reparte el doble: 4 sorbos.'], '♠': ['Picas', 'En esta parada, el último de cada juego bebe 3.'], '♣': ['Tréboles', 'El Ojo elige una víctima: bebe 2 ahora mismo.']};
+const DESTINO = {'♥': ['Corazones', 'Brindis general: todo el club bebe un sorbo ahora.'], '♦': ['Diamantes', 'En este evento, el ganador de cada juego reparte el doble: 4 sorbos.'], '♠': ['Picas', 'En este evento, el último de cada juego bebe 3.'], '♣': ['Tréboles', 'El Ojo elige una víctima: bebe 2 ahora mismo.']};
 function destinoS(S){ const D = S.club && S.club.destino; return D && S.club.dir && D.bi === S.club.dir.bi ? D.s : null; }
 { const _nbB = nextBlock; nextBlock = function(S){ _nbB(S); const C = S.club; if (!C || !C.race || !C.dir || !vinoOn(S)) return; const B = C.dir.blocks[C.dir.bi]; if (!B || B.k !== 'conv' || paradaN(S) < 2) return;
     const s = pick(Object.keys(DESTINO)); C.destino = {s, bi: C.dir.bi}; const [nm, txt] = DESTINO[s]; let extra = '';
@@ -8723,7 +8723,7 @@ if (typeof vzLines === 'function'){ const _vlB = vzLines; vzLines = function(){ 
 //   pantalla 2 (#grancasino?r=..&s=2): tragaperras con bote y apuestas de la noche
 // Se juega desde el móvil con fichas. Para entrar hay que estar en la habitación y
 // escribir el código de la pantalla (vale para toda la ronda de misiones).
-// Abre solo durante las misiones; en las paradas cierra y devuelve lo apostado en la mesa.
+// Abre solo durante las misiones; en los eventos cierra y devuelve lo apostado en la mesa.
 // ===================================================================================
 const GC_SYM = ['7', '👁️', '👑', '🗝️', '🍷'], GC_W = [2, 2, 3, 4, 4];
 const GC_TRIPLE = {'7': 'bote', '👁️': 12, '👑': 7, '🗝️': 5, '🍷': 'beber'};
@@ -8786,11 +8786,11 @@ const gcOdd = p => Math.max(1.3, Math.min(20, Math.round(8.8 / Math.max(.01, p))
 const gcProb = (ids, wf) => { const w = ids.map(wf); const T = w.reduce((a, b) => a + b, 0) || 1; return ids.map((id, i) => ({id, p: w[i] / T})); };
 function gcMarkets(S){ const C = S.club; const G = gcS(S); const bi = C.dir.bi; const ms = memberIds(S); const B = C.dir.blocks.slice(bi + 1).find(b => b.k === 'conv'); const out = [];
   if (B){ const g = ((typeof NIGHT_PLAN !== 'undefined' && NIGHT_PLAN[B.n]) || [])[0]; const par = B.n.toLowerCase();
-    if (g && GAMES[g]) out.push({id: 'w' + bi, k: 'win', g, t: `¿Quién gana «${GAMES[g].name}»?`, s: `Primer juego de la ${par}`, o: gcProb(ms, p => 1 + 2 * (S.players[p].wins || 0)).map(x => ({id: x.id, n: gcName(S, x.id), o: gcOdd(x.p)}))});
-    out.push({id: 's' + bi, k: 'sip', par: B.n, t: `¿Quién beberá más en la ${par}?`, s: 'Cuenta todo lo que beba durante la parada', o: gcProb(ms, p => 4 + (cm(S, p).sips || 0)).map(x => ({id: x.id, n: gcName(S, x.id), o: gcOdd(x.p)}))});
+    if (g && GAMES[g]) out.push({id: 'w' + bi, k: 'win', g, t: `¿Quién gana «${GAMES[g].name}»?`, s: `Primer juego del ${par}`, o: gcProb(ms, p => 1 + 2 * (S.players[p].wins || 0)).map(x => ({id: x.id, n: gcName(S, x.id), o: gcOdd(x.p)}))});
+    out.push({id: 's' + bi, k: 'sip', par: B.n, t: `¿Quién beberá más en el ${par}?`, s: 'Cuenta todo lo que beba durante el evento', o: gcProb(ms, p => 4 + (cm(S, p).sips || 0)).map(x => ({id: x.id, n: gcName(S, x.id), o: gcOdd(x.p)}))});
     const tot = ms.reduce((a, p) => a + (cm(S, p).sips || 0), 0); const done = Math.max(1, C.dir.blocks.slice(0, bi + 1).filter(b => b.k === 'conv').length);
     const line = G.lastPar != null ? G.lastPar + .5 : Math.max(10, Math.round(tot / done)) + .5;
-    out.push({id: 'o' + bi, k: 'ou', par: B.n, line, t: `Sorbos en la ${par}: ¿más o menos de ${Math.floor(line)}?`, s: 'Entre todos los jugadores', o: [{id: 'mas', n: `Más de ${Math.floor(line)}`, o: 1.8}, {id: 'menos', n: `${Math.floor(line)} o menos`, o: 1.8}]}); }
+    out.push({id: 'o' + bi, k: 'ou', par: B.n, line, t: `Sorbos en el ${par}: ¿más o menos de ${Math.floor(line)}?`, s: 'Entre todos los jugadores', o: [{id: 'mas', n: `Más de ${Math.floor(line)}`, o: 1.8}, {id: 'menos', n: `${Math.floor(line)} o menos`, o: 1.8}]}); }
   const xs = ms.map(p => cm(S, p).xp || 0), mx = Math.max(0, ...xs);
   out.push({id: 'c' + bi, k: 'silla', t: '¿Quién se sentará en la silla?', s: 'Apuesta larga: se paga en la ceremonia', o: gcProb(ms, p => Math.exp(((cm(S, p).xp || 0) - mx) / 450)).map(x => ({id: x.id, n: gcName(S, x.id), o: gcOdd(x.p)}))});
   out.forEach(M => M.o.sort((a, b) => a.o - b.o)); G.mk = out; }
@@ -8798,7 +8798,7 @@ function gcPay(S, b, won){ if (b.st !== 'open') return; b.st = won ? 'won' : 'lo
   if (won){ const w = Math.floor(b.n * b.o); addFichas(S, b.pid, w); flash(S, b.pid, `💰 ¡Apuesta ganada! «${M}» · +${w} fichas`, true); if (w >= 8) gcLog(S, '💰', `${gcName(S, b.pid)} gana ${w} fichas apostando`); if (w >= 12) feed(S, `${gcName(S, b.pid)} gana ${w} fichas en las apuestas del casino`, '💰'); }
   else flash(S, b.pid, `Apuesta perdida: «${M}»`, false); }
 function gcResolve(S, k, fn){ gcS(S).bets.filter(b => b.st === 'open' && b.k === k).forEach(b => { const r = fn(b); if (r != null) gcPay(S, b, r); }); }
-// al entrar en una ronda de misiones: nuevas apuestas. Al empezar una parada: foto de los sorbos. Al acabarla: se pagan.
+// al entrar en una ronda de misiones: nuevas apuestas. Al empezar un evento: foto de los sorbos. Al acabarla: se pagan.
 { const _nbG = nextBlock; nextBlock = function(S){ const C = S.club; const was = C && C.dir && C.dir.blocks[C.dir.bi]; _nbG(S); if (!C || !C.race || !C.dir) return; const B = C.dir.blocks[C.dir.bi]; const G = gcS(S);
     if (was && was.k === 'conv' && G.snap && G.snap.par === was.n){ const ms = memberIds(S); const d = {}; ms.forEach(p => d[p] = (cm(S, p).sips || 0) - (G.snap.s[p] || 0)); const tot = Object.values(d).reduce((a, b) => a + b, 0); const mx = Math.max(0, ...Object.values(d)); G.lastPar = tot;
       gcResolve(S, 'sip', b => b.par === was.n ? (mx > 0 && d[b.opt] === mx) : null); gcResolve(S, 'ou', b => b.par === was.n ? (b.opt === 'mas' ? tot > b.line : tot < b.line) : null); G.snap = null; }
@@ -8842,7 +8842,7 @@ const gcCardH = c => c ? `<div class="gcard ${c.s === 1 || c.s === 2 ? 'red' : '
 const gcCd = t1 => `<span class="cd" data-cd="${t1}"></span>`;
 const GCV = {key: '', s: 1, say: ''};
 function gcSay(t){ if (GCV.say === t) return; GCV.say = t; try { if (!window.speechSynthesis) return; const u = new SpeechSynthesisUtterance(t); u.lang = 'es-ES'; u.rate = .95; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch {} }
-function gcClosedH(P, G){ return `<div class="gcx-closed"><div>${logoH('big')}</div><h1>El Gran Casino</h1><p>Cerrado mientras hay parada. Todos al salón.</p><small>Abrimos en la próxima ronda de misiones.</small></div>`; }
+function gcClosedH(P, G){ return `<div class="gcx-closed"><div>${logoH('big')}</div><h1>El Gran Casino</h1><p>Cerrado mientras hay evento. Todos al salón.</p><small>Abrimos en la próxima ronda de misiones.</small></div>`; }
 function gcScreen(){ const P = PH.pub; const root = $('#rqroot'); if (!root) return; const G = P && P.club && P.club.gc; const key = JSON.stringify(G || 0) + GCV.s; if (key === GCV.key){ gcTickCd(); return; } GCV.key = key;
   if (!G || !G.open){ root.innerHTML = `<div class="gcx">${gcClosedH(P, G)}</div>`; return; }
   const head = `<header class="gcx-h"><div class="gcx-brand">${logoH('mini')}<b>El Gran Casino</b></div><div class="gcx-code"><small>Código para entrar</small><b>${esc(G.code)}</b><span>Escríbelo en tu móvil: botón 🎰 Casino</span></div></header>`;
@@ -8910,7 +8910,7 @@ if (typeof phRender === 'function'){ const _prG = phRender; phRender = function(
 // 🛒 LA TIENDA AMPLIADA: tres niveles de precio
 //   baratos (2–3): haz beber, acceso a la Jam, dedicatoria, mensaje anónimo, brindis por mí
 //   medios (4–6): ruleta, escudo, saltar misión, rebote, foto en la tele, robar fichas, acento, compañeros de copa
-//   caros (10–15): cambiar la norma, inmunidad una parada, empujón de XP
+//   caros (10–15): cambiar la norma, inmunidad un evento, empujón de XP
 // ===================================================================================
 const JAM_URL = ''; // el enlace de la Jam de Spotify (lo pone el anfitrión)
 const ANON = ['Alguien opina que {n} baila fatal', '{n} tiene un admirador secreto en esta fiesta', 'Alguien sospecha que {n} hace trampas', 'Alguien quiere brindar a solas con {n}', 'Según alguien, {n} es lo más elegante de la noche', 'Alguien jura que {n} ronca', 'Alguien cree que {n} esconde un secreto muy gordo', '{n}: alguien te está vigilando'];
@@ -8923,8 +8923,8 @@ const SHOP_NEW = {
   foto: {k: 'foto', ic: '📸', t: 'Foto en la tele', d: 'Haces una foto y sale en grande en la tele.', c: 5},
   robar: {k: 'robar', ic: '🦝', t: 'Robar fichas', d: 'Le quitas 3 fichas a quien elijas. Un escudo le protege.', c: 5, to: true},
   acento: {k: 'acento', ic: '🗣️', t: 'Sabotaje de acento', d: 'Alguien tiene que hablar con acento 3 minutos. Si se le olvida, bebe.', c: 5, to: true, opt: 'acento'},
-  buddy: {k: 'buddy', ic: '🔗', t: 'Compañeros de copa', d: 'Eliges a dos personas: cuando una bebe, bebe la otra. Hasta la próxima parada.', c: 6, to: true, to2: true},
-  inmune: {k: 'inmune', ic: '🧊', t: 'Inmunidad', d: 'No bebes nada en toda la próxima parada.', c: 12},
+  buddy: {k: 'buddy', ic: '🔗', t: 'Compañeros de copa', d: 'Eliges a dos personas: cuando una bebe, bebe la otra. Hasta el próximo evento.', c: 6, to: true, to2: true},
+  inmune: {k: 'inmune', ic: '🧊', t: 'Inmunidad', d: 'No bebes nada en toda el próximo evento.', c: 12},
   empujon: {k: 'empujon', ic: '🚀', t: 'Empujón', d: '+200 de experiencia al instante.', c: 15}};
 // nuevo orden y precios
 { const old = Object.fromEntries(SHOP.map(x => [x.k, x])); old.ruleta.c = 4; old.norma.c = 10; const N = Object.assign({}, old, SHOP_NEW);
@@ -8952,15 +8952,15 @@ const nextConvBi = S => { const bl = S.club.dir.blocks; const i = bl.findIndex((
       case 'robar': { const t = cm(S, to); if (t && t.shield > 0){ t.shield--; flash(S, to, `🛡️ Tu escudo te ha protegido: ${A} intentaba robarte fichas`, true); addFichas(S, pid, -it.c); flash(S, pid, `${B} tenía escudo: el robo ha fallado`, false); return true; }
         const n = Math.min(3, S.players[to].fichas || 0); addFichas(S, to, -n); addFichas(S, pid, n); flash(S, to, `🦝 ${A} te ha robado ${n} ficha${n === 1 ? '' : 's'}`, false); break; }
       case 'acento': annc(S, {k: 'msg', ic: '🗣️', h: `${B}, acento ${o}`, p: `Durante 3 minutos, ${B} tiene que hablar con acento ${o}. Si se le olvida, bebe. Cortesía de ${A}.`, say: `${B}. Durante tres minutos, hablarás con acento ${o}.`, ms: 9000}); flash(S, to, `🗣️ 3 minutos con acento ${o}. Si se te olvida, bebes.`, false); break;
-      case 'buddy': C.buddy = {a: to, b: to2, until: nextConvBi(S) + 1}; annc(S, {k: 'msg', ic: '🔗', h: `${B} y ${S.players[to2].name}: compañeros de copa`, p: `Cuando uno bebe, bebe el otro, hasta la próxima parada. Lo ha decidido ${A} en la tienda.`, say: `${B} y ${S.players[to2].name}. Compañeros de copa.`, ms: 8000}); logB = `${B} y ${S.players[to2].name}`; break;
+      case 'buddy': C.buddy = {a: to, b: to2, until: nextConvBi(S) + 1}; annc(S, {k: 'msg', ic: '🔗', h: `${B} y ${S.players[to2].name}: compañeros de copa`, p: `Cuando uno bebe, bebe el otro, hasta el próximo evento. Lo ha decidido ${A} en la tienda.`, say: `${B} y ${S.players[to2].name}. Compañeros de copa.`, ms: 8000}); logB = `${B} y ${S.players[to2].name}`; break;
       case 'inmune': m.inmune = nextConvBi(S); break;
       case 'empujon': giveXP(S, pid, 200, 'Empujón de la tienda'); break; }
     addFichas(S, pid, -it.c);
     C.shopLog = [{a: it.k === 'anon' ? 'Alguien' : A, ic: it.ic, t: it.t, b: logB, at: NOW()}].concat(C.shopLog || []).slice(0, 8);
     if (it.k !== 'anon') feed(S, `${A} compra en la tienda: ${it.t}${logB ? ' → ' + logB : ''}`, it.ic);
     flash(S, pid, `${it.ic} ¡Comprado! ${it.t}${it.k === 'jam' ? ': abre la tienda en tu móvil para ver el enlace' : it.k === 'foto' ? ': abre la tienda en tu móvil para hacer la foto' : ''}`, true); return true; }; }
-// inmunidad: durante la parada comprada no se bebe
-{ const _sgN = sipGive; sipGive = function(S, pid, n, why){ const m = S.club && cm(S, pid); if (m && m.inmune != null && S.club.dir && S.club.dir.bi === m.inmune && n > 0){ flash(S, pid, '🧊 Inmunidad: esta parada no bebes', true); return 0; } return _sgN(S, pid, n, why); }; }
+// inmunidad: durante el evento comprada no se bebe
+{ const _sgN = sipGive; sipGive = function(S, pid, n, why){ const m = S.club && cm(S, pid); if (m && m.inmune != null && S.club.dir && S.club.dir.bi === m.inmune && n > 0){ flash(S, pid, '🧊 Inmunidad: este evento no bebes', true); return 0; } return _sgN(S, pid, n, why); }; }
 // la foto comprada llega a la tele
 { const _hcN = hostCmd; hostCmd = function(S, op, a = {}){ if (op === 'fotook' && a.mid === 'tienda:foto'){ const m = cm(S, a.pid); if (!m || !(m.fotoTV > 0) || !a.fid) return false; m.fotoTV--; S.club.tvFoto = {fid: a.fid, pid: a.pid, name: S.players[a.pid].name, until: NOW() + 14000}; feed(S, `${S.players[a.pid].name} manda una foto a la tele`, '📸'); return true; } return _hcN(S, op, a); }; }
 { const _cpN2 = clubPub; clubPub = function(S){ const p = _cpN2(S); if (p && S.club){ const F = S.club.tvFoto; p.tvFoto = F && F.until > NOW() ? F : null; } return p; }; }
@@ -8978,7 +8978,7 @@ if (typeof vzLines === 'function'){ const _vlN2 = vzLines; vzLines = function(){
     const head = el.querySelector('.sh-h'); if (head && !el.querySelector('.sh-extra')){ let x = '';
       if (mine.jam) x += mine.jam === 'pendiente' ? '<p class="sh-st">🎵 Tienes acceso a la Jam: el enlace llegará en cuanto el anfitrión lo ponga.</p>' : `<a class="btn gold wide" href="${esc(mine.jam)}" target="_blank" rel="noopener">🎵 Abrir la Jam de Spotify</a>`;
       if (mine.foto > 0) x += `<button class="btn gold wide" data-shfoto="1">📸 Hacer tu foto para la tele</button>`;
-      if (mine.inm) x += '<p class="sh-st">🧊 Tienes inmunidad para la próxima parada</p>';
+      if (mine.inm) x += '<p class="sh-st">🧊 Tienes inmunidad para el próximo evento</p>';
       if (x) head.insertAdjacentHTML('afterend', `<div class="sh-extra">${x}</div>`); }
     // compañeros de copa: segunda persona
     if (it && it.to2 && SHP.to && !SHP.to2 && !el.querySelector('[data-shto2]')){ const inn = el.querySelector('.sh-in'); const a = (P.players || []).find(p => p.pid === SHP.to);
