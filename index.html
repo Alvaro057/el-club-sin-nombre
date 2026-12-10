@@ -1830,6 +1830,14 @@ body.wrap-on #ojo,body.wrap-on #ojosub,body.wrap-on #normabox{display:none!impor
 #tvfoto{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;background:#000c;opacity:0;pointer-events:none;transition:opacity .5s}
 #tvfoto.on{opacity:1}#tvfoto figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:2vh;transform:rotate(-2deg)}
 #tvfoto img{max-height:74vh;max-width:70vw;border:1.4vh solid #fbf7ee;box-shadow:0 3vh 8vh #000}#tvfoto figcaption{font-family:var(--disp);font-size:4vh;color:#f1e3bf}
+
+.callx{display:flex;gap:2vw;justify-content:center;margin-top:3vh}
+.callx>div{display:flex;flex-direction:column;gap:.8vh;padding:2vh 2vw;border-radius:1.8vh;background:#1a0a0ee6;border:1px solid #8a3446;max-width:38vw;text-align:left}
+.callx small{font-size:2vh;color:#e7a3ae;letter-spacing:.06em}.callx b{font-family:var(--disp);font-size:3.6vh;color:#f6e7c8;line-height:1.15}.callx span{font-size:2.2vh;color:#f1d9dd}
+.callx .cx-d{background:#0d1f17e6;border-color:#2c8a5c}.callx .cx-d small{color:#9fe0bb}.callx i{font-style:normal}.callx i.red{color:#ff6b81}
+.ccall.brief.rbrief:has(.rclub) h1{font-size:6.6vh;margin:0 0 1.4vh}.ccall.brief.rbrief:has(.rclub) .bigcd{font-size:9vh}.ccall.brief.rbrief:has(.rclub) .rbr>div{padding:1.6vh 1.2vw}.ccall.brief.rbrief:has(.rclub) .rclub{margin-top:1.4vh}
+.ccall.brief.rbrief:has(.rclub){justify-content:flex-start;padding-top:4vh}.ccall.brief.rbrief:has(.rclub) h1{font-size:5.8vh}.ccall.brief.rbrief:has(.rclub) .bigcd{font-size:7.5vh;line-height:1}.ccall.brief.rbrief:has(.rclub) .rbr p{font-size:1.9vh}.ccall.brief.rbrief:has(.rclub) .rclub span{font-size:1.8vh}
+.ccall:has(.callx) .bell{transform:scale(.7);margin:-2vh 0}.ccall:has(.callx) h1{font-size:8vh}.ccall:has(.callx) .bigcd{font-size:11vh;line-height:1}.ccall:has(.callx) .callx{margin-top:2vh}
 </style></head><body><div id="app"></div><div id="toast"></div>
 <script>
 // =====================================================================
@@ -8083,7 +8091,7 @@ BRINDIS_OJO.push(...BRINDIS_MAS);
 // ---------- normas del club: una por evento ----------
 { const _nbN = nextBlock; nextBlock = function(S){ _nbN(S); const C = S.club; if (!C || !C.race || !vinoOn(S)) return; const B = C.dir.blocks[C.dir.bi]; if (!B || B.k !== 'conv') return;
     C.nI = (C.nI || 0); const lst = C.nOrd || (C.nOrd = shuffle(NORMAS.slice())); const t = lst[C.nI++ % lst.length]; C.norma = t;
-    annc(S, {k: 'msg', ic: '📜', h: '📜 Nueva norma del club', p: t + '. Quien la rompa, bebe.', say: `Nueva norma del club. ${t}. Quien la rompa, bebe.`, ms: 9000}); { const Q = S.club.ann, a = Q.pop(); let i = 0; try { if (typeof TVS !== 'undefined' && TVS.annShow && Q[0] && Q[0].id === TVS.annShow.id) i = 1; } catch {} Q.splice(i, 0, a); } feed(S, 'Nueva norma: ' + t.toLowerCase(), '📜'); }; }
+    C.normaAt = C.dir.bi; feed(S, 'Nueva norma: ' + t.toLowerCase(), '📜'); }; }
 // chivarse: quien pilla a alguien rompiendo la norma, lo señala en el móvil (uno por minuto)
 { const _caN = clubAct; clubAct = function(S, pid, a){ if (a && a.a === 'chiva'){ const C = S.club; const m = cm(S, pid); if (!vinoOn(S) || !C.norma || !S.players[a.to] || a.to === pid) return false; const now = NOW();
       if ((m.chivT || 0) > now){ flash(S, pid, 'Espera un poco para volver a chivarte', false); return true; } m.chivT = now + 60000;
@@ -8713,9 +8721,19 @@ function destinoS(S){ const D = S.club && S.club.destino; return D && S.club.dir
     const s = pick(Object.keys(DESTINO)); C.destino = {s, bi: C.dir.bi}; const [nm, txt] = DESTINO[s]; let extra = '';
     if (s === '♥') sipWhyDo(S, 'Carta del destino: brindis general', () => memberIds(S).forEach(p => sipGive(S, p, 1)));
     if (s === '♣'){ const v = pick(pidsOn(S).filter(p => memberIds(S).includes(p))); if (v){ extra = ` Le toca a ${S.players[v].name}.`; sipWhyDo(S, 'La carta del destino te ha elegido', () => sipGive(S, v, 2)); } }
-    annc(S, {k: 'msg', ic: '🃏', h: `Carta del destino: ${s} ${nm}`, p: txt + extra, say: `Carta del destino. ${nm}. ${txt}${extra}`, ms: 9000}); feed(S, `Carta del destino: ${nm}`, '🃏'); }; }
+    C.destino.x = extra; feed(S, `Carta del destino: ${nm}`, '🃏'); }; }
 { const _cpB = clubPub; clubPub = function(S){ const p = _cpB(S); if (p && S.club){ const s = destinoS(S); p.destino = s ? {s, n: DESTINO[s][0], t: DESTINO[s][1]} : null; } return p; }; }
-if (typeof vzLines === 'function'){ const _vlB = vzLines; vzLines = function(){ const L = _vlB(); Object.values(DESTINO).forEach(([n, t]) => { const x = `Carta del destino. ${n}. ${t}`; if (!L.includes(x)) L.push(x); }); return L; }; }
+if (typeof vzLines === 'function'){ const _vlB = vzLines; vzLines = function(){ const L = _vlB(); Object.values(DESTINO).forEach(([n, t]) => sayParts(`Carta del destino. ${n}. ${t}`).forEach(x => { if (!L.includes(x)) L.push(x); })); return L; }; }
+
+// la convocatoria enseña la norma nueva y la carta del destino (en vez de mandarlas a la cola de avisos)
+{ const _nbC = nextBlock; nextBlock = function(S){ _nbC(S); const C = S.club; if (!C || !C.race || !C.v || C.v.k !== 'call' || !vinoOn(S)) return; C.v.t1 += 8000; S.ends = C.v.t1; }; }
+{ const _cpC = clubPub; clubPub = function(S){ const p = _cpC(S); if (p && S.club && S.club.v && S.club.v.k === 'call'){ const C = S.club; p.callx = {norma: C.normaAt === C.dir.bi ? C.norma : null, dst: destinoS(S) ? Object.assign({s: C.destino.s, x: C.destino.x || ''}, {n: DESTINO[C.destino.s][0], t: DESTINO[C.destino.s][1]}) : null, bi: C.dir.bi}; } return p; }; }
+{ const _tvC = tvClub; tvClub = function(P, v){ let h = _tvC(P, v); const X = P.club && P.club.callx; const V = P.club && P.club.v; if (!X || !V || V.k !== 'call' || (!X.norma && !X.dst)) return h;
+    const box = `<div class="callx">${X.norma ? `<div class="cx-n"><small>📜 Nueva norma del club</small><b>${esc(X.norma)}</b><span>Quien la rompa, bebe.</span></div>` : ''}${X.dst ? `<div class="cx-d"><small>🃏 Carta del destino</small><b><i class="${X.dst.s === '♥' || X.dst.s === '♦' ? 'red' : ''}">${X.dst.s}</i> ${esc(X.dst.n)}</b><span>${esc(X.dst.t + X.dst.x)}</span></div>` : ''}</div>`;
+    return h.replace(/<\/div>\s*$/, box + '</div>'); }; }
+const CALLV = {k: null};
+if (typeof renderTV === 'function'){ const _rtC2 = renderTV; renderTV = function(E){ _rtC2(E); try { const P = pubView(E.S); const X = P.club && P.club.callx; if (!X || CALLV.k === X.bi || (!X.norma && !X.dst)) return; CALLV.k = X.bi;
+    const t = (X.norma ? `Nueva norma del club. ${X.norma}. Quien la rompa, bebe. ` : '') + (X.dst ? `Carta del destino. ${X.dst.n}. ${X.dst.t}${X.dst.x}` : ''); setTimeout(() => { try { say(t); } catch {} }, 2500); } catch {} }; }
 
 // ===================================================================================
 // 🎰 EL GRAN CASINO DEL FUNDADOR (habitación, dos pantallas)
