@@ -8589,25 +8589,23 @@ bootPrint = async function(){ document.body.className = 'v-print'; try { await l
   ${sign('', `<div class="sg-seal">${seal}</div><div class="sg-k">Blackjack · Tragaperras · Apuestas</div><h1>El Gran<br>Casino</h1><p>Abierto durante las misiones.</p><p class="sg-s">Mira el código en sus pantallas, pulsa <b>🎰 Casino</b> en tu móvil y juega con tus fichas.</p>`)}
   ${sign('music', `<div class="sg-big">🎵</div><div class="sg-k">La música se gana</div><h1>¿Quieres poner<br>tu canción?</h1><p>Compra el <b>Acceso a la Jam</b> en la Tienda del Club (2 fichas) y te llegará el enlace al móvil.</p>`)}
   ${sign('', `<div class="sg-seal">${seal}</div><div class="sg-k">Salón</div><h1>La Mesa<br>de la Baraja</h1><p><b>Duelo a la carta alta:</b> cada uno saca una carta, la más alta gana y quien pierde bebe. A veces te llegará como misión.</p><p class="sg-s"><b>Mayor o menor:</b> saca una carta y adivina si la siguiente es mayor o menor. Si fallas, bebes.</p>`)}
-  ${sign('', `<div class="sg-seal">${seal}</div><div class="sg-k">Cocina</div><h1>La Cata<br>a ciegas</h1><p>Tres vasos, tres vinos (o zumos). Con los ojos tapados, adivina cuál es cuál.</p><p class="sg-s">Si aciertas los tres, el resto te aplaude. Si fallas, bebes del que no acertaste.</p>`)}
-  ${sign('', `<div class="sg-seal">${seal}</div><div class="sg-k">Pasillo</div><h1>El Muro de<br>los Rumores</h1><p>Escribe un rumor en un pósit, sin firmar, y pégalo aquí.</p><p class="sg-s">«Alguien de esta fiesta…» El Ojo leerá los mejores en la ceremonia.</p>`)}
   ${sign('photo', `<div class="sg-k">Photocall</div><h1>El club sin nombre</h1><div class="sg-hole"><span>Poneos aquí</span></div><p class="sg-s">12 · XII · 2026 · Fotos para las misiones del club</p>`)}
   <section class="psheet"><h2 class="sh-t">Accesorios del photocall <small>Recórtalos y pégalos en un palito (de brocheta o un lápiz)</small></h2><div class="props">${PROPS.map(([k, s]) => prop(k, s)).join('')}</div></section>
   ${sign('portrait', `<div class="sg-k">Nuestro fundador</div><div class="sg-pic"><img src="reliquia/fundador.jpg" alt=""></div><h1>El fundador</h1><p>Madrid, 1926</p>`)}
   ${Object.keys(AG_DIFF).map(code => `<section class="psheet one"><div class="agcopy v"><img src="reliquia/copia-${code}.jpg" alt=""><div class="agc-code">${code}</div></div></section>`).join('')}
-  <section class="psheet no-print"><h2 class="sh-t">Chuleta (no imprimir)</h2><p>Las 6 copias del retrato son para el Ojo de Águila (primer evento): escóndelas por la casa antes de que llegue la gente. La buena es la <b>${AGUILA.ok}</b>. Diferencias: K4 pañuelo del bolsillo azul · M7 sin la corona del cuadro · T9 corbata verde · X5 sin el broche de la solapa · Z3 le falta un botón del chaleco.</p><p>El cartel del fundador (el original) va a la entrada, lejos de las copias.</p><p><b>Pantallas:</b> Tienda (cocina): <code>${base}#tienda?r=${FIESTA_ROOM}</code> · Casino pantalla 1 (blackjack): <code>${base}#grancasino?r=${FIESTA_ROOM}&s=1</code> · Casino pantalla 2 (tragaperras y apuestas): <code>${base}#grancasino?r=${FIESTA_ROOM}&s=2</code></p><p><b>Para comprar:</b> una baraja, pósits y un rotulador (muro), 3 vasos y algo para tapar los ojos (cata).</p></section>`; };
+  <section class="psheet no-print"><h2 class="sh-t">Chuleta (no imprimir)</h2><p>Las 6 copias del retrato son para el Ojo de Águila (primer evento): escóndelas por la casa antes de que llegue la gente. La buena es la <b>${AGUILA.ok}</b>. Diferencias: K4 pañuelo del bolsillo azul · M7 sin la corona del cuadro · T9 corbata verde · X5 sin el broche de la solapa · Z3 le falta un botón del chaleco.</p><p>El cartel del fundador (el original) va a la entrada, lejos de las copias.</p><p><b>Pantallas:</b> Tienda (cocina): <code>${base}#tienda?r=${FIESTA_ROOM}</code> · Casino (abre desde la segunda ronda de misiones) pantalla 1 (blackjack): <code>${base}#grancasino?r=${FIESTA_ROOM}&s=1</code> · Casino pantalla 2 (tragaperras y apuestas): <code>${base}#grancasino?r=${FIESTA_ROOM}&s=2</code></p><p><b>Para comprar:</b> una baraja.</p></section>`; };
 
 // el expediente de la tele: lo que hay además de misiones y eventos
-{ const _tbW = tvRaceBrief; tvRaceBrief = function(P, V){ const h = _tbW(P, V); const x = `<div class="rclub"><span><b>Normas del club</b> Una por evento. Si pillas a alguien, chívate desde el móvil.</span><span><b>Retos</b> A veces el móvil te reta: bailar, acentos… Cumple y suma.</span><span><b>La Tienda</b> En la cocina. Gasta tus fichas: haz beber a alguien, escudos, la Jam…</span><span><b>El Gran Casino</b> En la habitación. Blackjack, tragaperras y apuestas sobre la noche.</span></div>`;
+{ const _tbW = tvRaceBrief; tvRaceBrief = function(P, V){ const h = _tbW(P, V); const x = `<div class="rclub"><span><b>Normas del club</b> Una por evento. Si pillas a alguien, chívate desde el móvil.</span><span><b>Retos</b> A veces el móvil te reta: bailar, acentos… Cumple y suma.</span><span><b>La Tienda</b> En la cocina. Gasta tus fichas: haz beber a alguien, escudos, la Jam…</span><span><b>El Gran Casino</b> En la habitación, a partir del primer evento. Blackjack, tragaperras y apuestas.</span></div>`;
   return h.replace(/(<p class="vino-r"|<p>La noche empieza en<\/p>)/, x + '$1'); }; }
 // al abrir la primera ronda de misiones, el narrador recuerda la tienda
 { const _nbS = nextBlock; nextBlock = function(S){ _nbS(S); const C = S.club; if (!C || !C.race || C._shopSaid || !C.v || C.v.k !== 'ops') return; C._shopSaid = true;
-  annc(S, {k: 'msg', ic: '🛒', h: 'Abren la Tienda y el Gran Casino', p: 'La Tienda, en la cocina. El Gran Casino, en la habitación. Mirad el código de sus pantallas y jugad desde el móvil.', say: 'La Tienda del Club, en la cocina, y el Gran Casino, en la habitación, están abiertos. Gastad vuestras fichas con cabeza.', ms: 8000}); }; }
+  annc(S, {k: 'msg', ic: '🛒', h: 'La Tienda del Club está abierta', p: 'En la cocina. Mirad el código de la pantalla y pagad con vuestras fichas desde el móvil.', say: 'La Tienda del Club está abierta, en la cocina. Gastad vuestras fichas con cabeza.', ms: 8000}); }; }
 
 // pista del Ojo de Águila: la tele la enseña y el narrador la dice una vez
 const AG_HINT = 'Una pista. Las copias falsas tienen un solo detalle cambiado. Mirad bien la ropa del fundador, y la corona del cuadro.';
 if (typeof renderTV === 'function'){ const _rtA = renderTV; renderTV = function(E){ _rtA(E); try { const g = E.S.g; if (E.S.phase === 'play' && g && g.k === 'gaguila' && g.hint && !g._hs){ g._hs = true; if (!g.found.length && typeof say === 'function') say(AG_HINT); } } catch {} }; }
-if (typeof vzLines === 'function'){ const _vlW = vzLines; vzLines = function(){ const L = _vlW(); [AG_HINT, 'La Tienda del Club, en la cocina, y el Gran Casino, en la habitación, están abiertos. Gastad vuestras fichas con cabeza.'].forEach(t => { if (!L.includes(t)) L.push(t); }); return L; }; }
+if (typeof vzLines === 'function'){ const _vlW = vzLines; vzLines = function(){ const L = _vlW(); [AG_HINT, 'La Tienda del Club está abierta, en la cocina. Gastad vuestras fichas con cabeza.'].forEach(t => { if (!L.includes(t)) L.push(t); }); return L; }; }
 // misión de foto atascada: a los 3 minutos se puede cambiar una vez
 const FSW_MS = 180000;
 { const _rmT = raceMk; raceMk = function(S, pid, ty, gate){ const x = _rmT(S, pid, ty, gate); if (x && !x.at) x.at = vnow(S); return x; }; }
@@ -8746,7 +8744,7 @@ if (typeof renderTV === 'function'){ const _rtC2 = renderTV; renderTV = function
 const GC_SYM = ['7', '👁️', '👑', '🗝️', '🍷'], GC_W = [2, 2, 3, 4, 4];
 const GC_TRIPLE = {'7': 'bote', '👁️': 12, '👑': 7, '🗝️': 5, '🍷': 'beber'};
 const GC_BETMAX = 5, GC_SPINS = 25, GC_BOTE0 = 15;
-const gcOpen = S => typeof shopOpen === 'function' && shopOpen(S);
+const gcOpen = S => typeof shopOpen === 'function' && shopOpen(S) && paradaN(S) >= 1;
 const gcCode = (S, off = 0) => { const m = Math.floor(NOW() / 60000) - off; let h = 2166136261; ('cas:' + S.room + ':' + m).split('').forEach(ch => { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; }); return String(1000 + h % 9000); };
 function gcS(S){ const C = S.club; return C.gc || (C.gc = {bj: {st: 'idle', seats: [], dl: [], t1: 0, n: 0}, bote: GC_BOTE0, slog: [], bets: [], mk: [], log: [], snap: null, lastPar: null}); }
 const gcIn = (S, pid) => { const m = cm(S, pid); return !!(m && S.club.dir && m.casIn === S.club.dir.bi && gcOpen(S)); };
@@ -8846,7 +8844,7 @@ function gcResolve(S, k, fn){ gcS(S).bets.filter(b => b.st === 'open' && b.k ===
 { const _ctG = clubTick; clubTick = function(S){ let ch = _ctG(S); try { if (S.club && S.club.race && S.club.dir) ch = gcBjTick(S, vnowC(S)) || ch; } catch (e) { console.warn('blackjack', e); } return ch; }; }
 // ---------- lo que se publica ----------
 { const _cpG = clubPub; clubPub = function(S){ const p = _cpG(S); if (p && S.club && S.club.race && S.club.dir){ const G = gcS(S); const B = G.bj;
-      p.gc = {open: gcOpen(S), code: gcCode(S), bote: G.bote, slog: G.slog, log: G.log, mk: G.mk, t1: S.club.v && S.club.v.k === 'ops' ? S.club.v.t1 : 0,
+      p.gc = {open: gcOpen(S), pre: paradaN(S) < 1, code: gcCode(S), bote: G.bote, slog: G.slog, log: G.log, mk: G.mk, t1: S.club.v && S.club.v.k === 'ops' ? S.club.v.t1 : 0,
         bj: {st: B.st, t1: B.t1, n: B.n, dl: B.st === 'play' ? [B.dl[0], null] : B.dl, dt: B.st === 'show' ? gcTot(B.dl) : null, seats: B.seats.map(x => ({pid: x.pid, bet: x.bet, h: x.h, t: x.h.length ? gcTot(x.h) : 0, st: x.st, res: x.res}))},
         bets: G.bets.filter(b => b.st === 'open').length}; } return p; }; }
 { const _cmG = clubMe; clubMe = function(S, pid){ const M = _cmG(S, pid); const m = cm(S, pid); if (M && m && S.club && S.club.race){ const G = gcS(S);
@@ -8860,7 +8858,7 @@ const gcCardH = c => c ? `<div class="gcard ${c.s === 1 || c.s === 2 ? 'red' : '
 const gcCd = t1 => `<span class="cd" data-cd="${t1}"></span>`;
 const GCV = {key: '', s: 1, say: ''};
 function gcSay(t){ if (GCV.say === t) return; GCV.say = t; try { if (!window.speechSynthesis) return; const u = new SpeechSynthesisUtterance(t); u.lang = 'es-ES'; u.rate = .95; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch {} }
-function gcClosedH(P, G){ return `<div class="gcx-closed"><div>${logoH('big')}</div><h1>El Gran Casino</h1><p>Cerrado mientras hay evento. Todos al salón.</p><small>Abrimos en la próxima ronda de misiones.</small></div>`; }
+function gcClosedH(P, G){ return `<div class="gcx-closed"><div>${logoH('big')}</div><h1>El Gran Casino</h1>${P && P.club && P.club.gc && P.club.gc.pre ? '<p>Abrimos después del primer evento.</p><small>De momento: misiones por la casa.</small>' : '<p>Cerrado mientras hay evento. Todos al salón.</p><small>Abrimos en la próxima ronda de misiones.</small>'}</div>`; }
 function gcScreen(){ const P = PH.pub; const root = $('#rqroot'); if (!root) return; const G = P && P.club && P.club.gc; const key = JSON.stringify(G || 0) + GCV.s; if (key === GCV.key){ gcTickCd(); return; } GCV.key = key;
   if (!G || !G.open){ root.innerHTML = `<div class="gcx">${gcClosedH(P, G)}</div>`; return; }
   const head = `<header class="gcx-h"><div class="gcx-brand">${logoH('mini')}<b>El Gran Casino</b></div><div class="gcx-code"><small>Código para entrar</small><b>${esc(G.code)}</b><span>Escríbelo en tu móvil: botón 🎰 Casino</span></div></header>`;
@@ -8923,6 +8921,11 @@ function gcClick(e){ const t = e.target.closest('button'); if (!t || t.disabled)
   if (d.gback){ if (GCP.opt) GCP.opt = null; else GCP.mk = null; gcPh(); return; }
   if (d.gap){ send({o: 'apuesta', mk: GCP.mk, opt: GCP.opt, n: GCP.n}); GCP.mk = null; GCP.opt = null; gcPh(); } }
 if (typeof phRender === 'function'){ const _prG = phRender; phRender = function(){ const r = _prG.apply(this, arguments); try { gcPh(); } catch (e) { console.warn('casino', e); } return r; }; }
+
+// el casino abre en la segunda ronda de misiones, con anuncio
+{ const _nbO = nextBlock; nextBlock = function(S){ _nbO(S); const C = S.club; if (!C || !C.race || C._casSaid || !C.v || C.v.k !== 'ops' || paradaN(S) < 1) return; C._casSaid = true;
+  annc(S, {k: 'msg', ic: '🎰', h: 'Abre el Gran Casino', p: 'En la habitación: blackjack, tragaperras y apuestas sobre la noche. Mirad el código de sus pantallas y entrad desde el móvil.', say: 'Señoras y señores. Abre el Gran Casino, en la habitación. Hagan juego.', ms: 9000}); }; }
+if (typeof vzLines === 'function'){ const _vlO = vzLines; vzLines = function(){ const L = _vlO(); sayParts('Señoras y señores. Abre el Gran Casino, en la habitación. Hagan juego.').forEach(t => { if (!L.includes(t)) L.push(t); }); return L; }; }
 
 // ===================================================================================
 // 🛒 LA TIENDA AMPLIADA: tres niveles de precio
