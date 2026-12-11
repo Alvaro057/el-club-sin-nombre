@@ -1516,14 +1516,14 @@ body.v-ph .rk-mini{font-size:13.5px!important}
 .sipo.deal h1{font-size:44px}.sipo.deal .pgrid{width:100%;margin-top:4px}.sipo.deal .pp{background:#ffffff12;border-color:#ffffff30}
 .sipo .lnk{color:#f3c9d1;margin-top:10px}
 /* tele: lista de quién bebe al acabar el minijuego */
-.vino-end{position:fixed;left:50%;bottom:6vh;transform:translateX(-50%);z-index:5;max-width:88vw;display:flex;flex-direction:column;align-items:center;gap:1vh;padding:1.6vh 2.4vw;border-radius:2vh;background:linear-gradient(90deg,#5a1424ee,#3a0f19ee);border:1px solid #b2465c;box-shadow:0 2vh 6vh #000a;animation:stamp .6s 1.8s cubic-bezier(.2,1.6,.4,1) both}
+.vino-end{position:fixed;left:50%;bottom:6vh;transform:translateX(-50%);z-index:5;max-width:88vw;display:flex;flex-direction:column;align-items:center;gap:1vh;padding:1.6vh 2.4vw;border-radius:2vh;background:linear-gradient(90deg,#5a1424ee,#3a0f19ee);border:1px solid #b2465c;box-shadow:0 2vh 6vh #000a;animation:stamp .6s 5s cubic-bezier(.2,1.6,.4,1) both}
 .vino-end b{font-family:var(--disp);font-size:2.4vw;color:#fff}
 .vino-end div{display:flex;flex-wrap:wrap;justify-content:center;gap:.6vw 1vw}
 .vino-end span{font-size:1.6vw;color:#f6dde2;padding:.3vh .9vw;border-radius:999px;background:#ffffff14}.vino-end span.two{background:#d0566c;color:#fff;font-weight:800}
 .vino-end em{font-style:normal;font-size:1.5vw;color:#e6cd92}
 .vino-r.big.fix{position:fixed;left:50%;bottom:7vh;transform:translateX(-50%);z-index:5;max-width:80vw;text-align:center;animation:stamp2 .6s 1.6s cubic-bezier(.2,1.6,.4,1) both}
 @keyframes stamp2{0%{transform:translateX(-50%) scale(1.8) rotate(-4deg);opacity:0}100%{transform:translateX(-50%);opacity:1}}
-.vino-end{left:25vw;bottom:10vh;max-width:44vw;animation:stamp2 .6s 1.8s cubic-bezier(.2,1.6,.4,1) both}
+.vino-end{left:25vw;bottom:10vh;max-width:44vw;animation:stamp2 .6s 5s cubic-bezier(.2,1.6,.4,1) both}
 /* Pon cara de… con selfies */
 .cf-cnt{font-size:2.2vw;color:var(--mute)}.cf-cnt b{font-family:var(--disp);font-size:4vw;color:var(--gold2);margin-right:.4vw}
 .cfw{width:92vw;display:flex;flex-direction:column;align-items:center;gap:2vh;text-align:center}.cfw .q{font-size:3vw}
@@ -1559,7 +1559,7 @@ body.v-ph .rk-mini{font-size:13.5px!important}
 .portero .track:has(.lane:nth-child(9)){gap:.35vh}.portero .track:has(.lane:nth-child(9)) .lane{height:3.4vh}.portero .track:has(.lane:nth-child(9)) .lane .av{width:3vh;height:3vh;font-size:1.6vh}
 .portero .door{padding:1vh 3vw}
 /* lista de quién bebe en el resultado: siempre dentro de la pantalla, bajo el ganador */
-.vino-end{left:3vw!important;right:auto;width:40vw;max-width:40vw!important;bottom:5vh;transform:none;animation:stamp3 .6s 1.8s cubic-bezier(.2,1.6,.4,1) both!important;box-sizing:border-box}
+.vino-end{left:3vw!important;right:auto;width:40vw;max-width:40vw!important;bottom:5vh;transform:none;animation:stamp3 .6s 5s cubic-bezier(.2,1.6,.4,1) both!important;box-sizing:border-box}
 @keyframes stamp3{0%{transform:scale(1.5) rotate(-3deg);opacity:0}100%{transform:none;opacity:1}}
 /* la clase de fase de la tele (.scr.ph-rank) chocaba con la pastilla de rango del móvil: fuera el óvalo */
 .scr.ph-rank{display:flex;align-items:center;justify-content:center;gap:0;margin:0;padding:1vh 4vw 4vh;border:0;border-radius:0;color:inherit}
@@ -5326,6 +5326,8 @@ function clubAnnTick(E, P){ const el = $('#trov'); if (!el) return; const C = P.
   if (TVS.annShow){ if (!el.classList.contains('on') && ['lobby', 'club', 'res', 'rank', 'final'].includes(P.phase)) el.classList.add('on'); return; }
   if (!C || !C.ann) return;
   const ok = ['lobby', 'club', 'res', 'rank', 'final'].includes(P.phase); if (!ok || $('#tvstart')) return;
+  /* en los resultados, primero se ven los resultados: los avisos esperan (y si hay sorbos, pasan a la clasificación) */
+  if (P.phase === 'res'){ if (TVS.resGi !== P.gi){ TVS.resGi = P.gi; TVS.resAt = Date.now(); } if (Date.now() - TVS.resAt < 5500 || (C.sipEnd && C.sipEnd.gi === P.gi)) return; }
   const a = C.ann; let N;
   if (a.k === 'rank'){ const p = pOf(P, a.pid); const R = RANKS[a.r]; N = {ic: R.ic, h: R.n, p: `${p.name} asciende en el club.`, who: p, say: `${p.name} asciende. A partir de ahora es… ${R.n}.`, ms: 7000, snd: 'gold'}; }
   else N = {ic: a.ic, h: a.h, p: a.p, say: a.say || a.h, ms: a.ms || 10000, snd: 'stinger'};
@@ -8067,6 +8069,7 @@ function sipOverlayTick(){ const M = PH.me; const c = M && M.club; let el = $('#
       const d = e.target.closest('[data-sipno]'); if (d){ SIPO.deal[d.dataset.sipno] = 1; el.classList.remove('on'); el.innerHTML = ''; SIPO.shown = null; } }); }
   const ev = c.sipEv || {}; const tot = c.sips || 0; if (SIPO.seen == null) SIPO.seen = tot; // al entrar no se repiten los antiguos
   if (tot < SIPO.seen) SIPO.seen = tot; const dl = (c.sipDeal || []).find(d => !SIPO.deal[d.id]);
+  { const Pp = PH.pub || {}; if (Pp.phase === 'res'){ if (SIPO.resGi !== Pp.gi){ SIPO.resGi = Pp.gi; SIPO.resAt = Date.now(); } const left = 5000 - (Date.now() - SIPO.resAt); if (left > 0 && !SIPO.shown && (tot > SIPO.seen || dl)){ clearTimeout(SIPO.wt); SIPO.wt = setTimeout(() => { try { sipOverlayTick(); } catch {} }, left + 60); return; } } }
   if (tot > SIPO.seen){ const n = tot - SIPO.seen; const key = 'd' + tot; if (SIPO.shown !== key){ const isNew = !SIPO.shown || SIPO.shown[0] !== 'd'; SIPO.shown = key; SIPO.cur = tot;
       el.innerHTML = `<div class="sipo"><div class="sipo-g">🍷</div><h1>¡BEBE!</h1><div class="sipo-n">${n} sorbo${n > 1 ? 's' : ''}</div>${ev.why ? `<p>${esc(ev.why)}</p>` : ''}<button class="btn gold wide huge" data-sipok="1">Hecho</button></div>`; el.classList.add('on');
       try { navigator.vibrate && navigator.vibrate(isNew ? [300, 120, 300, 120, 300] : [200]); } catch {} } return; }
@@ -8229,6 +8232,9 @@ GAMES.parejas.onMiss = function(S, g, pid){ if (vinoOn(S)) sipWhyDo(S, 'Esa no e
       if (!left.length && g.done.length){ L = R[g.done[g.done.length - 1].i].ps; why = 'Habéis sido la última pareja'; }
       sipWhyDo(S, why, () => L.forEach(p => sipGive(S, p, 2))); if (g.done.length && (left.length || g.done.length > 1)) R[g.done[0].i].ps.forEach(p => sipDeal(S, p, 1, 'Primera pareja en encontrarse: reparte 1 sorbo.'));
       sipLine(S, 'parejas:' + r0, L, left.length ? 'Los que no se han encontrado, 2 sorbos' : 'La última pareja, 2 sorbos', 2); } return res; }; }
+
+/* resultados primero: la tele deja ver los resultados unos segundos antes del aviso de sorbos, y alarga la pantalla para que dé tiempo a ambos */
+{ const _spV = setPhase; setPhase = function(S, ph, dur){ if (ph === 'res' && S.club && S.club.sipEnd && S.club.sipEnd.gi === S.gi) dur = Math.max(dur || 0, 13000); return _spV(S, ph, dur); }; }
 
 // =====================================================================
 // PULIDO VISUAL: icono de vino, plurales, clasificación a dos columnas,
