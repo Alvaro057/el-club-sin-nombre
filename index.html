@@ -2027,15 +2027,32 @@ const sign = n => (n > 0 ? '+' : '') + n;
 
 function toast(msg){ let t = $('#toast'); if (!t){ t = document.createElement('div'); t.id = 'toast'; document.body.appendChild(t); } t.textContent = msg; t.classList.add('on'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('on'), 2800); }
 
+/* Repintado sin tirones: en vez de tirar todo y volver a montarlo (lo que reinicia las animaciones y hace
+   parpadear fotos y tarjetas cada vez que alguien vota), se cambia solo lo que ha cambiado. */
+function domPatch(el, html){ const t = document.createElement('template'); t.innerHTML = html; dpKids(el, t.content); }
+function dpKids(a, b){ const an = [...a.childNodes], bn = [...b.childNodes];
+  for (let i = 0; i < bn.length; i++){ const x = an[i], y = bn[i];
+    if (!x){ a.appendChild(y); continue; }
+    if (x.nodeType !== y.nodeType || x.nodeName !== y.nodeName || (x.nodeType === 1 && (x.id || '') !== (y.id || ''))){ a.replaceChild(y, x); continue; }
+    if (x.nodeType === 3 || x.nodeType === 8){ if (x.nodeValue !== y.nodeValue) x.nodeValue = y.nodeValue; continue; }
+    if (x.nodeType !== 1){ a.replaceChild(y, x); continue; }
+    dpAttrs(x, y); if (x.nodeName !== 'CANVAS' && x.nodeName !== 'TEXTAREA') dpKids(x, y.nodeName === 'TEMPLATE' ? y.content : y); }
+  for (let i = an.length - 1; i >= bn.length; i--) if (an[i].parentNode === a) a.removeChild(an[i]); }
+function dpAttrs(x, y){ for (const at of [...x.attributes]){ const n = at.name; if (y.hasAttribute(n) || n === 'data-bound' || n === 'style' && x.dataset.keepstyle) continue; x.removeAttribute(n); }
+  for (const at of [...y.attributes]){ let v = at.value; const n = at.name;
+    if (n === 'class' && x.classList.contains('anim') && !/(^|\s)anim(\s|$)/.test(v)) v += ' anim';
+    if (x.getAttribute(n) !== v) x.setAttribute(n, v); }
+  if (x.nodeName === 'INPUT' && x.type !== 'file' && y.hasAttribute('value') && x !== document.activeElement && x.value !== y.getAttribute('value') && x.hasAttribute('data-fresh')) x.value = y.getAttribute('value'); }
+
 // Re-render conservando foco y valores de los campos
-function morph(el, html){
+function morph(el, html, full){
   const keep = {};
   el.querySelectorAll('input,select,textarea').forEach(i => { if (i.id) keep[i.id] = i.type === 'checkbox' ? i.checked : i.value; });
   const act = document.activeElement, fid = act && el.contains(act) ? act.id : null;
   let sel = null; try { if (fid && act.selectionStart != null) sel = [act.selectionStart, act.selectionEnd]; } catch {}
   const sc = {}; el.querySelectorAll('[data-keepscroll]').forEach(x => sc[x.dataset.keepscroll] = x.scrollTop);
   const top = window.scrollY;
-  el.innerHTML = html;
+  if (full || !el.firstChild) el.innerHTML = html; else domPatch(el, html);
   for (const id in keep){
     const i = el.querySelector('#' + CSS.escape(id));
     if (!i || i.hasAttribute('data-fresh')) continue;
@@ -5062,7 +5079,7 @@ function renderTV(E){
   // la cuenta atrás cambia cada segundo: se actualiza en su sitio, sin redibujar toda la pantalla (si no, las animaciones parpadean)
   const norm = html.replace(/(<span class="cd" data-cd="\d+">)[^<]*(<\/span>)/g, '$1$2');
   if (norm === TVS.lastNorm && html !== TVS.lastHTML){ TVS.lastHTML = html; root.querySelectorAll('[data-cd]').forEach(el => { const t = mmssC(+el.dataset.cd - P.vnow); if (el.textContent !== t) el.textContent = t; }); }
-  if (html !== TVS.lastHTML){ TVS.lastHTML = html; TVS.lastNorm = norm; root.innerHTML = html; if (P.phase === 'lobby') fillQR(); if (TVS.lastKey !== key){ TVS.lastKey = key; const sc = $('.scr', root); if (sc) sc.classList.add('anim'); } }
+  if (html !== TVS.lastHTML){ TVS.lastHTML = html; TVS.lastNorm = norm; if (TVS.lastKey !== key || !root.firstChild) root.innerHTML = html; else domPatch(root, html); if (P.phase === 'lobby') fillQR(); if (TVS.lastKey !== key){ TVS.lastKey = key; const sc = $('.scr', root); if (sc) sc.classList.add('anim'); } }
   if (TVS.lastPhase !== P.phase + P.gi){ TVS.lastPhase = P.phase + P.gi; onTVPhase(P); }
   if (P.phase === 'play' && P.gp && TVS.lastSub !== key){ TVS.lastSub = key; if (P.gp.st === 'rev'){ SFX.reveal(); if (GAMES[P.game.k].casino) setTimeout(() => SFX.chips(), 500); } else if (GAMES[P.game.k].casino && P.gp.st === 'play') SFX.cards(); }
   const ov = $('#pauseov'); ov.classList.toggle('on', !!P.paused && !P.inter);
@@ -5169,7 +5186,7 @@ function phRender(){
   const v = phV();
   clubPhoneTick(P, M);
   const html = `<div class="ph ${P.gm === 'noche' ? 'noche' : ''}">${P.gm === 'noche' && M.club ? nocheHead(M, P) : phHead(M, P)}<main>${phBody(P, M, v)}</main>${phMenu(P)}</div>`;
-  if (html !== PH.lastHTML){ PH.lastHTML = html; morph(app, html); if ($('#cv')) cvBind(); }
+  const sk = P.phase + ':' + P.gi + ':' + (P.gp ? (P.gp.r ?? '') + (P.gp.st || '') : '') + ':' + (P.club && P.club.v ? P.club.v.k + (P.club.v.st || '') : ''); if (html !== PH.lastHTML){ PH.lastHTML = html; const full = PH.skey !== sk; PH.skey = sk; morph(app, html, full); if ($('#cv')) cvBind(); }
   // cuando se abre una pregunta, el móvil vibra: así nadie tiene que vigilarlo
   const bz = P.phase === 'play' && $('.pbtns.buzz') ? P.gi + ':' + (P.gp && (P.gp.r ?? '') + (P.gp.turn ?? '') + P.gp.st) : null;
   if (bz && bz !== PH.bzKey){ PH.bzKey = bz; try { navigator.vibrate && navigator.vibrate([25, 50, 25]); } catch {} }
