@@ -9067,6 +9067,8 @@ if (typeof document !== 'undefined' && document.addEventListener) document.addEv
   if (t.dataset.galok){ const s = (PH.gs && PH.gs.strokes) || []; if (!s.some(x => x.length > 2)){ toast('Dibuja algo antes de entregar'); return; } PH.gs.finalSent = true; phSend({t: 'g', a: 'draw', s, done: true}); t.disabled = true; t.textContent = 'Entregando…'; } });
 // el segundo evento cambia la palabra prohibida por la galería
 NIGHT_PLAN['Segundo evento'] = ['caras', 'tabu', 'gcasino'];
+NIGHT_PLAN['Primer evento'] = ['anfitrion', 'levanta', 'gaguila'];
+NIGHT_PLAN['Quinto evento'] = ['probable', 'mayoria', 'titulo'];
 
 // ===================================================================================
 // VOZ: si una frase nueva no está grabada, se busca otra equivalente que sí lo esté
