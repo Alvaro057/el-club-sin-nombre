@@ -1882,6 +1882,17 @@ body.wrap-on #ojo,body.wrap-on #ojosub,body.wrap-on #normabox{display:none!impor
 .vino-end b{font-size:3.2vh}.vino-end span{font-size:2vh;padding:.3vh .8vw}.vino-end em{font-size:1.9vh}.vino-end div{gap:.6vh .5vw}
 .adm .adm-seats{max-height:none!important;overflow:visible!important}
 .adm .adm-seats.many:not(.lots){display:grid!important;grid-template-columns:repeat(4,1fr);gap:1.8vh 1vw;margin-bottom:1.8vh}
+
+/* clasificación de la escalada con mucha gente: filas compactas, todo dentro de su caja */
+.trk-l.dense{gap:.8vh 2vw;max-height:70vh}
+.trk-l.dense .trk-r{padding:0 1.1vw;gap:.9vw;max-height:none}
+.trk-l.dense .trk-p{font-size:3vh;min-width:2.6vw}.trk-l.dense .trk-mv{font-size:1.6vh;min-width:1.2vw}
+.trk-l.dense .av.md{width:4.6vh;height:4.6vh;font-size:2.2vh}
+.trk-l.dense .trk-m{gap:.25vh;line-height:1.1}
+.trk-l.dense .trk-m b{font-size:2.35vh;line-height:1.1}
+.trk-l.dense .trk-m small{font-size:1.55vh;line-height:1.15}
+.trk-l.dense .trk-b{height:.55vh}
+.trk-l.dense .trk-g{font-size:2.2vh}
 </style></head><body><div id="app"></div><div id="toast"></div>
 <script>
 // =====================================================================
@@ -7069,7 +7080,7 @@ function tvTrackH(P, V){ const R = P.race; const C = P.club; const all = R.membe
   const row = (m, i) => { const p = pOf(P, m.pid); const mv = TVR.mv[m.pid]; const r = Math.min(4, m.rank);
     return `<div class="trk-r ${i < 3 ? 'top' : ''} ${i === 0 && (m.xp || m.apt) ? 'lead' : ''} ${m.cool ? 'cool' : ''}" data-pid="${m.pid}"><i class="trk-p">${i + 1}</i><span class="trk-mv ${mv && mv.until > now ? mv.d : ''}">${mv && mv.until > now ? (mv.d === 'up' ? '▲' : '▼') : ''}</span>${avH(p, 'md')}<div class="trk-m"><b>${esc(p.name)}</b><small>${r < 4 ? RANKS[r].ic : '👁️'} ${esc(r < 4 ? RANKS[r].n : 'El Círculo Interno')}${r < 4 ? ` · ${m.tot ? (m.gate ? 'ante la reliquia' : `${m.apt}/${m.tot} aptitudes`) : `${m.apt} ${m.apt === 1 ? 'misión' : 'misiones'}`}` : ''}</small><span class="trk-b"><i style="width:${Math.round(rProg(m) * 100)}%"></i></span></div><em class="trk-g">${rLock(m)}</em></div>`; };
   return `<div class="race trk"><div class="race-h"><div><div class="rkick">La escalada · Clasificación</div><h1>¿Quién llegará más alto?</h1></div><div class="chub-cd"><small>${C.next ? 'Después: ' + esc(C.next) : ''}</small>${cdH(P, V.t1)}</div></div>
-    <div class="trk-st">${steps}</div><div class="trk-l ${rows < all.length ? 'two' : ''}" style="--rows:${rows}">${all.map(row).join('')}</div>
+    <div class="trk-st">${steps}</div><div class="trk-l ${rows < all.length ? 'two' : ''} ${rows >= 7 ? 'dense' : ''}" style="--rows:${rows}">${all.map(row).join('')}</div>
     <div class="race-f"><span class="trk-fin"><i>🏆</i>Los 3 primeros van a la final</span>${((C.feed || []).slice(0, 2)).map(f => `<span><i>${f.ic}</i>${esc(String(f.t).replace(' a El ', ' al '))}</span>`).join('')}</div></div>`; }
 // la tele anima los cambios de puesto (las filas se deslizan a su nuevo sitio)
 if (typeof MutationObserver !== 'undefined' && typeof document !== 'undefined' && document.querySelector && document.querySelector('body')){ const TOPS = {}; const SEEN = new WeakSet();
