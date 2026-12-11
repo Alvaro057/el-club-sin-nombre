@@ -2228,7 +2228,7 @@ class SupaChan {
   }
   _key(k, v){ this.got[k] = true; this.cur[k] = v; (this.keyCbs[k] || []).forEach(f => f(v == null ? null : clone(v))); }
   async _fetch(k){ const {data, error} = await this.hub.sb.from('salas').select('v').eq('room', this.name).eq('k', k).maybeSingle(); if (error){ console.error(error); return undefined; } return data ? data.v : null; }
-  _refetch(){ Object.keys(this.keyCbs).forEach(async k => { const v = await this._fetch(k); if (v == null) return; const c = this.cur[k]; if (c && (v.rev || 0) <= (c.rev || 0)) return; this._key(k, v); }); }
+  _refetch(){ Object.keys(this.keyCbs).forEach(async k => { const v = await this._fetch(k); if (v == null) return; const c = this.cur[k]; if (c && v.sid === c.sid && (v.rev || 0) <= (c.rev || 0)) return; this._key(k, v); }); }
   onKey(k, cb){ (this.keyCbs[k] ||= []).push(cb); this._fetch(k).then(v => { if (!this.got[k]){ this.got[k] = true; this.cur[k] = v; cb(v == null ? null : v); } }); }
   setKey(k, v){
     const val = clone(v); this.last[k] = val;
@@ -2620,7 +2620,7 @@ const hostKeyNew = () => { const c = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let s =
 // el anfitrión: solo quien entra con su enlace secreto (en los modos sueltos, si nadie lo ha reclamado, el primero que llega)
 function setHost(S, pid){ if (!S.players[pid]) return false; pidsAll(S).forEach(p => S.players[p].host = false); S.players[pid].host = true; S.hostClaimed = true; return true; }
 function newState(room, mode){
-  return {v: 2, hostKey: hostKeyNew(), room, mode, gm: 'noche', tele: true, rev: 0, phase: 'lobby', ends: 0, phAt: 0, len: 'estandar', custom: 10, plan: [], gi: -1, players: {}, order: [], g: null, gres: null, hist: [], pause: null, pacc: 0, ready: {}, dbl: {}, prevRank: [], fx: {}};
+  return {v: 2, sid: uid(8), hostKey: hostKeyNew(), room, mode, gm: 'noche', tele: true, rev: 0, phase: 'lobby', ends: 0, phAt: 0, len: 'estandar', custom: 10, plan: [], gi: -1, players: {}, order: [], g: null, gres: null, hist: [], pause: null, pacc: 0, ready: {}, dbl: {}, prevRank: [], fx: {}};
 }
 
 // ---------- selección equilibrada de pruebas ----------
@@ -4919,11 +4919,11 @@ class Engine {
     setInterval(() => this.loop(), 100);
     this.publish(true);
   }
-  async attach(pid){ const p = this.S.players[pid]; if (!p || p.bot || (this.rooms[pid] && this.rooms[pid]._tok === p.tok)) return; const old = this.rooms[pid]; if (old) try { old.setKey('me', {gone: true, moved: true, ts: Date.now()}); } catch {} const r = this.hub.room(roomPlayer(this.ctx.room, p.tok)); r._tok = p.tok; this.rooms[pid] = r; await r.ready(); r.onActions(a => { if (a.tok === p.tok && a.t === 'foto' && typeof ftRecv === 'function') return ftRecv(this, pid, a); if (a.tok === p.tok && a.t === 'joy' && typeof joyRecv === 'function') return joyRecv(pid, a); if (a.tok !== p.tok) return; if (playerAct(this.S, pid, a)) this.change(); }); }
+  async attach(pid){ const p = this.S.players[pid]; if (!p || p.bot || (this.rooms[pid] && this.rooms[pid]._tok === p.tok)) return; const old = this.rooms[pid]; if (old) try { old.setKey('me', {gone: true, moved: true, ts: Date.now(), sid: this.S.sid}); } catch {} const r = this.hub.room(roomPlayer(this.ctx.room, p.tok)); r._tok = p.tok; this.rooms[pid] = r; await r.ready(); r.onActions(a => { if (a.tok === p.tok && a.t === 'foto' && typeof ftRecv === 'function') return ftRecv(this, pid, a); if (a.tok === p.tok && a.t === 'joy' && typeof joyRecv === 'function') return joyRecv(pid, a); if (a.tok !== p.tok) return; if (playerAct(this.S, pid, a)) this.change(); }); }
   handlePub(a){
     if (a.t !== 'join' || !a.tok) return;
     const r = joinPlayer(this.S, a);
-    if (r && r.err){ const room = this.hub.room(roomPlayer(this.ctx.room, a.tok)); room.ready().then(() => room.setKey('me', {rejected: r.err, ts: Date.now()})); return; }
+    if (r && r.err){ const room = this.hub.room(roomPlayer(this.ctx.room, a.tok)); room.ready().then(() => room.setKey('me', {rejected: r.err, ts: Date.now(), sid: this.S.sid})); return; }
     this.attach(r).then(() => this.change());
     this.change();
   }
@@ -4938,9 +4938,9 @@ class Engine {
   }
   publish(force){
     const S = this.S; S.rev++; const now = Date.now(); this.lastPub = now;
-    const pv = Object.assign(pubView(S), {ts: now}); this.pubV = pv;
+    const pv = Object.assign(pubView(S), {ts: now, sid: S.sid}); this.pubV = pv;
     this.pub.setKey('pub', pv);
-    for (const pid of S.order){ const r = this.rooms[pid]; if (r) r.setKey('me', Object.assign(meView(S, pid), {ts: now, rev: S.rev})); }
+    for (const pid of S.order){ const r = this.rooms[pid]; if (r) r.setKey('me', Object.assign(meView(S, pid), {ts: now, rev: S.rev, sid: S.sid})); }
     if (this.dirty || force || now - this.lastSave > 3000){ this.lastSave = now; S.savedAt = now; try { localStorage.setItem('ccsn-S-' + S.room, JSON.stringify(S)); } catch {} }
     this.dirty = false;
   }
@@ -5099,7 +5099,12 @@ function phCodeScreen(err = ''){
 if (typeof document !== 'undefined' && document.addEventListener) document.addEventListener('visibilitychange', () => { if (document.hidden || !PH.tok || PH.me || !PH.pubChan) return; const j = {name: phStore().getItem('ccsn-name') || 'Jugador'}; if (PH.hk) j.hk = PH.hk; PH.pubChan.send(Object.assign({t: 'join', tok: PH.tok}, j)); });
 async function phConnect(tok, join){
   PH.tok = tok; PH.chan = HUB.room(roomPlayer(PH.ctx.room, tok)); await PH.chan.ready();
-  PH.chan.onKey('me', v => { if (!v) return; if (v.rejected){ phStore().removeItem('ccsn-tok-' + PH.ctx.room); PH.tok = null; return phJoin(v.rejected); } if (v.gone){ phStore().removeItem('ccsn-tok-' + PH.ctx.room); PH.tok = null; PH.me = null; if (v.moved){ document.body.className = 'v-ph'; $('#app').innerHTML = `<div class="ph join">${logoH('stack')}<p class="inv-t">Tu expediente se ha abierto en otro móvil</p><p class="muted center">Solo puede estar en uno a la vez. Si quieres seguir aquí, recupéralo con tu número de socio.</p><button class="gb pp" id="mvrec">Recuperar aquí</button></div>`; $('#mvrec').onclick = () => typeof phRecover === 'function' && phRecover(); return; } return phJoin('Te han sacado de la sala. Puedes volver a entrar.'); } PH.me = v; phRender(); });
+  PH.chan.onKey('me', v => phMeIn(v));
+  function phMeIn(v){ if (!v) return;
+    // datos de una partida anterior (ensayo, otra noche): se ignoran. Si aún no ha llegado la tele, se espera a ella.
+    if (!PH.pub){ PH.pendMe = v; return; } if (PH.pub.sid && v.sid !== PH.pub.sid) return;
+    if (v.rejected){ phStore().removeItem('ccsn-tok-' + PH.ctx.room); PH.tok = null; return phJoin(v.rejected); } if (v.gone){ phStore().removeItem('ccsn-tok-' + PH.ctx.room); PH.tok = null; PH.me = null; if (v.moved){ document.body.className = 'v-ph'; $('#app').innerHTML = `<div class="ph join">${logoH('stack')}<p class="inv-t">Tu expediente se ha abierto en otro móvil</p><p class="muted center">Solo puede estar en uno a la vez. Si quieres seguir aquí, recupéralo con tu número de socio.</p><button class="gb pp" id="mvrec">Recuperar aquí</button></div>`; $('#mvrec').onclick = () => typeof phRecover === 'function' && phRecover(); return; } return phJoin('Te han sacado de la sala. Puedes volver a entrar.'); } PH.me = v; phRender(); }
+  PH.meIn = phMeIn;
   const j = join || {name: phStore().getItem('ccsn-name') || 'Jugador'}; if (PH.hk) j.hk = PH.hk;
   PH.pubChan.send(Object.assign({t: 'join', tok}, j));
   setInterval(() => phSend({t: 'hb'}), 4000); if (PH.hk) setTimeout(() => phSend({t: 'claimhost', hk: PH.hk}), 800);
@@ -5150,7 +5155,7 @@ function phBody(P, me, v){
 }
 function phRender(){
   const P = PH.pub, M = PH.me; const app = $('#app');
-  if (!P || !M){ if (!$('.ph.join')) app.innerHTML = `<div class="ph wait">${logoH('stack')}<p class="muted">Abriendo la puerta…</p></div>`; return; }
+  if (!P || !M){ if (!$('.ph.join')) app.innerHTML = `<div class="ph wait">${logoH('stack')}<p class="muted">${!P && PH.stale ? 'La tele todavía no ha abierto la sala. En cuanto la abra, entrarás solo.' : 'Abriendo la puerta…'}</p></div>`; return; }
   if (M.rejected || M.gone) return;
   document.body.className = 'v-ph';
   const gk = P.phase === 'play' ? P.gi + ':' + P.game.k : null; if (gk !== PH.gkey){ PH.gkey = gk; PH.gs = {}; }
@@ -6425,7 +6430,7 @@ function vzSegs(text, ok = vzHas){ const full = vzNorm(text); if (ok(full)) retu
 // reproduce una lista de audios uno tras otro
 const VZP = {a: null, gen: 0};
 function vzPlay(urls, gen, onend, opts){ let i = 0, tot = 0, told = false; try { MUSIC.duck && MUSIC.duck(true, opts && opts.lightDuck); } catch {} const next = () => { if (gen !== VZP.gen) return; if (i >= urls.length){ try { MUSIC.duck && MUSIC.duck(false); } catch {} return onend && onend(); }
-    const a = new Audio(urls[i++]); a.onloadedmetadata = () => { tot += (a.duration || 0) * 1000; if (opts && opts.onDur && i === urls.length && !told){ told = true; opts.onDur(tot + (urls.length - 1) * 140); } }; VZP.a = a; a.volume = Math.min(1, (typeof VOL === 'number' ? VOL : .8) + .2); a.onended = () => setTimeout(next, 140); a.onerror = () => next(); a.play().catch(() => next()); }; next(); }
+    const a = new Audio(urls[i++]); a.onloadedmetadata = () => { tot += (a.duration || 0) * 1000; if (opts && opts.onDur && i === urls.length && !told){ told = true; opts.onDur((a.duration || 0) * 1000); /* lo que queda: solo este último trozo */ } }; VZP.a = a; a.volume = Math.min(1, (typeof VOL === 'number' ? VOL : .8) + .2); a.onended = () => setTimeout(next, 140); a.onerror = () => next(); a.play().catch(() => next()); }; next(); }
 // sustituye a la voz del navegador cuando ElevenLabs está activo
 const sayWeb = say;
 // con el narrador activo, lo que no tiene grabación se queda en silencio (solo texto en pantalla)
@@ -6563,7 +6568,7 @@ function vzBus(){ if (VZBUS.g) return VZBUS.g; const c = ac(); const comp = c.cr
   VZBUS.g = c.createGain(); VZBUS.g.gain.value = 1.7; VZBUS.g.connect(comp); comp.connect(out()); return VZBUS.g; }
 vzPlay = function(urls, gen, onend, opts){ let i = 0, tot = 0, told = false; try { MUSIC.duck(true); } catch {} const fin = () => { try { MUSIC.duck(false); } catch {} };
   const next = () => { if (gen !== VZP.gen) return; if (i >= urls.length){ fin(); return onend && onend(); }
-    const a = new Audio(); a.crossOrigin = 'anonymous'; a.src = urls[i++]; a.onloadedmetadata = () => { tot += (a.duration || 0) * 1000; if (opts && opts.onDur && i === urls.length && !told){ told = true; opts.onDur(tot + (urls.length - 1) * 140); } };
+    const a = new Audio(); a.crossOrigin = 'anonymous'; a.src = urls[i++]; a.onloadedmetadata = () => { tot += (a.duration || 0) * 1000; if (opts && opts.onDur && i === urls.length && !told){ told = true; opts.onDur((a.duration || 0) * 1000); /* lo que queda: solo este último trozo */ } };
     VZP.a = a; try { const c = ac(); if (c.state === 'suspended') c.resume(); c.createMediaElementSource(a).connect(vzBus()); a.volume = 1; } catch { a.volume = Math.min(1, (typeof VOL === 'number' ? VOL : .8) + .2); }
     a.onended = () => setTimeout(next, 140); a.onerror = () => next(); a.play().catch(() => next()); }; next(); };
 // pistas: la intro tiene su propia canción y cambia con un fundido
@@ -7045,7 +7050,7 @@ if (typeof document !== 'undefined' && document.addEventListener) document.addEv
 
 // ================= LA TELE: el mapa de la carrera =================
 // intro: se mantienen las frases originales (ya tienen voz). Se quitan las dos que ya no encajan (rangos con Iniciado, papeles secretos, estancias y la purga).
-Object.assign(INTRO.find(x => x.v === 'ranks') || {}, {h: 'El ascenso', say: 'Para llegar a esa silla hay que subir. Desconocido. Aspirante. Confidente. Élite. Círculo Interno. El poder no se regala. Se arrebata.'});
+Object.assign(INTRO.find(x => x.v === 'ranks') || {}, {h: 'El ascenso', say: 'Todos empiezan igual: como desconocidos. El Desconocido. El Aspirante. El Confidente. La Élite. Y en la cima… el Círculo Interno. Las altas esferas no se regalan. Se conquistan.'});
 for (const k of ['danger', 'house', 'purga']){ const j = INTRO.findIndex(x => x.v === k); if (j >= 0) INTRO.splice(j, 1); }
 { const _pvR = pubView; pubView = function(S){ const P = _pvR(S); const C = S.club; if (!C || !C.race) return P;
     P.race = {first: C.race.first, seat: C.race.seat, endAt: C.race.endAt || 0, members: memberIds(S).map(p => { const m = cm(S, p); const N = m.path[m.node];
@@ -7107,7 +7112,7 @@ function tvRaceBrief(P, V){ return `<div class="ccall brief rbrief"><div class="
   return h; }; }
 // lo que dice el Ojo, adaptado a la carrera
 const RACE_SAY = [[/^Abrid vuestro expediente\..*$/, 'Mirad la pantalla: estas son las reglas de la noche. Que gane quien lo merezca.'], [/Los aspirantes al Círculo Interno son:/, 'Los aspirantes a la silla son:'], [/entra en el Círculo Interno\. Bienvenido al poder\./, 'se sienta en la silla. Bienvenido al poder.'], [/Damas y caballeros\. El Presidente abre la última puerta\. /, '']];
-{ const _sayC = say; say = function(text, onend, opts){ try { if (typeof text === 'string' && window.__E && __E.S && __E.S.club && __E.S.club.race) RACE_SAY.forEach(([re, t]) => { text = text.replace(re, t); }); } catch {} return _sayC(text, onend, opts); }; }
+{ const _sayC = say; say = function(text, onend, opts){ try { if (typeof text === 'string' && window.__E && __E.S && __E.S.club && __E.S.club.race) RACE_SAY.forEach(([re, t]) => { const nt = text.replace(re, t); if (nt === text) return; /* si lo nuevo no está grabado y lo de antes sí, se queda lo grabado */ if (typeof vozRec === 'function' && typeof vzActive === 'function' && vzActive() && vozRec(text) && !vozRec(nt)) return; text = nt; }); } catch {} return _sayC(text, onend, opts); }; }
 { const _vlR = vzLines; vzLines = function(){ const L = _vlR(); const names = typeof vzNames === 'function' ? vzNames() : [];
     RACE_NIGHT().forEach(B => { if (B.k === 'conv') L.push(`${B.n}. Todos ante la pantalla. Ahora.`); if (B.k === 'ops') L.push(`${B.n}. Moveos. Buscad, preguntad, negociad. Yo estaré mirando.`); });
     L.push('La escalada. Moveos. Buscad, preguntad, negociad. Yo estaré mirando.', 'Mirad la pantalla: estas son las reglas de la noche. Que gane quien lo merezca.', 'Los aspirantes a la silla son:');
@@ -8926,6 +8931,25 @@ if (typeof document !== 'undefined' && document.addEventListener) document.addEv
 // las imágenes se descargan antes de empezar (en las reglas del juego)
 if (typeof document !== 'undefined'){ let pre = false; setInterval(() => { try { const P = PH && PH.pub; if (pre || !P || !P.game || P.game.k !== 'gaguila') return; pre = true; AGX.forEach(R => [0, 1].forEach(b => { const i = new Image(); i.src = agxImg(R.k, b); })); } catch {} }, 2000); }
 
+// ===================================================================================
+// VOZ: si una frase nueva no está grabada, se busca otra equivalente que sí lo esté
+// (frases sueltas grabadas con ElevenLabs y publicadas en voces/). Así el narrador
+// no se queda callado en la intro ni en las convocatorias mientras no se generen las nuevas.
+// ===================================================================================
+const VOZ_ALT = [
+  [/^Primer evento\. Todos ante la pantalla\. Ahora\.$/, 'Primera convocatoria. Todos los miembros, a la tele.'],
+  [/^Segundo evento\. Todos ante la pantalla\. Ahora\.$/, 'Segunda convocatoria. Todos los miembros, a la tele.'],
+  [/^Tercer evento\. Todos ante la pantalla\. Ahora\.$/, 'Tercera convocatoria. Todos los miembros, a la tele.'],
+  [/^Cuarto evento\. Todos ante la pantalla\. Ahora\.$/, 'Convocatoria. Todos los miembros, a la tele.'],
+  [/^Quinto evento\. Todos ante la pantalla\. Ahora\.$/, 'Última convocatoria. Todos los miembros, a la tele.'],
+  [/^La escalada\. Moveos\. .*$/, 'Tenéis tiempo para vuestras misiones. Buscad, preguntad, negociad.'],
+  [/^Mirad la pantalla: estas son las reglas de la noche\..*$/, 'Abrid vuestro expediente. Leedlo con atención. Tenéis unos minutos antes de la primera convocatoria.'],
+  [/^Los aspirantes a la silla son:$/, 'Los aspirantes al Círculo Interno son:'],
+  [/^Para llegar a esa silla hay que subir\..*$/, 'Todos empiezan igual: como desconocidos. El Desconocido. El Aspirante. El Confidente. La Élite. Y en la cima… el Círculo Interno. Las altas esferas no se regalan. Se conquistan.'],
+];
+const vozRec = t => { try { return !!(typeof vzSegs === 'function' && (vzSegs(t, vzHas) || (typeof vzFresh === 'function' && vzSegs(t, vzFresh)))); } catch { return false; } };
+{ const _sayA = say; say = function(text, onend, opts){ try { if (typeof text === 'string' && typeof vzActive === 'function' && vzActive() && !vozRec(text)){ for (const [re, alt] of VOZ_ALT){ if (re.test(text) && vozRec(alt)){ text = alt; break; } } } } catch {} return _sayA(text, onend, opts); }; }
+
 // ================= arranque =================
 let HUB = null, E = null;
 async function connectHub(ctx){ HUB = new Hub(ctx.mode, ctx.cfg); await HUB.init(); return HUB; }
@@ -8958,6 +8982,9 @@ async function bootTV(ctx){
   await connectHub(ctx);
   let S = null; try { S = JSON.parse(localStorage.getItem('ccsn-S-' + ctx.room) || 'null'); } catch {}
   if (!S || S.room !== ctx.room) S = newState(ctx.room, ctx.mode);
+  if (!S.sid) S.sid = uid(8);
+  // la llave del anfitrión se mantiene en esta tele aunque se empiece de cero: el móvil del anfitrión sigue siéndolo
+  try { const hk = localStorage.getItem('ccsn-hostkey-' + ctx.room); if (hk && S.hostKey !== hk && !Object.keys(S.players || {}).length) S.hostKey = hk; else if (!hk && S.hostKey) localStorage.setItem('ccsn-hostkey-' + ctx.room, S.hostKey); } catch {}
   if (!S.hostKey) S.hostKey = hostKeyNew();
   else if (!S.pause && !['lobby', 'final'].includes(S.phase) && S.savedAt) S.pause = {at: S.savedAt};
   // tras recargar, el tiempo en pausa o de desconexión no cuenta
@@ -9001,11 +9028,22 @@ async function bootPlayer(ctx, p){
   PH.ctx = ctx; await connectHub(ctx);
   PH.pubChan = HUB.room(roomPub(ctx.room)); await PH.pubChan.ready();
   let gotPub = false;
-  PH.pubChan.onKey('pub', v => { if (!v){ return; } gotPub = true; PH.pub = v; if (v.ts){ PH.offs.push(v.ts - Date.now()); if (PH.offs.length > 20) PH.offs.shift(); PH.off = Math.max(...PH.offs); } if (!PH.tok && $('.ph.join') && !$('#jname:focus')) { /* refresca avatares ocupados */ } phRender(); });
+  PH.pubChan.onKey('pub', v => { if (!v){ return; }
+    // la tele publica cada segundo: algo de hace más de minuto y medio es de una partida que ya no está abierta
+    if (v.ts && Date.now() - v.ts > 90000){ PH.stale = true; if (!PH.pub) phRender(); return; } PH.stale = false; gotPub = true;
+    // la tele ha empezado una partida nueva: lo de la anterior no vale y hay que volver a entrar
+    const was = PH.pub && PH.pub.sid; PH.pub = v; if (was && v.sid && was !== v.sid){ PH.me = null; PH.offs = []; if (PH.tok && PH.pubChan){ const j = {name: phStore().getItem('ccsn-name') || 'Jugador'}; if (PH.hk) j.hk = PH.hk; PH.pubChan.send(Object.assign({t: 'join', tok: PH.tok}, j)); } }
+    if (PH.me && v.sid && PH.me.sid && PH.me.sid !== v.sid) PH.me = null;
+    if (PH.pendMe && PH.meIn){ const m = PH.pendMe; PH.pendMe = null; PH.meIn(m); }
+    // tengo entrada pero la tele no me conoce todavía (se abrió después que yo, o es una partida nueva): pido entrar otra vez
+    if (PH.tok && !PH.me && PH.pubChan && Date.now() - (PH.rejoinAt || 0) > 4000){ PH.rejoinAt = Date.now(); const j = {name: phStore().getItem('ccsn-name') || 'Jugador'}; if (PH.hk) j.hk = PH.hk; PH.pubChan.send(Object.assign({t: 'join', tok: PH.tok}, j)); }
+    if (v.ts && Math.abs(v.ts - Date.now()) < 600000){ PH.offs.push(v.ts - Date.now()); if (PH.offs.length > 20) PH.offs.shift(); PH.off = Math.max(...PH.offs); } if (!PH.tok && $('.ph.join') && !$('#jname:focus')) { /* refresca avatares ocupados */ } phRender(); });
   phBind(); requestAnimationFrame(phLoop); requestAnimationFrame(timerLoop); VNOW = phV;
   const tok = phStore().getItem('ccsn-tok-' + ctx.room);
   PH.enc = p.get('enc'); PH.hk = p.get('h') || phStore().getItem('ccsn-hk-' + ctx.room); if (PH.hk) phStore().setItem('ccsn-hk-' + ctx.room, PH.hk); if (tok) phConnect(tok); else phJoin();
-  setTimeout(() => { if (!gotPub && !PH.me) phCodeScreen('No encuentro esa sala. Revisa el código de la tele.'); }, 9000);
+  setTimeout(() => { if (!gotPub && !PH.me && !PH.stale) phCodeScreen('No encuentro esa sala. Revisa el código de la tele.'); }, 9000);
+  // mientras la tele no esté abierta, se vuelve a mirar cada pocos segundos
+  setInterval(() => { if (PH.stale && !gotPub && PH.pubChan && PH.pubChan.revive) try { PH.pubChan.revive(); } catch {} }, 5000);
 }
 
 window.addEventListener('DOMContentLoaded', async () => {
