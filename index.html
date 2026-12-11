@@ -7715,7 +7715,7 @@ function qMine(pid){ let h = 2166136261; String(pid).split('').forEach(ch => { h
 
 // ---------- Pon cara de… con selfie: cada uno se hace la foto, salen en la tele y se vota ----------
 { const C0 = GAMES.caras; const ACT_MS = 30000, VOTE_MS = 20000;
-  const photoMode = ph => Object.keys(ph || {}).length >= 2; const deQ = q => /^el /i.test(q) ? 'del ' + q.slice(3) : 'de ' + q;
+  const photoMode = ph => Object.keys(ph || {}).length >= 1; /* en cuanto llega una foto, la tele las enseña */ const deQ = q => /^el /i.test(q) ? 'del ' + q.slice(3) : 'de ' + q;
   Object.assign(C0, {
     desc: 'La tele pide una cara. Hazte un selfie poniéndola: salen todas en la tele y se vota la mejor.',
     rules: ['La tele dice una situación: «pon cara de…».', 'Hazte un selfie con el móvil poniendo esa cara. ¡Rápido!', 'Las fotos salen en la tele: votad la mejor (la tuya no vale).'], ri: ['📺', '📸', '🗳️'], ctl: 'Selfie y votar',
@@ -7964,7 +7964,7 @@ const BRINDIS_OJO = ['Beben los que lleven corbata', 'Beben los que lleven algo 
 { const _csV = cereStart; cereStart = function(S, B){ const r = _csV(S, B); const V = S.club && S.club.v; if (V && V.awards && !S.club.noVino){ const best = memberIds(S).slice().sort((a, b) => (cm(S, b).sips || 0) - (cm(S, a).sips || 0))[0]; if (best && cm(S, best).sips) V.awards.push({ic: '🍷', t: 'El más sediento', s: 'Más sorbos de la noche', pid: best}); V.an = V.awards.length; } return r; }; }
 // durante un minijuego no salen avisos encima: la propia pantalla del juego dice quién bebe
 { const _saV = sipAnn; sipAnn = function(S, title, lines){ if (S.phase !== 'club') return; return _saV(S, title, lines); }; }
-const vinoTV = P => !(P.club && P.club.noVino) && P.race;
+const vinoTV = P => !(P.club && P.club.noVino) && P.race && P.phase !== 'play'; // durante las pruebas no se anuncian sorbos: solo al acabar cada juego
 { const T = GAMES.probable.tv; GAMES.probable.tv = function(P, gp){ const h = T.call(this, P, gp); if (gp.st !== 'rev' || !vinoTV(P) || !gp.top || !gp.top.length) return h; return h.replace(/<\/div>$/, `<p class="vino-r big">🍷 ${gp.top.map(p => esc(pOf(P, p).name)).join(' y ')} bebe${gp.top.length > 1 ? 'n' : ''} un sorbo</p></div>`); }; }
 { const T = GAMES.levanta.tv; GAMES.levanta.tv = function(P, gp){ const h = T.call(this, P, gp); if (gp.st !== 'rev' || !vinoTV(P) || !gp.yes.length) return h; return h.replace(/<\/div>$/, `<p class="vino-r big">🍷 Los que están de pie, un sorbo</p></div>`); }; }
 { const T = GAMES.gbarra.tv; GAMES.gbarra.tv = function(P, gp){ const h = T.call(this, P, gp); if (gp.st !== 'rev' || !vinoTV(P)) return h; return h.replace(/<\/div>$/, `<p class="vino-r big">🍷 Quien haya echado veneno, un sorbo</p></div>`); }; }
@@ -8757,6 +8757,16 @@ if (typeof renderTV === 'function'){ const _rtC2 = renderTV; renderTV = function
 { const _rmX = raceMk; raceMk = function(S, pid, ty, gate){ if (/^manip\d$/.test(ty)) ty = pick(['brindis', 'pregunta', 'fcon', 'adivina']); return _rmX(S, pid, ty, gate); }; }
 
 // ===================================================================================
+// 🍷 EN LOS EVENTOS SOLO BEBEN LOS QUE PEOR LO HACEN EN CADA JUEGO
+// Nada de sorbos durante las rondas de una prueba (fallos, rondas perdidas, sin votar…):
+// se bebe al terminar cada juego, según la clasificación de ese juego.
+// ===================================================================================
+{ const _sgP = sipGive; sipGive = function(S, pid, n, why){ if (S && S.phase === 'play' && !S._endSip) return 0; return _sgP(S, pid, n, why); }; }
+{ const _slP = sipLine; sipLine = function(S, ...a){ if (S && S.phase === 'play' && !S._endSip) return; return _slP(S, ...a); }; }
+{ const _corP = clubOnResult; clubOnResult = function(S){ S._endSip = true; try { return _corP(S); } finally { S._endSip = false; } }; }
+{ const _caP = clubAct; clubAct = function(S, pid, a){ if (a && a.a === 'sipto'){ S._endSip = true; try { return _caP(S, pid, a); } finally { S._endSip = false; } } return _caP(S, pid, a); }; }
+
+// ===================================================================================
 // 🛒 LA TIENDA AMPLIADA: tres niveles de precio
 //   baratos (2–3): haz beber, acceso a la Jam, dedicatoria, mensaje anónimo, brindis por mí
 //   medios (4–6): ruleta, escudo, saltar misión, rebote, foto en la tele, robar fichas, acento, compañeros de copa
@@ -8857,7 +8867,7 @@ const AGX = [
 const AGX_LOOK = 6000, AGX_HUNT = 45000, AGX_REV = 8000, AGX_LOCK = 5000, AGX_N = 6;
 const agxImg = (k, b) => `retratos/${k}${b ? "-b" : ""}.jpg?v=2`;
 def('gaguila', {name: 'El Ojo de Águila', cat: 'Gran prueba', icon: '🦅', desc: 'Seis copias de un retrato del club en tu móvil. Una tiene un detalle cambiado: encuéntrala antes que nadie.', min: 2,
-  rules: ['La tele presenta un retrato del club. Son tres rondas.', 'Tu móvil enseña seis copias: una tiene un detalle cambiado.', 'Toca la distinta lo antes posible. Si fallas, bebes y esperas 5 segundos.'], ri: ['🖼️', '🔎', '👆'], ctl: 'Tocar la copia distinta',
+  rules: ['La tele presenta un retrato del club. Son tres rondas.', 'Tu móvil enseña seis copias: una tiene un detalle cambiado.', 'Toca la distinta lo antes posible. Si fallas, esperas 5 segundos.'], ri: ['🖼️', '🔎', '👆'], ctl: 'Tocar la copia distinta',
   init(S){ return {st: 'wait', r: 0, n: AGX.length, found: [], lock: {}, odd: {}, tot: {}, miss: {}}; },
   start(S, g, v){ this.look(S, g, v); },
   look(S, g, v){ g.st = 'look'; g.t0 = v; g.t1 = v + AGX_LOOK; g.found = []; g.lock = {}; g.miss = {}; g.odd = {}; pidsAll(S).forEach(p => g.odd[p] = Math.floor(Math.random() * AGX_N)); },
@@ -8888,7 +8898,7 @@ def('gaguila', {name: 'El Ojo de Águila', cat: 'Gran prueba', icon: '🦅', des
     if (gp.st === 'rev') return M.fi >= 0 ? phVerdict(true, `La encontraste: puesto ${M.fi + 1}`) : phVerdict(false, 'Esta vez se te escapó. ' + R.d);
     if (M.fi >= 0) return phVerdict(true, `¡Encontrada! Puesto ${M.fi + 1}. Espera al resto.`);
     const locked = M.lock > (v || 0);
-    return `<p class="pq">¿Cuál es distinta?</p><div class="agx-grid ${locked ? 'locked' : ''}">${Array.from({length: AGX_N}, (_, i) => `<button class="agx-t" data-agx="${i}" ${locked ? 'disabled' : ''}><img src="${agxImg(R.k, i === M.odd)}" alt=""></button>`).join('')}</div>${locked ? `<div class="rcool"><b>🍷 Fallo: espera</b><div class="rc-t" data-left="${M.lock}"></div></div>` : ''}`; },
+    return `<p class="pq">¿Cuál es distinta?</p><div class="agx-grid ${locked ? 'locked' : ''}">${Array.from({length: AGX_N}, (_, i) => `<button class="agx-t" data-agx="${i}" ${locked ? 'disabled' : ''}><img src="${agxImg(R.k, i === M.odd)}" alt=""></button>`).join('')}</div>${locked ? `<div class="rcool"><b>✖ Fallo: espera</b><div class="rc-t" data-left="${M.lock}"></div></div>` : ''}`; },
   bot(S, g, pid, v){ if (g.st === 'hunt' && !g.found.some(f => f.p === pid) && (g.lock[pid] || 0) <= v && Math.random() < .03) this.act(S, g, pid, {a: 'agx', i: Math.random() < .6 ? g.odd[pid] : Math.floor(Math.random() * AGX_N)}, v); },
 });
 if (typeof document !== 'undefined' && document.addEventListener) document.addEventListener('click', e => { if (!document.body.classList.contains('v-ph')) return; const t = e.target.closest && e.target.closest('[data-agx]'); if (!t || t.disabled) return;
