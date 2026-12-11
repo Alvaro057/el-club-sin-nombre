@@ -964,7 +964,7 @@ button .ico,.gb .ico{color:inherit}
 .drw-live{width:min(62vh,52vw);aspect-ratio:1;border-radius:1.4vh;overflow:hidden;border:2px solid var(--gold);margin:1.4vh auto}.drw-live canvas{width:100%;height:100%;display:block}
 .drw-who{display:flex;align-items:center;gap:1vw;justify-content:center;font-size:2.4vh;color:var(--gold2)}.drw-who b{font-family:var(--disp)}
 .dv-list,.resp-list{display:flex;flex-direction:column;gap:1.4vh;width:min(80vw,1200px);margin-top:2vh}.dv-it,.resp-it{display:flex;align-items:center;gap:1.4vw;padding:2vh 2vw;border:1px solid var(--line);border-radius:1.4vh;background:#0e1110;font-size:3vh}
-.dv-it i,.resp-it i{font-style:normal;font-family:var(--disp);color:var(--gold);font-size:3.4vh}.dv-it span,.resp-it span{flex:1}.dv-it em,.resp-it em{font-style:normal;font-size:2vh;color:var(--mute)}
+.dv-it i,.resp-it i{font-style:normal;font-family:var(--disp);color:var(--gold);font-size:3.4vh}.dv-it>span,.resp-it>span{flex:1}.dv-it em,.resp-it em{font-style:normal;font-size:2vh;color:var(--mute)}
 .dv-it.lie{border-color:var(--ko);background:#2a0b10}.dv-it.lie em{color:#f3b3bd}.dv-it.tru{opacity:.75}.resp-it.win{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold) inset}
 .dv-in{display:flex;gap:8px;align-items:center;margin:8px 0}.dv-in .field{flex:1}.dv-in label{display:flex;gap:4px;align-items:center;font-size:13px;color:var(--mute);white-space:nowrap}
 .resp-ph{display:flex;flex-direction:column;gap:8px}.resp-b span{font-size:15px;text-align:left}.case.big p{font-size:5vh}
@@ -1858,6 +1858,13 @@ body.wrap-on #ojo,body.wrap-on #ojosub,body.wrap-on #normabox{display:none!impor
 .agx-grid.locked{opacity:.35;filter:grayscale(.6)}
 .agx-pre{position:absolute;width:1px;height:1px;overflow:hidden;opacity:0}
 .agx-r .tbar{width:100%;max-width:100%;margin:0;box-sizing:border-box}
+
+.resp-list.two{display:grid;grid-template-columns:1fr 1fr;gap:1vh 1.4vw;width:min(92vw,1600px)}.resp-list.two .resp-it{padding:1.1vh 1.2vw;font-size:2.3vh}.resp-list.two .resp-it i{font-size:2.6vh}.resp-list.two .resp-it em{font-size:1.7vh;white-space:nowrap}
+.resp-it .av{flex:none}
+/* carrera de caballos con muchos jugadores */
+.track:has(.tr-l:nth-child(11)){gap:.3vh;margin-top:1vh}.track:has(.tr-l:nth-child(11)) .tr-run{height:3.2vh}.track:has(.tr-l:nth-child(11)) .tr-h{font-size:2.7vh}.track:has(.tr-l:nth-child(11)) .tr-n{font-size:1.6vh}.track:has(.tr-l:nth-child(11)) .tr-n .av{width:2.8vh;height:2.8vh;font-size:1.4vh}
+.horseq:has(.tr-l:nth-child(11)) .q{font-size:4.4vh;margin:0 0 .6vh}.horseq:has(.tr-l:nth-child(11)) .tbar{margin:.4vh auto}
+#wipen{display:block;margin:-.2em 0 .4em}
 </style></head><body><div id="app"></div><div id="toast"></div>
 <script>
 // =====================================================================
@@ -4032,8 +4039,8 @@ def('respuesta', {name: 'La Respuesta Más Ingeniosa', cat: 'Social', icon: '�
   start(S, g, v){ this.write(g, v); },
   write(g, v){ g.st = 'write'; g.t0 = v; g.t1 = v + 60000; g.w = {}; g.votes = {}; g.order = []; g.i = 0; },
   step(S, g, v){
-    if (g.st === 'write' && (v >= g.t1 || (v - g.t0 > 4000 && allIn(S, g.w)))){ g.order = shuffle(Object.keys(g.w)); if (g.order.length < 2) return this.nextR(g, v); g.st = 'show'; g.i = 0; g.t0 = v; g.t1 = v + 6000; return false; }
-    if (g.st === 'show' && v >= g.t1){ g.i++; if (g.i >= g.order.length){ g.st = 'vote'; g.t0 = v; g.t1 = v + 25000; } else { g.t0 = v; g.t1 = v + 6000; } return false; }
+    if (g.st === 'write' && (v >= g.t1 || (v - g.t0 > 4000 && allIn(S, g.w)))){ g.order = shuffle(Object.keys(g.w)); if (g.order.length < 2) return this.nextR(g, v); g.st = 'show'; g.i = 0; g.t0 = v; g.t1 = v + (g.order.length > 10 ? 4000 : 6000); return false; }
+    if (g.st === 'show' && v >= g.t1){ g.i++; if (g.i >= g.order.length){ g.st = 'vote'; g.t0 = v; g.t1 = v + 25000; } else { g.t0 = v; g.t1 = v + (g.order.length > 10 ? 4000 : 6000); } return false; }
     if (g.st === 'vote'){ const on = pidsOn(S).filter(p => g.w[p] || true); if (v >= g.t1 || (v - g.t0 > 2000 && on.every(p => g.votes[p]))){ Object.values(g.votes).forEach(x => g.sc[x] = (g.sc[x] || 0) + 1); g.st = 'rev'; g.t0 = v; g.t1 = v + 7000; } return false; }
     if (g.st === 'rev' && v >= g.t1) return this.nextR(g, v);
     return false; },
@@ -4048,8 +4055,8 @@ def('respuesta', {name: 'La Respuesta Más Ingeniosa', cat: 'Social', icon: '�
   tv(P, gp){ const head = `<div class="rtag">Frase ${gp.r + 1} de ${gp.n}</div>`;
     if (gp.st === 'write') return `<div class="gq">${head}<h2 class="q big">${esc(gp.q)}…</h2><p class="note">Completadla en el móvil</p>${barH(gp.t0, gp.t1)}${answeredRow(P, gp.done)}</div>`;
     if (gp.st === 'show'){ if (TVS.respI !== gp.r + ':' + gp.i){ TVS.respI = gp.r + ':' + gp.i; try { tone(660, .08, 'sine', .08); } catch {} } return `<div class="gq">${head}<div class="note">${gp.i + 1} de ${gp.cnt}</div><h2 class="q">${esc(gp.q)}…</h2><div class="case big"><p>«${esc(gp.txt)}»</p></div></div>`; }
-    if (gp.st === 'vote') return `<div class="gq">${head}<h2 class="q">${esc(gp.q)}… ¿Cuál es la mejor?</h2><div class="resp-list">${gp.opts.map((o, i) => `<div class="resp-it"><i>${i + 1}</i><span>${esc(o.t)}</span></div>`).join('')}</div>${barH(gp.t0, gp.t1)}${answeredRow(P, gp.done)}</div>`;
-    const best = gp.opts.slice().sort((a, b) => gp.res[b.id] - gp.res[a.id]); return `<div class="gq">${head}<h2 class="q">${esc(gp.q)}…</h2><div class="resp-list">${best.map((o, i) => `<div class="resp-it ${i === 0 ? 'win' : ''}">${avH(pOf(P, o.id), 'sm')}<span>${esc(o.t)}</span><em>${gp.res[o.id]} votos</em></div>`).join('')}</div></div>`; },
+    if (gp.st === 'vote') return `<div class="gq">${head}<h2 class="q">${esc(gp.q)}… ¿Cuál es la mejor?</h2><div class="resp-list ${gp.opts.length > 8 ? 'two' : ''}">${gp.opts.map((o, i) => `<div class="resp-it"><i>${i + 1}</i><span>${esc(o.t)}</span></div>`).join('')}</div>${barH(gp.t0, gp.t1)}${answeredRow(P, gp.done)}</div>`;
+    const best = gp.opts.slice().sort((a, b) => gp.res[b.id] - gp.res[a.id]); return `<div class="gq">${head}<h2 class="q">${esc(gp.q)}…</h2><div class="resp-list ${best.length > 8 ? 'two' : ''}">${best.map((o, i) => `<div class="resp-it ${i === 0 ? 'win' : ''}">${avH(pOf(P, o.id), 'sm')}<span>${esc(o.t)}</span><em>${gp.res[o.id]} voto${gp.res[o.id] === 1 ? '' : 's'}</em></div>`).join('')}</div></div>`; },
   ph(P, gp, M, me){ if (gp.st === 'write') return M.sent ? waitPh('Enviado', '«' + esc(M.sent) + '»') : `<p class="pq">${esc(gp.q)}…</p><textarea id="resp" class="field big" maxlength="90" rows="3" placeholder="Tu respuesta"></textarea><button class="btn gold wide" data-resp="resp">Enviar</button>`;
     if (gp.st === 'show') return waitPh('Mira la tele', 'Las respuestas salen una a una');
     if (gp.st === 'rev') return waitPh('Mira la tele');
@@ -7434,7 +7441,7 @@ const QUIZ_ALVARO = [
 // Misiones cortas por la casa (12 min) → parada en la tele (minijuegos + gran prueba)
 // → ascensos en escena. Cuatro veces. Sin candados: subes de rango con la experiencia.
 // ===================================================================================
-RACE.xp.splice(0, RACE.xp.length, 0, 500, 1150, 1850, 2500);
+RACE.xp.splice(0, RACE.xp.length, 0, 700, 1600, 2700, 3300);
 const F_POOL = ['pregunta', 'adivina', 'gusto', 'fcon', 'fsigilo', 'fgrupo4', 'manip0', 'manip1', 'manip2', 'manip3', 'trio'];
 buildPath = function(S, pid){ const m = cm(S, pid); m.path = []; let seq = ['brindis'], last = '';
   for (let k = 0; k < 5; k++){ let b = shuffle(F_POOL.slice()); if (b[0] === last) b.push(b.shift()); seq = seq.concat(b); last = b[b.length - 1]; }
@@ -8716,7 +8723,7 @@ function bootExpedientes(){ document.body.className = 'v-exp';
 // LA NOCHE LARGA: cinco eventos y rondas de misiones de 14 minutos.
 // La cuarta es «el evento de los secretos»; la quinta es la final de siempre.
 // ===================================================================================
-const OPS_MIN = 14;
+const OPS_MIN = 18;
 NIGHT_PLAN['Cuarto evento'] = ['dosverdades', 'caballos', 'respuesta'];
 NIGHT_PLAN['Quinto evento'] = ['anfitrion', 'mayoria', 'titulo'];
 const RACE_NIGHT5 = () => [{k: 'intro', n: 'La escena de introducción'}, {k: 'brief', n: 'Las reglas de la noche'},
@@ -8728,7 +8735,7 @@ const RACE_NIGHT5 = () => [{k: 'intro', n: 'La escena de introducción'}, {k: 'b
 // ===================================================================================
 // 🃏 LA MESA DE LA BARAJA: misión «duelo a la carta alta» y la carta del destino en cada evento
 // ===================================================================================
-{ const _rmB = raceMk; raceMk = function(S, pid, ty, gate){ const x = _rmB(S, pid, ty, gate); if (ty !== 'brindis' || gate || Math.random() > .45) return x; if (!x || !x.tg) return x; const n = S.players[x.tg].name;
+{ const _rmB = raceMk; raceMk = function(S, pid, ty, gate){ const x = _rmB(S, pid, ty, gate); const mm = cm(S, pid); if (ty !== 'brindis' || gate || Math.random() > .45 || !mm || !((mm.st && mm.st.miss) > 0)) return x; /* la de bienvenida siempre es un brindis normal */ if (!x || !x.tg) return x; const n = S.players[x.tg].name;
     return Object.assign(x, {t: 'Duelo a la carta alta', d: `Reta a ${n} en la Mesa de la Baraja: cada uno saca una carta y la más alta gana. Quien pierda, bebe. Cuando lo hayáis jugado, pulsa «Duelo jugado»: ${n} tendrá que confirmarlo.`, okTxt: 'Duelo jugado', task: 'jugar a la carta alta', baraja: true,
       cqT: '🃏 {n} dice que habéis jugado a la carta alta', cqD: '¿Es verdad que habéis jugado el duelo en la Mesa de la Baraja?'}); }; }
 const DESTINO = {'♥': ['Corazones', 'Brindis general: todo el club bebe un sorbo ahora.'], '♦': ['Diamantes', 'En este evento, el ganador de cada juego reparte el doble: 4 sorbos.'], '♠': ['Picas', 'En este evento, el último de cada juego bebe 3.'], '♣': ['Tréboles', 'El Ojo elige una víctima: bebe 2 ahora mismo.']};
@@ -8904,12 +8911,15 @@ function landing(){
   $('#app').innerHTML = `<div class="land">${logoH('big')}<p class="tagline">Un club clandestino de juegos: la tele es la mesa y cada móvil, tu mano. Solo con invitación.</p>
     <div class="land-b"><div class="lb"><h3>Abrir en la tele</h3><p>Hazlo en el ordenador conectado a la tele.</p>
       <div class="seg"><label><input type="radio" name="mode" value="supa" checked><span>Partida normal<small>Cada uno con su móvil, en cualquier red</small></span></label><label><input type="radio" name="mode" value="local"><span>Modo ensayo<small>Todo en este ordenador, en pestañas</small></span></label></div>
-      <button class="btn gold huge wide" id="fiesta">Abrir la sala de la fiesta</button><small class="muted fiesta-n">Siempre la misma sala (${FIESTA_ROOM}): es la del QR de la puerta.</small><button class="btn wide" id="create">Abrir una sala nueva (para ensayar)</button>${prev ? `<button class="lnk" id="resume">Volver a la sala ${esc(prev.room)}</button>` : ''}<button class="lnk" id="editp">✏️ Personalizar las pruebas</button></div>
+      <button class="btn gold huge wide" id="fiesta">Abrir la sala de la fiesta</button><small class="muted fiesta-n">Siempre la misma sala (${FIESTA_ROOM}): es la del QR de la puerta.</small><button class="btn wide" id="create">Abrir una sala nueva (para ensayar)</button>${prev ? `<button class="lnk" id="resume">Volver a la sala ${esc(prev.room)}</button>` : ''}<button class="lnk danger" id="wipe">🧹 Empezar la fiesta de cero</button><small class="muted fiesta-n" id="wipen">Borra de esta tele la partida guardada de ${FIESTA_ROOM} (por ejemplo, la del ensayo).</small><button class="lnk" id="editp">✏️ Personalizar las pruebas</button></div>
     <div class="lb"><h3>Unirme con el móvil</h3><p>Escanea el QR de la tele o escribe el código.</p><button class="btn huge wide" id="tojoin">Tengo un código</button></div></div></div>`;
   $('#fiesta').onclick = () => { localStorage.setItem('ccsn-last', JSON.stringify({room: FIESTA_ROOM, mode: 'supa'})); location.hash = '#tv?r=' + FIESTA_ROOM; };
   $('#create').onclick = () => { const mode = $('input[name=mode]:checked').value; const room = newCode(); localStorage.setItem('ccsn-last', JSON.stringify({room, mode})); location.hash = '#tv?' + new URLSearchParams(Object.assign({r: room}, mode === 'local' ? {m: 'local'} : {})).toString(); };
   if (prev) $('#resume').onclick = () => { location.hash = '#tv?' + new URLSearchParams(Object.assign({r: prev.room}, prev.mode === 'local' ? {m: 'local'} : {})).toString(); };
   $('#tojoin').onclick = () => { location.hash = '#p'; };
+  { const w = $('#wipe'); let sure = false; w.onclick = () => { if (!sure){ sure = true; w.textContent = '¿Seguro? Pulsa otra vez para borrar la partida'; setTimeout(() => { sure = false; w.textContent = '🧹 Empezar la fiesta de cero'; }, 6000); return; }
+    try { Object.keys(localStorage).filter(k => k.startsWith('ccsn-S-' + FIESTA_ROOM)).forEach(k => localStorage.removeItem(k)); localStorage.removeItem('ccsn-club'); } catch {}
+    sure = false; w.textContent = '✔ Partida borrada'; $('#wipen').textContent = 'Listo: al abrir la sala de la fiesta empezará limpia. Los móviles tendrán que volver a entrar.'; }; }
   $('#editp').onclick = () => openEditor();
 }
 
