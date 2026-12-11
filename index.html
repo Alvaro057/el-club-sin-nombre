@@ -1865,6 +1865,21 @@ body.wrap-on #ojo,body.wrap-on #ojosub,body.wrap-on #normabox{display:none!impor
 .track:has(.tr-l:nth-child(11)){gap:.3vh;margin-top:1vh}.track:has(.tr-l:nth-child(11)) .tr-run{height:3.2vh}.track:has(.tr-l:nth-child(11)) .tr-h{font-size:2.7vh}.track:has(.tr-l:nth-child(11)) .tr-n{font-size:1.6vh}.track:has(.tr-l:nth-child(11)) .tr-n .av{width:2.8vh;height:2.8vh;font-size:1.4vh}
 .horseq:has(.tr-l:nth-child(11)) .q{font-size:4.4vh;margin:0 0 .6vh}.horseq:has(.tr-l:nth-child(11)) .tbar{margin:.4vh auto}
 #wipen{display:block;margin:-.2em 0 .4em}
+
+/* sala de espera con mucha gente: que quepan todos y nada quede debajo del botón */
+.adm .adm-seats.lots{display:grid!important;grid-template-columns:repeat(6,1fr);gap:1.6vh .8vw;max-height:none;overflow:visible}
+.adm .adm-seats.lots .seat{padding:0;gap:.3vh;min-width:0}
+.adm .adm-seats.lots .av.xl{width:7.4vh;height:7.4vh;font-size:3.4vh}
+.adm .adm-seats.lots .seat b{font-size:1.7vh;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.adm .adm-seats.lots .crown,.adm .adm-seats.lots .offl{font-size:1.35vh}
+.adm .adm-seats.huge{grid-template-columns:repeat(8,1fr)}.adm .adm-seats.huge .av.xl{width:6vh;height:6vh;font-size:2.8vh}
+.adm .adm-seats.lots{margin-bottom:1.8vh}
+/* jerarquía final con mucha gente: filas más finas para que quepan 16 */
+.nf-r .ftab:has(.frow:nth-child(11)){padding:1.2vh 1.2vw}
+.nf-r .ftab:has(.frow:nth-child(11)) .frow{font-size:1.7vh;padding:.25vh 0;gap:.6vw}
+.nf-r .ftab:has(.frow:nth-child(11)) .frow .av{width:2.6vh;height:2.6vh;font-size:1.3vh}
+.nf-r .ftab:has(.frow:nth-child(11)) .frow em{font-size:1.5vh}
+.vino-end b{font-size:3.2vh}.vino-end span{font-size:2vh;padding:.3vh .8vw}.vino-end em{font-size:1.9vh}.vino-end div{gap:.6vh .5vw}
 </style></head><body><div id="app"></div><div id="toast"></div>
 <script>
 // =====================================================================
@@ -5226,7 +5241,7 @@ function tvAdmision(P){ const C = P.club || {members: [], form: [], formN: 0}; c
       <div class="join"><div class="qr" id="qr"></div><div class="jt"><span class="kick-l">Invitación privada</span><span>Escanea o entra en</span><b class="url">${esc(JOINURL.split('#')[0].replace(/^https?:\/\//, ''))}</b><span>y escribe el código</span><div class="code">${esc(P.room)}</div></div></div>
       <button class="tool tgl" data-tvtools="1">⚙️ Herramientas del anfitrión</button><div class="lob-tools ${TVS.toolsOpen ? 'open' : ''}"><button class="tool ${P.players.some(p => p.host) ? 'on' : 'hot'}" data-host="hostlink">👑 ${P.players.some(p => p.host) ? 'Anfitrión: ' + esc(P.players.find(p => p.host).name) : 'Enlace del anfitrión'}</button><button class="tool hot" data-host="quiz">📋 Cuestionario${C.formN ? ` · ${C.formN} respuestas` : ''}</button><button class="tool" data-host="ajustes">⚙️ Ajustes de la noche</button><button class="tool ${typeof vzCfg === 'function' && vzCfg().on ? 'on' : ''}" data-host="voz">🎤 La voz del club</button><button class="tool hot" data-host="print">🖨️ Carteles y tarjetas</button><button class="tool" data-host="album">🎬 El álbum</button><button class="tool" data-host="wipe">🧹 Vaciar la sala</button><button class="tool" data-host="editor">✏️ Personalizar pruebas</button>${P.mode === 'local' ? `<a class="tool" href="${esc(JOINURL)}" target="_blank">📱 Móvil de ensayo</a>` : ''}${P.room !== FIESTA_ROOM || P.mode === 'local' ? '<button class="tool hot" data-host="testgames">🎲 Probar un minijuego</button>' : ''}<button class="tool" data-host="bots" data-n="1">+1 de prueba</button><button class="tool" data-host="bots" data-n="5">+5</button></div>
     </div>
-    <div class="lob-r"><div class="rkick">Miembros admitidos</div><div class="seats adm-seats ${many ? 'many' : ''}">${P.players.map(p => { const m = mem[p.pid]; return `<div class="seat ${p.on ? '' : 'off'}">${avH(p, 'xl')}<b>${esc(p.name)}</b>${m ? `<i class="crown">${m.q ? '✓ listo' : '✎ cuestionario'}</i>` : ''}${p.on ? '' : '<i class="offl">desconectado</i>'}<button class="kick" data-host="kick" data-pid="${p.pid}" title="Sacar de la sala">×</button></div>`; }).join('')}${P.players.length < 4 ? Array.from({length: 4 - P.players.length}, () => '<div class="seat empty"><span class="av xl"></span><b>…</b></div>').join('') : ''}</div>
+    <div class="lob-r"><div class="rkick">Miembros admitidos</div><div class="seats adm-seats ${many ? 'many' : ''} ${P.players.length > 12 ? 'lots' : ''} ${P.players.length > 18 ? 'huge' : ''}">${P.players.map(p => { const m = mem[p.pid]; return `<div class="seat ${p.on ? '' : 'off'}">${avH(p, 'xl')}<b>${esc(p.name)}</b>${m ? `<i class="crown">${m.q ? '✓ listo' : '✎ cuestionario'}</i>` : ''}${p.on ? '' : '<i class="offl">desconectado</i>'}<button class="kick" data-host="kick" data-pid="${p.pid}" title="Sacar de la sala">×</button></div>`; }).join('')}${P.players.length < 4 ? Array.from({length: 4 - P.players.length}, () => '<div class="seat empty"><span class="av xl"></span><b>…</b></div>').join('') : ''}</div>
       <div class="tonight"><div class="tn-eye">${typeof OJO_SVG !== 'undefined' ? OJO_SVG : ''}</div><div><div class="tn-k">Esta noche</div><p>Una corporación sin nombre. Cinco rangos. Un solo asiento en el Círculo Interno.</p><p class="tn-s">Alguien en esta sala no es quien dice ser.</p></div></div>
       <button class="btn gold huge" data-host="start" ${P.players.length < 3 ? 'disabled' : ''}>${P.players.length < 3 ? 'Esperando miembros (mínimo 3)…' : 'Abrir la noche'}</button>
       <p class="hint">Entrad con el móvil, elegid quién sois y haceos la foto. Todos empezáis como «El Desconocido».</p></div><div class="adm-fx"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>`; }
@@ -5300,9 +5315,11 @@ function clubAnnTick(E, P){ const el = $('#trov'); if (!el) return; const C = P.
   const a = C.ann; let N;
   if (a.k === 'rank'){ const p = pOf(P, a.pid); const R = RANKS[a.r]; N = {ic: R.ic, h: R.n, p: `${p.name} asciende en el club.`, who: p, say: `${p.name} asciende. A partir de ahora es… ${R.n}.`, ms: 7000, snd: 'gold'}; }
   else N = {ic: a.ic, h: a.h, p: a.p, say: a.say || a.h, ms: a.ms || 10000, snd: 'stinger'};
-  const mini = ['res', 'rank'].includes(P.phase); el.classList.toggle('mini', mini);
+  // en resultados y clasificación el aviso tapa la pantalla entera un momento (antes se montaba encima de las filas)
+  const busy = ['res', 'rank'].includes(P.phase); el.classList.remove('mini'); if (busy) N.ms = Math.min(N.ms, 6500);
   TVS.annShow = {id: a.id, until: Date.now() + N.ms};
-  if (P.phase === 'rank' && !E.S.pause) E.S.ends = Math.max(E.S.ends, vnow(E.S) + Math.min(N.ms, 4000));
+  if (busy && !E.S.pause) E.S.ends = Math.max(E.S.ends, vnow(E.S) + N.ms + 1500);
+  if (N.ic && typeof N.h === 'string' && N.h.startsWith(N.ic)) N.h = N.h.slice(N.ic.length).trim();
   el.innerHTML = `<div class="trn k-${a.k}"><div class="trni">${N.ic}</div><h2>${esc(N.h)}</h2><p>${esc(N.p)}</p>${N.who ? `<div class="trwho" style="animation-delay:.6s">${avH(N.who, 'xl')}<b>${esc(N.who.name)}</b></div>` : ''}</div>`;
   el.classList.add('on'); try { SFX[N.snd](); } catch {} if (a.k === 'rank') try { MUSIC.swell(N.ms); } catch {} TVS.annTalk = a.id; clearTimeout(TVS.annTalkT); TVS.annTalkT = setTimeout(() => { TVS.annTalk = null; }, N.ms + 30000); setTimeout(() => say(N.say, () => { if (TVS.annTalk === a.id){ TVS.annTalk = null; if (TVS.annShow && TVS.annShow.id === a.id) TVS.annShow.until = Math.max(TVS.annShow.until, Date.now() + 1500); } }, Object.assign({}, EPIC, {hold: true})), 600); }
 // la voz del club en cada momento
