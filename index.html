@@ -5431,7 +5431,7 @@ function tvIntroScene(P, V){ const C = P.club; const ps = P.players; let art = '
     case 'logo': art = `<div class="isc-logo">${sealSVG('huge')}</div>`; break;
     case 'guests': art = `<div class="isc-guests">${ps.map((p, i) => `<div class="ig" style="animation-delay:${.4 + i * .35}s">${avH(p, 'xl')}<b>${esc(p.name)}</b><small>El Desconocido</small></div>`).join('')}</div>`; break;
     case 'ranks': art = `<div class="isc-ranks">${RANKS.slice(0, 5).map((R, i) => `<div class="ir r${i}" style="animation-delay:${.6 + i * 1.1}s"><span>${R.ic}</span><b>${R.n}</b></div>`).join('')}</div>`; break;
-    case 'phone': art = `<div class="isc-phone"><div class="iph"><div class="iph-st">CONFIDENCIAL</div><div class="iph-r">🕳️ El Desconocido</div><div class="iph-m"><small>Aptitud · Conoce a tus competidores</small><b>Una pregunta para ${esc((ps[1] || ps[0] || {name: 'alguien'}).name)}</b><p>Búscale y hazle la pregunta que te toca.</p></div><div class="iph-m side"><small>Reliquia · 🔒 Con candado</small><b>Ojo de Águila</b><p>Se abre con las aptitudes hechas y la experiencia suficiente.</p></div></div></div>`; break;
+    case 'phone': art = `<div class="isc-phone"><div class="iph"><div class="iph-st">CONFIDENCIAL</div><div class="iph-r">🕳️ El Desconocido</div><div class="iph-m"><small>🕯️ La iniciación</small><b>Una pregunta para ${esc((ps[1] || ps[0] || {name: 'alguien'}).name)}</b><p>Búscale y hazle la pregunta que te toca.</p></div><div class="iph-m side"><small>🎯 Objetivo del club</small><b>13 ritos de iniciación</b><p>Entre todos, antes de que acabe la escalada.</p></div></div></div>`; break;
     case 'code': art = `<div class="isc-code"><div class="icd">${[4, 1, 9].map((d, i) => `<span style="animation-delay:${.5 + i * .4}s">${d}</span>`).join('')}</div><div class="icd-bar"><i></i></div><p>Cambia cada minuto</p></div>`; break;
     case 'house': art = `<div class="isc-house">${[['🥂', 'El Salón', 'Las pruebas'], ['🍳', 'La Cocina', 'Algo se cuece'], ['🚪', 'La Trastienda', 'Asuntos privados'], ['⛔', 'Prohibido el paso', 'Aquí no hay nada']].map(([e, n, s], i) => `<div class="ih ${i === 3 ? 'no' : ''}" style="animation-delay:${.5 + i * 1.6}s"><span>${e}</span><b>${n}</b><small>${s}</small></div>`).join('')}</div>`; break;
     case 'tv': art = `<div class="isc-tv"><span class="bellx">🔔</span><span class="tvx">📺</span></div>`; break;
@@ -7097,7 +7097,7 @@ casOpenNow = function(){ return false; };
 // la final: los 3 más altos. El club vota en secreto; cada finalista apuesta cuántos votos cree tener. Gana quien más se acerque sin pasarse.
 const raceTop = S => memberIds(S).slice().sort((a, b) => cm(S, b).rank - cm(S, a).rank || cm(S, b).xp - cm(S, a).xp);
 { const _csR = cereStart; cereStart = function(S, B){ _csR(S, B); const C = S.club; if (!C || !C.race || !C.v) return; const V = C.v;
-    V.awards = (V.awards || []).filter(a => !/banquero|estratega|intruso/i.test(a.t)).map(a => Object.assign(a, {s: a.s.replace('Más misiones cumplidas', 'Más aptitudes cumplidas')})); V.an = V.awards.length; V.aw = V.awards[V.ai];
+    V.awards = (V.awards || []).filter(a => !/banquero|estratega|intruso/i.test(a.t)); V.an = V.awards.length; V.aw = V.awards[V.ai];
     V.fin = raceTop(S).slice(0, Math.min(3, memberIds(S).length)); V.cands = V.fin; V.voters = memberIds(S).filter(p => !V.fin.includes(p)); V.bets = {}; V.blind = true; }; }
 { const _ctkR = cereTick; cereTick = function(S, V, v){ const C = S.club; if (!C || !C.race || !V.blind) return _ctkR(S, V, v);
     if (V.st === 'awards' && v >= V.t1 && V.ai + 1 >= (V.awards || []).length){ V.st = 'fin'; V.t0 = v; V.t1 = v + 22000; S.ends = V.t1; return true; }
@@ -9260,13 +9260,14 @@ RETOS_YO.push(['📜', 'El juramento', 'Haz un juramento solemne de lealtad al c
 
 const capI = S => Math.max(0, Math.min(4, paradaN(S)));
 const capOn = S => !!(S.club && S.club.race && S.club.dir);
-let _capInner = null; /* la cadena de misiones de antes */
+let _capInner = null; let CAP_HUSH = false;
+{ const _flCap = flash; flash = function(S, pid, t, ok){ if (CAP_HUSH && /^🤝 Misión en equipo con/.test(String(t))) return; return _flCap(S, pid, t, ok); }; } /* la cadena de misiones de antes */
 function capTg(S, pid){ const m = cm(S, pid); const A = unmetOnline(S, pid).filter(p => p !== m.lastTg); const B = othersOnline(S, pid).filter(p => p !== m.lastTg); return pick(A) || pick(B) || pick(othersOnline(S, pid)); }
 function capBase(S, ty){ return {id: S.club.nid++, ty, raceTy: ty, gate: false, cat: '', ic: '📜', xp: RACE.apt, tries: 0, at: NOW(), st: 'active', apt: null}; }
 /* fabrica una misión de un tipo concreto, ya con su nombre del club */
 function capMk(S, pid, k){ const m = cm(S, pid); const nm = p => S.players[p].name; let x = null; const keep = m._noReto; m._noReto = true;
   try {
-    if (CAP_BASE[k]) x = _capInner(S, pid, CAP_BASE[k], false);
+    if (CAP_BASE[k]){ CAP_HUSH = true; try { x = _capInner(S, pid, CAP_BASE[k], false); } finally { CAP_HUSH = false; } }
     else if (k === 'celestina'){ const os = shuffle(othersOnline(S, pid)); if (os.length < 2) return null; let a = os[0], b = os[1];
       for (let i = 0; i < os.length; i++) for (let j = i + 1; j < os.length; j++) if (!cm(S, os[i]).st.met[os[j]]){ a = os[i]; b = os[j]; i = j = 99; }
       x = Object.assign(capBase(S, 'celestina'), {need: 'photo', ic: '💘', t: 'Encuentro secreto', d: `Consigue que ${nm(a)} y ${nm(b)} se hagan una foto juntos ${pick(CAP_CELE)}. La foto la haces tú.`}); }
@@ -9289,6 +9290,7 @@ function capMk(S, pid, k){ const m = cm(S, pid); const nm = p => S.players[p].na
   if (k === 'expediente'){ x.ic = '🗂️'; if (x.tg) x.t = `El expediente de ${tg}`; }
   if (k === 'sebusca') x.ic = '🔎';
   if (x.tg) m.lastTg = x.tg;
+  if (x.team && x.tg && x.need === 'photo') flash(S, x.tg, `🤝 Misión en equipo con ${nm(pid)}: «${x.t}». Buscaos y haced la foto juntos.`, true);
   x.capK = k; return x; }
 /* qué tipo toca ahora */
 function capPick(S, pid, avoid){ const m = cm(S, pid); const i = capI(S); if (!m.capS || m.capS.i !== i) m.capS = {i, cnt: {}, n: 0, last: ''};
@@ -9352,7 +9354,7 @@ function capClose(S, quiet){ const C = S.club; const R = C.capRun; if (!R || R.c
   const top = Object.entries(R.per || {}).sort((a, b) => b[1] - a[1])[0]; const who = top && S.players[top[0]] ? `${S.players[top[0]].name} (${top[1]})` : '';
   if (!R.ok && vinoOn(S)) sipWhyDo(S, `El club no cumplió el objetivo de ${Cp.n}`, () => memberIds(S).forEach(p => sipGive(S, p, 1)));
   if (quiet) return;
-  const lines = [`${R.total} misiones entre todos.`]; if (who) lines.push(`Quien más ha hecho: ${who}.`); if (R.chain > 1) lines.push(`La contraseña ha pasado por ${R.chain} personas.`);
+  const lines = [`${R.total} ${R.total === 1 ? 'misión' : 'misiones'} entre todos.`]; if (who) lines.push(`Quien más ha hecho: ${who}.`); if (R.chain > 1) lines.push(`La contraseña ha pasado por ${R.chain} personas.`);
   lines.push(R.ok ? `🎯 Objetivo cumplido: ${R.got}/${R.goal} ${Cp.goal}.` : `🎯 Objetivo fallido: ${R.got}/${R.goal} ${Cp.goal}.${vinoOn(S) ? ' Todos beben un sorbo.' : ''}`);
   annc(S, {k: 'msg', ic: Cp.ic, h: `Fin del capítulo: ${Cp.n}`, p: lines.join(' '), ms: 9000, opsOnly: true}); }
 /* los avisos del capítulo solo salen en plena escalada: el inicio, cuando el Ojo ya ha presentado la escalada; el resumen, 30 s antes de que acabe (nunca encima de la convocatoria) */
