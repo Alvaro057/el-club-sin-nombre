@@ -9258,21 +9258,31 @@ function capMake(S, pid){ const m = cm(S, pid); const i = capI(S); let x = null,
 if (typeof document !== 'undefined' && document.addEventListener) document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('[data-pwin]'); if (!t) return; const i = $('#pw' + t.dataset.pwin); if (!i || !i.value.trim()) return; phSend({t: 'club', a: 'pwans', id: +t.dataset.pwin, v: i.value.trim()}); });
 
 /* ---------- el objetivo del club y el resumen de cada escalada ---------- */
-function capClose(S){ const C = S.club; const R = C.capRun; if (!R || R.closed) return; R.closed = true; const Cp = CAP[R.i];
+function capClose(S, quiet){ const C = S.club; const R = C.capRun; if (!R || R.closed) return; R.closed = true; const Cp = CAP[R.i];
   const top = Object.entries(R.per || {}).sort((a, b) => b[1] - a[1])[0]; const who = top && S.players[top[0]] ? `${S.players[top[0]].name} (${top[1]})` : '';
   if (!R.ok && vinoOn(S)) sipWhyDo(S, `El club no cumplió el objetivo de ${Cp.n}`, () => memberIds(S).forEach(p => sipGive(S, p, 1)));
+  if (quiet) return;
   const lines = [`${R.total} misiones entre todos.`]; if (who) lines.push(`Quien más ha hecho: ${who}.`); if (R.chain > 1) lines.push(`La contraseña ha pasado por ${R.chain} personas.`);
   lines.push(R.ok ? `🎯 Objetivo cumplido: ${R.got}/${R.goal} ${Cp.goal}.` : `🎯 Objetivo fallido: ${R.got}/${R.goal} ${Cp.goal}.${vinoOn(S) ? ' Todos beben un sorbo.' : ''}`);
-  annc(S, {k: 'msg', ic: Cp.ic, h: `Fin del capítulo: ${Cp.n}`, p: lines.join(' '), ms: 9000}); }
-{ const _nbC = nextBlock; nextBlock = function(S){ const C = S.club; if (capOn(S) && C.v && C.v.k === 'ops') try { capClose(S); } catch (e){ console.warn('capClose', e); }
+  annc(S, {k: 'msg', ic: Cp.ic, h: `Fin del capítulo: ${Cp.n}`, p: lines.join(' '), ms: 9000, opsOnly: true}); }
+/* los avisos del capítulo solo salen en plena escalada: el inicio, cuando el Ojo ya ha presentado la escalada; el resumen, 30 s antes de que acabe (nunca encima de la convocatoria) */
+const CAP_START_MS = 9000, CAP_END_MS = 30000;
+{ const _nbC = nextBlock; nextBlock = function(S){ const C = S.club; if (capOn(S) && C.v && C.v.k === 'ops') try { capClose(S, true); } catch (e){ console.warn('capClose', e); }
     const r = _nbC(S);
-    if (capOn(S) && C.v && C.v.k === 'ops'){ const i = capI(S); const n = memberIds(S).length; C.capRun = {i, goal: Math.max(3, Math.round(n * CAP_GOAL_F[i])), got: 0, total: 0, per: {}, ok: false, closed: false, chain: 0};
-      annc(S, {k: 'msg', ic: CAP[i].ic, h: `Capítulo ${i + 1}: ${CAP[i].n}`, p: CAP[i].say.replace(/^Capítulo [a-z]+\. [^.]+\. /, '') + ` Objetivo del club: ${C.capRun.goal} ${CAP[i].goal} entre todos.`, say: CAP[i].say, ms: 9000}); }
+    if (capOn(S) && C.v && C.v.k === 'ops'){ const i = capI(S); const n = memberIds(S).length; C.capRun = {i, goal: Math.max(3, Math.round(n * CAP_GOAL_F[i])), got: 0, total: 0, per: {}, ok: false, closed: false, chain: 0, said: false}; }
     return r; }; }
+{ const _ctCap = clubTick; clubTick = function(S){ const ch = _ctCap(S); const C = S.club; const R = C && C.capRun; if (!R || !capOn(S) || !C.v || C.v.k !== 'ops' || S.pause) return ch; const V = C.v; const v = vnowC(S);
+    if (!R.said && v - V.t0 >= CAP_START_MS){ R.said = true; const Cp = CAP[R.i];
+      annc(S, {k: 'msg', ic: Cp.ic, h: `Capítulo ${R.i + 1}: ${Cp.n}`, p: Cp.say.replace(/^Capítulo [a-z]+\. [^.]+\. /, '') + ` Objetivo del club: ${R.goal} ${Cp.goal} entre todos.`, say: Cp.say, ms: 9000, opsOnly: true}); return true; }
+    if (!R.closed && V.t1 && V.t1 - v <= CAP_END_MS){ try { capClose(S); } catch (e){ console.warn('capClose', e); } return true; }
+    return ch; }; }
+/* si un aviso del capítulo se ha quedado en cola y la escalada ya terminó, se descarta */
+if (typeof clubAnnTick === 'function'){ const _catCap = clubAnnTick; clubAnnTick = function(E, P){ try { const S = E.S; const a = S.club && S.club.ann && S.club.ann[0];
+      if (a && a.opsOnly && !(TVS.annShow && TVS.annShow.id === a.id) && (!S.club.v || S.club.v.k !== 'ops' || S.phase !== 'club')){ S.club.ann.shift(); E.change(); return; } } catch {} return _catCap(E, P); }; }
 { const _mdC = misDone; misDone = function(S, pid, mis, extra){ const was = mis && mis.st; const r = _mdC(S, pid, mis, extra); const C = S.club;
     try { if (mis && was !== 'done' && mis.st === 'done' && C && C.capRun && !C.capRun.closed && C.v && C.v.k === 'ops'){ const R = C.capRun; R.total++; R.per[pid] = (R.per[pid] || 0) + 1;
         if (mis.capI === R.i && mis.capC){ R.got++; if (!R.ok && R.got >= R.goal){ R.ok = true; memberIds(S).forEach(p => giveXP(S, p, CAP_GOAL_XP, `Objetivo del club: ${CAP[R.i].n}`));
-            annc(S, {k: 'msg', ic: '🎯', h: '¡Objetivo del club cumplido!', p: `${R.goal} ${CAP[R.i].goal}. El club premia a todos sus miembros: +${CAP_GOAL_XP} XP.`, ms: 7000}); } } } } catch (e){ console.warn('capObj', e); }
+            annc(S, {k: 'msg', ic: '🎯', h: '¡Objetivo del club cumplido!', p: `${R.goal} ${CAP[R.i].goal}. El club premia a todos sus miembros: +${CAP_GOAL_XP} XP.`, ms: 7000, opsOnly: true}); } } } } catch (e){ console.warn('capObj', e); }
     return r; }; }
 { const _cpC = clubPub; clubPub = function(S){ const p = _cpC(S); const C = S.club; if (p && C && C.capRun && !C.capRun.closed && C.v && C.v.k === 'ops'){ const R = C.capRun; p.capg = {i: R.i, ic: CAP[R.i].ic, n: CAP[R.i].n, t: CAP[R.i].goal, goal: R.goal, got: R.got, ok: R.ok}; } return p; }; }
 /* el móvil lee P.capg en la raíz de lo público */
