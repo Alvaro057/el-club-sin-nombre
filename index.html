@@ -1980,6 +1980,7 @@ body.wrap-on #ojo,body.wrap-on #ojosub,body.wrap-on #normabox{display:none!impor
 .amb-flag span{font-family:var(--disp);color:#e6cd92}
 .psheet.land{max-width:none!important}
 .cl-rules{text-align:left}.cl-txt{text-align:center;align-items:center}.clp-normas .cl-txt,.clp-ladder .cl-txt{align-items:stretch}.cl-step.s4 i svg,.cl-step.s4 i{color:#0e0c0a;fill:#0e0c0a}
+.cl-ic{width:78mm;height:78mm}.cl-ic svg{width:100%;height:100%;display:block}
 </style></head><body><div id="app"></div><div id="toast"></div>
 <script>
 // =====================================================================
@@ -9377,6 +9378,12 @@ if (typeof vzLines === 'function'){ const _vlCap = vzLines; vzLines = function()
 const ambEye = (st = '#1a140c', fill = '#f8f1df', ray = '#8a6a33', iris = '#8a6a33') => `<svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg"><g stroke="${ray}" stroke-width="2.2" stroke-linecap="round">${Array.from({length: 13}, (_, i) => { const a = Math.PI * (1.08 + i * 0.07); const x1 = 100 + Math.cos(a) * 62, y1 = 64 + Math.sin(a) * 50, x2 = 100 + Math.cos(a) * 86, y2 = 64 + Math.sin(a) * 66; return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"/>`; }).join('')}</g>
   <path d="M18 70 Q100 -6 182 70 Q100 146 18 70 Z" fill="${fill}" stroke="${st}" stroke-width="5"/><circle cx="100" cy="70" r="27" fill="${iris}"/><circle cx="100" cy="70" r="14" fill="${st === '#1a140c' ? '#1a140c' : '#0e0c0a'}"/><circle cx="92" cy="62" r="5" fill="${st === '#1a140c' ? '#f8f1df' : '#e6cd92'}"/></svg>`;
 const AMB_EYE = ambEye('#c9a45c', '#16120e', '#c9a45c', '#8a6a33');
+const AMB_IC = {
+  key: `<svg viewBox="0 0 200 200" fill="none" stroke="#c9a45c" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><circle cx="62" cy="100" r="34"/><circle cx="62" cy="100" r="14"/><path d="M96 100h86M150 100v24M170 100v18"/></svg>`,
+  copa: `<svg viewBox="0 0 200 200" fill="none" stroke="#c9a45c" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M58 30h84c0 50-14 78-42 78S58 80 58 30z"/><path d="M62 58h76"/><path d="M100 108v54M68 170h64"/></svg>`,
+  lampara: `<svg viewBox="0 0 200 200" fill="none" stroke="#c9a45c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M100 14v36"/><path d="M40 92c0 22 27 34 60 34s60-12 60-34"/><path d="M40 92h120M64 92V70M100 92V56M136 92V70"/><path d="M64 70l-4-10M64 70l4-10M100 56l-4-10M100 56l4-10M136 70l-4-10M136 70l4-10"/><path d="M70 126l-8 26M100 128v34M130 126l8 26"/><circle cx="62" cy="158" r="5"/><circle cx="100" cy="168" r="5"/><circle cx="138" cy="158" r="5"/></svg>`,
+  chistera: `<svg viewBox="0 0 200 200" fill="none" stroke="#c9a45c" stroke-width="7" stroke-linejoin="round"><path d="M62 40h76v96H62z"/><path d="M62 112h76" stroke-width="12"/><ellipse cx="100" cy="142" rx="78" ry="16"/><path d="M58 172c20 12 64 12 84 0" stroke-linecap="round"/></svg>`,
+  abanico: `<svg viewBox="0 0 200 200" fill="none" stroke="#c9a45c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M100 168L22 88a110 110 0 0 1 156 0z"/><path d="M100 168L48 66M100 168L74 54M100 168V50M100 168l26-116M100 168l52-102"/><circle cx="100" cy="168" r="8"/><path d="M100 176c-6 10-4 16 4 20"/></svg>`};
 const AMB_NORMAS = [
   'Del club no se habla. Sobre todo porque no tiene nombre.',
   'Todo brindis se hace mirando a los ojos. Quien aparte la mirada, bebe.',
@@ -9399,7 +9406,11 @@ const AMB_BANNER = ['E', 'L', '👁', 'C', 'L', 'U', 'B', '👁', 'S', 'I', 'N',
     ${sign('eye', `<div class="cl-eye">${AMB_EYE}</div>`, `<div class="cl-k">Aviso a los socios</div><h1>El Ojo<br>lo ve todo</h1><p>Compórtese como un socio.</p>`)}
     ${sign('normas', `<div class="cl-seal">${seal}</div><div class="cl-k">Reglamento interno</div><h1 class="sm">Las normas<br>del club</h1><small class="cl-sig">Firmado: el fundador, 1926</small>`, `<ol class="cl-rules">${AMB_NORMAS.map(n => `<li>${esc(n)}</li>`).join('')}</ol>`)}
     ${sign('', `<div class="cl-eye">${AMB_EYE}</div>`, `<div class="cl-k">Acceso restringido</div><h1>Prohibido<br>el paso</h1><p>Solo miembros del <b>Círculo Interno</b>.</p><p class="cl-s">Si has llegado hasta aquí sin permiso, el Ojo ya lo sabe.</p>`)}
-    ${sign('', `<div class="cl-seal">${seal}</div>`, `<div class="cl-k">Tocador del club</div><h1>Damas,<br>caballeros<br>y herederos</h1><p class="cl-s">Lávese las manos. El fundador insiste.</p>`)}
+    ${sign('', `<div class="cl-ic">${AMB_IC.key}</div>`, `<div class="cl-k">Privado</div><h1>El despacho<br>del fundador</h1><p>Aquí se guardan los secretos del club.</p><p class="cl-s">Prohibida la entrada. El fundador lo sabrá.</p>`)}
+    ${sign('', `<div class="cl-ic">${AMB_IC.copa}</div>`, `<div class="cl-k">Las cocinas del club</div><h1>La Tienda<br>del Club</h1><p>Abierta durante las escaladas.</p><p class="cl-s">Mira el código en la pantalla, pulsa «Tienda» en tu móvil y paga con tus fichas.</p>`)}
+    ${sign('', `<div class="cl-ic">${AMB_IC.lampara}</div>`, `<div class="cl-k">Sede del club</div><h1>El Gran<br>Salón</h1><p>Aquí habla el Ojo.</p><p class="cl-s">Cuando suene la convocatoria, todos los socios a la pantalla.</p>`)}
+    ${sign('', `<div class="cl-ic">${AMB_IC.chistera}</div>`, `<div class="cl-k">Tocador</div><h1>Caballeros</h1><p>Un caballero del club deja todo como lo encontró.</p><p class="cl-s">Lávese las manos. El fundador insiste.</p>`)}
+    ${sign('', `<div class="cl-ic">${AMB_IC.abanico}</div>`, `<div class="cl-k">Tocador</div><h1>Damas</h1><p>Una dama del club nunca revela lo que se habla aquí dentro.</p><p class="cl-s">Lávese las manos. El fundador insiste.</p>`)}
     ${sign('chair', `<div class="cl-seal">${seal}</div>`, `<div class="cl-k">Reservado</div><h1 class="xl">La silla</h1><p>Nadie se sienta aquí.</p><p class="cl-s">Solo quien gane la noche ocupará el sitio del fundador.</p>`)}
     ${sign('wanted', `<div class="cl-wanted"><span>?</span></div>`, `<div class="cl-k">Se busca</div><h1>El nombre<br>del club</h1><p class="cl-s">Se perdió en 1926 y nadie lo ha vuelto a pronunciar.</p><p><b>Recompensa:</b> la gloria eterna.</p>`)}
     ${sign('ladder', '', `<div class="cl-lad"><div class="cl-lad-t"><div class="cl-k">La escalada</div><h1 class="sm">¿Hasta dónde<br>llegarás?</h1><p class="cl-s">Todos empiezan como desconocidos. Las altas esferas no se regalan: se conquistan.</p></div><div class="cl-ladder">${ranks.slice().reverse().map(([ic, n], i) => `<div class="cl-step s${4 - i}"><i>${ic}</i><b>${n}</b></div>`).join('')}</div></div>`)}
