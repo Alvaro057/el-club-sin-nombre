@@ -1981,6 +1981,13 @@ body.wrap-on #ojo,body.wrap-on #ojosub,body.wrap-on #normabox{display:none!impor
 .psheet.land{max-width:none!important}
 .cl-rules{text-align:left}.cl-txt{text-align:center;align-items:center}.clp-normas .cl-txt,.clp-ladder .cl-txt{align-items:stretch}.cl-step.s4 i svg,.cl-step.s4 i{color:#0e0c0a;fill:#0e0c0a}
 .cl-ic{width:78mm;height:78mm}.cl-ic svg{width:100%;height:100%;display:block}
+.clp-fundador .cl-art{width:118mm}
+.cl-portrait{width:118mm;height:160mm;border:3mm solid #8a6a33;outline:.6mm solid #c9a45c;outline-offset:2mm;box-shadow:0 0 0 4mm #1a140c,0 0 0 4.6mm #c9a45c;overflow:hidden;background:#1a140c}
+.cl-portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block}
+.clp-fundador .cl-in{gap:20mm}
+.cl-plaque{display:flex;flex-direction:column;gap:1.5mm;padding:4mm 8mm;border:.5mm solid #c9a45c;background:linear-gradient(180deg,#2a2117,#17130f);text-align:center;max-width:120mm}
+.cl-plaque b{font-family:var(--disp);font-size:13pt;color:#e6cd92;letter-spacing:.04em}.cl-plaque span{font-family:var(--body);font-size:9pt;letter-spacing:.25em;text-transform:uppercase;color:#c9a45c}.cl-plaque em{font-family:var(--serif);font-size:13pt;color:#e6dcc4}
+.cl-portrait{width:106mm;height:142mm}.clp-fundador .cl-art{width:110mm}
 </style></head><body><div id="app"></div><div id="toast"></div>
 <script>
 // =====================================================================
@@ -9404,6 +9411,7 @@ const AMB_BANNER = ['E', 'L', '👁', 'C', 'L', 'U', 'B', '👁', 'S', 'I', 'N',
     const html = `
     <section class="psheet no-print amb-h"><h2 class="sh-t">Para ambientar la casa</h2><p>Carteles para las paredes y puertas, las normas del club, la silla de la final, carnés de socio para recibir a la gente, tarjetas para las mesas y banderines con el nombre del club.</p></section>
     ${sign('eye', `<div class="cl-eye">${AMB_EYE}</div>`, `<div class="cl-k">Aviso a los socios</div><h1>El Ojo<br>lo ve todo</h1><p>Compórtese como un socio.</p>`)}
+    ${sign('fundador', `<div class="cl-portrait"><img src="reliquia/fundador.jpg" alt="El fundador"></div>`, `<div class="cl-k">Nuestro fundador</div><h1>El fundador</h1><p>Madrid, MCMXXVI</p><div class="cl-plaque"><b>Retrato del fundador del club</b><span>Óleo sobre lienzo · Autor desconocido</span><em>Nadie recuerda su nombre. Todos le deben su copa.</em></div><p class="cl-s">Brinde a su salud al pasar por delante.</p>`)}
     ${sign('normas', `<div class="cl-seal">${seal}</div><div class="cl-k">Reglamento interno</div><h1 class="sm">Las normas<br>del club</h1><small class="cl-sig">Firmado: el fundador, 1926</small>`, `<ol class="cl-rules">${AMB_NORMAS.map(n => `<li>${esc(n)}</li>`).join('')}</ol>`)}
     ${sign('', `<div class="cl-eye">${AMB_EYE}</div>`, `<div class="cl-k">Acceso restringido</div><h1>Prohibido<br>el paso</h1><p>Solo miembros del <b>Círculo Interno</b>.</p><p class="cl-s">Si has llegado hasta aquí sin permiso, el Ojo ya lo sabe.</p>`)}
     ${sign('', `<div class="cl-ic">${AMB_IC.key}</div>`, `<div class="cl-k">Privado</div><h1>El despacho<br>del fundador</h1><p>Aquí se guardan los secretos del club.</p><p class="cl-s">Prohibida la entrada. El fundador lo sabrá.</p>`)}
