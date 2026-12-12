@@ -1940,6 +1940,46 @@ body.wrap-on #ojo,body.wrap-on #ojosub,body.wrap-on #normabox{display:none!impor
 .psheet.sign .sg-fr{width:100%;box-sizing:border-box}
 .sign.normas .sg-in h1{font-size:40pt}.sign.normas .amb-rules{font-size:14pt;max-width:160mm}.sign.normas .sg-in{padding:10mm 14mm}
 .sign.normas .amb-rules{font-size:16.5pt;line-height:1.5}.sign.normas .sg-in h1{font-size:50pt}
+/* ambientación: estética del club, en horizontal */
+@page land{size:A4 landscape;margin:0}
+.psheet.land{page:land;width:297mm;height:210mm;min-height:0;padding:0}
+.psheet.clubp{background:radial-gradient(ellipse at 50% 35%,#231c14 0,#0e0c0a 70%);color:#e6dcc4;padding:9mm}
+.cl-fr{position:relative;height:100%;box-sizing:border-box;border:.8mm solid #c9a45c;outline:.3mm solid #8a6a33;outline-offset:-3.5mm;display:flex;align-items:center;justify-content:center}
+.cl-fr::before,.cl-fr::after{content:'';position:absolute;width:14mm;height:14mm;border:.6mm solid #c9a45c}
+.cl-fr::before{top:6mm;left:6mm;border-right:0;border-bottom:0}.cl-fr::after{bottom:6mm;right:6mm;border-left:0;border-top:0}
+.cl-in{display:flex;align-items:center;justify-content:center;gap:16mm;padding:12mm 22mm;width:100%;box-sizing:border-box}
+.cl-art{flex:none;width:95mm;display:flex;flex-direction:column;align-items:center;gap:4mm;text-align:center}
+.cl-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:5mm}
+.clubp h1{font-family:var(--disp);font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#e6cd92;font-size:44pt;line-height:1.05;margin:0}
+.clubp h1.sm{font-size:30pt}.clubp h1.xl{font-size:76pt}
+.cl-k{font-family:var(--body);font-size:11pt;letter-spacing:.5em;text-transform:uppercase;color:#c9a45c}
+.clubp p{font-family:var(--serif);font-size:22pt;margin:0;line-height:1.3;color:#e6dcc4}.clubp p b{color:#e6cd92;font-weight:600}
+.clubp .cl-s{font-style:italic;font-size:17pt;color:#b8ab8e;max-width:140mm}
+.cl-foot{position:absolute;bottom:5.5mm;left:0;right:0;text-align:center;font-family:var(--body);font-size:7.5pt;letter-spacing:.5em;text-transform:uppercase;color:#8a6a33}
+.cl-eye{width:95mm}.cl-eye svg{width:100%;display:block}
+.cl-seal{width:62mm;height:62mm;color:#c9a45c}.cl-seal svg{width:100%;height:100%}
+.clp-normas .cl-seal{width:44mm;height:44mm}.cl-sig{font-family:var(--serif);font-style:italic;font-size:12pt;color:#8a6a33}
+.cl-rules{margin:0;padding-left:9mm;font-family:var(--serif);font-size:16.5pt;line-height:1.38;color:#e6dcc4}
+.cl-rules li{margin:0 0 2.2mm;padding-left:2mm}.cl-rules li::marker{font-family:var(--disp);color:#c9a45c;font-weight:700}
+.cl-wanted{width:78mm;height:98mm;border:.8mm solid #c9a45c;outline:.3mm solid #8a6a33;outline-offset:2.5mm;background:repeating-linear-gradient(135deg,#17130f 0 6mm,#1f1913 6mm 12mm);display:flex;align-items:center;justify-content:center}
+.cl-wanted span{font-family:var(--disp);font-size:110pt;color:#c9a45c}
+.cl-lad{display:flex;gap:14mm;align-items:center;width:100%}.cl-lad-t{flex:1;display:flex;flex-direction:column;gap:5mm}
+.cl-ladder{flex:none;width:130mm;display:flex;flex-direction:column;gap:2.6mm}
+.cl-step{display:flex;align-items:center;gap:5mm;padding:3.2mm 6mm;border:.4mm solid #8a6a33;background:#17130f;font-family:var(--disp);font-size:14pt;color:#e6dcc4}
+.cl-step i{font-style:normal;width:10mm;text-align:center;color:#c9a45c}
+.cl-step.s4{background:#c9a45c;color:#0e0c0a;border-color:#e6cd92}.cl-step.s4 i{color:#0e0c0a}
+.cl-step.s3{margin-left:8mm}.cl-step.s2{margin-left:16mm}.cl-step.s1{margin-left:24mm}.cl-step.s0{margin-left:32mm}
+/* carnés, tarjetas y banderines: también con la estética del club */
+.amb-card{background:radial-gradient(ellipse at 30% 30%,#231c14,#0e0c0a 80%);outline-color:#c9a45c;outline-width:.5mm}
+.amb-card-s{color:#c9a45c}.amb-card-t{color:#e6dcc4}.amb-card-t b{font-family:var(--disp);color:#e6cd92;font-size:12pt;letter-spacing:.04em}
+.amb-card-t small,.amb-card-t em{color:#c9a45c;font-family:var(--body)}.amb-card-t span{font-family:var(--body)}.amb-card-t span i{border-bottom-color:#8a6a33}
+.amb-tent-h{background:radial-gradient(ellipse at 50% 40%,#231c14,#0e0c0a 80%);color:#e6cd92}
+.amb-tent-h b{font-family:var(--disp);font-weight:700;font-size:17pt;letter-spacing:.03em}.amb-tent-h small{color:#c9a45c;font-family:var(--body)}
+.amb-tent-h.back{border-bottom-color:#c9a45c}
+.amb-flag{background:#c9a45c}.amb-flag::before{background:radial-gradient(ellipse at 50% 20%,#231c14,#0e0c0a 80%)}
+.amb-flag span{font-family:var(--disp);color:#e6cd92}
+.psheet.land{max-width:none!important}
+.cl-rules{text-align:left}.cl-txt{text-align:center;align-items:center}.clp-normas .cl-txt,.clp-ladder .cl-txt{align-items:stretch}.cl-step.s4 i svg,.cl-step.s4 i{color:#0e0c0a;fill:#0e0c0a}
 </style></head><body><div id="app"></div><div id="toast"></div>
 <script>
 // =====================================================================
@@ -9334,8 +9374,9 @@ if (typeof vzLines === 'function'){ const _vlCap = vzLines; vzLines = function()
    🕯️ IMPRIMIBLES PARA AMBIENTAR (#imprimir): carteles de la casa, normas, carnés de socio,
    tarjetas de mesa y banderines. Mismo estilo que los carteles de la fiesta.
    =================================================================================== */
-const AMB_EYE = `<svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg"><g stroke="#8a6a33" stroke-width="2.2" stroke-linecap="round">${Array.from({length: 13}, (_, i) => { const a = Math.PI * (1.08 + i * 0.07); const x1 = 100 + Math.cos(a) * 62, y1 = 64 + Math.sin(a) * 50, x2 = 100 + Math.cos(a) * 86, y2 = 64 + Math.sin(a) * 66; return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"/>`; }).join('')}</g>
-  <path d="M18 70 Q100 -6 182 70 Q100 146 18 70 Z" fill="#f8f1df" stroke="#1a140c" stroke-width="5"/><circle cx="100" cy="70" r="27" fill="#8a6a33"/><circle cx="100" cy="70" r="14" fill="#1a140c"/><circle cx="92" cy="62" r="5" fill="#f8f1df"/></svg>`;
+const ambEye = (st = '#1a140c', fill = '#f8f1df', ray = '#8a6a33', iris = '#8a6a33') => `<svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg"><g stroke="${ray}" stroke-width="2.2" stroke-linecap="round">${Array.from({length: 13}, (_, i) => { const a = Math.PI * (1.08 + i * 0.07); const x1 = 100 + Math.cos(a) * 62, y1 = 64 + Math.sin(a) * 50, x2 = 100 + Math.cos(a) * 86, y2 = 64 + Math.sin(a) * 66; return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"/>`; }).join('')}</g>
+  <path d="M18 70 Q100 -6 182 70 Q100 146 18 70 Z" fill="${fill}" stroke="${st}" stroke-width="5"/><circle cx="100" cy="70" r="27" fill="${iris}"/><circle cx="100" cy="70" r="14" fill="${st === '#1a140c' ? '#1a140c' : '#0e0c0a'}"/><circle cx="92" cy="62" r="5" fill="${st === '#1a140c' ? '#f8f1df' : '#e6cd92'}"/></svg>`;
+const AMB_EYE = ambEye('#c9a45c', '#16120e', '#c9a45c', '#8a6a33');
 const AMB_NORMAS = [
   'Del club no se habla. Sobre todo porque no tiene nombre.',
   'Todo brindis se hace mirando a los ojos. Quien aparte la mirada, bebe.',
@@ -9347,7 +9388,7 @@ const AMB_NORMAS = [
 const AMB_TENT = ['El Ojo lo ve todo', 'Aquí no se pregunta. Se brinda.', 'Los secretos se pagan en sorbos', 'Reservado para socios de honor', 'Bebe agua. El fundador lo exige.', 'Nadie llega solo a la silla'];
 const AMB_BANNER = ['E', 'L', '👁', 'C', 'L', 'U', 'B', '👁', 'S', 'I', 'N', '👁', 'N', 'O', 'M', 'B', 'R', 'E'];
 { const _bpA = bootPrint; bootPrint = async function(){ await _bpA(); const app = $('#app'); if (!app) return; const seal = sealSVG();
-    const sign = (cls, inner) => `<section class="psheet sign ${cls}"><div class="sg-fr"><div class="sg-in">${inner}</div></div></section>`;
+    const sign = (cls, art, txt) => `<section class="psheet land clubp ${cls ? 'clp-' + cls : ''}"><div class="cl-fr"><div class="cl-in">${art ? `<div class="cl-art">${art}</div>` : ''}<div class="cl-txt">${txt}</div></div><div class="cl-foot">El club sin nombre · Madrid · MCMXXVI</div></div></section>`;
     const ranks = [['🌑', 'El Desconocido'], ['🗝️', 'El Aspirante'], ['🤝', 'El Confidente'], ['💎', 'La Élite'], ['👁️', 'El Círculo Interno']];
     const card = () => `<div class="amb-card"><div class="amb-card-s">${seal}</div><div class="amb-card-t"><small>El club sin nombre</small><b>Carné de socio</b><span>Nº <i></i></span><span>Nombre <i></i></span><em>Rango: El Desconocido</em></div></div>`;
     const tent = t => `<div class="amb-tent"><div class="amb-tent-h back"><b>${esc(t)}</b></div><div class="amb-tent-h"><div class="amb-tent-eye">${AMB_EYE}</div><b>${esc(t)}</b><small>El club sin nombre</small></div></div>`;
@@ -9355,13 +9396,13 @@ const AMB_BANNER = ['E', 'L', '👁', 'C', 'L', 'U', 'B', '👁', 'S', 'I', 'N',
     const flags = []; for (let i = 0; i < AMB_BANNER.length; i += 4) flags.push(AMB_BANNER.slice(i, i + 4));
     const html = `
     <section class="psheet no-print amb-h"><h2 class="sh-t">Para ambientar la casa</h2><p>Carteles para las paredes y puertas, las normas del club, la silla de la final, carnés de socio para recibir a la gente, tarjetas para las mesas y banderines con el nombre del club.</p></section>
-    ${sign('eye', `<div class="amb-eye">${AMB_EYE}</div><h1>El Ojo<br>lo ve todo</h1><p>Compórtese como un socio.</p><small>El club sin nombre</small>`)}
-    ${sign('normas', `<div class="sg-seal sm">${seal}</div><div class="sg-k">Reglamento interno</div><h1>Las normas<br>del club</h1><ol class="amb-rules">${AMB_NORMAS.map(n => `<li>${esc(n)}</li>`).join('')}</ol><small>Firmado: el fundador, 1926</small>`)}
-    ${sign('', `<div class="sg-k">Acceso restringido</div><h1>Prohibido<br>el paso</h1><p>Solo miembros del<br><b>Círculo Interno</b>.</p><div class="amb-eye sm">${AMB_EYE}</div><p class="sg-s">Si has llegado hasta aquí sin permiso, el Ojo ya lo sabe.</p>`)}
-    ${sign('', `<div class="sg-seal">${seal}</div><div class="sg-k">Tocador del club</div><h1>Damas,<br>caballeros<br>y herederos</h1><p class="sg-s">Lávese las manos. El fundador insiste.</p>`)}
-    ${sign('chair', `<div class="sg-k">Reservado</div><h1>La silla</h1><p>Nadie se sienta aquí.</p><p class="sg-s">Solo quien gane la noche ocupará el sitio del fundador.</p><div class="sg-seal sm">${seal}</div>`)}
-    ${sign('wanted', `<div class="sg-k">Se busca</div><div class="amb-wanted"><span>?</span></div><h1>El nombre<br>del club</h1><p class="sg-s">Se perdió en 1926 y nadie lo ha vuelto a pronunciar.</p><p><b>Recompensa:</b> la gloria eterna.</p>`)}
-    ${sign('ladder', `<div class="sg-k">La escalada</div><h1>¿Hasta dónde<br>llegarás?</h1><div class="amb-ladder">${ranks.slice().reverse().map(([ic, n], i) => `<div class="amb-step s${4 - i}"><i>${ic}</i><b>${n}</b></div>`).join('')}</div><p class="sg-s">Todos empiezan como desconocidos. Las altas esferas no se regalan: se conquistan.</p>`)}
+    ${sign('eye', `<div class="cl-eye">${AMB_EYE}</div>`, `<div class="cl-k">Aviso a los socios</div><h1>El Ojo<br>lo ve todo</h1><p>Compórtese como un socio.</p>`)}
+    ${sign('normas', `<div class="cl-seal">${seal}</div><div class="cl-k">Reglamento interno</div><h1 class="sm">Las normas<br>del club</h1><small class="cl-sig">Firmado: el fundador, 1926</small>`, `<ol class="cl-rules">${AMB_NORMAS.map(n => `<li>${esc(n)}</li>`).join('')}</ol>`)}
+    ${sign('', `<div class="cl-eye">${AMB_EYE}</div>`, `<div class="cl-k">Acceso restringido</div><h1>Prohibido<br>el paso</h1><p>Solo miembros del <b>Círculo Interno</b>.</p><p class="cl-s">Si has llegado hasta aquí sin permiso, el Ojo ya lo sabe.</p>`)}
+    ${sign('', `<div class="cl-seal">${seal}</div>`, `<div class="cl-k">Tocador del club</div><h1>Damas,<br>caballeros<br>y herederos</h1><p class="cl-s">Lávese las manos. El fundador insiste.</p>`)}
+    ${sign('chair', `<div class="cl-seal">${seal}</div>`, `<div class="cl-k">Reservado</div><h1 class="xl">La silla</h1><p>Nadie se sienta aquí.</p><p class="cl-s">Solo quien gane la noche ocupará el sitio del fundador.</p>`)}
+    ${sign('wanted', `<div class="cl-wanted"><span>?</span></div>`, `<div class="cl-k">Se busca</div><h1>El nombre<br>del club</h1><p class="cl-s">Se perdió en 1926 y nadie lo ha vuelto a pronunciar.</p><p><b>Recompensa:</b> la gloria eterna.</p>`)}
+    ${sign('ladder', '', `<div class="cl-lad"><div class="cl-lad-t"><div class="cl-k">La escalada</div><h1 class="sm">¿Hasta dónde<br>llegarás?</h1><p class="cl-s">Todos empiezan como desconocidos. Las altas esferas no se regalan: se conquistan.</p></div><div class="cl-ladder">${ranks.slice().reverse().map(([ic, n], i) => `<div class="cl-step s${4 - i}"><i>${ic}</i><b>${n}</b></div>`).join('')}</div></div>`)}
     <section class="psheet amb-sheet"><h2 class="sh-t">Carnés de socio <small>Recórtalos y repártelos en la puerta. Cada uno escribe su nombre.</small></h2><div class="amb-cards">${Array.from({length: 8}, card).join('')}</div></section>
     <section class="psheet amb-sheet"><h2 class="sh-t">Tarjetas de mesa <small>Recorta por fuera y dobla por la línea de puntos</small></h2><div class="amb-tents">${AMB_TENT.slice(0, 3).map(tent).join('')}</div></section>
     <section class="psheet amb-sheet"><h2 class="sh-t">Tarjetas de mesa (2) <small>Recorta por fuera y dobla por la línea de puntos</small></h2><div class="amb-tents">${AMB_TENT.slice(3).map(tent).join('')}</div></section>
