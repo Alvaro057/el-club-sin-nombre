@@ -1997,6 +1997,15 @@ body.wrap-on #ojo,body.wrap-on #ojosub,body.wrap-on #normabox{display:none!impor
 .cfg.n11 .cf img,.cfg.n12 .cf img,.cfg.n13 .cf img,.cfg.n14 .cf img,.cfg.n15 .cf img,.cfg.n16 .cf img{width:11vw;height:30vh;max-width:none;max-height:none;object-fit:cover}
 .cfg.n15 .cf img,.cfg.n16 .cf img{width:10.6vw;height:31vh}
 .cfg.n11 .cf b,.cfg.n12 .cf b,.cfg.n13 .cf b,.cfg.n14 .cf b,.cfg.n15 .cf b,.cfg.n16 .cf b{font-size:2.4vh}
+/* pantalla final: campeón | jerarquía | álbum, sin que nada se salga */
+.nfinal{grid-template-columns:.75fr 2.25fr;gap:2.5vw;padding:9vh 3.5vw 13vh}
+.nf-r{display:grid;grid-template-columns:1fr 1fr;gap:2vw;align-items:center;min-width:0}
+.nf-r .ftab{min-width:0}
+.nf-r .albshow{height:64vh;margin:0;aspect-ratio:auto}
+.nf-r .albshow.empty{display:none}
+.nf-r:has(.albshow.empty){grid-template-columns:1fr}
+.nfinal .champ h1{font-size:7.5vh}
+.nfinal .champ .av.xl,.nfinal .champ .av{max-width:26vh;max-height:26vh}
 </style></head><body><div id="app"></div><div id="toast"></div>
 <script>
 // =====================================================================
@@ -5418,7 +5427,7 @@ function tvClub(P, v){ const C = P.club; const V = C && C.v; if (!V) return '';
   return ''; }
 function tvNocheFinal(P){ const F = P.club.final; const W = F.find(x => x.rank === 5) || F[0];
   return `<div class="nfinal"><div class="champ">${W ? `<div class="crownbig">👁️</div>${avH(pOf(P, W.pid), 'xxl')}<h1>${esc(pOf(P, W.pid).name)}</h1><p>${RANKS[W.rank].n}</p>` : ''}</div>
-    <div class="nf-r"><div class="ftab"><div class="ct-h"><span>La jerarquía final</span><small>La Noche del Club</small></div>${F.map((x, i) => { const p = pOf(P, x.pid); return `<div class="frow ${x.fallen ? 'fallen' : ''}"><span>${i + 1}</span>${avH(p, 'sm')}<b>${esc(p.name)}</b>${rankH(x.rank, 'sm')}<em class="fch">${x.xp.toLocaleString('es-ES')} XP</em></div>`; }).join('')}</div>${albShowH()}</div>
+    <div class="nf-r"><div class="ftab"><div class="ct-h"><span>La jerarquía final</span><small>La Noche del Club</small></div>${F.map((x, i) => { const p = pOf(P, x.pid); return `<div class="frow ${x.fallen ? 'fallen' : ''}"><span>${i + 1}</span>${avH(p, 'sm')}<b>${esc(p.name)}</b>${rankH(x.rank, 'sm')}<em class="fch">${Math.round(x.xp).toLocaleString('es-ES')} XP</em></div>`; }).join('')}</div>${albShowH()}</div>
     <div class="again"><button class="btn gold" data-host="album">Ver el álbum</button><button class="btn gold" data-host="lobby">Volver a la sala del club</button></div></div>`; }
 
 // la escena de introducción: una diapositiva por momento, con narración
