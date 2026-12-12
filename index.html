@@ -1992,6 +1992,11 @@ body.wrap-on #ojo,body.wrap-on #ojosub,body.wrap-on #normabox{display:none!impor
 #normabar .shopb{white-space:nowrap;display:inline-flex;align-items:center;gap:4px;flex-direction:row}#normabar .shopb .ic{width:1em;height:1em}#normabar .btn.sm{flex:none}
 #normabox.slim{left:13vw;max-width:22vw;flex-direction:column;align-items:flex-start;gap:.1vh;top:.8vh;border-radius:1vh}#normabox.slim b{font-size:.7vw}
 #normabox.slim{max-width:19vw}#normabox.slim b{display:none}#normabox.slim span::before{content:"📜 Norma: ";color:#e6cd92;font-weight:700}
+/* Pon cara de… con 15-16 fotos: dos filas de 8, todas del mismo tamaño */
+.cfg.n15,.cfg.n16{grid-template-columns:repeat(8,1fr);gap:1.2vh .8vw}
+.cfg.n11 .cf img,.cfg.n12 .cf img,.cfg.n13 .cf img,.cfg.n14 .cf img,.cfg.n15 .cf img,.cfg.n16 .cf img{width:11vw;height:30vh;max-width:none;max-height:none;object-fit:cover}
+.cfg.n15 .cf img,.cfg.n16 .cf img{width:10.6vw;height:31vh}
+.cfg.n11 .cf b,.cfg.n12 .cf b,.cfg.n13 .cf b,.cfg.n14 .cf b,.cfg.n15 .cf b,.cfg.n16 .cf b{font-size:2.4vh}
 </style></head><body><div id="app"></div><div id="toast"></div>
 <script>
 // =====================================================================
@@ -5578,9 +5583,9 @@ function expH(P, me){ const c = me.club; let tab = PH.tab || 'path'; if (!['path
   return `<div class="pc exp2">${body}${lobby}</div>${tabs}`; }
 function misH(P, me){ return pathH(P, me); }
 // la primera vez: tres pantallas para entender el expediente
-const TUT = [['Tu camino', 'Cada círculo es una misión. Haz la que está abierta y la siguiente se revela. Al completar un tramo, subes de rango: de El Desconocido al Círculo Interno.', 'compass'],
-  ['Tu código', 'Tienes un código de 3 cifras que cambia cada minuto. Muchas misiones consisten en encontrar a alguien y pedirle el suyo. Todos los códigos se escriben en la misma casilla.', 'key'],
-  ['Las fichas', 'Las ganas en los minijuegos. Más adelante se abrirá el mercado negro y podrás gastarlas en ventajas o apostarlas en duelos. Y atento a la tele: allí pasa lo importante.', 'coin']];
+const TUT = [['Tu camino', 'Cada escalada es un capítulo del club con sus propias misiones. Cumple la que tienes abierta y te llegará la siguiente. Con la experiencia subes de rango, de El Desconocido al Círculo Interno. Los tres más altos irán a la final.', 'compass'],
+  ['Tu código', 'Tienes un código de 3 cifras que cambia cada minuto. Algunas misiones consisten en encontrar a alguien y pedirle el suyo. Todos los códigos se escriben en la misma casilla.', 'key'],
+  ['Las fichas', 'Las ganas en los minijuegos. Gástalas en la Tienda del Club, en la cocina, durante las escaladas. Y atento a la tele: allí pasa lo importante.', 'coin']];
 function tutH(i){ const [h, p, ic] = TUT[i]; return `<div class="pc tut"><div class="tut-ic">${icon(ic)}</div><div class="tut-n">${i + 1} de ${TUT.length}</div><h2>${h}</h2><p>${p}</p><button class="btn gold wide huge" data-tut="${i + 1}">${i < TUT.length - 1 ? 'Siguiente' : 'Entendido'}</button>${i < TUT.length - 1 ? '<button class="lnk" data-tut="3">Saltar</button>' : ''}</div>`; }
 // avisos que no pueden esperar: van arriba del camino
 function alertsH(P, me){ const c = me.club;
@@ -7248,7 +7253,6 @@ const RACE_SAY = [[/^Abrid vuestro expediente\..*$/, 'Mirad la pantalla: estas s
     names.forEach(n => L.push(`${n} ha entrado en el Círculo Interno. Pero la noche no ha terminado.`, `Está decidido. ${n} se sienta en la silla. Bienvenido al poder.`));
     return [...new Set(L)]; }; }
 const RACE_TXT = [['Aspirantes al Círculo Interno', 'Aspirantes a la silla'], ['La ceremonia del Círculo Interno', 'La final: la silla'], ['Damas y caballeros. El Presidente abre la última puerta. ', ''], [/entra en el Círculo Interno\./g, 'se sienta en la silla.'], ['Los aspirantes al Círculo Interno son:', 'Los aspirantes a la silla son:'],
-  ['Cada círculo es una misión. Haz la que está abierta y la siguiente se revela. Al completar un tramo, subes de rango: de El Desconocido al Círculo Interno.', 'Cada círculo es una aptitud. Al final de cada rango hay una reliquia con candado: se abre con las aptitudes hechas y la XP suficiente. Los tres más altos de la noche irán a la final.'],
   ['Una corporación sin nombre. Cinco rangos. Un solo asiento en el Círculo Interno.', 'Una corporación sin nombre. Cinco rangos hasta el Círculo Interno. Una sola silla.'], ['Alguien en esta sala no es quien dice ser.', 'Solo uno se sentará en ella.'], ['entra en las altas esferas del club', 'se sienta en la silla de la Corporación'], ['Solo uno cruzará la última puerta', 'Solo uno se sentará en la silla'], ['Su camino esta noche los ha traído hasta aquí. Ahora decide el club.', 'Han llegado hasta la silla. Ahora decide el club.']];
 const raceTxt = h => { RACE_TXT.forEach(([a, b]) => { h = typeof a === 'string' ? h.split(a).join(b) : h.replace(a, b); }); return h; };
 { const _tvT = tvClub; tvClub = function(P, v){ const h = _tvT(P, v); return P.race ? raceTxt(h) : h; }; }
@@ -7895,7 +7899,7 @@ function qMine(pid){ let h = 2166136261; String(pid).split('').forEach(ch => { h
       const tile = (pid, big) => { const pl = pOf(P, pid); const im = gp.ph[pid] && img(gp.ph[pid]); return `<div class="cf ${big ? 'big' : ''}">${im || avH(pl, 'xl')}<b>${esc(pl.name)}</b>${gp.cnt && gp.cnt[pid] ? `<em>${gp.cnt[pid]} voto${gp.cnt[pid] > 1 ? 's' : ''}</em>` : ''}</div>`; };
       if (gp.st === 'act') return `<div class="gq">${roundTag(gp)}<div class="tag">📸 Haceos un selfie poniendo cara de…</div><h2 class="q big">${esc(gp.q)}</h2><div class="cf-cnt"><b>${gp.nph}</b> de ${P.players.length} fotos</div>${barH(gp.t0, gp.t1)}${answeredRow(P, Object.keys(gp.ph))}</div>`;
       if (gp.st === 'q'){ if (!gp.pm) return `<div class="gq">${roundTag(gp)}<h2 class="q">¿Quién ha puesto la mejor cara ${esc(deQ(gp.q))}?</h2>${barH(gp.t0, gp.t1)}${answeredRow(P, gp.done)}</div>`;
-        return `<div class="cfw">${roundTag(gp)}<h2 class="q">¿La mejor cara ${esc(deQ(gp.q))}?</h2><div class="cfg n${Math.min(14, gp.nph)}">${Object.keys(gp.ph).map(p => tile(p)).join('')}</div>${barH(gp.t0, gp.t1)}</div>`; }
+        return `<div class="cfw">${roundTag(gp)}<h2 class="q">¿La mejor cara ${esc(deQ(gp.q))}?</h2><div class="cfg n${Math.min(16, gp.nph)}">${Object.keys(gp.ph).map(p => tile(p)).join('')}</div>${barH(gp.t0, gp.t1)}</div>`; }
       if (!gp.top || !gp.top.length) return `<div class="gq">${roundTag(gp)}<p class="note">Nadie ha votado.</p></div>`;
       if (!gp.pm) return `<div class="gq">${roundTag(gp)}<div class="spot ${gp.top.length > 1 ? 'many' : ''}"><div class="spot-row">${gp.top.map(p => `<div class="spot-p">${avH(pOf(P, p), 'xl')}<b>${esc(pOf(P, p).name)}</b></div>`).join('')}</div><div class="spot-n">La mejor cara ${esc(deQ(gp.q))}</div></div></div>`;
       return `<div class="cfw rev">${roundTag(gp)}<div class="tag">La mejor cara ${esc(deQ(gp.q))}</div><div class="cf-win">${gp.top.slice(0, 3).map(p => tile(p, true)).join('')}</div></div>`; },
