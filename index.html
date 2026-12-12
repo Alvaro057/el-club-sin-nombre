@@ -1889,6 +1889,22 @@ body.wrap-on #ojo,body.wrap-on #ojosub,body.wrap-on #normabox{display:none!impor
 /* ===== la galería de retratos ===== */
 .gal-frame canvas{border:1.1vh solid #b8913f;outline:.4vh solid #3b2a12;box-shadow:0 3vh 7vh #000c;background:#f5efe3}
 .gal-by{display:flex;align-items:center;gap:.6vw;font-size:2.4vh;color:#e6cd92;margin:0}
+/* capítulos del club */
+.cap-ph{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 8px;padding:7px 12px;border-radius:12px;background:rgba(212,175,90,.08);border:1px solid rgba(212,175,90,.25);font-size:13px}
+.cap-ph span{font-weight:700;color:#e6c77a}.cap-ph em{font-style:normal;opacity:.85}
+.cap-alt{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;padding-top:10px;border-top:1px dashed rgba(255,255,255,.15)}
+.cap-alt span{font-size:13px;opacity:.7}.cap-alt .btn{white-space:normal;text-align:left}
+.cap-pw{margin:10px 0;padding:12px;border-radius:12px;text-align:center;background:#120f16;border:1px solid rgba(212,175,90,.4)}
+.cap-pw small{display:block;font-size:11px;letter-spacing:.12em;opacity:.6}.cap-pw b{font-size:26px;letter-spacing:.08em;color:#e6c77a}
+.cap-g{display:flex !important;align-items:center;gap:.7vw;flex:1;min-width:0}
+.cap-g b{white-space:nowrap;font-weight:600}.cap-g em{font-style:normal;font-weight:700;color:#e6c77a;white-space:nowrap}
+.cap-bar{flex:1;min-width:6vw;height:.9vw;border-radius:1vw;background:rgba(255,255,255,.1);overflow:hidden;display:block}
+.cap-bar span{display:block;height:100%;background:linear-gradient(90deg,#b8923f,#e6c77a);border-radius:1vw;transition:width .8s ease}
+.cap-g.ok .cap-bar span{background:linear-gradient(90deg,#3f9b5e,#7fd69a)}
+.trk .race-f span.cap-g{max-width:none;overflow:visible;flex:0 1 auto}
+.trk .race-f span.cap-bar{display:block;flex:none;width:14vw;max-width:none;height:1.1vh;min-width:0;padding:0}
+.trk .race-f span.cap-bar span{display:block;max-width:none;height:100%}
+.cap-n{color:#e6c77a;font-weight:700;white-space:nowrap}.cap-g.ok .cap-n{color:#7fd69a}
 </style></head><body><div id="app"></div><div id="toast"></div>
 <script>
 // =====================================================================
@@ -8703,7 +8719,7 @@ const FSW_MS = 180000;
       let nx = null; for (const t of shuffle(['pregunta', 'adivina', 'fcon'])){ nx = raceMk(S, pid, t, false); if (nx && nx.tg !== x.tg) break; }
       if (!nx){ flash(S, pid, 'Ahora no hay otra misión disponible', false); return true; } nx.fsw = true; N.mis = nx; flash(S, pid, '↻ Misión cambiada'); return true; }
     return _caF(S, pid, a); }; }
-{ const _rcF = raceMisCard; raceMisCard = function(P, me, x, side){ let h = _rcF(P, me, x, side); if (!x || side || x.need !== 'photo' || x.fsw || !x.at) return h;
+{ const _rcF = raceMisCard; raceMisCard = function(P, me, x, side){ let h = _rcF(P, me, x, side); if (!h || !x || side || x.need !== 'photo' || x.fsw || !x.at) return h;
     const left = FSW_MS - (vnowP(P) - x.at); const b = left <= 0 ? cxB({a: 'fswap', mid: x.id}, '↻ No hay manera: cambiar de misión (1 vez)', 'lnk') : `<p class="muted sm">Si no lo consigues, podrás cambiarla en ${Math.ceil(left / 60000)} min.</p>`;
     return h.replace(/<\/div>\s*$/, b + '</div>'); }; }
 
@@ -9111,6 +9127,164 @@ const VOZ_ALT = [
 ];
 const vozRec = t => { try { return !!(typeof vzSegs === 'function' && (vzSegs(t, vzHas) || (typeof vzFresh === 'function' && vzSegs(t, vzFresh)))); } catch { return false; } };
 { const _sayA = say; say = function(text, onend, opts){ try { if (typeof text === 'string' && typeof vzActive === 'function' && vzActive() && !vozRec(text)){ for (const [re, alt] of VOZ_ALT){ if (re.test(text) && vozRec(alt)){ text = alt; break; } } } } catch {} return _sayA(text, onend, opts); }; }
+
+/* ===================================================================================
+   📖 LOS CAPÍTULOS DEL CLUB: cada escalada tiene su tema, sus misiones y un objetivo común.
+   1 La iniciación · 2 La vigilancia · 3 Los secretos · 4 La prueba de lealtad · 5 Las alianzas
+   Reglas: al menos 4 tipos por capítulo, 1 de cada 3 es un comodín de otro capítulo,
+   como mucho 2 iguales por escalada (los retos, 3) y nunca dos iguales seguidas.
+   Cada misión del camino trae una alternativa: el jugador puede cambiarla una vez.
+   =================================================================================== */
+const CAP = [
+  {k: 'ini', ic: '🕯️', n: 'La iniciación', say: 'Capítulo uno. La iniciación. Nadie entra en el club sin ser presentado. Buscad a los vuestros.',
+    pool: ['brindis', 'pregunta', 'alma', 'sebusca'], goal: 'ritos de iniciación'},
+  {k: 'vig', ic: '📸', n: 'La vigilancia', say: 'Capítulo dos. La vigilancia. El club lo ve todo. Ahora vosotros sois sus ojos.',
+    pool: ['paparazzi', 'reunion', 'retrato', 'palabra'], goal: 'informes de vigilancia'},
+  {k: 'sec', ic: '🗝️', n: 'Los secretos', say: 'Capítulo tres. Los secretos. Todos guardáis algo. Descubrid qué saben los demás.',
+    pool: ['expediente', 'sebusca', 'celestina', 'pregunta'], goal: 'secretos descubiertos'},
+  {k: 'lea', ic: '🎭', n: 'La prueba de lealtad', say: 'Capítulo cuatro. La prueba de lealtad. Demostrad delante de todos que merecéis estar aquí.',
+    pool: ['reto', 'reto', 'reto', 'brindis', 'palabra'], goal: 'pruebas de lealtad'},
+  {k: 'ali', ic: '🤝', n: 'Las alianzas', say: 'Capítulo cinco. Las alianzas. Nadie llega solo a la silla. Elegid bien a vuestros aliados.',
+    pool: ['pacto', 'contrasena', 'alianza', 'celestina'], goal: 'alianzas selladas'}];
+const CAP_GOAL_F = [0.8, 1, 1, 1, 1]; /* objetivo = miembros × esto (el primero, más corto: aún se está llegando) */
+const CAP_GOAL_XP = 50;           /* premio para todos si se cumple */
+const CAP_KN = {brindis: 'Un brindis', pregunta: 'Pregúntale a alguien', alma: 'Alma gemela', sebusca: 'Se busca', paparazzi: 'Informe de vigilancia', reunion: 'Reunión secreta',
+  retrato: 'El retrato oficial', palabra: 'La palabra en clave', expediente: 'El expediente', celestina: 'Encuentro secreto', reto: 'Una prueba en público', pacto: 'El pacto',
+  contrasena: 'La contraseña', alianza: 'Foto de la alianza'};
+const CAP_BASE = {brindis: 'brindis', pregunta: 'pregunta', alma: 'trio', sebusca: 'gusto', paparazzi: 'fsigilo', reunion: 'fgrupo4', retrato: 'fcon', palabra: 'fpal', expediente: 'adivina', alianza: 'fcon'};
+/* comodines: lo que no se estropea al final de la noche (las misiones difíciles se cambian solas por fáciles a partir del tercer evento) */
+const CAP_WILD = i => i < 2 ? ['brindis', 'pregunta', 'alma', 'sebusca', 'paparazzi', 'reunion', 'retrato', 'palabra', 'expediente'] : ['brindis', 'pregunta', 'sebusca', 'retrato', 'palabra', 'expediente', 'celestina'];
+const CAP_PAL = ['TRAICIÓN', 'LEALTAD', 'SECRETO', 'CONSPIRACIÓN', 'PODER', 'JURAMENTO', 'SOSPECHA', 'AMBICIÓN', 'COMPLOT', 'CLANDESTINO', 'CHANTAJE', 'HERENCIA'];
+const CAP_REUNION = ['de la junta directiva del club en una reunión clandestina', 'de conspiradores planeando derrocar al fundador', 'de los socios fundadores el día que nació el club',
+  'de una logia secreta jurando silencio', 'de la cúpula del club celebrando un golpe maestro', 'de una banda de espías repartiéndose un botín'];
+const CAP_CELE = ['brindando como viejos amigos', 'como dos agentes secretos que se reconocen', 'jurándose lealtad', 'como si se acabaran de conocer en una gala de millonarios', 'como cómplices de un plan secreto'];
+const CAP_PW = ['MEDIANOCHE', 'TERCIOPELO', 'BÚHO NEGRO', 'LLAVE DE PLATA', 'NIEBLA', 'EL TERCER OJO', 'VINO TINTO', 'LUNA ROJA', 'EL RELOJ', 'MÁSCARA'];
+const CAP_PACTO = [
+  ['El pacto del silencio', 'Busca a {n} y sellad un pacto: inventad un saludo secreto (gesto, choque de manos…) y hacedlo juntos delante de alguien.'],
+  ['El pacto de sangre', 'Busca a {n} y sellad un pacto de lealtad: brindad prometiendo que os ayudaréis a llegar a la silla.'],
+  ['El pacto de la palabra', 'Busca a {n} y acordad una palabra en clave. Durante la noche, cuando uno la diga, el otro tendrá que brindar.'],
+  ['El pacto de los herederos', 'Busca a {n} y repartíos la herencia del fundador: decidid en voz alta qué se queda cada uno.']];
+RETOS_YO.push(['📜', 'El juramento', 'Haz un juramento solemne de lealtad al club delante de al menos 3 personas, con la mano en el corazón.'],
+  ['🕵️', 'El infiltrado', 'Convence a alguien durante 30 segundos de que eres un espía de otro club que se ha colado en la fiesta.'],
+  ['🏛️', 'El discurso del fundador', 'Da un discurso de 20 segundos como si fueras el fundador del club, delante de al menos 3 personas.']);
+
+const capI = S => Math.max(0, Math.min(4, paradaN(S)));
+const capOn = S => !!(S.club && S.club.race && S.club.dir);
+let _capInner = null; /* la cadena de misiones de antes */
+function capTg(S, pid){ const m = cm(S, pid); const A = unmetOnline(S, pid).filter(p => p !== m.lastTg); const B = othersOnline(S, pid).filter(p => p !== m.lastTg); return pick(A) || pick(B) || pick(othersOnline(S, pid)); }
+function capBase(S, ty){ return {id: S.club.nid++, ty, raceTy: ty, gate: false, cat: '', ic: '📜', xp: RACE.apt, tries: 0, at: NOW(), st: 'active', apt: null}; }
+/* fabrica una misión de un tipo concreto, ya con su nombre del club */
+function capMk(S, pid, k){ const m = cm(S, pid); const nm = p => S.players[p].name; let x = null; const keep = m._noReto; m._noReto = true;
+  try {
+    if (CAP_BASE[k]) x = _capInner(S, pid, CAP_BASE[k], false);
+    else if (k === 'celestina'){ const os = shuffle(othersOnline(S, pid)); if (os.length < 2) return null; let a = os[0], b = os[1];
+      for (let i = 0; i < os.length; i++) for (let j = i + 1; j < os.length; j++) if (!cm(S, os[i]).st.met[os[j]]){ a = os[i]; b = os[j]; i = j = 99; }
+      x = Object.assign(capBase(S, 'celestina'), {need: 'photo', ic: '💘', t: 'Encuentro secreto', d: `Consigue que ${nm(a)} y ${nm(b)} se hagan una foto juntos ${pick(CAP_CELE)}. La foto la haces tú.`}); }
+    else if (k === 'reto'){ m.retoUsed ||= []; const R = pick(RETOS_YO.filter(r => !m.retoUsed.includes(r[1]))) || pick(RETOS_YO); m.retoUsed.push(R[1]); m.retos = (m.retos || 0) + 1;
+      x = Object.assign(capBase(S, 'reto'), {need: 'reto', ic: R[0], xp: 150, t: R[1], d: R[2].replace('ACENTO', pick(ACENTOS)) + ' Cuando lo hayas hecho, márcalo como cumplido.'}); }
+    else if (k === 'pacto'){ const t = capTg(S, pid); if (!t) return null; const [T, D] = pick(CAP_PACTO);
+      x = Object.assign(capBase(S, 'pacto'), {tg: t, need: 'rclaim', ic: '🤝', team: true, task: 'sellar un pacto', t: T, d: D.replace('{n}', nm(t)) + ` Cuando esté hecho, pulsa «Pacto sellado»: ${nm(t)} lo confirmará y los dos ganaréis la experiencia.`,
+        okTxt: 'Pacto sellado', cqT: '🤝 {n} dice que habéis sellado un pacto', cqD: `¿Es verdad que habéis sellado «${T}»?`}); }
+    else if (k === 'contrasena'){ const t = capTg(S, pid); if (!t) return null;
+      x = Object.assign(capBase(S, 'contrasena'), {tg: t, need: 'pw', ic: '🔐', pw: pick(CAP_PW), t: 'La contraseña', d: `Susúrrale a ${nm(t)} la contraseña del club sin que nadie más la oiga. Luego ${nm(t)} tendrá que escribirla en su móvil.`}); }
+  } finally { m._noReto = keep; }
+  if (!x) return null;
+  if (k === 'alma' && x.need !== 'code2') k = 'sebusca'; /* sin alma gemela posible: se queda en «se busca» */
+  const tg = x.tg ? nm(x.tg) : '';
+  if (k === 'paparazzi'){ x.t = 'Informe de vigilancia'; x.ic = '🕵️'; }
+  if (k === 'reunion'){ x.t = 'Reunión secreta'; x.ic = '🕯️'; x.d = `Reúne al menos a 4 personas para la foto ${pick(CAP_REUNION)}.`; }
+  if (k === 'retrato' && tg){ x.t = 'El retrato oficial'; x.ic = '🖼️'; x.d = `Hazte una foto con ${tg} imitando los dos la pose del retrato del fundador. Seriedad absoluta.`; }
+  if (k === 'alianza' && tg){ x.t = 'Foto de la alianza'; x.ic = '🤝'; x.d = `Hazte una foto con ${tg} ${pick((typeof FOTO_PAR !== 'undefined' && FOTO_PAR['Foto del club']) || ['jurando lealtad al club'])}.`; }
+  if (k === 'palabra' && x.need === 'photo'){ const w = pick(CAP_PAL); x.t = `La palabra en clave: ${w}`; x.ic = '🔤'; x.d = `Haz una foto que represente la palabra «${w}». Con personas, objetos o lo que se te ocurra.`; }
+  if (k === 'expediente'){ x.ic = '🗂️'; if (x.tg) x.t = `El expediente de ${tg}`; }
+  if (k === 'sebusca') x.ic = '🔎';
+  if (x.tg) m.lastTg = x.tg;
+  x.capK = k; return x; }
+/* qué tipo toca ahora */
+function capPick(S, pid, avoid){ const m = cm(S, pid); const i = capI(S); if (!m.capS || m.capS.i !== i) m.capS = {i, cnt: {}, n: 0, last: ''};
+  const st = m.capS; const wild = st.n % 3 === 2; const own = CAP[i].pool;
+  const lim = k => k === 'reto' ? 3 : 2; const okK = k => (st.cnt[k] || 0) < lim(k) && k !== st.last && k !== avoid;
+  let cand = (wild ? CAP_WILD(i).filter(k => !own.includes(k)) : own).filter(okK);
+  if (!cand.length) cand = own.concat(CAP_WILD(i)).filter(okK);
+  if (!cand.length) cand = own.filter(k => k !== avoid);
+  return [pick(cand), wild]; }
+function capMake(S, pid){ const m = cm(S, pid); const i = capI(S); let x = null, k = '', wild = false; const tried = [];
+  for (let n = 0; n < 5 && !x; n++){ [k, wild] = capPick(S, pid, tried[tried.length - 1]); if (tried.includes(k)) continue; tried.push(k); x = capMk(S, pid, k); }
+  if (!x) return null; k = x.capK || k; const st = m.capS; st.cnt[k] = (st.cnt[k] || 0) + 1; st.n++; st.last = k;
+  x.capI = i; x.capC = CAP[i].pool.includes(k); x.cat = x.capC ? `${CAP[i].ic} ${CAP[i].n}` : '🃏 Comodín';
+  /* sin «cambiar por otra»: eso se compra en la tienda */
+  return x; }
+/* el camino pide misiones por aquí: se cambian por las del capítulo (la primera, el brindis de bienvenida, se respeta) */
+{ _capInner = raceMk; raceMk = function(S, pid, ty, gate){ const m = cm(S, pid);
+    if (gate || !capOn(S) || !m || !m._capPath || !(m.st && m.st.miss > 0)) return _capInner(S, pid, ty, gate);
+    m._capPath = false; try { return capMake(S, pid) || _capInner(S, pid, ty, gate); } catch (e){ console.warn('capitulos', e); return _capInner(S, pid, ty, gate); } }; }
+{ const _nnC = nextNode; nextNode = function(S, pid){ const m = cm(S, pid); if (m) m._capPath = true; try { return _nnC(S, pid); } finally { if (m) m._capPath = false; } }; }
+
+/* ---------- elegir entre dos: cambiar una vez por la alternativa ---------- */
+{ const _caC = clubAct; clubAct = function(S, pid, a){ const C = S.club; if (!a || !C || !C.race) return _caC(S, pid, a); const m = cm(S, pid); const me = S.players[pid];
+    if (a.a === 'capalt'){ const N = m && m.path && m.path[m.node]; const x = N && N.mis; if (!x || x.id !== +a.mid || !x.alt || x.st !== 'active' || x.wait || x.sent || (x.codes && x.codes.length)) return false;
+      const k = x.alt.k; const nx = capMk(S, pid, k); if (!nx){ flash(S, pid, 'Ahora no se puede cambiar: inténtalo en un momento', false); return true; }
+      if (x.team && x.tg && S.players[x.tg]) flash(S, x.tg, `🤝 ${me.name} ha cambiado de misión: ya no tenéis «${x.t}» pendiente`, false);
+      const st = m.capS; if (st){ if (x.capK) st.cnt[x.capK] = Math.max(0, (st.cnt[x.capK] || 1) - 1); st.cnt[k] = (st.cnt[k] || 0) + 1; st.last = k; }
+      const i = x.capI != null ? x.capI : capI(S); nx.capI = i; nx.capC = CAP[i].pool.includes(k); nx.cat = nx.capC ? `${CAP[i].ic} ${CAP[i].n}` : '🃏 Comodín'; nx.alt = null; nx.altUsed = true;
+      N.mis = nx; flash(S, pid, `🔀 Nueva misión: ${nx.t}`); return true; }
+    if (a.a === 'pwsent'){ const x = [activeMis(S, pid), m && m.side].find(y => y && y.id === +a.mid && y.st === 'active' && y.need === 'pw'); if (!x || !x.tg) return false;
+      x.wait = true; (cm(S, x.tg).inbox || []).filter(i => i.k === 'pw' && i.from === pid && i.mid === x.id).forEach(i => dropInbox(S, x.tg, i.id));
+      pushInbox(S, x.tg, {k: 'pw', t: `🔐 ${me.name} te ha susurrado la contraseña`, d: 'Escribe aquí la contraseña que te ha dicho al oído.', from: pid, mid: x.id});
+      flash(S, pid, `Esperando a que ${S.players[x.tg].name} escriba la contraseña…`); return true; }
+    if (a.a === 'pwans'){ const it = (m.inbox || []).find(i => i.id === +a.id && i.k === 'pw'); if (!it) return false; const H = cm(S, it.from);
+      const x = H && [activeMis(S, it.from), H.side].find(y => y && y.id === it.mid && y.st === 'active' && y.need === 'pw'); if (!x){ dropInbox(S, pid, it.id); return true; }
+      if (normTxt(a.v) !== normTxt(x.pw)){ flash(S, pid, 'Esa no es. Pídele que te la repita al oído.', false); return true; }
+      dropInbox(S, pid, it.id); x.wait = false; meet(S, it.from, pid); giveXP(S, pid, 20, 'Recibiste la contraseña del club'); misDone(S, it.from, x);
+      C.pwChain = Math.max(C.pwChain || 0, (x.link || 1)); if (C.capRun) C.capRun.chain = Math.max(C.capRun.chain || 0, x.link || 1);
+      if (!m.side || m.side.st !== 'active' || (m.side.cat !== 'Rescate' && m.side.need !== 'pw' && !m.side.wait && !m.side.sent)){ const nx = capMk(S, pid, 'contrasena'); if (nx && nx.tg !== it.from){ nx.pw = x.pw; nx.link = (x.link || 1) + 1; nx.xp = RACE.side || 40; nx.capI = x.capI; nx.capC = x.capC; nx.cat = '🔗 La cadena';
+          nx.d = `Ahora tú: pásale la contraseña «${x.pw}» a ${S.players[nx.tg].name} al oído. La cadena ya va por ${nx.link} ${nx.link === 1 ? 'eslabón' : 'eslabones'}.`; m.side = nx; m.sideAt = NOW(); } }
+      flash(S, pid, '🔐 ¡Contraseña correcta! +20 XP'); return true; }
+    return _caC(S, pid, a); }; }
+/* los bots también se pasan la contraseña */
+{ const _cbC = clubBot; clubBot = function(S, p){ const m = cm(S, p); (m && m.inbox || []).slice().forEach(it => { if (it.k === 'pw'){ const H = cm(S, it.from); const x = H && [activeMis(S, it.from), H.side].find(y => y && y.id === it.mid); clubAct(S, p, {a: 'pwans', id: it.id, v: x ? x.pw : ''}); } });
+    const N = m && m.path && m.path[m.node]; if (N && N.mis && N.mis.alt && Math.random() < .2) clubAct(S, p, {a: 'capalt', mid: N.mis.id}); return _cbC(S, p); }; }
+
+/* ---------- la tarjeta en el móvil ---------- */
+{ const _mcC = misCard; misCard = function(P, me, x, side){ if (!x) return _mcC(P, me, x, side); const id = x.id;
+    let h;
+    if (x.need === 'pw') h = `<div class="mis rmis"><div class="mis-h"><span class="mis-ic">${x.ic}</span><div><small>${esc(side && x.cat !== '🔗 La cadena' ? 'Encargo del Ojo' : x.cat)}</small><b>${esc(x.t)}</b></div>${x.xp ? `<em>+${x.xp} XP</em>` : ''}</div><p>${esc(x.d)}</p>
+      <div class="cap-pw"><small>La contraseña</small><b>${esc(x.pw || '')}</b></div>${x.wait ? `<div class="rwait">⏳ Esperando a que ${esc(x.tgName || '')} la escriba en su móvil…</div>${cxB({a: 'pwsent', mid: id}, 'Avisarle otra vez', 'lnk')}` : cxB({a: 'pwsent', mid: id}, '🤫 Ya se la he susurrado', 'btn gold wide')}</div>`;
+    else h = _mcC(P, me, x, side);
+    if (!side && x.alt && x.st === 'active' && !x.wait && !x.sent && !(x.codes && x.codes.length)) h = h.replace(/<\/div>$/, `<div class="cap-alt"><span>¿No te convence?</span>${cxB({a: 'capalt', mid: id}, `🔀 Cambiar por: ${esc(x.alt.t)}`, 'btn sm')}</div></div>`);
+    if (!side && P.capg && x.capI === P.capg.i) h = `<div class="cap-ph"><span>${P.capg.ic} ${esc(P.capg.n)}</span><em>🎯 ${P.capg.got}/${P.capg.goal} ${esc(P.capg.t)}${P.capg.ok ? ' ✓' : ''}</em></div>` + h;
+    return h; }; }
+{ const _ibC = inboxH; inboxH = function(it){ if (it.k === 'pw') return `<div class="inb k-askq"><b>${esc(it.t)}</b><p>${esc(it.d)}</p><div class="codein"><input class="field" id="pw${it.id}" maxlength="30" autocapitalize="characters" autocomplete="off" placeholder="La contraseña"><button class="btn gold" data-pwin="${it.id}">Enviar</button></div></div>`; return _ibC(it); }; }
+if (typeof document !== 'undefined' && document.addEventListener) document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('[data-pwin]'); if (!t) return; const i = $('#pw' + t.dataset.pwin); if (!i || !i.value.trim()) return; phSend({t: 'club', a: 'pwans', id: +t.dataset.pwin, v: i.value.trim()}); });
+
+/* ---------- el objetivo del club y el resumen de cada escalada ---------- */
+function capClose(S){ const C = S.club; const R = C.capRun; if (!R || R.closed) return; R.closed = true; const Cp = CAP[R.i];
+  const top = Object.entries(R.per || {}).sort((a, b) => b[1] - a[1])[0]; const who = top && S.players[top[0]] ? `${S.players[top[0]].name} (${top[1]})` : '';
+  if (!R.ok && vinoOn(S)) sipWhyDo(S, `El club no cumplió el objetivo de ${Cp.n}`, () => memberIds(S).forEach(p => sipGive(S, p, 1)));
+  const lines = [`${R.total} misiones entre todos.`]; if (who) lines.push(`Quien más ha hecho: ${who}.`); if (R.chain > 1) lines.push(`La contraseña ha pasado por ${R.chain} personas.`);
+  lines.push(R.ok ? `🎯 Objetivo cumplido: ${R.got}/${R.goal} ${Cp.goal}.` : `🎯 Objetivo fallido: ${R.got}/${R.goal} ${Cp.goal}.${vinoOn(S) ? ' Todos beben un sorbo.' : ''}`);
+  annc(S, {k: 'msg', ic: Cp.ic, h: `Fin del capítulo: ${Cp.n}`, p: lines.join(' '), ms: 9000}); }
+{ const _nbC = nextBlock; nextBlock = function(S){ const C = S.club; if (capOn(S) && C.v && C.v.k === 'ops') try { capClose(S); } catch (e){ console.warn('capClose', e); }
+    const r = _nbC(S);
+    if (capOn(S) && C.v && C.v.k === 'ops'){ const i = capI(S); const n = memberIds(S).length; C.capRun = {i, goal: Math.max(3, Math.round(n * CAP_GOAL_F[i])), got: 0, total: 0, per: {}, ok: false, closed: false, chain: 0};
+      annc(S, {k: 'msg', ic: CAP[i].ic, h: `Capítulo ${i + 1}: ${CAP[i].n}`, p: CAP[i].say.replace(/^Capítulo [a-z]+\. [^.]+\. /, '') + ` Objetivo del club: ${C.capRun.goal} ${CAP[i].goal} entre todos.`, say: CAP[i].say, ms: 9000}); }
+    return r; }; }
+{ const _mdC = misDone; misDone = function(S, pid, mis, extra){ const was = mis && mis.st; const r = _mdC(S, pid, mis, extra); const C = S.club;
+    try { if (mis && was !== 'done' && mis.st === 'done' && C && C.capRun && !C.capRun.closed && C.v && C.v.k === 'ops'){ const R = C.capRun; R.total++; R.per[pid] = (R.per[pid] || 0) + 1;
+        if (mis.capI === R.i && mis.capC){ R.got++; if (!R.ok && R.got >= R.goal){ R.ok = true; memberIds(S).forEach(p => giveXP(S, p, CAP_GOAL_XP, `Objetivo del club: ${CAP[R.i].n}`));
+            annc(S, {k: 'msg', ic: '🎯', h: '¡Objetivo del club cumplido!', p: `${R.goal} ${CAP[R.i].goal}. El club premia a todos sus miembros: +${CAP_GOAL_XP} XP.`, ms: 7000}); } } } } catch (e){ console.warn('capObj', e); }
+    return r; }; }
+{ const _cpC = clubPub; clubPub = function(S){ const p = _cpC(S); const C = S.club; if (p && C && C.capRun && !C.capRun.closed && C.v && C.v.k === 'ops'){ const R = C.capRun; p.capg = {i: R.i, ic: CAP[R.i].ic, n: CAP[R.i].n, t: CAP[R.i].goal, goal: R.goal, got: R.got, ok: R.ok}; } return p; }; }
+/* el móvil lee P.capg en la raíz de lo público */
+{ const _pvC = pubView; pubView = function(S){ const P = _pvC(S); if (P && P.club && P.club.capg) P.capg = P.club.capg; return P; }; }
+/* la tele: el capítulo en la cabecera y la barra del objetivo abajo (en vez de las noticias) */
+{ const _trC = tvRaceH; tvRaceH = function(P, V){ let h = _trC(P, V); const G = P.capg; if (!G) return h;
+    h = h.replace('La escalada · Clasificación', `La escalada · ${G.ic} ${esc(G.n)}`);
+    const pc = Math.min(100, Math.round(G.got / Math.max(1, G.goal) * 100));
+    const bar = `<span class="cap-g ${G.ok ? 'ok' : ''}"><i>🎯</i><b>Objetivo del club: ${G.goal} ${esc(G.t)}</b><span class="cap-bar"><span style="width:${pc}%"></span></span><strong class="cap-n">${G.got}/${G.goal}${G.ok ? ' ✓' : ''}</strong></span>`;
+    return h.replace(/(<div class="race-f"><span class="trk-fin">[\s\S]*?<\/span>)[\s\S]*?(<\/div><\/div>)$/, `$1${bar}$2`); }; }
+/* voces nuevas para «Preparar todas las voces» */
+if (typeof vzLines === 'function'){ const _vlCap = vzLines; vzLines = function(){ const L = _vlCap(); CAP.forEach(c => { if (!L.includes(c.say)) L.push(c.say); }); return L; }; }
 
 // ================= arranque =================
 let HUB = null, E = null;
