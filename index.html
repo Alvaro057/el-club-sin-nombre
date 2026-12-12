@@ -1988,6 +1988,10 @@ body.wrap-on #ojo,body.wrap-on #ojosub,body.wrap-on #normabox{display:none!impor
 .cl-plaque{display:flex;flex-direction:column;gap:1.5mm;padding:4mm 8mm;border:.5mm solid #c9a45c;background:linear-gradient(180deg,#2a2117,#17130f);text-align:center;max-width:120mm}
 .cl-plaque b{font-family:var(--disp);font-size:13pt;color:#e6cd92;letter-spacing:.04em}.cl-plaque span{font-family:var(--body);font-size:9pt;letter-spacing:.25em;text-transform:uppercase;color:#c9a45c}.cl-plaque em{font-family:var(--serif);font-size:13pt;color:#e6dcc4}
 .cl-portrait{width:106mm;height:142mm}.clp-fundador .cl-art{width:110mm}
+#normabox.slim{white-space:normal;max-width:29vw;align-items:center;border-radius:1.2vh;top:1vh}#normabox.slim span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.15;text-overflow:clip}
+#normabar .shopb{white-space:nowrap;display:inline-flex;align-items:center;gap:4px;flex-direction:row}#normabar .shopb .ic{width:1em;height:1em}#normabar .btn.sm{flex:none}
+#normabox.slim{left:13vw;max-width:22vw;flex-direction:column;align-items:flex-start;gap:.1vh;top:.8vh;border-radius:1vh}#normabox.slim b{font-size:.7vw}
+#normabox.slim{max-width:19vw}#normabox.slim b{display:none}#normabox.slim span::before{content:"📜 Norma: ";color:#e6cd92;font-weight:700}
 </style></head><body><div id="app"></div><div id="toast"></div>
 <script>
 // =====================================================================
@@ -3662,7 +3666,7 @@ def('caras', {name: 'Pon Cara De…', cat: 'Actuación', icon: '😱', desc: 'To
     if (gp.st === 'q') return `<div class="gq">${roundTag(gp)}<h2 class="q">¿Quién ha puesto la mejor cara de ${esc(gp.q)}?</h2>${barH(gp.t0, gp.t1)}${answeredRow(P, gp.done)}</div>`;
     return `<div class="gq">${roundTag(gp)}${gp.top.length ? `<div class="spot ${gp.top.length > 1 ? 'many' : ''}"><div class="spot-row">${gp.top.map(p => `<div class="spot-p">${avH(pOf(P, p), 'xl')}<b>${esc(pOf(P, p).name)}</b></div>`).join('')}</div><div class="spot-n">La mejor cara de ${esc(gp.q)}</div></div>` : '<p class="note">Nadie ha votado.</p>'}</div>`; },
   ph(P, gp, M, me){ if (gp.st === 'act') return `<div class="hotme">¡PON CARA DE…!<small>${esc(gp.q)}</small></div><p class="pnote center">Mira a los demás. Que se vea bien.</p>`;
-    if (gp.st === 'rev') return phVerdict(gp.top.includes(me.pid), gp.top.includes(me.pid) ? '¡La mejor cara!' : (gp.cnt[me.pid] || 0) + ' votos para ti');
+    if (gp.st === 'rev') return phVerdict(gp.top.includes(me.pid), gp.top.includes(me.pid) ? '¡La mejor cara!' : ((n => n + (n === 1 ? ' voto' : ' votos'))(gp.cnt[me.pid] || 0)) + ' para ti');
     if (M.mine) return waitPh('Voto enviado'); return `<p class="pq">¿Quién lo ha bordado?</p><div class="pgrid">${P.players.filter(p => p.pid !== me.pid).map(p => gbtn({a: 'vote', pid: p.pid}, avH(p, 'lg') + `<b>${esc(p.name)}</b>`, 'pp')).join('')}</div>`; },
   bot(S, g, pid, v){ if (g.st === 'q' && !g.ans[g.r][pid] && v - g.t0 > 2000 + Math.random() * 7000){ const o = pidsAll(S).filter(p => p !== pid); this.act(S, g, pid, {a: 'vote', pid: pick(o)}); } },
 });
@@ -7225,7 +7229,7 @@ function tvRaceBrief(P, V){ return `<div class="ccall brief rbrief"><div class="
 { const _nhR2 = nocheHead; nocheHead = function(me, P){ let h = _nhR2(me, P); const c = me.club; if (!(c && c.race) || !P.race) return h; const R = c.race;
     const pos = P.race.members.slice().sort(rSort).findIndex(m => m.pid === me.pid) + 1; const f = n => n.toLocaleString('es-ES');
     const pm = {rank: c.rank, xp: c.xp, apt: R.aptDone, tot: R.aptTot, gate: R.atGate, open: R.open}; const pct = Math.round(rProg(pm) * 100);
-    const nx = c.rank >= 4 ? '👁️ Estás en el Círculo Interno' : `⬆ Siguiente: ${c.rank + 1 < 4 ? RANKS[c.rank + 1].n : 'El Círculo Interno'}<br>${f(c.xp)}/${f(R.req)} XP`;
+    const nx = c.rank >= 4 ? '👁️ Estás en el Círculo Interno' : (c.xp >= R.req ? `⬆ ¡Ascenso a ${c.rank + 1 < 4 ? RANKS[c.rank + 1].n : 'El Círculo Interno'} en la próxima convocatoria!` : `⬆ Siguiente: ${c.rank + 1 < 4 ? RANKS[c.rank + 1].n : 'El Círculo Interno'}<br>${f(c.xp)}/${f(R.req)} XP`);
     h = h.replace(/(<div class="hxp[^"]*"><i style="width:)\d+%/, `$1${pct}%`);
     return h.replace(/(<div class="nx[^"]*">)[^<]*/, `$1${nx}`).replace(/Siguiente: [^<]*/, nx).replace('</header>', `<div class="rpos">${pos ? `<b>${pos}º</b><small>de ${P.race.members.length}</small>` : ''}</div></header>`); }; }
 { const _cdR = codeH; codeH = function(P, me){ const h = _cdR(P, me); if (!(me.club && me.club.race)) return h; return h.replace(/Vale para todo: el de una persona \(3 cifras\), una tarjeta escondida \(PALABRA-00\) o el del libro de firmas de la Trastienda \(T0000\)\./, 'Escribe aquí el código de 3 cifras de la persona que tengas delante. Los códigos de cartas y reliquias se escriben en la propia prueba.'); }; }
@@ -7897,7 +7901,7 @@ function qMine(pid){ let h = 2166136261; String(pid).split('').forEach(ch => { h
       return `<div class="cfw rev">${roundTag(gp)}<div class="tag">La mejor cara ${esc(deQ(gp.q))}</div><div class="cf-win">${gp.top.slice(0, 3).map(p => tile(p, true)).join('')}</div></div>`; },
     ph(P, gp, M, me){ if (gp.st === 'act'){ const sent = gp.ph && gp.ph[me.pid]; if (sent) return `<div class="hotme">¡FOTO ENVIADA!<small>Mira la tele</small></div><p class="pnote center">Cara ${esc(deQ(gp.q))}</p>`;
         const busy = CARA.busy === gp.r; return `<div class="hotme">¡PON CARA DE…!<small>${esc(gp.q)}</small></div><button class="btn gold wide huge cara-shot" data-cara="${gp.r}" data-q="${esc(gp.q)}" ${busy ? 'disabled' : ''}>${busy ? 'Enviando la foto…' : '📸 Hacerme el selfie'}</button><p class="pnote center">Cámara delantera. Exagera, que se vea bien.</p>`; }
-      if (gp.st === 'rev') return phVerdict(gp.top.includes(me.pid), gp.top.includes(me.pid) ? '¡La mejor cara!' : (gp.cnt[me.pid] || 0) + ' votos para ti');
+      if (gp.st === 'rev') return phVerdict(gp.top.includes(me.pid), gp.top.includes(me.pid) ? '¡La mejor cara!' : ((n => n + (n === 1 ? ' voto' : ' votos'))(gp.cnt[me.pid] || 0)) + ' para ti');
       if (M.mine) return waitPh('Voto enviado'); const cand = P.players.filter(p => p.pid !== me.pid && (!gp.pm || gp.ph[p.pid]));
       return `<p class="pq">${gp.pm ? 'Mira las fotos en la tele: ¿quién lo ha bordado?' : '¿Quién lo ha bordado?'}</p><div class="pgrid">${cand.map(p => gbtn({a: 'vote', pid: p.pid}, avH(p, 'lg') + `<b>${esc(p.name)}</b>`, 'pp')).join('')}</div>`; },
   }); }
@@ -9334,7 +9338,7 @@ function capMake(S, pid){ const m = cm(S, pid); const i = capI(S); let x = null,
       <div class="cap-pw"><small>La contraseña</small><b>${esc(x.pw || '')}</b></div>${x.wait ? `<div class="rwait">⏳ Esperando a que ${esc(x.tgName || '')} la escriba en su móvil…</div>${cxB({a: 'pwsent', mid: id}, 'Avisarle otra vez', 'lnk')}` : cxB({a: 'pwsent', mid: id}, '🤫 Ya se la he susurrado', 'btn gold wide')}</div>`;
     else h = _mcC(P, me, x, side);
     if (!side && x.alt && x.st === 'active' && !x.wait && !x.sent && !(x.codes && x.codes.length)) h = h.replace(/<\/div>$/, `<div class="cap-alt"><span>¿No te convence?</span>${cxB({a: 'capalt', mid: id}, `🔀 Cambiar por: ${esc(x.alt.t)}`, 'btn sm')}</div></div>`);
-    if (!side && P.capg && x.capI === P.capg.i) h = `<div class="cap-ph"><span>${P.capg.ic} ${esc(P.capg.n)}</span><em>🎯 ${P.capg.got}/${P.capg.goal} ${esc(P.capg.t)}${P.capg.ok ? ' ✓' : ''}</em></div>` + h;
+    if (!side && P.capg) h = `<div class="cap-ph"><span>${P.capg.ic} ${esc(P.capg.n)}</span><em>🎯 ${P.capg.got}/${P.capg.goal} ${esc(P.capg.t)}${P.capg.ok ? ' ✓' : ''}</em></div>` + h;
     return h; }; }
 { const _ibC = inboxH; inboxH = function(it){ if (it.k === 'pw') return `<div class="inb k-askq"><b>${esc(it.t)}</b><p>${esc(it.d)}</p><div class="codein"><input class="field" id="pw${it.id}" maxlength="30" autocapitalize="characters" autocomplete="off" placeholder="La contraseña"><button class="btn gold" data-pwin="${it.id}">Enviar</button></div></div>`; return _ibC(it); }; }
 if (typeof document !== 'undefined' && document.addEventListener) document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('[data-pwin]'); if (!t) return; const i = $('#pw' + t.dataset.pwin); if (!i || !i.value.trim()) return; phSend({t: 'club', a: 'pwans', id: +t.dataset.pwin, v: i.value.trim()}); });
